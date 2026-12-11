@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "projectRoot": "../../..",
+  "roots": [
+    "packages/ctm/lib",
+    "packages/ctm/bin",
+    "packages/ctm/server.js",
+    "packages/ctm/db.js",
+    "packages/ctm/public/js",
+    "packages/ctm/workers",
+    "packages/agent/lib",
+    "packages/agent/mcp-contract",
+    "packages/agent/loops",
+    "packages/shared",
+    "tools"
+  ],
+  "include": ["*.js", "*.mjs", "*.cjs"],
+  "exclude": [
+    "node_modules",
+    "packages/ctm/node_modules",
+    "packages/ctm/tests",
+    "packages/ctm/tests-integration",
+    "packages/ctm/tests-e2e",
+    "packages/ctm/tests-slow",
+    "packages/ctm/docs",
+    "packages/ctm/lint",
+    "packages/ctm/public/vendor",
+    "packages/agent/node_modules",
+    "packages/agent/tests",
+    "packages/agent/tests-integration",
+    "packages/agent/tests-e2e",
+    "packages/agent/docs",
+    "packages/agent/eval"
+  ],
+  "minNames": 3,
+  "allow": [
+    {
+      "path": "packages/ctm/lib/landing/queue/init/01.js",
+      "reason": "THE canonical owner. JOB_STATES / TERMINAL_STATES / ACTIVE_STATES / HANDED_OFF_STATES / RETIRABLE_STATES are declared here and nowhere else; every other site imports them through the queue facade."
+    },
+    {
+      "path": "packages/ctm/lib/landing/queue-read-models.js",
+      "reason": "Shim 1 of 2, kept for a REAL require cycle, not for convenience: this module is loaded INSIDE the queue module's own load (queue/init/01.js:43), so `require('./queue')` here resolves to the in-flight, still-empty module.exports. The copy is byte-equal to the canonical TERMINAL_STATES and must stay so."
+    },
+    {
+      "path": "packages/agent/lib/landing-mcp-tools.js",
+      "reason": "Shim 2 of 2, kept for a package boundary: Memda must never import a CTM module, so this set cannot be an import. Copied from the canonical TERMINAL_STATES + HANDED_OFF_STATES; packages/ctm/tests/landing-state-vocab.test.js asserts the copy equals the canonical sets, so drift fails a test rather than sitting here."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "id": "portkey-anthropic",
+    "type": "anthropic",
+    "base_url": "https://gw.example/v1",
+    "custom_headers": "{\"x-portkey-provider\":\"@anthropic\"}",
+    "api_key_encrypted": "pk-test-gateway-key"
+  },
+  {
+    "id": "portkey-modal",
+    "type": "modal",
+    "base_url": "https://gw.example/v1",
+    "custom_headers": "{\"x-portkey-provider\":\"@modal\",\"x-portkey-metadata\":\"{\\\"team\\\":\\\"test\\\"}\"}",
+    "api_key_encrypted": "pk-test-gateway-key"
+  },
+  {
+    "id": "portkey-openai",
+    "type": "openai",
+    "base_url": "https://gw.example/v1",
+    "custom_headers": "{\"x-portkey-provider\":\"@openai-marketplace\"}",
+    "api_key_encrypted": "pk-test-gateway-key"
+  },
+  {
+    "id": "portkey-openrouter",
+    "type": "openrouter",
+    "base_url": "https://gw.example/v1",
+    "custom_headers": "{\"x-portkey-provider\":\"@openrouter\"}",
+    "api_key_encrypted": "pk-test-gateway-key"
+  },
+  {
+    "id": "bare-gateway",
+    "type": "portkey_gateway",
+    "base_url": "https://gw.example/v1",
+    "custom_headers": null,
+    "api_key_encrypted": "pk-test-gateway-key"
+  },
+  {
+    "id": "direct-zai",
+    "type": "zai",
+    "base_url": "https://api.z.ai/api/coding/paas/v4",
+    "custom_headers": null,
+    "api_key_encrypted": "zk-test-example-key",
+    "reasoning_field": "reasoning_content"
+  },
+  {
+    "id": "direct-anthropic-key",
+    "type": "anthropic",
+    "base_url": "https://api.anthropic.com",
+    "custom_headers": null,
+    "api_key_encrypted": "sk-ant-api-test-example-key"
+  },
+  {
+    "id": "direct-anthropic-oauth",
+    "type": "anthropic",
+    "base_url": "https://api.anthropic.com/",
+    "custom_headers": "{\"anthropic-beta\":\"interleaved-thinking-2025-05-14\"}",
+    "api_key_encrypted": "sk-ant-oat-test-example-key"
+  },
+  {
+    "id": "box-a",
+    "type": "openai-compatible-box-a",
+    "base_url": "https://box-a.example:8443/v1/",
+    "custom_headers": null,
+    "api_key_encrypted": "vllm-test-example-key",
+    "ca_cert_pem": "-----BEGIN CERTIFICATE-----\nTEST\n-----END CERTIFICATE-----",
+    "max_output_tokens": 16384,
+    "reasoning_effort_default": "medium"
+  },
+  {
+    "id": "ollama-nourl",
+    "type": "ollama",
+    "base_url": null,
+    "custom_headers": null,
+    "api_key_encrypted": null
+  },
+  {
+    "id": "google-native",
+    "type": "google",
+    "base_url": "https://generativelanguage.example/v1beta",
+    "custom_headers": null,
+    "api_key_encrypted": "g-test"
+  }
+]

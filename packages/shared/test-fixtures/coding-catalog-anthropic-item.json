@@ -1,0 +1,88 @@
+{
+  "id": "anthropic|claude-opus-5-5",
+  "catalog_id": "anthropic|claude-opus-5-5",
+  "model_id": "claude-opus-5-5",
+  "display_name": "Claude Opus 5.5",
+  "provider_type": "anthropic",
+  "provider_name": "Anthropic",
+  "capabilities": [
+    "chat",
+    "code",
+    "tools"
+  ],
+  "enabled": 1,
+  "selectable": true,
+  "available": true,
+  "coding_capable": true,
+  "coding_reason": "chat+tools",
+  "source": "registry",
+  "availability_state": "configured",
+  "route_mode": "policy",
+  "route_policy": "auto",
+  "route_provider_id": "portkey-int-example-anthropic",
+  "route_provider_name": "anthropic",
+  "route_connection_kind": "portkey",
+  "route_label": "routes via Portkey",
+  "preferred_registry_id": "portkey-int-example-anthropic:claude-opus-5-5",
+  "live_available": false,
+  "last_seen_at": "2026-10-25T00:00:00.000Z",
+  "identity_id": "anthropic/claude-opus-5.5",
+  "identity_display_name": "Claude Opus 5.5",
+  "context_window": 200000,
+  "reasoning_control": {
+    "mode": "levels",
+    "default_value": null,
+    "default_label": "Model default",
+    "native_default": "high",
+    "coding_default_value": "medium",
+    "coding_default_label": "Coding default (Medium)",
+    "values": [
+      {
+        "value": "off",
+        "label": "Off"
+      },
+      {
+        "value": "low",
+        "label": "Low"
+      },
+      {
+        "value": "medium",
+        "label": "Medium"
+      },
+      {
+        "value": "high",
+        "label": "High"
+      },
+      {
+        "value": "xhigh",
+        "label": "Extra high"
+      },
+      {
+        "value": "max",
+        "label": "Maximum"
+      }
+    ],
+    "override_supported": true,
+    "route_coverage": "all",
+    "note": "Adaptive thinking defaults to High."
+  },
+  "route_count": 1,
+  "routes": [
+    {
+      "model_id": "claude-opus-5-5",
+      "display_name": "Claude Opus 5.5",
+      "provider_id": "portkey-int-example-anthropic",
+      "provider_name": "anthropic",
+      "connection_kind": "portkey",
+      "source": "portkey",
+      "has_key": true,
+      "reasoning_levels": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
+    }
+  ]
+}

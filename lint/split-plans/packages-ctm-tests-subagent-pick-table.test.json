@@ -1,0 +1,244 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/subagent-pick-table.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          25
+        ],
+        [
+          25,
+          32
+        ],
+        [
+          76,
+          81
+        ],
+        [
+          174,
+          177
+        ],
+        [
+          177,
+          447
+        ],
+        [
+          447,
+          1084
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1084,
+          1458
+        ],
+        [
+          1458,
+          1630
+        ],
+        [
+          1630,
+          1681
+        ],
+        [
+          1681,
+          1950
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1950,
+          2212
+        ],
+        [
+          2212,
+          2544
+        ],
+        [
+          2544,
+          2729
+        ],
+        [
+          2729,
+          2826
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          2826,
+          3006
+        ],
+        [
+          3006,
+          3404
+        ],
+        [
+          3404,
+          3515
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/subagent-pick-table.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pfakeSupervisor",
+      "id": "01-fake-supervisor",
+      "names": [
+        "fakeSupervisor",
+        "fakeReadiness",
+        "fakeLease",
+        "fakeSettingsClient",
+        "routed",
+        "owner",
+        "noteLaunch",
+        "live",
+        "currentHostFixture",
+        "legacyHostLivenessFixture"
+      ],
+      "ranges": [
+        [
+          32,
+          64
+        ],
+        [
+          64,
+          76
+        ],
+        [
+          81,
+          110
+        ],
+        [
+          110,
+          133
+        ],
+        [
+          133,
+          137
+        ],
+        [
+          137,
+          141
+        ],
+        [
+          141,
+          144
+        ],
+        [
+          144,
+          147
+        ],
+        [
+          147,
+          162
+        ],
+        [
+          162,
+          174
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "e5aa0bb43369b492b3063ec6c80a5a968a4d7d3164ab134f59c644372b5445d3",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "beforeEach",
+      "pickTable",
+      "nativeLeadEndpoint",
+      "prepareLeadWorkerProxy",
+      "adoptLeadRouteForSession",
+      "adoptStagedLeadRouteForSession",
+      "revokeLeadRouteForSession",
+      "revokeLeadRouteForSessionAsync",
+      "actualLeadRouteOwner",
+      "currentHostedLeadOwnerValidator",
+      "finalizeHostedAdoption",
+      "runCleanupForCapturedHostedSession",
+      "SUBAGENT_PICK_ROUTE_ID",
+      "getLeadTokenOwnership",
+      "leadRouteInternals",
+      "NATIVE_ENDPOINT",
+      "ENTRY_R1"
+    ],
+    "kinds": {
+      "ENTRY_R1": "const",
+      "FAKE_TOKEN_SEQUENCE": "let",
+      "NATIVE_ENDPOINT": "const",
+      "SUBAGENT_PICK_ROUTE_ID": "const",
+      "actualLeadRouteOwner": "const",
+      "adoptLeadRouteForSession": "const",
+      "adoptStagedLeadRouteForSession": "const",
+      "assert": "const",
+      "beforeEach": "const",
+      "currentHostedLeadOwnerValidator": "const",
+      "describe": "const",
+      "finalizeHostedAdoption": "const",
+      "getLeadTokenOwnership": "const",
+      "it": "const",
+      "leadRouteInternals": "const",
+      "nativeLeadEndpoint": "const",
+      "pickTable": "const",
+      "prepareLeadWorkerProxy": "const",
+      "revokeLeadRouteForSession": "const",
+      "revokeLeadRouteForSessionAsync": "const",
+      "runCleanupForCapturedHostedSession": "const"
+    },
+    "mutable": [
+      "FAKE_TOKEN_SEQUENCE"
+    ],
+    "pure": [
+      "assert"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

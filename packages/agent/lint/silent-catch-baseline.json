@@ -1,0 +1,5648 @@
+{
+  "version": 1,
+  "files": {
+    "packages/agent/actions/approvals.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/dispatch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/calendar.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/mail.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/notification.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/reminder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/slack.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/actions/senders/sms.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/adapter-base.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/chatgpt.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/claude-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/claude-web.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/codex-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/imessage.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/memory-file-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/memory-file-knowledge.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/memory-files-common.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/plaintext.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/adapters/slack.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/claude-code.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/codex-events.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/codex.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/agent-runners/contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/gemini.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/multi-agent.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runners/utils.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/harness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/recovery-recipes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/session-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/spawn.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/task-packet.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent-runtime/worker-boot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/agent.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/api-memda.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/auth/flow-manager.js": {
+      "empty-catch": 0,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/auth/profiles.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/auth/provider-flows.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/accepted-finals-scan.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/agent-memory-audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/agent-run-truth-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/bare-initdb-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/brain-purge-legacy-ctm.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/browser-open-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/container-entry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/mcp-plugin-probe.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/memda-mcp-gateway.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/outbound-send-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/probe-worker-capability.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/relabel-backfill.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/restricted-host-sweep.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/shell-deny-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/sse-sender-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/verification-polarity-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/writing-seed.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/zero-work-verdict-lint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain-async.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory-audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory-capture.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory-evidence.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory-native.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory-recall.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/agent-run-shadow-migration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/approval-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/benchmarks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/brain-join.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/brain-sync-membership.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/brain-sync-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/brain-sync-v2-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/brain-sync-v2.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/chat-part-types.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/chat-thread-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/coding-parser-retirement.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/coding.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/connection-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/conversation-materialization.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/conversation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/current-state-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/delegate-model-prefs-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/deterministic-id.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/embedding-candidates.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/embedding-ref-orphans.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/fallback-list-migration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/github-connection-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/helper-rules-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/inbox-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/job-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-categories.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-retention.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-search-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-search.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-stats.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/knowledge-upsert.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/mcp-usage-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/mcp-usage-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/memories.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/memory-delete.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/memory-surface-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/migrations.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-deployment-facts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-identity-migration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-identity-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-rate-canonicalize.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-registry-page.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-route-profile-facts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-usage-ledger.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-usage-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-worker-capabilities.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-worker-capability-options.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/model-worker-capability-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/models.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/owner-call-whitelist.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/policy-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/provider-normalizer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/recall-hints-migration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/retention-steps.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/schema-brain-sync.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/schema-ensure-tables.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/schema-ensures.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/slack-cursor-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/brain/usage-accounting.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/channel-base.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/channel-retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/idle-poll-backoff.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/imessage-channel.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/session-bindings.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/channels/telegram-channel.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat-fallback.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/attachment-blocks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/attachment-storage.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/attachments.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/attempted-routes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/capability-resolver.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/code-review-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/context-messages.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/conversation-frame.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/force-compact.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/execute-chat-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/finalize-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/prepare-conversation-turn.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/prepare-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/provider-loop.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/repair-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/phases/run-step.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/provider-messages.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/run-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/turn-engine-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/chat/usage-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 3,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding-orchestrator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding-prompts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding-review.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/acceptance-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/action-memory-embedder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/action-memory-outcome.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/action-memory-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/action-memory-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/agent-catalog.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/agent-shell-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/agents-md-bootstrap.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/artifact-provenance.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/artifact-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/auth-error-classifier.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/browser/browser-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/browser/ctm-browser-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/capability-broker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/capability-router.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/cli-fallback-mcp-config.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/cli-fallback-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/codex-child-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/coding-attempt-options.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/coding-run-controller.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/command-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/compaction-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/compaction-transaction.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/completion-audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/ctm-external-connector-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/ctm-transcript-restore-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/event-reconciler.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/event-spine.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/evidence-class-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/execution-grant.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/execution-trace.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/external-auth-resolver.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/external-interaction-action-resolver.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/failure-kinds.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/finalization-receipt.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/finalization-service.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/frontend-verification.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/artifact-check-producer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/artifact-manifest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/attempt-executor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/completion-evaluator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/continuation-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/continuation-resolver-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/controller-host-proof.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/ctm-goal-store-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/evidence-ledger.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/external-interaction-broker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/finalization-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller/init/02.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller/init/03.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller/parts/01-revision-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-controller/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-finalization-facts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/goal-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/host-proof-binder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/objective-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/requirement-targets.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/verification-outcome.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/verification-planner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/workspace-revision-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/goal/workspace-revision.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/hooks/plugin-loader.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/hooks/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/host-capabilities.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/initial-messages.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/input-queue.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/instruction-service.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/journal-dispatcher.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/lane-events.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/lifecycle-hooks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/lifecycle-telemetry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/local-preview-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/action-memory-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/apply-sampling-result.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/completion-audit-owner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/create-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/create-step-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/execute-run-loop.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/finalize-legacy-exchange.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/finalize-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/on-error-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/prepare-model-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/prepare-session-prompt.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/retry-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/run-event-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/run-step.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/sample-step.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/loop/tool-catalog-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/mcp-lifecycle.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/model-message.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/model-router.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/no-progress-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/oracle-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/ordinary-finalization-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/output-boundary.js": {
+      "empty-catch": 0,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/output-cap-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/patch-paths.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/permission-action.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/permission-rules-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/permission-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/project-formatter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/project-memory.js": {
+      "empty-catch": 1,
+      "comment-catch": 1,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/coding/project-verification.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-bundle.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-capabilities.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-intent.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-posture.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/prompt-section-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/provider-compat.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/provider-transform.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/repo-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/request-error-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/review-thread.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/run-artifact-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/run-metrics-persist.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/run-metrics.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/run-shell-command-selector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/runtime-events.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/runtime-mode.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/rw-lock.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/session-index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/session-journal.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/session-plan.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/session-working-set-owner.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/coding/session-workspaces.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/shell-sandbox.js": {
+      "empty-catch": 0,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/side-git-snapshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/snapshot-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/stream-processor.js": {
+      "empty-catch": 1,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/task-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/tool-execution-controller.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/coding/tool-execution-preview.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/tool-lifecycle-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/tool-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/trajectory-action-selector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/transcript-writer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-diff-budget.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-diff.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/controller-integration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/legacy-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/recorder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/reducer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-ledger/store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/turn-result-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/usage-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/user-hooks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/verification-ladder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/workspace-change-baseline.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/coding/workspace-replay.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/compat.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/connections/probe.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/agent-memory-briefing.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/compaction-hooks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/compactor.js": {
+      "empty-catch": 3,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/context-builder.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/mcp-memory-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/query-sanitizer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/response-language.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/token-counter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/context/topic-matcher.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/action-memory-purge-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/artifact-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/content-text.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/context-snapshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/prompt-media-purge.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/prompt-purge.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/training-purge-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 4
+    },
+    "packages/agent/conversation/turn-context.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/conversation/unanswered-turn-marker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/db/write-audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/dispatch/collapse-policy.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/dispatch/source-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/backfill-embed-v2.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/cas-cutover.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/embedding-input.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/ollama-reachability.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/read-dispatch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/readiness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/vector-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/embeddings/vector-sync.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/eval/agent-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/agent-router.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/coding-quorum.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/complexity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/learner.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/phase-detector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/quorum-evaluator.js": {
+      "empty-catch": 0,
+      "comment-catch": 5,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/router.js": {
+      "empty-catch": 2,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/scorecard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/self-critique.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/tier-selector.js": {
+      "empty-catch": 0,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/evaluation/user-signals.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/events/event-bus.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/external-action-controller.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/external-action-gateway.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/agent-memory-candidates.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/consolidation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/contradiction.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/entity-link-planner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/entity-normalizer.js": {
+      "empty-catch": 7,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/exchange-chunker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/indexer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/knowledge-extractor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/extraction/noise-stripper.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/accounts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/auth-flow.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/auth-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/capabilities.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/connection-inspector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/credential-helper.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/gh-launcher.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/install.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/native.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/presentation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/prompt-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/github/tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/hooks/cli.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/hooks/session-memory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/admin-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/api-utils.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/approvals-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/assistant-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/auth.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/background-completion-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/chat-api.js": {
+      "empty-catch": 5,
+      "comment-catch": 4,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/coding-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/connections-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/context-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/decisions-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/feedback-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/first-user-title.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/github-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/gws-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/helper-rules-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/inbox-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/jobs-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/knowledge-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/mcp-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/memory-diagnostics-handler.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-admin-isolated.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-admin-remote.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-admin-shared.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-admin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-delegate-pref-admin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-exec-profile-admin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-gateways.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-identity-routes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-provider-ca.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-proxy-providers.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-registry-list.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-registry-worker-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-route-health.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-task-default-route.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-test-credential.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/model-worker-capability-admin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/observability-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/permissions-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/plugin-routes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/plugins-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/population-read-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/provider-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/runtime-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/runtime-status-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/scheduler-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/setup-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/shadow-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/skills-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/slack-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/sync-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/system-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/telemetry-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/http/usage-accounting-api.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/jobs/job-defaults.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/jobs/job-dispatch-decision.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/jobs/job-runner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/jobs/skill-executor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/action-memory-writer-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/action-memory-writer-client/init/01.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/lib/action-memory-writer-client/parts/01-finite-int.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/action-memory-writer-client/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/activity-log.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/agent-clamps.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/agent-config.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/agent-memory-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/agent-memory-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/ai-shingle-index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/api-read-operations.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/api-snapshot-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/applied-file-stamp.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/artifact-authority.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/background-lanes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/best-effort-telemetry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/boot-job-retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/boot-preflight.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/boot-profile.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/bounded-write.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-events.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-host-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-op-priority.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-request.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-work-queue.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-worker-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-worker-client/init/01.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-worker-client/parts/01-unwrap-brain.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-owner-worker-client/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-query-service-boot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-read-op-risk-table.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-read-pool-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-read-pool-client/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 2
+    },
+    "packages/agent/lib/brain-read-pool-client/parts/01-duration-ms.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-read-pool-client/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-rpc.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/brain-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/build-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/chat-read-operations.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock/parts/01-fs-ops.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock/parts/02-errno.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/client-config-lock/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/coding-journal-writer-child-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/coding-turn-sse.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/config-backup.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/config-watcher.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/console-timestamp.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/conversation-registration-retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/cooperative-slice.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/credential-snapshot.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/ctm-data-dir.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/ctm-endpoint.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/ctm-model-registry-notify.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/derivation-home.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/diagnostics-flags.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/dictation-refine.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/entity-graph-frontier.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/env-flags.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/error-kinds.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/error-sink.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-monitor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-monitor/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-monitor/parts/01-safe-string.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-monitor/parts/02-stats.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-monitor/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/event-loop-watchdog-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/execution-grant-secret.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/external-action-ledger.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/feature-manifest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/feature-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/foreground-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/github-mcp-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/goal-local-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/goal-local-witness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/gws-profile-request.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/harness-agent.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health-probe.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health/parts/01-provider-status.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health/parts/02-brain-query.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/health/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/healthz-readiness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/cell-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/delegate-facts-refresh.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/evaluate.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/grade.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/label.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/lead-call-hook.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/program-verdict.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/helper-rules/store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/host-pressure.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/http-causal-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/http-request-terminalizer.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/http-route-bootstrap.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/imessage-read.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/imessage/bplist-min.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/imessage/chat-db-reader.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/imessage/typedstream-text.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/incident-log-parser.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/incident-log.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/ipc-result-codec.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/isolated-http-handler.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/isolated-local-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/isolated-side-git-snapshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/job-breaker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/kernel/diag-retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/kernel/retry-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/landing-mcp-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/lifecycle-journal.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/linked-coverage-derive.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/linked-coverage.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/listed-routes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/live-data-role-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/local-model-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/lsp-health-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/maintenance-actions.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-auto-config-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config/parts/02-is-supported.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-config/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-client-ownership.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-daemon-breaker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-endpoint-file.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-admin-http-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-admin-http.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-boot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-client/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-client/parts/01-get-mcp.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-client/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-config-file.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-downstream.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-downstream/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-downstream/parts/01-clamp-idle.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-downstream/parts/02-create-downstream.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-downstream/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-generation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-hub.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-inventory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-migrate.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-migrate/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-migrate/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-paths.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-gateway-survivor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-integration.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-integration/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-integration/parts/01-functions.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-integration/parts/02-functions.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-integration/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-own-authority.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-ownership.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-resumable-wait.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-runtime-diagnostics.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-session-page.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-stdio-replies.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-usage-dispatch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-usage-observation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-usage.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/mcp-writing-schemas.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/memory-inventory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/model-admin-proxy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/model-admin-route-classes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/model-facts-core.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/model-facts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/model-registry-public-row.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/paged-list.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/parent-brain-owner-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/parent-death.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/parent-owner-request-bridge.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/performance-fixture.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/performance-incidents.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/performance-soak.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/plugin-jobs.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/plugin-remote.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/plugin-search-fanout.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/population-readthrough.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/process-error-reporter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/process-liveness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/program-grant-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/program-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/query-embed-cache.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/real-node.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/recovery-logger.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/resource-governor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/resource-governor/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/resource-governor/parts/01-resolve-foreground.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/resource-governor/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/restricted-host-sweep.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/rotating-cpu-profiler.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/run-artifacts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-execution-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-execution-queue.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-health.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-process-inventory.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-process-pool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-usage-delivery.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-pool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-pool/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-pool/parts/01-runtime-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/runtime-worker-pool/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/scheduler-failure-alert.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/scheduler-worker-jobs.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/scheduler-worker-name-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/scheduler.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/secret-redaction.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/service-alert-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/service-health.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/service-readiness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/session-ask-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/shutdown-reason.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-delivery-verification.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-permalink.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-search.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-web.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-web/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-web/parts/01-functions.js": {
+      "empty-catch": 3,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/slack-web/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/sqlite-checkpoint-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/sqlite-connection-budget.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/sqlite-query-plans.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/sse-sender.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/status-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/stdio-proxy-env.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/teardown-stages.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/telemetry-db-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/telemetry-process-client.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/temporal-backfill.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/throttled-lease-renew.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/usage.js": {
+      "empty-catch": 0,
+      "comment-catch": 3,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/wal-checkpoint-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/worker-thread-pool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/worker-thread-pool/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/worker-thread-pool/parts/01-duration-ms.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/worker-thread-pool/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/workflow-store-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/workflow-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/write-lock-episode.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/writing-check.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/lib/writing-metrics.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic-history.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic/parts/01-portkey-messages.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic/parts/02-create-anthropic.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/anthropic/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/background-model-pin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ca-trust-fetch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/cache-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/claude-cli.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/cli-binary.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/cli-usage.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/client/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/client/parts/01-functions.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/client/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/codex-cli.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/coding-availability.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/decide-only.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/decisions-route.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/deepseek.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/default-fallback.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/default-fallback/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/default-fallback/parts/01-classify.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/default-fallback/parts/02-config-from.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/default-fallback/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/delegate-lead-prefs.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/delegate-router.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/delegate-vendor-default.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/google.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/health.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/identity-rank-inputs.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/lmstudio.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-guard/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-guard/parts/01-is-non.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-guard/parts/02-is-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-guard/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/message-primitives.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 4,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx/parts/01-shutdown-mlx.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx/parts/02-normalize-tool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/mlx/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog/parts/01-build-coding.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog/parts/02-display-name.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog/parts/03-manifest-models.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-catalog/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-id-grammar.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-makers.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/model-roles.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/moonshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/native-delegate-selection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/negative-cache.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama-library.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama-setup.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama/parts/01-is-gemma4.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama/parts/02-response-from.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/ollama/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/openai.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-http.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-resolve.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-resolve/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-resolve/parts/01-portkey-display.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-resolve/parts/02-credential-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-resolve/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey-sync.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/portkey.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-availability.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-backpressure.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-detector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-detector/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-detector/parts/01-detect-from.js": {
+      "empty-catch": 1,
+      "comment-catch": 2,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-detector/parts/02-detect-all.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-detector/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error/parts/01-compute-retryable.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error/parts/02-extract-retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error/parts/03-record-provider.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-error/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-facts-write.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-health-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-health-state/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-health-state/parts/01-public-model.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-health-state/parts/02-get-provider.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-health-state/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-response.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-runtime-config.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/provider-transport.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/reasoning-control.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/replay-codec.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/request-compat.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/retry.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/route-groups.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/route-rank.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/routing-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/routing-policy/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/routing-policy/parts/01-functions.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/routing-policy/parts/02-functions.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/routing-policy/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/supported-models.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/synthetic-chat-stream.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/task-card.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/text-tool-calls.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/tool-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/tool-call-validator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/tool-name-codec.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/typesafe.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/usage-accounting.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/usage-delivery.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/usage-persistence.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-capability-probe.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-delegate-args.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-delegate-error-schemas.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-mcp-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-mcp-routing.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-model-resolver.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-route.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/worker-routes-result.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/llm/zai.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/location-awareness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/location-inference.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/backfill-knowledge.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/backfill-phases.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/backfill-predicate.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/backfill.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/boot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/brain-custom-writes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/brain-write.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/ingest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/loop-precheck.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/loop-prompt-discipline.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/reflect.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/silent-reply-tokens.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/loops/think.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/loops/workspace-prompts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-contract/init/01.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-contract/init/02.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-contract/parts/01-deep-freeze.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-contract/state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-protocol-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-server.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-tool-annotations.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-tool-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/mcp-worker-schemas.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/accepted-finals.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/agent-memory-runtime-bootstrap.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/consolidation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/conversation-projection-v2.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/conversation-subscriber.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/ctm-context-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/ctm-operational-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/ctm-prompt-executions-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/ctm-session-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/ctm-session-readers.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/daily-summary-generator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/hub-bridge-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/hub-ssh-pool-member.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/memory-authorship.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/population-readthrough.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/population-storage-reads.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/projection-artifacts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/recall-accounting.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/relabel-backfill.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/replica-origin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/retired-parser-assertion.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/session-context-page.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/session-ingest-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/session-pool.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/session-title-search.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/source-indexer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/memory/writing-pack.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/activation-planner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/diagnostics.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/discovery.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/manifest-loader.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/manifest-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/manifest-types.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/manifest-validator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/model-catalog.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/npm-scanner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/plugins/registry-base.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/routing/workflow-matcher.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/routing/workflow-runner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/agent/routing/workflow-runtime.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/routing/workflow-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/routing/workflow-store-operations.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/agent-run-authority.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/agent-run-context.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/agent-run-observer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/agent-run-shadow-evidence.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/agent-run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/decision-hooks.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/detected-gateways.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/agent-runner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/agent-scorer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/aggregator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/allowed-test-commands.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/benchmark-generator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/benchmarks.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/case-test-runner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/catalog-store.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/cc-replay.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/coding-agent-real.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/context-compactor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/diagnostics.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/eval-orchestrator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/evaluator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/exporter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/fixture-assets.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/harness-identity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/harvest-file-stat.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/harvester.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/head-to-head.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/humaneval-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/livecodebench-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/manifest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/meta-harness/trace-exporter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/oracle.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/promoter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/sample-provenance.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/session-evaluator.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/session-miner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/session-transcripts.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/swebench-adapter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/swebench-docker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/trainer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/evaluation/weekly-eval-loop.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/execution-trace.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/finalization-result.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/live-capabilities.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/memda-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/prompt-envelope.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/prompt-manifest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-budget-controller.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-envelope.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-loop-control.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-services.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-state.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/run-trace.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/sampling-result.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/sampling-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/shadow-task-type.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/shadow.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/stable-digest.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/step-context.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/tool-executor.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/tool-result-envelope.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/transcript-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/turn-engine.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/runtime/turn.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/ab-rebuild.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/ab-visual-review.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/benchmark-local-models.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/check-main-loop-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/check-single-transcript-ingestor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/create-perf-fixture.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/db-optimize/migrate.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/db-optimize/recall-eval.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/eval-embeddings.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/ingest-slack-search.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/linked-context-replay-mcp.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/main-loop-perf-soak.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/mcp-stdio-startup-benchmark.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/perf-incidents.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/probe-openai-tool-turn-effort.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/pull-slack-via-claude.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/reconcile-phantom-brain.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/slack-backfill.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/scripts/smoke-coding-agent-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/search/bm25.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/security/audit.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/security/ssrf.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/session-files.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 2
+    },
+    "packages/agent/skills/_bundled/coding-agent/run.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/file-ingest/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/google-calendar/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/gws-workspace/run.js": {
+      "empty-catch": 1,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/gws-workspace/setup.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/install-skill/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/model-facts-sync/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/morning-briefing/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/_bundled/skill-creator/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/claude-code-reader.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/internal-skill-registry.js": {
+      "empty-catch": 5,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/mcp-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/orphan-task-pauses.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/routing-reason-codes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/script-skill-runner.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-executor.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-fallback.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-harness-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-loader.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-ownership.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-planner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-registry-fetch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-run-budget.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-schedule.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-snapshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/skill-validator.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/slack-ingest.js": {
+      "empty-catch": 2,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/slack-pull-live.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/tool-executor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/skills/trigger-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/activation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/cursors.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/draft.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/governor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/lanes.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/mcp-parse.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/slack/inbound/run.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/base.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/builtin.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/claude-code-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/codex-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/coding-session-utils.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/gemini-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/jsonl-utils.js": {
+      "empty-catch": 1,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/memda-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/opencode-jsonl.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/record-types.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/sources/transforms.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/telemetry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/builtin-middleware.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/chrome-automation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/coding-events.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/coding-middleware.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/command-registry.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/edit-replacers.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/env-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/event-log.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/file-tracker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/formatter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/local-file-operations.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/local-goal-witness.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/local-tools.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/lsp-client.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/lsp-language.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/lsp-resource.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/lsp-servers.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/lsp-startup-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/npm-service.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/patch.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/permission-checker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/permission-rules.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/port-detector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/project-detector.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/question-manager.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/session-sharing.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/shell-analyzer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/shell-denial.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/shell-policy.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/shell-semantic-analysis.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/slack-mcp.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/slack-owner.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/smart-truncation.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/tools/snapshot.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/utils/dedup.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/utils/exporter.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/utils/heartbeat-content.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/utils/repair.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/weather-runtime.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/worker-resume-result.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/action-memory-writer.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/brain-owner-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/brain-read-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/coding-journal-writer-child.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/event-loop-watchdog.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/mcp-gateway-process.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/runtime-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/workers/telemetry-worker.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/approval-assessment-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/compare.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/ctm-core-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/ctm-domain-operation-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/dev/pg-default-url.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/dev/schema-port.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/direct-shadow.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/fanout-backend.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/gate.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/index.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/libpq-pipeline.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/mode.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/normalize.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/operation-ledger.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/parity.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/pg-approval-assessments.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/pg-backend.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/pg-default-url.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/pg-model-registry-page.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/pg-session-recovery.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/schema-port.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/schema-sync.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/session-workspace-activity-pg.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/session-workspace-activity-schema.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/session-workspace-activity.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/shadow-backend.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/shadow-executor.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/shadow-outbox.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/skill-meta-projection.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/source-guard.js": {
+      "empty-catch": 0,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/sqlite-backend.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/suppress.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/shared/storage/tenant-router.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 1
+    },
+    "packages/shared/storage/terminal-draft-delivery-contract.js": {
+      "empty-catch": 0,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js": {
+      "empty-catch": 1,
+      "comment-catch": 1,
+      "noop-promise-catch": 0
+    },
+    "packages/agent/server/parts/02-auto-configure.js": {
+      "empty-catch": 3,
+      "comment-catch": 0,
+      "noop-promise-catch": 0
+    },
+    "../shared/storage/parity.js": {
+      "comment-catch": 1
+    },
+    "../shared/storage/schema-sync.js": {
+      "comment-catch": 1
+    },
+    "../shared/storage/shadow-outbox.js": {
+      "comment-catch": 1
+    },
+    "../shared/storage/source-guard.js": {
+      "comment-catch": 1
+    },
+    "../shared/storage/tenant-router.js": {
+      "noop-promise-catch": 1
+    }
+  },
+  "relocations": [
+    {
+      "source": "packages/agent/bin/memda-mcp-stdio.js",
+      "destinations": [
+        "packages/agent/bin/memda-mcp-stdio.js",
+        "packages/agent/bin/memda-mcp-stdio/state.js",
+        "packages/agent/bin/memda-mcp-stdio/init/01.js",
+        "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js"
+      ],
+      "ceilings": {
+        "empty-catch": 1,
+        "comment-catch": 1
+      }
+    },
+    {
+      "source": "packages/agent/server.js",
+      "destinations": [
+        "packages/agent/server.js",
+        "packages/agent/server/state.js",
+        "packages/agent/server/init/01.js",
+        "packages/agent/server/parts/01-github-boot.js",
+        "packages/agent/server/parts/02-auto-configure.js"
+      ],
+      "ceilings": {
+        "empty-catch": 3
+      }
+    }
+  ]
+}

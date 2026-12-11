@@ -1,0 +1,640 @@
+{
+  "version": 1,
+  "roots": [
+    "lib",
+    "public/js"
+  ],
+  "exclude": [],
+  "allow": [
+    {
+      "file": "lib/agent-memory-source-scope.js",
+      "scope": "resolveSourceBoundAuthority",
+      "reason": "agent-memory source scope: needs every user_prompt row."
+    },
+    {
+      "file": "lib/api/resume-from-store.js",
+      "scope": "forkSessionFromStore",
+      "reason": "resume-from-store API: raw stored rows for resume/replay."
+    },
+    {
+      "file": "lib/api/resume-from-store.js",
+      "scope": "handleResumeFromStore",
+      "reason": "resume-from-store API: raw stored rows for resume/replay."
+    },
+    {
+      "file": "lib/api/session-stream.js",
+      "scope": "handleSessionSummary",
+      "reason": "outer role guard in the cold lastPrompt fallback; the origin decision is isOwnerPrompt on the same line."
+    },
+    {
+      "file": "lib/automated-submission-index.js",
+      "scope": "automationField",
+      "reason": "automated-submission index: needs every user_prompt row (incl. CTM deliveries) to join the ledger."
+    },
+    {
+      "file": "lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "materializeForkTranscript",
+      "reason": "Claude desktop transcript reader/forks: raw provider rows."
+    },
+    {
+      "file": "lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "normalizeConversationObject",
+      "reason": "Claude desktop transcript reader/forks: raw provider rows."
+    },
+    {
+      "file": "lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "parseSessionFile",
+      "reason": "Claude desktop transcript reader/forks: raw provider rows."
+    },
+    {
+      "file": "lib/claude-transcript-file-window.js",
+      "scope": "_isTurnStartRecord",
+      "reason": "transcript file windowing (_isTurnStartRecord): raw provider rows."
+    },
+    {
+      "file": "lib/claude-transcript-terminal-renderer.js",
+      "scope": "parseClaudeTranscript",
+      "reason": "Term history renderer: raw provider rows (the CTM delivery is drawn as one dim row)."
+    },
+    {
+      "file": "lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "scope": "renderOneMessage",
+      "reason": "Codex Term history renderer: raw provider rows."
+    },
+    {
+      "file": "lib/compact-stitch.js",
+      "scope": "firstUserMessageFromJsonl",
+      "reason": "compaction stitch: raw provider rows."
+    },
+    {
+      "file": "lib/conversation-origin-custody.js",
+      "scope": "ownerRowContract",
+      "reason": "origin custody contract (ownerRowContract): the stored-shape contract itself."
+    },
+    {
+      "file": "lib/conversation-provider-adapters/parts/01-functions.js",
+      "scope": "_batchOwnerBefore",
+      "reason": "provider adapter batch grouping: raw provider rows."
+    },
+    {
+      "file": "lib/conversation-store-v2.js",
+      "scope": "commitConversationBatchV2",
+      "reason": "the v2 store writer: decides provenance itself; this comparison is the human-prompt count inside the writer."
+    },
+    {
+      "file": "lib/cursor-conversation-store.js",
+      "scope": "cursorStoreToConversationFields",
+      "reason": "cursor conversation store: raw provider rows."
+    },
+    {
+      "file": "lib/desktop-fork.js",
+      "scope": "_firstUserText",
+      "reason": "desktop fork: raw provider rows."
+    },
+    {
+      "file": "lib/desktop-fork.js",
+      "scope": "_userMsgCount",
+      "reason": "desktop fork: raw provider rows."
+    },
+    {
+      "file": "lib/history-transition-read-op.js",
+      "scope": "summarizeCodexHistoryRecords",
+      "reason": "history transition read op: raw provider rows."
+    },
+    {
+      "file": "lib/jsonl-conversation-parser/parts/01-functions.js",
+      "scope": "_parseJsonlIntoMessages.pushMessage",
+      "reason": "JSONL conversation parser: raw provider rows."
+    },
+    {
+      "file": "lib/message-export.js",
+      "scope": "toHtml",
+      "reason": "message export: raw rows."
+    },
+    {
+      "file": "lib/model-proxy/chat-request-translators.js",
+      "scope": "anthropicMessagesToChat",
+      "reason": "model-proxy wire translation: `role` is the chat protocol's field."
+    },
+    {
+      "file": "lib/native-subagent-review-page.js",
+      "scope": "_toWireMessage",
+      "reason": "native subagent review page: raw prepared records."
+    },
+    {
+      "file": "lib/opencode-conversation-store.js",
+      "scope": "_normalizeMessages",
+      "reason": "opencode conversation store: raw provider rows."
+    },
+    {
+      "file": "lib/opencode-conversation-store.js",
+      "scope": "opencodeSessionToConversationFields",
+      "reason": "opencode conversation store: raw provider rows."
+    },
+    {
+      "file": "lib/opencode-v2-plugin/server.js",
+      "scope": "lastUserText",
+      "reason": "opencode plugin: raw provider rows."
+    },
+    {
+      "file": "lib/owner-question-prompt-hook.js",
+      "scope": "isOwnerPromptRow",
+      "reason": "owner-question hook: needs every user_prompt row."
+    },
+    {
+      "file": "lib/program/continue-locally.js",
+      "scope": "canContinueLocally",
+      "reason": "program continue-locally: raw stored rows."
+    },
+    {
+      "file": "lib/prompt-autocomplete-query.js",
+      "scope": "_buildIndex",
+      "reason": "prompt autocomplete index: reads raw rows."
+    },
+    {
+      "file": "lib/raw-history-block.js",
+      "scope": "promptTextOf",
+      "reason": "raw history block helpers: raw rows."
+    },
+    {
+      "file": "lib/raw-history-block.js",
+      "scope": "unitKind",
+      "reason": "raw history block helpers: raw rows."
+    },
+    {
+      "file": "lib/restore-interruption-detector.js",
+      "scope": "_codexUserText",
+      "reason": "restore interruption detector: raw provider rows."
+    },
+    {
+      "file": "lib/restore-interruption-detector.js",
+      "scope": "_semanticEvent",
+      "reason": "restore interruption detector: raw provider rows."
+    },
+    {
+      "file": "lib/resume-from-store.js",
+      "scope": "_turnMessages",
+      "reason": "resume-from-store reader: raw stored rows."
+    },
+    {
+      "file": "lib/resume-rung-probes.js",
+      "scope": "resolveRungWithHandles.storeHasHuman",
+      "reason": "resume rung probe: presence check over raw stored rows."
+    },
+    {
+      "file": "lib/session-history.js",
+      "scope": "_codexEntryUserProvenance",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/session-history.js",
+      "scope": "appendCodexEntryMessage",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/codex-message-entry.js",
+      "scope": "codexMessageFromEntry",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/session-history.js",
+      "scope": "codexSearchMatchForMessage",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/session-history.js",
+      "scope": "recordCodexPromptAudit",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/session-history.js",
+      "scope": "searchCodexRolloutFileMessages",
+      "reason": "Codex rollout/history reader: raw provider rows."
+    },
+    {
+      "file": "lib/session-image-refs.js",
+      "scope": "attachSessionImageRefs",
+      "reason": "image-ref attachment over raw stored rows."
+    },
+    {
+      "file": "lib/session-messages-page.js",
+      "scope": "_v2RowToMessage",
+      "reason": "v2 message page builder: raw stored rows."
+    },
+    {
+      "file": "lib/session-messages-projection.js",
+      "scope": "_attachImageRefsIfNeeded",
+      "reason": "v2 message projection: raw stored rows."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "_dbPromptEntriesForSummary",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "_dbRecentMessagesBounded",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "_dbTurnsForSummary",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "_processCodexEntry",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "_processEntry",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-stream.js",
+      "scope": "getSummary",
+      "reason": "session-stream projection (summary/turns/messages) reads raw rows and turns before display."
+    },
+    {
+      "file": "lib/session-timeline-summary.js",
+      "scope": "summarizeMessagesForTimeline",
+      "reason": "outer role guard on the (already filtered) turn list; the origin decision is isOwnerPrompt on the same line."
+    },
+    {
+      "file": "lib/source-corpus/extract.js",
+      "scope": "claudeBlocks",
+      "reason": "source corpus: raw provider transcript reader; it keeps every user row's tool_result blocks and asks the origin predicate before emitting any owner_turn."
+    },
+    {
+      "file": "lib/source-corpus/extract.js",
+      "scope": "codexBlocks",
+      "reason": "source corpus: raw provider transcript reader; its user-message branch asks the origin predicate before emitting any owner_turn, and the lint keys on the literal `p.role === 'user'` test itself."
+    },
+    {
+      "file": "lib/storage/prompt-harvest.js",
+      "scope": "buildAutocompleteIndex",
+      "reason": "prompt harvest/indexer: reads every stored row to build autocomplete and effectiveness stats."
+    },
+    {
+      "file": "lib/storage/prompt-harvest.js",
+      "scope": "harvestSession",
+      "reason": "prompt harvest/indexer: reads every stored row to build autocomplete and effectiveness stats."
+    },
+    {
+      "file": "lib/storage/prompt-harvest.js",
+      "scope": "inferOutcomes",
+      "reason": "prompt harvest/indexer: reads every stored row to build autocomplete and effectiveness stats."
+    },
+    {
+      "file": "lib/storage/prompt-harvest.js",
+      "scope": "updatePromptEffectiveness",
+      "reason": "prompt harvest/indexer: reads every stored row to build autocomplete and effectiveness stats."
+    },
+    {
+      "file": "lib/transcript-store/parts/02-apply-codex.js",
+      "scope": "codexMessagesFromEntry",
+      "reason": "transcript store (codex apply): raw provider rows."
+    },
+    {
+      "file": "lib/transcript-store/parts/03-source-row.js",
+      "scope": "_ingestJsonlFileV2",
+      "reason": "transcript store (source row ingest): raw provider rows."
+    },
+    {
+      "file": "lib/transcript-store/parts/04-ingest-jsonl.js",
+      "scope": "_ingestJsonlFile",
+      "reason": "transcript store (JSONL ingest/hydrate): raw provider rows."
+    },
+    {
+      "file": "lib/transcript-store/parts/04-ingest-jsonl.js",
+      "scope": "_ingestJsonlFile.hydrateCommittedRows",
+      "reason": "transcript store (JSONL ingest/hydrate): raw provider rows."
+    },
+    {
+      "file": "lib/transcript-store/parts/05-get-session.js",
+      "scope": "enrichTranscriptRowsForSession",
+      "reason": "transcript store (session enrichment): raw provider rows."
+    },
+    {
+      "file": "lib/usage-ledger/codex-parse.js",
+      "scope": "createCodexFileParser.line",
+      "reason": "usage ledger codex parser: raw provider rows."
+    },
+    {
+      "file": "lib/usage-ledger/task-grouping.js",
+      "scope": "isDivider",
+      "reason": "usage ledger task grouping: counts rows by kind to divide turns."
+    },
+    {
+      "file": "lib/usage-ledger/task-read.js",
+      "scope": "isPromptTurn",
+      "reason": "usage ledger task read: counts rows by kind to divide turns."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "_sanitizeCompactionBase",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "attachDisplayParents",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "buildMemdaLlmContextMessagesFromHistory",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "buildMemdaLlmContextMessagesFromHistory.projectTurns",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "foldMemdaIncrementalDelta",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "immediateAssistantDuplicateIndex",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "projectMemdaForkSeedMessages",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-ctm-history.js",
+      "scope": "readMemdaOpenTurnActivity",
+      "reason": "Memda history reader/projector (LLM context, forks, compaction): raw stored chat rows, provider-shaped."
+    },
+    {
+      "file": "lib/memda-external-actions.js",
+      "scope": "extractLatestPendingExternalActions",
+      "reason": "Memda external-action scan: raw stored rows."
+    },
+    {
+      "file": "lib/memda-external-actions.js",
+      "scope": "isSyntheticToolResultMessage",
+      "reason": "Memda external-action scan: raw stored rows."
+    },
+    {
+      "file": "lib/memda-transcript.js",
+      "scope": "seedConversation",
+      "reason": "Memda transcript seeding: raw stored rows."
+    },
+    {
+      "file": "lib/memda-turn-id-stamp.js",
+      "scope": "pushFoldMessage",
+      "reason": "Memda turn-id stamping: raw stored rows."
+    },
+    {
+      "file": "lib/memda-turn-projection.js",
+      "scope": "projectMemdaMessagesToTurns",
+      "reason": "Memda turn projection: raw stored rows."
+    },
+    {
+      "file": "lib/memda-v2-row-presentation.js",
+      "scope": "deriveSetupOwners",
+      "reason": "v2 row presentation (setup owners): raw stored rows."
+    },
+    {
+      "file": "lib/memda/turn/parts/02-handle-memda.js",
+      "scope": "handleMemdaMessageWithTranscriptLease",
+      "reason": "Memda turn handler: reads raw chat rows for the model context."
+    },
+    {
+      "file": "public/js/message-renderer/init/03.js",
+      "scope": "classifyMessage",
+      "reason": "Review renderer record classification (turn/message type, not origin) over raw records."
+    },
+    {
+      "file": "public/js/message-renderer/init/03.js",
+      "scope": "renderReviewMsg",
+      "reason": "Review renderer record classification (turn/message type, not origin) over raw records."
+    },
+    {
+      "file": "public/js/message-renderer/init/04.js",
+      "scope": "isConversationPromptEvent",
+      "reason": "reads raw stored/provider rows whose own `role`/`kind` field is not CTM's origin; the display decision belongs to the origin predicate (public/js/core/message-origin.js)."
+    },
+    {
+      "file": "public/js/message-renderer/parts/02-functions.js",
+      "scope": "_isTurnStartRecord",
+      "reason": "turn-entry helpers (_isTurnStartRecord/_turnPromptMsgType): the record's own shape, before origin is asked."
+    },
+    {
+      "file": "public/js/message-renderer/parts/02-functions.js",
+      "scope": "_turnPromptMsgType",
+      "reason": "turn-entry helpers (_isTurnStartRecord/_turnPromptMsgType): the record's own shape, before origin is asked."
+    },
+    {
+      "file": "public/js/message-renderer/parts/03-functions.js",
+      "scope": "_isSystemOnlyUserEvent",
+      "reason": "DOM twin of the review renderer: raw record classification."
+    },
+    {
+      "file": "public/js/native-subagent-review.js",
+      "scope": "installNativeSubagentReview.preparedRecords",
+      "reason": "native subagent review page: raw prepared records."
+    },
+    {
+      "file": "public/js/prompts.js",
+      "scope": "renderCopilotChat",
+      "reason": "prompts page conversation/copilot rendering: raw chat rows."
+    },
+    {
+      "file": "public/js/prompts.js",
+      "scope": "viewConversation",
+      "reason": "prompts page conversation/copilot rendering: raw chat rows."
+    },
+    {
+      "file": "public/js/session-usage-view.js",
+      "scope": "projectedTab",
+      "reason": "usage view projection: raw rows grouped by kind."
+    },
+    {
+      "file": "public/js/stream-view.js",
+      "scope": "_appendReviewLiveEvent",
+      "reason": "review/live event plumbing over raw records; the outline and tooltip prompt surfaces route through messageOrigin/isOwnerPrompt."
+    },
+    {
+      "file": "public/js/stream-view.js",
+      "scope": "_messagesToEvents",
+      "reason": "review/live event plumbing over raw records; the outline and tooltip prompt surfaces route through messageOrigin/isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-history-integrity.js",
+      "scope": "buildMemdaHistoryState",
+      "reason": "Memda history integrity check: raw stored rows."
+    },
+    {
+      "file": "public/js/memda-history-integrity.js",
+      "scope": "isConversation",
+      "reason": "Memda history integrity check: raw stored rows."
+    },
+    {
+      "file": "public/js/memda-session-runtime-helpers.js",
+      "scope": "createHistoryTestInjector.injectHistoryForTest",
+      "reason": "Memda session runtime helpers (optimistic-prompt pairing, twin matching) over raw chat rows."
+    },
+    {
+      "file": "public/js/memda-session-runtime-helpers.js",
+      "scope": "latestUserMessageUuid",
+      "reason": "Memda session runtime helpers (optimistic-prompt pairing, twin matching) over raw chat rows."
+    },
+    {
+      "file": "public/js/memda-session-runtime-helpers.js",
+      "scope": "pairOptimisticPromptsWithStored",
+      "reason": "Memda session runtime helpers (optimistic-prompt pairing, twin matching) over raw chat rows."
+    },
+    {
+      "file": "public/js/memda-session-runtime-helpers.js",
+      "scope": "promptTwinMatch",
+      "reason": "Memda session runtime helpers (optimistic-prompt pairing, twin matching) over raw chat rows."
+    },
+    {
+      "file": "public/js/memda-session-runtime-helpers.js",
+      "scope": "resolveCanonicalItemIdentity",
+      "reason": "Memda session runtime helpers (optimistic-prompt pairing, twin matching) over raw chat rows."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "automaticRetryPrompt",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "buildMessageTree",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "captureLiveTurnState",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "contextMessagesForModel",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "deleteFromPrompt",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "editMessage",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "findRetryablePromptForActivityCard",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "isProvenRootBranchMessage",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "isMemdaPromptMessage",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "lastTerminalActivityMessage",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "linearContextThroughTurn",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "reasoningParityTarget",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "reconcileOutboxAgainstHistory",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "renderAttemptControls",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "renderMessage",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "retryCanonicalTurn",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "seedInputHistoryFromMessages",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "sendOutboundMessageNow",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda-session.js",
+      "scope": "submitEdit",
+      "reason": "Memda chat plumbing — branch tree, retry/edit/delete, render and composer history; the owner-prompt tests are isOwnerPrompt."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_cancelActiveChat",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_confirmLastUserSend",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_deleteMessage",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_discardUnsent",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_getSelectedTurns",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "_retryUnsent",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "loadHistory",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    },
+    {
+      "file": "public/js/memda/chat-conversation.js",
+      "scope": "renderChatUI",
+      "reason": "Memda chat UI plumbing (load/render/retry/discard); `.role` is the chat row's own field."
+    }
+  ]
+}

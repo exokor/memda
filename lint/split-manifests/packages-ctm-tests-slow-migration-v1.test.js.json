@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests-slow/migration-v1.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "301c62ffef8b41f62ecc5e8122def5520beb8fb4772399bc3ef9fcb9d7c16a3b",
+  "state": "packages/ctm/tests-slow/migration-v1.test/state.js",
+  "files": [
+    "packages/ctm/tests-slow/migration-v1.test.js",
+    "packages/ctm/tests-slow/migration-v1.test/state.js",
+    "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+    "packages/ctm/tests-slow/migration-v1.test/init/01.js",
+    "packages/ctm/tests-slow/migration-v1.test/init/02.js"
+  ],
+  "names": {
+    "tmpDbPath": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+    "cleanup": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+    "createV0Db": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+      "name": "tmpDbPath",
+      "originalLine": 17
+    },
+    {
+      "file": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+      "name": "cleanup",
+      "originalLine": 21
+    },
+    {
+      "file": "packages/ctm/tests-slow/migration-v1.test/parts/01-tmp-db.js",
+      "name": "createV0Db",
+      "originalLine": 25
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,22 @@
+{
+  "_comment": "The aggregate floors for the hermetic synthetic corpus, as EXACT measured numbers. The floors test (memda/tests-integration/memory-retrieval-replay.test.js) asserts each metric >= its floor and that corpus_sha256 matches the fixture bytes, so any fixture edit FORCES a floors commit (the hermetic floors move only in an isolated ratchet commit, with a reason-<date>-<slug> entry). The values are metrics.js `aggregate` over every corpus turn with gold labels, replayed through the REAL path (replayTurn over a temp brain).",
+  "floors": {
+    "M1": 100,
+    "M1R": 100,
+    "M2": 88.88888888888889,
+    "M3": 94.44444444444444,
+    "M4": 75
+  },
+  "corpus_sha256": "588fb580c62e64b4c05db2fcc9b5e03673040273382e822786238514e0a6ac24",
+  "hash_pins": {
+    "corpus_sha256": "packages/agent/tests/fixtures/memory-retrieval-regression/corpus.json"
+  },
+  "reason-2026-11-26-memory-retrieval-floors": "First step of the memory-retrieval eval and regression work: the synthetic hermetic tier's M1/M2/M3/M4 floors are the measured landing values over tests/fixtures/memory-retrieval-regression/corpus.json.",
+  "reason-2026-11-28-declare-hash-pin": "Declares that corpus_sha256 pins the bytes of the hermetic corpus fixture. The isolated hash-pin companion rule (bin/check-isolated-hash-pin.js) then lets a later fixture edit move this one value in the same commit as the fixture, while the floors stay byte-identical. No value changes here.",
+  "reason-2026-11-28-verifier-v2-answer-shape": "precision-80: the verifier answers per-note relevance labels (v2), so the corpus verifier_answer stubs moved from use:true to relevance:relevant. The keep set is identical for all 13 turns, and the replayed floors are unchanged (M1 90, M2 88.89, M3 94.44, M4 80); only the fixture bytes moved.",
+  "reason-2026-11-28-corpus-comment-export-neutral": "The corpus fixture's _comment referenced a note by a project-directory path, which the OSS export rewrites, so the exported corpus bytes never matched this pin and the corpus-hash check failed only in the export layout. The comment now names no project directory; only comment text changed (no note, turn or gold label), so the floors are unchanged and only corpus_sha256 moves.",
+  "reason-2026-11-28-s3-selector-k1-m4": "Per a product decision, lane mem-retrieval: the frozen top-1 selector rule ships (planner depth 20 per query, the v2 verifier judges a card of the top 10, only its best-ranked relevant keep is injected, k = 1). With k = 1 the hermetic replay measures M4 (capped recall@k, k = 5) at 75, before 80. This commit moves ONLY M4 80 -> 75 and lands BEFORE the selector source commit, so every commit stays green (at the base code M4 is 80 >= 75). M1 rises 90 -> 100 under the new selector and moves in its own follow-up isolated commit after the source; M2 88.89 and M3 94.44 are unchanged. corpus_sha256 and the fixture are untouched.",
+  "reason-2026-11-28-s3-selector-k1-m1": "Per a product decision, lane mem-retrieval, the top-1 selector rule (planner depth 20, a verifier card of the top 10, keep the best-ranked relevant note, k = 1), now in the source: the hermetic replay measures M1 (precision) at 100, before 90. This second floors commit lands AFTER the selector source commit, so the floor is never above what the code at that commit replays. After both commits: M1 90 -> 100, M4 80 -> 75; M2 88.89 and M3 94.44 are byte-identical, and corpus_sha256 and the fixture are untouched.",
+  "reason-2026-11-28-m1r-floor": "Memory deep dive: the replay now also reports M1R (relevant-only precision, M1's condensed denominator), which the 80% target counts. The hermetic replay measures M1R at 100 at the source commit, so this floor commit lands after it. M1..M4 and corpus_sha256 are byte-identical; the fixture is untouched.",
+  "reason-2026-12-10-corpus-comment-no-labels": "The corpus fixture _comment no longer carries document section labels; only comment text changed (no note, turn or gold label), so the floors are unchanged and only corpus_sha256 moves."
+}

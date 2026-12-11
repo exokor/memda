@@ -1,0 +1,497 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests/hub-bridge-tool.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          58,
+          70
+        ],
+        [
+          70,
+          86
+        ],
+        [
+          86,
+          108
+        ],
+        [
+          108,
+          131
+        ],
+        [
+          131,
+          141
+        ],
+        [
+          141,
+          148
+        ],
+        [
+          148,
+          158
+        ],
+        [
+          158,
+          183
+        ],
+        [
+          183,
+          204
+        ],
+        [
+          204,
+          224
+        ],
+        [
+          224,
+          256
+        ],
+        [
+          256,
+          266
+        ],
+        [
+          266,
+          273
+        ],
+        [
+          273,
+          283
+        ],
+        [
+          283,
+          305
+        ],
+        [
+          305,
+          331
+        ],
+        [
+          331,
+          344
+        ],
+        [
+          344,
+          355
+        ],
+        [
+          378,
+          413
+        ],
+        [
+          413,
+          437
+        ],
+        [
+          437,
+          448
+        ],
+        [
+          448,
+          471
+        ],
+        [
+          471,
+          481
+        ],
+        [
+          481,
+          508
+        ],
+        [
+          508,
+          519
+        ],
+        [
+          519,
+          528
+        ],
+        [
+          528,
+          535
+        ],
+        [
+          535,
+          543
+        ],
+        [
+          543,
+          571
+        ],
+        [
+          571,
+          604
+        ],
+        [
+          604,
+          614
+        ],
+        [
+          628,
+          630
+        ],
+        [
+          630,
+          632
+        ],
+        [
+          632,
+          644
+        ],
+        [
+          644,
+          657
+        ],
+        [
+          657,
+          680
+        ],
+        [
+          680,
+          693
+        ],
+        [
+          693,
+          727
+        ],
+        [
+          727,
+          736
+        ],
+        [
+          736,
+          745
+        ],
+        [
+          745,
+          754
+        ],
+        [
+          758,
+          784
+        ],
+        [
+          784,
+          792
+        ],
+        [
+          792,
+          804
+        ],
+        [
+          819,
+          854
+        ],
+        [
+          854,
+          873
+        ],
+        [
+          873,
+          889
+        ],
+        [
+          889,
+          912
+        ],
+        [
+          912,
+          924
+        ],
+        [
+          924,
+          925
+        ],
+        [
+          925,
+          926
+        ],
+        [
+          955,
+          967
+        ],
+        [
+          967,
+          997
+        ],
+        [
+          997,
+          1012
+        ],
+        [
+          1012,
+          1027
+        ],
+        [
+          1027,
+          1037
+        ],
+        [
+          1037,
+          1038
+        ],
+        [
+          1038,
+          1039
+        ],
+        [
+          1039,
+          1043
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1071,
+          1106
+        ],
+        [
+          1106,
+          1126
+        ],
+        [
+          1126,
+          1142
+        ],
+        [
+          1142,
+          1158
+        ],
+        [
+          1158,
+          1180
+        ],
+        [
+          1180,
+          1195
+        ],
+        [
+          1195,
+          1227
+        ],
+        [
+          1227,
+          1244
+        ],
+        [
+          1244,
+          1266
+        ],
+        [
+          1266,
+          1335
+        ],
+        [
+          1335,
+          1358
+        ],
+        [
+          1358,
+          1375
+        ],
+        [
+          1375,
+          1427
+        ],
+        [
+          1427,
+          1449
+        ],
+        [
+          1449,
+          1460
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests/hub-bridge-tool.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pcallTool",
+      "id": "01-call-tool",
+      "names": [
+        "listToolNames",
+        "callTool",
+        "callToolNamed",
+        "withStubbedBridge",
+        "withStubbedPut",
+        "withStatusStub",
+        "instructionsFor",
+        "fakeTimers",
+        "withBoxCaller",
+        "toolJson",
+        "withSearchCaller",
+        "searchSessions"
+      ],
+      "ranges": [
+        [
+          24,
+          30
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          34,
+          43
+        ],
+        [
+          43,
+          58
+        ],
+        [
+          355,
+          378
+        ],
+        [
+          614,
+          628
+        ],
+        [
+          754,
+          758
+        ],
+        [
+          804,
+          819
+        ],
+        [
+          926,
+          950
+        ],
+        [
+          950,
+          955
+        ],
+        [
+          1043,
+          1067
+        ],
+        [
+          1067,
+          1071
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7daa4d48f50a5bead54d7d803b5186ab9c5b4d007a4e23b4558469a6f7b86a3d",
+  "state": {
+    "bound": [
+      "handleControlMessage",
+      "MCP_TOOLS",
+      "mcpServer",
+      "hubBridgeClient",
+      "ctmContextClient",
+      "REF",
+      "WP2_TOOLS",
+      "WP3_TOOLS",
+      "PROTOCOL",
+      "HUB_NAMES",
+      "INITIALIZE",
+      "HUB_SESSION_REF",
+      "BOX_STATUS",
+      "BOX_SELF",
+      "BOX_STATUS_WITH_SELF",
+      "LOCAL_ROW",
+      "HUB_ROW",
+      "HUB_STATUS",
+      "POOL_STATUS"
+    ],
+    "kinds": {
+      "BOX_SELF": "const",
+      "BOX_STATUS": "const",
+      "BOX_STATUS_WITH_SELF": "const",
+      "CALLER": "const",
+      "HUB_NAMES": "const",
+      "HUB_ROW": "const",
+      "HUB_SESSION_ID": "const",
+      "HUB_SESSION_REF": "const",
+      "HUB_STATUS": "const",
+      "INITIALIZE": "const",
+      "LOCAL_ROW": "const",
+      "MCP_TOOLS": "const",
+      "POOL_STATUS": "const",
+      "PROTOCOL": "const",
+      "REF": "const",
+      "SESSION_ID": "const",
+      "WP2_TOOLS": "const",
+      "WP3_TOOLS": "const",
+      "assert": "const",
+      "ctmContextClient": "const",
+      "handleControlMessage": "const",
+      "hubBridgeClient": "const",
+      "mcpServer": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "SESSION_ID",
+      "CALLER",
+      "HUB_SESSION_ID"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

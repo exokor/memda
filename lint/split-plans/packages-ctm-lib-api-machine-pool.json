@@ -1,0 +1,520 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/api/machine-pool.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          68
+        ],
+        [
+          68,
+          71
+        ],
+        [
+          71,
+          76
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          80,
+          81
+        ],
+        [
+          81,
+          86
+        ],
+        [
+          86,
+          91
+        ],
+        [
+          91,
+          95
+        ],
+        [
+          95,
+          98
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          102,
+          104
+        ],
+        [
+          507,
+          511
+        ],
+        [
+          973,
+          981
+        ],
+        [
+          981,
+          982
+        ],
+        [
+          982,
+          985
+        ],
+        [
+          985,
+          988
+        ],
+        [
+          1437,
+          1475
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/api/machine-pool",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "refuseNon",
+      "id": "01-refuse-non",
+      "names": [
+        "configure",
+        "ready",
+        "_send",
+        "_pool",
+        "_isPeerPrincipal",
+        "_authenticatedSourceId",
+        "_rosterCoordinatorId",
+        "_refuseNonPeer",
+        "_refuseNonOwner",
+        "_refuseStaleSecret",
+        "_bearer",
+        "_instanceId",
+        "isDialableIPv4",
+        "isLoopbackHost",
+        "isWildcardHost",
+        "hostForUrl",
+        "_interfaceRegistry",
+        "_interfaceIps",
+        "boundListenerUrls",
+        "loopbackOnlyListener",
+        "_lanListeners",
+        "_lanTlsFromListeners",
+        "selfUrls",
+        "_warnOriginNotAdvertised",
+        "_advertisableOrigin",
+        "reachCandidates",
+        "_memberDisplayName",
+        "_selfDisplayName",
+        "selfRecordNow",
+        "rosterMembers",
+        "selfPeerBlock",
+        "_readJson",
+        "_validateRosterVersion",
+        "handleRosterGet",
+        "handleRosterPost",
+        "handleRotate",
+        "handleRotationGet",
+        "handleRotateStart",
+        "_statusDeps",
+        "handlePoolStatus",
+        "handleLeave",
+        "_flagOff",
+        "_autoMainMachine",
+        "_fetchJson",
+        "_envPeerHeaders",
+        "_peerHeadersFor",
+        "_postToTarget",
+        "_adoptFailureCode",
+        "_adoptCandidates",
+        "_leavePool",
+        "_dropPoolMemberRows",
+        "handlePoolCreate",
+        "handleAdoptLegacy",
+        "handleAdoptInvite",
+        "handleResetLocal",
+        "handleMachineSelfGet",
+        "handleMachineSelfPost",
+        "_machineRouted",
+        "register"
+      ],
+      "ranges": [
+        [
+          104,
+          168
+        ],
+        [
+          168,
+          178
+        ],
+        [
+          178,
+          185
+        ],
+        [
+          185,
+          189
+        ],
+        [
+          189,
+          195
+        ],
+        [
+          195,
+          207
+        ],
+        [
+          207,
+          223
+        ],
+        [
+          223,
+          230
+        ],
+        [
+          230,
+          245
+        ],
+        [
+          245,
+          258
+        ],
+        [
+          258,
+          265
+        ],
+        [
+          265,
+          275
+        ],
+        [
+          275,
+          292
+        ],
+        [
+          292,
+          301
+        ],
+        [
+          301,
+          310
+        ],
+        [
+          310,
+          316
+        ],
+        [
+          316,
+          330
+        ],
+        [
+          330,
+          376
+        ],
+        [
+          376,
+          421
+        ],
+        [
+          421,
+          441
+        ],
+        [
+          441,
+          455
+        ],
+        [
+          455,
+          486
+        ],
+        [
+          486,
+          507
+        ],
+        [
+          511,
+          523
+        ],
+        [
+          523,
+          562
+        ],
+        [
+          562,
+          578
+        ],
+        [
+          578,
+          587
+        ],
+        [
+          587,
+          602
+        ],
+        [
+          602,
+          641
+        ],
+        [
+          641,
+          677
+        ],
+        [
+          677,
+          692
+        ],
+        [
+          692,
+          706
+        ],
+        [
+          706,
+          744
+        ],
+        [
+          744,
+          760
+        ],
+        [
+          760,
+          849
+        ],
+        [
+          849,
+          866
+        ],
+        [
+          866,
+          889
+        ],
+        [
+          889,
+          930
+        ],
+        [
+          930,
+          946
+        ],
+        [
+          946,
+          963
+        ],
+        [
+          963,
+          973
+        ],
+        [
+          988,
+          993
+        ],
+        [
+          993,
+          1014
+        ],
+        [
+          1014,
+          1044
+        ],
+        [
+          1044,
+          1064
+        ],
+        [
+          1064,
+          1073
+        ],
+        [
+          1073,
+          1092
+        ],
+        [
+          1092,
+          1101
+        ],
+        [
+          1101,
+          1140
+        ],
+        [
+          1140,
+          1152
+        ],
+        [
+          1152,
+          1171
+        ],
+        [
+          1171,
+          1190
+        ],
+        [
+          1190,
+          1291
+        ],
+        [
+          1291,
+          1354
+        ],
+        [
+          1354,
+          1375
+        ],
+        [
+          1375,
+          1379
+        ],
+        [
+          1379,
+          1401
+        ],
+        [
+          1401,
+          1411
+        ],
+        [
+          1411,
+          1437
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "930d55c6e235a24cda7f12121743c3848c79a5d87716674726ade7dad0956ccd",
+  "state": {
+    "bound": [
+      "registerApiRoutes",
+      "PEER_CONTROL_SCOPE",
+      "remoteMachineProxy",
+      "hubRoleApi",
+      "autoMainMachine",
+      "populationDirectory",
+      "populationDirectoryApi",
+      "poolEasyEnabled",
+      "applyPoolJoin",
+      "TOKEN_PREFIX",
+      "buildPoolStatus",
+      "poolRoutes",
+      "loopbackDialUrl",
+      "selfMemberKey",
+      "ownPeerAdvertisement",
+      "peerDirectEnabled",
+      "selfEncFields",
+      "isLoopbackHostName",
+      "isTailscaleIPv4",
+      "isTailscaleIPv6",
+      "buildSelfRecord",
+      "lqWiring",
+      "pinUpgrade",
+      "_originNoticeSeen",
+      "ADOPT_BUDGET"
+    ],
+    "kinds": {
+      "ADOPT_BUDGET": "const",
+      "ADOPT_TIMEOUT_MS": "const",
+      "PEER_CONTROL_SCOPE": "const",
+      "REJOIN_COMMAND": "const",
+      "ROSTER_PUSH_TIMEOUT_MS": "const",
+      "TOKEN_PREFIX": "const",
+      "_deps": "let",
+      "_originNoticeSeen": "const",
+      "applyPoolJoin": "const",
+      "autoMainMachine": "const",
+      "buildPoolStatus": "const",
+      "buildSelfRecord": "const",
+      "hubRoleApi": "const",
+      "isLoopbackHostName": "const",
+      "isTailscaleIPv4": "const",
+      "isTailscaleIPv6": "const",
+      "loopbackDialUrl": "const",
+      "lqWiring": "const",
+      "os": "const",
+      "ownPeerAdvertisement": "const",
+      "peerDirectEnabled": "const",
+      "pinUpgrade": "const",
+      "poolEasyEnabled": "const",
+      "poolRoutes": "const",
+      "populationDirectory": "const",
+      "populationDirectoryApi": "const",
+      "registerApiRoutes": "const",
+      "remoteMachineProxy": "const",
+      "selfEncFields": "const",
+      "selfMemberKey": "const"
+    },
+    "mutable": [
+      "_deps"
+    ],
+    "pure": [
+      "os",
+      "ADOPT_TIMEOUT_MS",
+      "ROSTER_PUSH_TIMEOUT_MS",
+      "REJOIN_COMMAND"
+    ]
+  },
+  "target": 1500,
+  "version": 1
+}

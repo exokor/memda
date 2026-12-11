@@ -1,0 +1,74 @@
+# review-junk-paths.txt
+# Fixture for Task 2: synthetic mix of macOS temp-dir cwds (mkdtemp), scratchpad
+# session dirs, node_modules subpaths, and non-HOME paths -- used to test Review
+# Hub project-list filtering.
+#
+# 40 macOS mkdtemp cwds
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-OhbVrp
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-oiVgRV
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-5IfLBc
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-bfnoGM
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-bJmTPS/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-IAoCLr
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-Z3aWZk
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-SBvrjn
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-9Wvgfy
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-gw2wMq/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-ZcUDIh
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-7yfJs1
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-ON43xK
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-mTecQo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-Xsf2o3/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-gyrDO1
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-xkxwnQ
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-rS7RPe
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-MOkIUp
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-kDyr7O/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-SJoRu1
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-XXdo0c
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-Zuzren
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-68K4Tu
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-nPFz46/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-PDjqip
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-VJIqVL
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-B5Lzxo
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-iGFfWd
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-3hjOkY/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-RBMeyy
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-MDHqJ3
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-8aRUhR
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-4IWrXP
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-vhsBkD/repo
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-todo-a9U4Uq
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-GWlG6g
+/private/var/folders/zz/example000000000000000000000gn/T/memda-completion-audit-softaccept-3Ot1OG
+/private/var/folders/zz/example000000000000000000000gn/T/coding-turn-continue-MmjxWk
+/private/var/folders/zz/example000000000000000000000gn/T/memda-coding-provider-error-I9X7H6/repo
+
+# 10 scratchpad session dirs under /private/tmp/claude-501
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-alpha/aMuFbh7x41Zt-pdp4-ffUF-WIXi-E8JkqH3MB9n7/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-bravo/IWUSmTtzQPxC-5HCh-evbL-Loae-doe5c3veGprQ/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-charlie/FnIiU74KKEpY-EZAm-QBwB-3UdR-gdzUvZ3gpmmI/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-delta/CiBlrDp37eCZ-32Jg-I1af-2pkA-n3z5dkyayq7Y/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-echo/YDsBS9UYJQTF-jmsn-LVId-ddLE-2Hkd9Gf2leMe/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-foxtrot/R3pzh84KpLMc-NfAQ-Hu7q-Tupq-QPtDu7W7eaDN/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-golf/KgeInGqi7w4e-4pxs-1ITt-PHaQ-t7Qg84iqh4gV/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-hotel/JjrsMnTvnRO2-qGFq-2dfO-rcav-OqkVCJTBJahe/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-india/84S5jIc1xLJj-Bict-7Y3c-nRpQ-XJ43ANVj77p3/scratchpad
+/private/tmp/claude-501/-Users-example-ws-project--claude-worktrees-wt-juliet/kZZl4AblV7vY-7AZQ-Zprk-gy3c-om06Dwt0Y3oo/scratchpad
+
+# 3 node_modules subpaths
+/srv/project/.claude/worktrees/wt-alpha/agent/node_modules/.bin/mocha
+/srv/project/.claude/worktrees/wt-alpha/packages/ctm/node_modules/better-sqlite3/build
+/srv/project/node_modules/eslint/lib/rules
+
+# 3 paths outside HOME
+/opt/x
+/usr/local/src/y
+/Volumes/z
+
+# 4 /tmp and /private/tmp paths
+/tmp/memda-scratch-9f3a2c
+/tmp/ctm-test-run-7b21
+/private/tmp/claude-501/leftover-session-dir
+/private/tmp/node-compile-cache/v8-cache

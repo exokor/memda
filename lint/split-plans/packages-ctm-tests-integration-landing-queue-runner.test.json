@@ -1,0 +1,432 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/landing-queue-runner.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          50
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          54,
+          58
+        ],
+        [
+          58,
+          88
+        ],
+        [
+          88,
+          108
+        ],
+        [
+          108,
+          122
+        ],
+        [
+          157,
+          192
+        ],
+        [
+          192,
+          210
+        ],
+        [
+          210,
+          223
+        ],
+        [
+          223,
+          244
+        ],
+        [
+          244,
+          253
+        ],
+        [
+          253,
+          261
+        ],
+        [
+          261,
+          263
+        ],
+        [
+          263,
+          272
+        ],
+        [
+          272,
+          276
+        ],
+        [
+          276,
+          279
+        ],
+        [
+          279,
+          289
+        ],
+        [
+          377,
+          630
+        ],
+        [
+          649,
+          706
+        ],
+        [
+          706,
+          733
+        ],
+        [
+          733,
+          791
+        ],
+        [
+          791,
+          810
+        ],
+        [
+          810,
+          888
+        ],
+        [
+          888,
+          950
+        ],
+        [
+          950,
+          993
+        ],
+        [
+          993,
+          1042
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1042,
+          1115
+        ],
+        [
+          1137,
+          1192
+        ],
+        [
+          1192,
+          1203
+        ],
+        [
+          1215,
+          1263
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/landing-queue-runner.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "mkTelemetry",
+      "id": "01-mk-telemetry",
+      "names": [
+        "mkTelemetryWorld",
+        "telemetryJob",
+        "nodePathEnv",
+        "mkTriageWorld",
+        "waitSettled",
+        "withEnv",
+        "runnerLogs",
+        "baseBrokenMetrics",
+        "trainWorktreeNames",
+        "warmLauncher",
+        "longWarmLauncher"
+      ],
+      "ranges": [
+        [
+          122,
+          146
+        ],
+        [
+          146,
+          157
+        ],
+        [
+          289,
+          296
+        ],
+        [
+          296,
+          327
+        ],
+        [
+          327,
+          340
+        ],
+        [
+          340,
+          360
+        ],
+        [
+          360,
+          373
+        ],
+        [
+          373,
+          377
+        ],
+        [
+          630,
+          649
+        ],
+        [
+          1115,
+          1137
+        ],
+        [
+          1203,
+          1215
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a9a843476e15441b820380feae66a33d01d595cc558ba01d7b71b3fd93f53704",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "after",
+      "afterEach",
+      "spawnSync",
+      "binDirName",
+      "binScript",
+      "resolveAgentDir",
+      "resolveRepoRoot",
+      "projectDirs",
+      "train",
+      "gate",
+      "queue",
+      "eta",
+      "state",
+      "createWorldRegistry",
+      "LAND",
+      "SENTINEL",
+      "TERMINAL",
+      "mkTmp",
+      "runOk",
+      "waitUntil",
+      "initRepo",
+      "mkWorld",
+      "makeBranch",
+      "commitFile",
+      "addWorktree",
+      "sentinelPath",
+      "readSentinel",
+      "gateCount",
+      "gateLines",
+      "releaseGates",
+      "landingDir",
+      "jobs",
+      "jobById",
+      "queueOrder",
+      "metricLines",
+      "trainDirFor",
+      "worktreeNames",
+      "landEnv",
+      "startLand",
+      "landAsync",
+      "landSync",
+      "payloadOf",
+      "pidAlive",
+      "waitTerminal",
+      "waitAllTerminal",
+      "leasePathOf",
+      "waitNoRunner",
+      "seedWindow",
+      "readWindowSize",
+      "waitBatchRows",
+      "refusalRows",
+      "seedJob",
+      "recordProofFor",
+      "branchWith",
+      "escapeRe",
+      "killChildren",
+      "cleanup",
+      "TELEMETRY_RECORD",
+      "TELEMETRY_EXPECTED",
+      "FIXTURE_RUNNER",
+      "GATE_COUNT",
+      "AGENT_DIR",
+      "FIXTURE_TEST",
+      "FIXTURE_GATE",
+      "REPO_BIN_DIR",
+      "CTM_DIR",
+      "FIXTURE_LINT_GATE"
+    ],
+    "kinds": {
+      "AGENT_DIR": "const",
+      "CTM_DIR": "const",
+      "FIXTURE_GATE": "const",
+      "FIXTURE_LINT_GATE": "const",
+      "FIXTURE_RUNNER": "const",
+      "FIXTURE_TEST": "const",
+      "GATE_COUNT": "const",
+      "LAND": "const",
+      "REPO_BIN_DIR": "const",
+      "SENTINEL": "const",
+      "TELEMETRY_EXPECTED": "const",
+      "TELEMETRY_RECORD": "const",
+      "TERMINAL": "const",
+      "TRIAGE_MARKER": "const",
+      "WARM_LAUNCHER_SLEEP_MS": "const",
+      "addWorktree": "const",
+      "after": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "binDirName": "const",
+      "binScript": "const",
+      "branchWith": "const",
+      "cleanup": "const",
+      "commitFile": "const",
+      "createWorldRegistry": "const",
+      "describe": "const",
+      "escapeRe": "const",
+      "eta": "const",
+      "fs": "const",
+      "gate": "const",
+      "gateCount": "const",
+      "gateLines": "const",
+      "initRepo": "const",
+      "jobById": "const",
+      "jobs": "const",
+      "killChildren": "const",
+      "landAsync": "const",
+      "landEnv": "const",
+      "landSync": "const",
+      "landingDir": "const",
+      "leasePathOf": "const",
+      "makeBranch": "const",
+      "metricLines": "const",
+      "mkTmp": "const",
+      "mkWorld": "const",
+      "path": "const",
+      "payloadOf": "const",
+      "pidAlive": "const",
+      "projectDirs": "const",
+      "queue": "const",
+      "queueOrder": "const",
+      "readSentinel": "const",
+      "readWindowSize": "const",
+      "recordProofFor": "const",
+      "refusalRows": "const",
+      "releaseGates": "const",
+      "resolveAgentDir": "const",
+      "resolveRepoRoot": "const",
+      "runOk": "const",
+      "seedJob": "const",
+      "seedWindow": "const",
+      "sentinelPath": "const",
+      "spawnSync": "const",
+      "startLand": "const",
+      "state": "const",
+      "test": "const",
+      "train": "const",
+      "trainDirFor": "const",
+      "waitAllTerminal": "const",
+      "waitBatchRows": "const",
+      "waitNoRunner": "const",
+      "waitTerminal": "const",
+      "waitUntil": "const",
+      "worktreeNames": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "TRIAGE_MARKER",
+      "WARM_LAUNCHER_SLEEP_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

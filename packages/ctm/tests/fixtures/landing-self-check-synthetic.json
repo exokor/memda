@@ -1,0 +1,87 @@
+{
+ "contract": 1,
+ "source": "Synthetic. Authored for this test; no real landing store, job id, branch, path, session, person or machine name is copied.",
+ "target": "main",
+ "windowStart": "2026-01-01T06:00:00.000Z",
+ "windowEnd": "2026-01-01T18:00:00.000Z",
+ "stepMs": 300000,
+ "jobs": [
+  {
+   "id": "syn-q-1",
+   "queuedAt": "2025-12-31T00:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "quarantine_release_unvalidated",
+     "since": "2025-12-31T00:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  },
+  {
+   "id": "syn-q-2",
+   "queuedAt": "2025-12-31T00:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "quarantine_release_unvalidated",
+     "since": "2025-12-31T00:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  },
+  {
+   "id": "syn-q-3",
+   "queuedAt": "2025-12-31T00:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "quarantine_release_unvalidated",
+     "since": "2025-12-31T00:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  },
+  {
+   "id": "syn-r-1",
+   "queuedAt": "2026-01-01T07:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "revert_pending",
+     "since": "2026-01-01T07:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  },
+  {
+   "id": "syn-r-2",
+   "queuedAt": "2026-01-01T07:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "revert_pending",
+     "since": "2026-01-01T07:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  },
+  {
+   "id": "syn-r-3",
+   "queuedAt": "2026-01-01T08:00:00.000Z",
+   "terminalAt": null,
+   "holds": [
+    {
+     "reason": "revert_pending",
+     "since": "2026-01-01T08:00:00.000Z",
+     "releasedAt": null
+    }
+   ]
+  }
+ ],
+ "landings": [
+  "2026-01-01T06:30:00.000Z",
+  "2026-01-01T12:00:00.000Z"
+ ],
+ "startsCapped": []
+}

@@ -1,0 +1,16 @@
+{
+  "id": "imessage-history",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "iMessage/SMS/RCS ingest adapter — reads ~/Library/Messages/chat.db read-only into memory (macOS)",
+  "entry": "./imessage.js",
+  "label": "iMessage",
+  "mode": "poll",
+  "configKey": "imessage",
+  "network": "local",
+  "enabledByDefault": true,
+  "classExport": true,
+  "capabilities": { "live": true, "incremental": true, "memoryTypes": ["chat"] },
+  "requires": {}
+}

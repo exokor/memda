@@ -1,0 +1,6 @@
+# synthetic fixture: one test-gate run showing a load-kill row (all values are invented)
+[test-gate] >>> root-selected
+[test-gate] failing: phase=root-selected rc=1 at=2026-01-01T00:00:00Z
+[test-gate] FAIL  root-selected (exit 1, 300s wall, 300.0 cpu-s, 1.00 cores, idle@start 4.0, foreign-test-procs 3)
+[run-hermetic] FAILED (1 file(s)):
+  - tests-integration/export-head-snapshot.test.js: killed after 300000ms (possible synchronous spin)

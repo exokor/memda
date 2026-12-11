@@ -1,0 +1,343 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/population-history-store.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          63
+        ],
+        [
+          63,
+          75
+        ],
+        [
+          162,
+          194
+        ],
+        [
+          194,
+          233
+        ],
+        [
+          233,
+          281
+        ],
+        [
+          281,
+          300
+        ],
+        [
+          300,
+          337
+        ],
+        [
+          337,
+          447
+        ],
+        [
+          447,
+          498
+        ],
+        [
+          498,
+          549
+        ],
+        [
+          549,
+          588
+        ],
+        [
+          588,
+          672
+        ],
+        [
+          672,
+          707
+        ],
+        [
+          707,
+          776
+        ],
+        [
+          776,
+          877
+        ],
+        [
+          877,
+          971
+        ],
+        [
+          971,
+          1002
+        ],
+        [
+          1020,
+          1061
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1061,
+          1079
+        ],
+        [
+          1079,
+          1127
+        ],
+        [
+          1127,
+          1155
+        ],
+        [
+          1155,
+          1183
+        ],
+        [
+          1183,
+          1210
+        ],
+        [
+          1210,
+          1260
+        ],
+        [
+          1260,
+          1310
+        ],
+        [
+          1310,
+          1426
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/population-history-store.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pstoreAs",
+      "id": "01-store-as",
+      "names": [
+        "storeAs",
+        "useAsPrimary",
+        "journalRows",
+        "refusalOf",
+        "clearPoolJournal",
+        "oneEntry",
+        "setLocalHubRole"
+      ],
+      "ranges": [
+        [
+          75,
+          97
+        ],
+        [
+          97,
+          116
+        ],
+        [
+          116,
+          126
+        ],
+        [
+          126,
+          135
+        ],
+        [
+          135,
+          149
+        ],
+        [
+          149,
+          162
+        ],
+        [
+          1002,
+          1020
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "753b764f4f505be880b9203d2163973afdc2834ec35fa69f4b073c5dcc543d67",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "createPopulationHistoryStore",
+      "POPULATION_HISTORY_OPS",
+      "SUPPORTED_ENTITY_TYPES",
+      "POPULATION_HISTORY_TABLES",
+      "TABLE_DOMAINS",
+      "SCHEMA_SOURCE_FILES",
+      "OP_META",
+      "assignmentDigest",
+      "syncTranscriptFile",
+      "readSeedPage",
+      "HINT_SETTING_KEY"
+    ],
+    "kinds": {
+      "HINT_SETTING_KEY": "const",
+      "LEAF_A": "const",
+      "LEAF_B": "const",
+      "OP_META": "const",
+      "POPULATION_HISTORY_OPS": "const",
+      "POPULATION_HISTORY_TABLES": "const",
+      "SCHEMA_SOURCE_FILES": "const",
+      "SELF": "let",
+      "STANDBY": "const",
+      "SUPPORTED_ENTITY_TYPES": "const",
+      "TABLE_DOMAINS": "const",
+      "after": "const",
+      "assert": "const",
+      "assignmentDigest": "const",
+      "before": "const",
+      "cloneDir": "let",
+      "createPopulationHistoryStore": "const",
+      "crypto": "const",
+      "db": "let",
+      "fs": "const",
+      "os": "const",
+      "path": "const",
+      "priorEnv": "let",
+      "readSeedPage": "const",
+      "syncTranscriptFile": "const",
+      "test": "const",
+      "tmpDir": "let"
+    },
+    "mutable": [
+      "db",
+      "tmpDir",
+      "cloneDir",
+      "priorEnv",
+      "SELF"
+    ],
+    "pure": [
+      "assert",
+      "crypto",
+      "fs",
+      "os",
+      "path",
+      "STANDBY",
+      "LEAF_A",
+      "LEAF_B"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

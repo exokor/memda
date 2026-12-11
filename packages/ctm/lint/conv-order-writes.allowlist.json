@@ -1,0 +1,12 @@
+{
+  "_comment": "Exact inventory of direct transcript-order write sites outside the applyTranscriptMutation funnel. Enforced by bin/conv-order-write-lint.js — counts must match EXACTLY (growth = funnel bypass; shrinkage = ratchet this down).",
+  "files": [
+    {
+      "file": "public/js/memda-session.js",
+      "patterns": [
+        { "pattern": "ws\\.(auditMessages|messages)\\s*=", "count": 32 },
+        { "pattern": "\\.orderedIds\\.push\\(", "count": 1 }
+      ]
+    }
+  ]
+}

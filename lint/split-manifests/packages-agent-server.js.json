@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "entry": "packages/agent/server.js",
+  "kind": "cjs",
+  "planSha256": "00f4eb08eaa4586a5e136310a91a82cfbfe0f3b41895e1e70e65f34015358fe8",
+  "state": "packages/agent/server/state.js",
+  "files": [
+    "packages/agent/server.js",
+    "packages/agent/server/state.js",
+    "packages/agent/server/parts/01-github-boot.js",
+    "packages/agent/server/parts/02-auto-configure.js",
+    "packages/agent/server/init/01.js"
+  ],
+  "names": {
+    "githubBootReconcileUnavailable": "packages/agent/server/parts/01-github-boot.js",
+    "warmCodingTurnModuleGraph": "packages/agent/server/parts/01-github-boot.js",
+    "runBootIdentityRebuild": "packages/agent/server/parts/01-github-boot.js",
+    "printModelFactsBootCensus": "packages/agent/server/parts/01-github-boot.js",
+    "autoConfigureMemdaMcp": "packages/agent/server/parts/02-auto-configure.js",
+    "startServer": "packages/agent/server/parts/02-auto-configure.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/server/parts/01-github-boot.js",
+      "name": "githubBootReconcileUnavailable",
+      "originalLine": 32
+    },
+    {
+      "file": "packages/agent/server/parts/01-github-boot.js",
+      "name": "warmCodingTurnModuleGraph",
+      "originalLine": 57
+    },
+    {
+      "file": "packages/agent/server/parts/01-github-boot.js",
+      "name": "runBootIdentityRebuild",
+      "originalLine": 64
+    },
+    {
+      "file": "packages/agent/server/parts/01-github-boot.js",
+      "name": "printModelFactsBootCensus",
+      "originalLine": 94
+    },
+    {
+      "file": "packages/agent/server/parts/02-auto-configure.js",
+      "name": "autoConfigureMemdaMcp",
+      "originalLine": 124
+    },
+    {
+      "file": "packages/agent/server/parts/02-auto-configure.js",
+      "name": "startServer",
+      "originalLine": 133
+    }
+  ],
+  "oversize": []
+}

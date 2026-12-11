@@ -1,0 +1,106 @@
+{
+ "tool": "sacrebleu 2.6.0",
+ "metric": "sentence_chrf defaults (char_order=6, word_order=0, beta=2, eps_smoothing=False)",
+ "cases": [
+  {
+   "hyp": "The team shipped the new login flow on Tuesday.",
+   "ref": "We shipped the new login flow Tuesday.",
+   "chrf": 81.0412
+  },
+  {
+   "hyp": "Reviewers read a comment as criticism twice this quarter.",
+   "ref": "Twice this quarter, reviewers read a comment as criticism.",
+   "chrf": 86.8674
+  },
+  {
+   "hyp": "Let's meet tomorrow about the garden club.",
+   "ref": "We should meet tomorrow to discuss the garden club.",
+   "chrf": 55.8421
+  },
+  {
+   "hyp": "Thanks for jumping on this so fast!",
+   "ref": "Thank you for responding to this so quickly.",
+   "chrf": 26.8157
+  },
+  {
+   "hyp": "I will be out next week, so please ping Sam Sample.",
+   "ref": "Please contact Sam Sample next week because I will be out of office.",
+   "chrf": 45.0487
+  },
+  {
+   "hyp": "The migration cut costs by 12% in Q2.",
+   "ref": "In Q2, the migration reduced costs by 12%.",
+   "chrf": 55.3158
+  },
+  {
+   "hyp": "Can you share the doc before Friday?",
+   "ref": "Could you please share the document prior to Friday?",
+   "chrf": 38.9828
+  },
+  {
+   "hyp": "We need one owner for the whole garden plot.",
+   "ref": "A single owner is needed for the entire garden plot.",
+   "chrf": 47.8366
+  },
+  {
+   "hyp": "Great work on the launch, team.",
+   "ref": "Great work on the launch, team.",
+   "chrf": 100.0
+  },
+  {
+   "hyp": "The index grew from 30M to 120M rows.",
+   "ref": "The index expanded from 30 million to 120 million rows.",
+   "chrf": 34.4725
+  },
+  {
+   "hyp": "Jordan Test owns the rollout plan.",
+   "ref": "The rollout plan is owned by Jordan Test.",
+   "chrf": 62.6765
+  },
+  {
+   "hyp": "No action needed from you.",
+   "ref": "You do not need to take any action.",
+   "chrf": 26.0688
+  },
+  {
+   "hyp": "abc",
+   "ref": "xyz",
+   "chrf": 0.0
+  },
+  {
+   "hyp": "",
+   "ref": "something",
+   "chrf": 0.0
+  },
+  {
+   "hyp": "Ship it.",
+   "ref": "Ship it now, please.",
+   "chrf": 27.8433
+  },
+  {
+   "hyp": "We beat both the latency and throughput goals!",
+   "ref": "Both the latency and throughput goals were exceeded.",
+   "chrf": 69.7151
+  },
+  {
+   "hyp": "Great work on the demo day, Alex Example!",
+   "ref": "Congratulations on the demo day, Alex Example!",
+   "chrf": 64.0581
+  },
+  {
+   "hyp": "I agree with Sam Sample's proposal.",
+   "ref": "I am in agreement with the proposal made by Sam Sample.",
+   "chrf": 41.4827
+  },
+  {
+   "hyp": "Tests pass on main.",
+   "ref": "All tests are passing on the main branch.",
+   "chrf": 19.241
+  },
+  {
+   "hyp": "Two engineers joined the platform team last year.",
+   "ref": "In the last year, two engineers joined.",
+   "chrf": 65.4206
+  }
+ ]
+}

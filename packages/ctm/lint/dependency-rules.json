@@ -1,0 +1,120 @@
+{
+  "projectRoot": "..",
+  "baselinePath": "dependency-baseline.json",
+  "roots": [
+    "lib",
+    "db",
+    "server",
+    "bin",
+    "workers",
+    "protocol",
+    "providers",
+    "scripts",
+    "bench",
+    "session-utils",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "api-prompts.js",
+    "api-reviews.js",
+    "approval-agent.js",
+    "atomic-write.js",
+    "db-async.js",
+    "db-owner-client.js",
+    "db.js",
+    "fuzzy-utils.js",
+    "git-utils.js",
+    "oauth-proxy.js",
+    "prompt-harvest.js",
+    "queue-engine.js",
+    "server-state.js",
+    "server.js",
+    "session-integrity.js",
+    "session-search-ranking.js",
+    "session-utils.js"
+  ],
+  "exclude": [
+    "lib/migrations/**",
+    "public/**"
+  ],
+  "ladders": [
+    {
+      "name": "backend",
+      "layers": [
+        "lib/kernel",
+        "lib",
+        "server",
+        "server.js"
+      ],
+      "allow": {
+        "lib": [
+          "lib/kernel",
+          "lib"
+        ],
+        "server": [
+          "lib",
+          "lib/kernel"
+        ],
+        "server.js": [
+          "*"
+        ]
+      }
+    }
+  ],
+  "forbid": [
+    {
+      "from": "lib/**",
+      "to": "server.js",
+      "reason": "lib must not reach the monolith; inject via ctx"
+    },
+    {
+      "from": "**",
+      "to": "lib/kernel/*.js",
+      "toExclude": "lib/kernel/index.js",
+      "fromExclude": "lib/kernel/**",
+      "reason": "import kernel primitives through lib/kernel/index.js"
+    }
+  ],
+  "cycleScope": ["lib/**", "db.js", "db/**"],
+  "orphanScope": ["lib/**"],
+  "entrypoints": [
+    "lib/migrations/**",
+    "lib/hermetic-agent-child-process-preload.js",
+    "lib/opencode-v1-plugin/model-carrier.mjs",
+    "lib/opencode-v2-plugin/server.js"
+  ],
+  "allowEdges": [
+    {
+      "from": "lib/kernel/deadline-registry.js",
+      "to": "lib/error-sink.js"
+    },
+    {
+      "from": "lib/kernel/diag-log/init/01.js",
+      "to": "lib/env-flags.js"
+    },
+    {
+      "from": "lib/kernel/diag-log/init/01.js",
+      "to": "lib/session-diagnostic-evidence.js"
+    },
+    {
+      "from": "lib/kernel/index.js",
+      "to": "lib/inflight-coalescer.js"
+    },
+    {
+      "from": "lib/kernel/index.js",
+      "to": "lib/single-flight.js"
+    },
+    {
+      "from": "lib/kernel/index.js",
+      "to": "lib/ttl-memo.js"
+    },
+    {
+      "from": "lib/kernel/index.js",
+      "to": "lib/async-semaphore.js"
+    },
+    {
+      "from": "lib/kernel/invariant.js",
+      "to": "lib/error-sink.js"
+    }
+  ]
+}

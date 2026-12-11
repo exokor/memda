@@ -1,0 +1,104 @@
+# platform-seam-lint positive fixtures.
+#
+# One block per pattern, opened by a "# pattern N" header. Every other non-blank
+# line in a block is a positive: it must match that pattern's regex. The lint
+# fails with "pattern N matches nothing in its fixture" when a block has no
+# matching line -- the guard against a refactor renaming an idiom so a regex
+# stops matching and its count silently drops to zero.
+#
+# This directory sits under lint/, which the counted file set excludes
+# ("lint/ ... excluded"), so a fixture line never inflates a count.
+
+# pattern 1
+process.kill(-child.pid, 'SIGTERM');
+childProcess.kill(-(pid));
+kill(-group, signal);
+
+# pattern 2
+const scratch = '/tmp/platform-seam-fixture';
+const alternate = "/private/tmp/platform-seam-fixture";
+const viaPrivate = `/tmp/platform-seam-fixture`;
+
+# pattern 3
+const home = process.env.HOME;
+const other = env.HOME;
+
+# pattern 4
+const uid = process.getuid();
+const euidValue = process.geteuid();
+
+# pattern 5
+fs.chmodSync(file, 0o600);
+fs.chmod(file, 0o600, () => {});
+fs.fchmodSync(fd, 0o600);
+
+# pattern 6
+fs.writeFileSync(file, data, { mode: 0o700 });
+fs.mkdirSync(dir, { mode: 0o600 });
+fs.writeFileSync(file, data, { mode: 0o700 });
+
+# pattern 7
+fs.symlinkSync(target, linkPath);
+fs.symlink(target, linkPath, () => {});
+
+# pattern 8
+fs.linkSync(target, linkPath);
+fs.link(target, linkPath, () => {});
+
+# pattern 9
+execFileSync('ps', ['-o', 'command=', '-p', String(pid)]);
+execFileSync('lsof', ['-tiTCP:3456', '-sTCP:LISTEN']);
+execFileSync('pgrep', ['-f', 'devtunnel host']);
+execFileSync('/usr/bin/pkill', ['-f', 'ctm-server']);
+
+# pattern 10
+execFileSync('which', ['node']);
+
+# pattern 11
+spawnSync('/bin/bash', ['-lc', script]);
+spawnSync('bash', ['-lc', script]);
+spawnSync('zsh', ['-lc', script]);
+spawnSync('/bin/sh', ['-c', script]);
+
+# pattern 12
+execFileSync('launchctl', ['list']);
+execFileSync('systemctl', ['--user', 'restart', unit]);
+execFileSync('systemd-run', ['--user', '--scope', command]);
+execFileSync('busctl', ['--user', 'list']);
+execFileSync('journalctl', ['--user', '-u', unit]);
+
+# pattern 13
+const controlEndpoint = '/tmp/platform-seam.sock';
+
+# pattern 14
+process.on('SIGTERM', () => shutdown());
+process.on("SIGINT", () => shutdown());
+
+# pattern 15
+const statLine = fs.readFileSync('/proc/self/stat', 'utf8');
+const alternateStat = "/proc/version";
+
+# pattern 16
+execFileSync('osascript', ['-e', script]);
+execFileSync('pbcopy', [], { input });
+execFileSync('pbpaste', []);
+execFileSync('xdg-open', [url]);
+execFileSync('open', [path]);
+execFileSync('screencapture', ['-x', file]);
+execFileSync('codesign', ['-dv', app]);
+execFileSync('security', ['find-generic-password', '-s', service]);
+execFileSync('caffeinate', ['-d', 'sleep', '5']);
+
+# pattern 17
+spawn(command, args, { detached: true });
+
+# pattern 18
+spawn(command, args, { shell: true });
+
+# pattern 19
+fs.renameSync(from, to);
+fs.rename(from, to, () => {});
+
+# pattern 20
+fs.watch(dir, listener);
+fs.watchFile(file, listener);

@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/coding-agent-models.js",
+  "planSha256": "2f7c681fd38f5361e73a33a2d0d947a72cde57fa7eec979832c7116674cc7de0",
+  "files": {
+    "packages/ctm/lib/coding-agent-models/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:dispatchOwnerMutation",
+          "lines": 2
+        },
+        {
+          "key": "const:transcriptSource",
+          "lines": 3
+        },
+        {
+          "key": "const:findCodexSessionFilesByFilename,findCodexThreadForSession,getCodexStateThreadById,getCodexThreadById",
+          "lines": 2
+        },
+        {
+          "key": "const:detectAgentType,getTitleSpec",
+          "lines": 1
+        },
+        {
+          "key": "const:codexPaths",
+          "lines": 1
+        },
+        {
+          "key": "const:_perfTracker",
+          "lines": 1
+        },
+        {
+          "key": "const:applyProviderTitle",
+          "lines": 1
+        },
+        {
+          "key": "stmt:{ const __split_t = require('./session-title/policy'); canWriteTitle = __split_t.canWrite; }",
+          "lines": 4
+        },
+        {
+          "key": "const:rowCursorRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:createModelSyncDiagnosticReporter",
+          "lines": 1
+        },
+        {
+          "key": "const:createDurableModelResultApplier,modelProviderEnv,projectModelState,sameOwner",
+          "lines": 1
+        },
+        {
+          "key": "const:createCodingSessionModelSyncState",
+          "lines": 3
+        },
+        {
+          "key": "const:OPENCODE_DB_PATH",
+          "lines": 1
+        },
+        {
+          "key": "const:requestOnActiveDbOwner",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeClaudeModelId,createClaudeModelTruth,truthFromTranscriptFacts,viewToTruth,observeTranscriptTruth,claudeTruthFields,EMPTY_CLAUDE_TRUTH",
+          "lines": 1
+        },
+        {
+          "key": "const:CTM_MODEL_SYNC_SIGNATURE_TTL_MS",
+          "lines": 10
+        },
+        {
+          "key": "const:_CLAUDE_JSONL_MODEL_TAIL_BYTES",
+          "lines": 11
+        },
+        {
+          "key": "const:noThreadIdLogged",
+          "lines": 2
+        },
+        {
+          "key": "const:CODEX_MODEL_SOURCE_RANK",
+          "lines": 1
+        },
+        {
+          "key": "const:_CODEX_JSONL_MODEL_TAIL_BYTES",
+          "lines": 5
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 16
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 4,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 24
+        }
+      ]
+    },
+    "packages/ctm/lib/coding-agent-models/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_scanJsonlForClaudeModelInfo",
+          "lines": 55
+        },
+        {
+          "key": "fn:getClaudeCodeModelInfoFromJsonl",
+          "lines": 23
+        },
+        {
+          "key": "fn:getClaudeSessionModelTruth",
+          "lines": 10
+        },
+        {
+          "key": "fn:openCodexStateDb",
+          "lines": 7
+        },
+        {
+          "key": "fn:getCodexThreadModelTruth",
+          "lines": 17
+        },
+        {
+          "key": "fn:getCodexThreadModel",
+          "lines": 4
+        },
+        {
+          "key": "fn:_scanJsonlForCodexTurnContextModel",
+          "lines": 15
+        },
+        {
+          "key": "fn:getCodexTurnContextModelFromJsonl",
+          "lines": 18
+        },
+        {
+          "key": "fn:opencodeDataDbPath",
+          "lines": 13
+        },
+        {
+          "key": "fn:_parseOpencodeModelValue",
+          "lines": 18
+        },
+        {
+          "key": "fn:getOpencodeSessionModel",
+          "lines": 22
+        },
+        {
+          "key": "fn:getCodexThreadTitle",
+          "lines": 12
+        },
+        {
+          "key": "fn:getCodexThreadTitleById",
+          "lines": 7
+        },
+        {
+          "key": "fn:getCodexThreadAgentName",
+          "lines": 6
+        },
+        {
+          "key": "fn:normalizeTitleText",
+          "lines": 3
+        },
+        {
+          "key": "fn:isGenericCodingSessionLabel",
+          "lines": 16
+        },
+        {
+          "key": "fn:resolveModelToRegistry",
+          "lines": 14
+        },
+        {
+          "key": "fn:_modelArgValue",
+          "lines": 10
+        },
+        {
+          "key": "fn:createCodingAgentModelSync",
+          "lines": 606
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        }
+      ]
+    }
+  }
+}

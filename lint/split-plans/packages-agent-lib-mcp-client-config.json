@@ -1,0 +1,530 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/mcp-client-config.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          77
+        ],
+        [
+          77,
+          92
+        ],
+        [
+          92,
+          94
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          95,
+          96
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          97,
+          98
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          138,
+          221
+        ],
+        [
+          413,
+          430
+        ],
+        [
+          922,
+          1202
+        ],
+        [
+          1249,
+          1272
+        ],
+        [
+          1272,
+          1275
+        ],
+        [
+          1275,
+          1279
+        ],
+        [
+          1279,
+          1290
+        ],
+        [
+          1290,
+          1292
+        ],
+        [
+          1292,
+          1293
+        ],
+        [
+          1417,
+          1425
+        ],
+        [
+          1425,
+          1426
+        ],
+        [
+          1426,
+          1427
+        ],
+        [
+          1427,
+          1430
+        ],
+        [
+          1430,
+          1431
+        ],
+        [
+          1431,
+          1432
+        ],
+        [
+          1432,
+          1433
+        ],
+        [
+          1678,
+          1728
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/mcp-client-config",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "freezeSecondary",
+      "id": "01-freeze-secondary",
+      "names": [
+        "_freezeSecondaryIssues",
+        "_readOwnDataOption",
+        "_fixedOwnData",
+        "_boundedSecondaryIssues",
+        "isClientConfigError",
+        "configError",
+        "_readFixedField",
+        "attributeClient",
+        "attributionOptions",
+        "asClient"
+      ],
+      "ranges": [
+        [
+          101,
+          115
+        ],
+        [
+          115,
+          138
+        ],
+        [
+          221,
+          231
+        ],
+        [
+          231,
+          246
+        ],
+        [
+          246,
+          282
+        ],
+        [
+          282,
+          287
+        ],
+        [
+          287,
+          313
+        ],
+        [
+          313,
+          325
+        ],
+        [
+          325,
+          343
+        ],
+        [
+          343,
+          352
+        ]
+      ]
+    },
+    {
+      "alias": "isSupported",
+      "id": "02-is-supported",
+      "names": [
+        "defineOwn",
+        "isPlainObject",
+        "ownKeys",
+        "hasOwn",
+        "tomlPathKey",
+        "deepEqualJson",
+        "refuse",
+        "_jsoncParser",
+        "_normalizeJsonNode",
+        "parseJsonDocument",
+        "_tomlParser",
+        "_nodeRange",
+        "_tomlKeySegments",
+        "_decodeTomlNative",
+        "_tomlMakeNode",
+        "_tomlChildContainer",
+        "_insertTomlKeyValue",
+        "_absorbTomlArrayTableEntry",
+        "_insertTomlTable",
+        "_collectTomlItems",
+        "_tomlPathIsUnder",
+        "_tomlNodeExtent",
+        "_computeTomlTableRegion",
+        "parseTomlDocument",
+        "_tomlNodeValue",
+        "_tomlLazyValue",
+        "_jsonValueOf",
+        "parseClientConfig",
+        "emptyJsonDocumentText",
+        "applySourceEdits",
+        "isNonNegativeFiniteNumber",
+        "isNonNegativeSafeInteger",
+        "isPositiveSafeInteger",
+        "isLiteralStringList",
+        "isSupportedCodexToolsMap",
+        "isSupportedCodexControl",
+        "isSupportedClaudeControl",
+        "isAbsoluteCommand",
+        "isAbsoluteCwd",
+        "isLiteralStringMap",
+        "admitThirdPartyMigrationTuple",
+        "buildOwnershipManifest",
+        "creationBoundaryEvidence",
+        "entryEvidence",
+        "validateOwnershipManifest"
+      ],
+      "ranges": [
+        [
+          352,
+          368
+        ],
+        [
+          368,
+          374
+        ],
+        [
+          374,
+          378
+        ],
+        [
+          378,
+          382
+        ],
+        [
+          382,
+          390
+        ],
+        [
+          390,
+          406
+        ],
+        [
+          406,
+          413
+        ],
+        [
+          430,
+          435
+        ],
+        [
+          435,
+          484
+        ],
+        [
+          484,
+          501
+        ],
+        [
+          501,
+          529
+        ],
+        [
+          529,
+          540
+        ],
+        [
+          540,
+          558
+        ],
+        [
+          558,
+          597
+        ],
+        [
+          597,
+          612
+        ],
+        [
+          612,
+          630
+        ],
+        [
+          630,
+          666
+        ],
+        [
+          666,
+          681
+        ],
+        [
+          681,
+          740
+        ],
+        [
+          740,
+          759
+        ],
+        [
+          759,
+          765
+        ],
+        [
+          765,
+          791
+        ],
+        [
+          791,
+          813
+        ],
+        [
+          813,
+          859
+        ],
+        [
+          859,
+          876
+        ],
+        [
+          876,
+          900
+        ],
+        [
+          900,
+          922
+        ],
+        [
+          1202,
+          1211
+        ],
+        [
+          1211,
+          1217
+        ],
+        [
+          1217,
+          1249
+        ],
+        [
+          1293,
+          1297
+        ],
+        [
+          1297,
+          1301
+        ],
+        [
+          1301,
+          1305
+        ],
+        [
+          1305,
+          1309
+        ],
+        [
+          1309,
+          1327
+        ],
+        [
+          1327,
+          1359
+        ],
+        [
+          1359,
+          1370
+        ],
+        [
+          1370,
+          1379
+        ],
+        [
+          1379,
+          1383
+        ],
+        [
+          1383,
+          1389
+        ],
+        [
+          1389,
+          1417
+        ],
+        [
+          1433,
+          1444
+        ],
+        [
+          1444,
+          1488
+        ],
+        [
+          1488,
+          1535
+        ],
+        [
+          1535,
+          1578
+        ]
+      ]
+    },
+    {
+      "alias": "planEntry",
+      "id": "03-plan-entry",
+      "names": [
+        "planEntryRestore",
+        "planValidatedEdit",
+        "entryMatchesEmitted"
+      ],
+      "ranges": [
+        [
+          1578,
+          1632
+        ],
+        [
+          1632,
+          1646
+        ],
+        [
+          1646,
+          1678
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "e087ef7865c51b6befec7841e5f849f4c4774329438af3b6de7913b53eb95050",
+  "state": {
+    "bound": [
+      "ERROR_MESSAGES",
+      "ERROR_CODES",
+      "SECONDARY_PHASES",
+      "SECONDARY_CODES",
+      "CLIENT_CONFIG_CLIENTS",
+      "CLIENT_CONFIG_REFUSALS",
+      "_ERROR_CODE_SET",
+      "_SECONDARY_PHASE_SET",
+      "_SECONDARY_CODE_SET",
+      "_CLIENT_SET",
+      "_REFUSAL_SET",
+      "_OPTION_NAMES",
+      "ClientConfigError",
+      "JSON_PARSE_OPTIONS",
+      "ClientConfigDocument",
+      "CODEX_SHARED_CONTROLS",
+      "CLAUDE_SHARED_CONTROLS",
+      "TRANSPORT_FIELDS",
+      "UNSUPPORTED_CONVERSION_FIELDS",
+      "APPROVAL_MODES",
+      "STARTUP_READINESS_VALUES",
+      "OPERATIONS",
+      "_OPERATION_SET",
+      "BOUNDARY_VALUES",
+      "_BOUNDARY_SET",
+      "PRESENCE_TRANSITIONS",
+      "_PRESENCE_TRANSITION_SET"
+    ],
+    "kinds": {
+      "APPROVAL_MODES": "const",
+      "BOUNDARY_VALUES": "const",
+      "CLAUDE_SHARED_CONTROLS": "const",
+      "CLIENT_CONFIG_CLIENTS": "const",
+      "CLIENT_CONFIG_REFUSALS": "const",
+      "CODEX_SHARED_CONTROLS": "const",
+      "ClientConfigDocument": "class",
+      "ClientConfigError": "class",
+      "ERROR_CODES": "const",
+      "ERROR_MESSAGES": "const",
+      "JSON_PARSE_OPTIONS": "const",
+      "OPERATIONS": "const",
+      "PRESENCE_TRANSITIONS": "const",
+      "SCHEMA_VERSION": "const",
+      "SECONDARY_CODES": "const",
+      "SECONDARY_PHASES": "const",
+      "STARTUP_READINESS_VALUES": "const",
+      "TRANSPORT_FIELDS": "const",
+      "UNSUPPORTED_CONVERSION_FIELDS": "const",
+      "_BOUNDARY_SET": "const",
+      "_CLIENT_SET": "const",
+      "_ERROR_CODE_SET": "const",
+      "_OPERATION_SET": "const",
+      "_OPTION_NAMES": "const",
+      "_PRESENCE_TRANSITION_SET": "const",
+      "_REFUSAL_SET": "const",
+      "_SECONDARY_CODE_SET": "const",
+      "_SECONDARY_PHASE_SET": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "SCHEMA_VERSION"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

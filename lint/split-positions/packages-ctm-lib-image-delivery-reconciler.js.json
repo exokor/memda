@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/image-delivery-reconciler.js",
+  "planSha256": "4891f0820f39ce0953a0dcbe5593487d26cb8937cce8ea4f98288beb6074ac8f",
+  "files": {
+    "packages/ctm/lib/image-delivery-reconciler/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:composerReadyForImage",
+          "lines": 20
+        },
+        {
+          "key": "const:detectAddedToken",
+          "lines": 1
+        },
+        {
+          "key": "const:createDraftPublicationHook",
+          "lines": 1
+        },
+        {
+          "key": "const:WAIT_REASONS",
+          "lines": 14
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 15
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 7,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 12
+        }
+      ]
+    },
+    "packages/ctm/lib/image-delivery-reconciler/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:computeReadiness",
+          "lines": 23
+        },
+        {
+          "key": "fn:probeEvidence",
+          "lines": 11
+        },
+        {
+          "key": "fn:planSessionTick",
+          "lines": 158
+        },
+        {
+          "key": "fn:defaultAttemptId",
+          "lines": 4
+        },
+        {
+          "key": "fn:createImageDeliveryReconciler",
+          "lines": 554
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "chatgpt",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "ChatGPT conversations.json import adapter — drop export into ~/.memda/imports/chatgpt/",
+  "entry": "./chatgpt.js",
+  "label": "ChatGPT export",
+  "mode": "import",
+  "classExport": false,
+  "capabilities": {
+    "live": false,
+    "incremental": false,
+    "memoryTypes": ["chat"]
+  },
+  "requires": {}
+}

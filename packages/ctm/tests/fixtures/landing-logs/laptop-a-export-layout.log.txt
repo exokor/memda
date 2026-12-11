@@ -1,0 +1,24 @@
+[refresh] node bin/capability-manifest-digest.js --write: ok
+[refresh] committed 0123456789abcdef0123456789abcdef01234567 (tree 89abcdef0123456789abcdef0123456789abcdef)
+[gate] job=b-01m0000000000000000000000 train=0123456789abcdef0123456789abcdef01234567 base=fedcba9876543210fedcba9876543210fedcba98 tip=0123456789abcdef0123456789abcdef01234567 tree=89abcdef0123456789abcdef0123456789abcdef
+[cachePaths] node_modules packages/ctm/node_modules memda/node_modules create-memda/node_modules ctm-relay/node_modules plugins/relay/node_modules shared/relay-runtime/node_modules
+$ bash bin/test-gate.sh --commit --staged-snapshot --fail-fast --root "$LAND_TRAIN" --evidence-root "$(git rev-parse --path-format=absolute --git-common-dir)/landing/evidence/$LAND_JOB" --selection-out "$LAND_SELECTION_OUT" --plan-base "$LAND_BASE"
+[test-gate] failing: phase=export-layout rc=1 at=2026-01-01T00:00:00Z
+[test-gate] fail-fast: export-layout FAILED; stopping 0 running phase(s)
+
+[test-gate] >>> export-layout
+[with-test-slots] export-layout: 1/1 slots (capacity 14)
+export-layout: not run: packages/ctm/tests/.deflake/decide-approval.log -- helper/fixture under a tests dir; not run directly (no test entry)
+export-layout: not run: packages/ctm/tests/helpers/plugin-network-fixture.js -- helper/fixture under a tests dir; not run directly (no test entry)
+export-layout: not run: packages/ctm/tests/helpers/server-fixture.js -- helper/fixture under a tests dir; not run directly (no test entry)
+export-layout: not run: packages/ctm/tests/rendering/scenarios/mobile-update-notice.spec.js -- helper/fixture under a tests dir; not run directly (no test entry)
+export-layout: not run: packages/ctm/tests/rendering/scenarios/setup-provider-default.spec.js -- helper/fixture under a tests dir; not run directly (no test entry)
+export-layout: tests/generate-feature-manifest.test.js fails in the export layout as tests/generate-feature-manifest.test.js (7/1)
+export-layout: tests/host-precondition.test.js fails in the export layout as tests/host-precondition.test.js (9/1)
+export-layout: tests/resolve-fast-gate-tiers.test.js fails in the export layout as tests/resolve-fast-gate-tiers.test.js (3/2)
+export-layout: memda/tests-e2e/model-admin.test.js fails in the export layout as packages/agent/tests-e2e/model-admin.test.js (0/1)
+export-layout: 64 changed oss-routed test file(s), 50 run, 14 failed, 2 not carried by the export, 11 not run; export 46.7s, npm ci 4.3s, tests 204s
+[test-gate] FAIL  export-layout (exit 1, 300s wall, 300.0 cpu-s, 1.00 cores, idle@start 10.0, foreign-test-procs 0)
+
+[test-gate] >>> privacy
+[privacy] paths clean scanned=233 findings=0 review=0

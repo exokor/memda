@@ -1,0 +1,10 @@
+{
+  "_comment": "Allowlist for tools/dangling-global-lint.js --server. Node builtins this lint's NODE_BUILTINS set doesn't already know, plus real browser globals that appear ONLY inside a `page.evaluate(() => {...})` closure (lib/browser-use-adapter.js) -- that arrow function's body runs inside the remote Chrome page via CDP, not in this Node process, so `getComputedStyle`/`document`/etc. there are genuine globals of that execution context. Keep this minimal -- do not add an entry to silence a real dangling call.",
+  "globals": [
+    "getComputedStyle",
+    "document",
+    "Node",
+    "NodeFilter",
+    "sessionStorage"
+  ]
+}

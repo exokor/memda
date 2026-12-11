@@ -1,0 +1,972 @@
+{
+  "note": "platform-seam-lint. Counts, per pattern and per area, the lines of non-test JavaScript outside the platform seam (shared/platform/) that still use a POSIX-only primitive. The ceilings live in lint/platform-seam.baseline.json and may only move down. The file set and the regexes are the ones of the reference measurement ('git grep -I -c -E <regex>' over tracked *.js/*.mjs/*.cjs with tests, docs, vendored code, node_modules, benchmarks, lint/ and public/ excluded; a cell reads 'matching lines / files'). The 'doc' object carries the reference cells verbatim, for --report only; it is never enforced.",
+  "projectRoot": "..",
+  "seamDir": "packages/shared/platform",
+  "fixturesPath": "platform-seam-fixtures/patterns.txt",
+  "baselinePath": "platform-seam.baseline.json",
+  "extensions": [
+    ".js",
+    ".mjs",
+    ".cjs"
+  ],
+  "excludeDirs": [
+    "node_modules",
+    "vendor",
+    "docs",
+    "benchmarks",
+    "bench",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "tests-slow",
+    "lint",
+    "public",
+    ".git"
+  ],
+  "excludeFilePatterns": [
+    "**/*.test.js",
+    "**/*.test.mjs",
+    "**/*.test.cjs",
+    "**/*.spec.js",
+    "**/*.spec.mjs",
+    "**/*.spec.cjs"
+  ],
+  "areas": [
+    {
+      "name": "ctm",
+      "roots": [
+        "packages/ctm"
+      ]
+    },
+    {
+      "name": "memda",
+      "roots": [
+        "packages/agent"
+      ]
+    },
+    {
+      "name": "packages/shared",
+      "roots": [
+        "packages/shared"
+      ]
+    },
+    {
+      "name": "infra",
+      "roots": [
+        "tools",
+        "packages/installer",
+        "tools/lib",
+        "parity"
+      ]
+    }
+  ],
+  "exemptions": [
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/lib/hotkey-health.js",
+      "line_text": "const out = await _execFileText('launchctl', ['print', `gui/${ownerId}/${label}`], { encoding: 'utf8' });",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/lib/restart-ledger.js",
+      "line_text": "const out = await execBounded(exec, 'launchctl', ['print', `gui/${process.getuid()}/${label}`], timeoutMs);",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "try { await execFileAsync('launchctl', ['bootout', svc]); } catch { /* expected: bootout fails harmlessly when the label isn't currently loaded (first install); enable below still runs to clear any stale disabled override */ }",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "try { await execFileAsync('launchctl', ['enable', svc]); } catch { /* expected: enable fails harmlessly when there's no disabled override to clear; bootstrap/load below proceeds regardless */ }",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "await execFileAsync('launchctl', ['bootstrap', `gui/${uid}`, HOTKEY_PLIST]);",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "await execFileAsync('launchctl', ['load', HOTKEY_PLIST]);",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "try { await execFileAsync('launchctl', ['kickstart', '-k', svc]); } catch { /* expected: kickstart can race the daemon's own launchd-triggered startup right after bootstrap/load; the agent is already loaded either way */ }",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "await execFileAsync('launchctl', ['print', `gui/${process.getuid()}/${HOTKEY_PLIST_NAME}`]);",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 12,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-06.js",
+      "line_text": "await execFileAsync('launchctl', ['bootout', `gui/${process.getuid()}/${HOTKEY_PLIST_NAME}`]);",
+      "reason": "\"launchctl\" is a macOS service manager with no platform-seam runner (session-env.js only reads SSH_AUTH_SOCK); the linux path uses systemctl."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/api/programs/followups-route.js",
+      "line_text": "const rows = await followups.list({ programId, states: ['open'] });",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "line_text": "WHERE l.program_id = ? AND q.state IN ('open','escalated')",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/macos-permissions-service.js",
+      "line_text": "const opener = strFlag('CTM_FDA_OPEN_STUB', '') || 'open';",
+      "reason": "\"open\" here is the macOS open(1) launcher program (the default of the CTM_FDA_OPEN_STUB test seam), not a status/state/event string; it has no platform-seam wrapper."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "const bin = String(binary || 'caffeinate');",
+      "reason": "\"caffeinate\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "if (bin === 'caffeinate') return commandLooksLikeCaffeinate(commandLine, parentPid);",
+      "reason": "\"caffeinate\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "const fallbackBinary = state.binary || (plan.supported ? plan.binary : 'caffeinate');",
+      "reason": "\"caffeinate\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "const fallbackArgs = fallbackBinary === 'caffeinate'",
+      "reason": "\"caffeinate\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "const args = plan.method === 'caffeinate' ? caffeinateArgs(options) : (plan.args || systemdInhibitArgsFor(options));",
+      "reason": "\"caffeinate\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "file = 'open';",
+      "reason": "\"open\" here is the macOS open(1) launcher program chosen on the darwin branch of openLoginUrl(), not a status/state/event string; it has no platform-seam wrapper."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js",
+      "line_text": "file = 'xdg-open';",
+      "reason": "\"xdg-open\" is a linux desktop launcher with no platform-seam wrapper."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/migrations/v97-program-followups.js",
+      "line_text": "state               TEXT NOT NULL DEFAULT 'open' CHECK (state IN ('open','started','done','waived','dismissed')),",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/owner-asks-decide.js",
+      "line_text": "if (decision !== 'allow' && decision !== 'deny' && decision !== 'open' && decision !== 'check' && decision !== 'request') return { status: 400, payload: { ok: false, error: 'invalid_decision' } }; // `request` is admitted here like open/check — the permission KIND's own branch (_decideLocalAsk) is what refuses it on every other kind",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/owner-asks-decide.js",
+      "line_text": "if (decision === 'dismiss') return _decideDismiss({ item, body }); if (item.kind === 'permission') return decidePermission({ item, decision }); if (item.kind === 'machine_join') return decideMachineJoin({ item, decision }); if (decision === 'open' || decision === 'check' || decision === 'request') return { status: 400, payload: { ok: false, error: 'not_decidable' } }; // open/check/request belong to the permission kind ALONE — on any other kind the verb branch below would read `open` as allow (approval) / grant (access); refuse before it",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/owner-asks-permission.js",
+      "line_text": "if (decision !== 'open' && decision !== 'check') {",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/owner-asks-permission.js",
+      "line_text": "if (decision === 'open') {",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 19,
+      "area": "ctm",
+      "file": "packages/ctm/lib/landing/job-snapshot.js",
+      "line_text": "// lib/landing/publication-store.js:82–99), and POSIX `rename()` updates the parent directory's mtime,",
+      "reason": "\"rename()\" here is prose in the module header comment describing POSIX rename(2) semantics, not a rename/renameSync call; pattern 19 matches the word inside the comment."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/presence-helper.js",
+      "line_text": "await _run(execFile, 'codesign', ['--force', '-s', '-', appDir], { timeoutMs: 30 * 1000 });",
+      "reason": "\"codesign\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/board.js",
+      "line_text": "const openFollowups = listFollowups(db, program.id, ['open']);",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followup-sweep.js",
+      "line_text": "const rows = db.prepare(\"SELECT id FROM owner_questions WHERE state = 'open'\").all();",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followup-sweep.js",
+      "line_text": "return handle().prepare(\"SELECT * FROM program_followups WHERE state = 'open' ORDER BY created_at ASC, rowid ASC\").all();",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followup-sweep.js",
+      "line_text": "rows = handle().prepare(\"SELECT * FROM owner_questions WHERE state = 'open'\").all() || [];",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": "const FOLLOWUP_STATES = Object.freeze(['open', 'started', 'done', 'waived', 'dismissed']);",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": "if (String(row.state) !== 'open') {",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": "async function list({ programId, states = ['open'] } = {}) {",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": "const fus = (await list({ programId: pid, states: ['open'] })).map((row) => ({",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": ".filter((row) => row && String(row.program_id) === pid && String(row.state) === 'open');",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/followups.js",
+      "line_text": "if (String(row.state) !== 'open') return { ok: true, row }; // already settled — nothing to do",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/lane-question-settle.js",
+      "line_text": "WHERE ticket_id = @ticketId AND state IN ('open', 'escalated')`).run({",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "\"SELECT asker_session_id, id, question_text, ask_text, how_to_answer, options_json, evidence_key, facts_text, asked_at_ms, answer_text, answered_at_ms, answered_via FROM owner_questions WHERE state = 'open' ORDER BY asked_at_ms ASC, rowid ASC\",",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "\"SELECT * FROM owner_questions WHERE asker_session_id = ? AND state = 'open' ORDER BY asked_at_ms ASC, rowid ASC\",",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "\"SELECT * FROM owner_questions WHERE state = 'open' ORDER BY asked_at_ms ASC, rowid ASC\",",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "return String(row && row.state) === 'open';",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "if (!linked || String(linked.state) !== 'open') return closed;",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "if (linked && String(linked.state) === 'open') {",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "\"SELECT * FROM owner_questions WHERE state = 'open' ORDER BY schedule_base_ms ASC, asked_at_ms ASC, rowid ASC\",",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/owner-questions.js",
+      "line_text": "if (!row || String(row.state || 'open') !== 'open') continue;",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/store-read.js",
+      "line_text": "return toBatchRow(db.prepare(\"SELECT * FROM program_batches WHERE program_id = ? AND state = 'open' ORDER BY opened_at DESC, rowid DESC LIMIT 1\")",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/store-read.js",
+      "line_text": "return db.prepare(\"SELECT * FROM program_batches WHERE state = 'open' ORDER BY opened_at ASC, rowid ASC\")",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/watchdog-wiring.js",
+      "line_text": "const openFollowups = listFollowups(handle(), programId, ['open']);",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "line_text": "socket.on('open', () => { if (openedAt < 0) openedAt = Date.now(); });",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/storage/program-followup-store.js",
+      "line_text": "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'open', NULL, NULL, NULL, ?, 0, ?, ?, ?, NULL)`).run(",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/server/api-prompts/part-05.js",
+      "line_text": "'codesign', ['--force', '--deep', '--sign', '-', HOTKEY_BUNDLE_DIR],",
+      "reason": "\"codesign\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/macos-permissions-ledger.js",
+      "line_text": "const captured = captureSync(execFileSync, 'codesign', ['-d', '-r-', target]);",
+      "reason": "\"codesign\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/macos-permissions-ledger.js",
+      "line_text": "const captured = captureSync(execFileSync, 'codesign', ['-dv', '--verbose=2', target]);",
+      "reason": "\"codesign\" is a macOS program with no platform-seam wrapper; it runs only on the darwin branch."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/handlers-a.js",
+      "line_text": "WHERE source_instance_id = $1 AND status = 'open'`,",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/handlers-b.js",
+      "line_text": "normReviewSeverity(input.severity), 'open', input.ai_generated ? 1 : 0,",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/handlers-c.js",
+      "line_text": "const status = RUNTIME_TURN_STATUSES.has(statusRaw) ? statusRaw : 'open';",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/handlers-h.js",
+      "line_text": "WHERE source_instance_id = $1 AND reason = 'sync_gap' AND status = 'open'",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/handlers-h.js",
+      "line_text": "status: row.status || 'open',",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-a.js",
+      "line_text": "const REVIEW_COMMENT_STATUSES = new Set(['open', 'resolved']);",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-a.js",
+      "line_text": "function normReviewStatus(v) { v = String(v || 'open').trim().toLowerCase(); return REVIEW_COMMENT_STATUSES.has(v) ? v : 'open'; }",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-b.js",
+      "line_text": "status: row.status || 'open',",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-b.js",
+      "line_text": "const RUNTIME_TURN_STATUSES = new Set(['open', 'streaming', 'waiting_input', 'closed', 'cancelled', 'failed']);",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-c.js",
+      "line_text": "VALUES ($1, $2, $3, $4, $5, 'open', $6, 1, to_char(now(), 'YYYY-MM-DD HH24:MI:SS'))",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-c.js",
+      "line_text": "ON CONFLICT (source_instance_id, reason, conflict_key) WHERE status = 'open' AND conflict_key != '' DO UPDATE SET",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-c.js",
+      "line_text": "WHERE reason = 'deferred_link' AND status = 'open'",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-d.js",
+      "line_text": "status TEXT NOT NULL DEFAULT 'open',",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 16,
+      "area": "packages/shared",
+      "file": "packages/shared/storage/pg-backend/helpers-d.js",
+      "line_text": "WHERE status = 'open' AND conflict_key != '';",
+      "reason": "\"open\" here is a status/state/event string literal, not the macOS open(1) launcher; pattern 16 matches the English word."
+    },
+    {
+      "pattern": 2,
+      "area": "ctm",
+      "file": "packages/ctm/lib/landing/deps-tree.js",
+      "line_text": "// Realpath'd, both roots: a train under a symlinked path (macOS `/tmp` -> `/private/tmp`) would",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 4,
+      "area": "ctm",
+      "file": "packages/ctm/lib/worker-tmp-root.js",
+      "line_text": "// getuid). `uid`, `dataDir` and `base` are all injectable so a test can name the shape without",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 6,
+      "area": "ctm",
+      "file": "packages/ctm/lib/hub-bridge-put-op.js",
+      "line_text": "/** Created 0o700 (the mode is umask-filtered, so it is pinned). */",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 9,
+      "area": "ctm",
+      "file": "packages/ctm/lib/chrome-door/status.js",
+      "line_text": "// NOT contain /usr/sbin. A bare `execFile('lsof', …)` therefore failed ENOENT and the old code read",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 9,
+      "area": "ctm",
+      "file": "packages/ctm/bin/outbound-only-check.js",
+      "line_text": "return String(exec('ps', ['-E', '-ww', '-A', '-o', 'pid=,command='], { maxBuffer: 16 * 1024 * 1024 }) || '');",
+      "reason": "ps/lsof program name with no platform-seam export (proc-info.listProcesses runs a different ps form; listeningPids is per-port), so the site is not routable; exempted per the lint header's \"a program with no seam module\""
+    },
+    {
+      "pattern": 9,
+      "area": "ctm",
+      "file": "packages/ctm/bin/outbound-only-check.js",
+      "line_text": "const listenerRows = parseLsofListeners(run('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN']));",
+      "reason": "ps/lsof program name with no platform-seam export (proc-info.listProcesses runs a different ps form; listeningPids is per-port), so the site is not routable; exempted per the lint header's \"a program with no seam module\""
+    },
+    {
+      "pattern": 9,
+      "area": "ctm",
+      "file": "packages/ctm/bin/outbound-only-check.js",
+      "line_text": "const processRows = parseProcessTable(run('ps', ['-Ao', 'pid=,ppid=']));",
+      "reason": "ps/lsof program name with no platform-seam export (proc-info.listProcesses runs a different ps form; listeningPids is per-port), so the site is not routable; exempted per the lint header's \"a program with no seam module\""
+    },
+    {
+      "pattern": 9,
+      "area": "ctm",
+      "file": "packages/ctm/bin/outbound-only-check.js",
+      "line_text": "const commandRows = run('ps', ['-Ao', 'pid=,args=']);",
+      "reason": "ps/lsof program name with no platform-seam export (proc-info.listProcesses runs a different ps form; listeningPids is per-port), so the site is not routable; exempted per the lint header's \"a program with no seam module\""
+    },
+    {
+      "pattern": 11,
+      "area": "ctm",
+      "file": "packages/ctm/lib/approval-shell-dialect.js",
+      "line_text": "// READ `ctx.dialect` ('bash' default, or 'powershell') and `ctx.platform` (default",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 11,
+      "area": "ctm",
+      "file": "packages/ctm/lib/approval-shell-dialect.js",
+      "line_text": "* @returns {'bash'|'powershell'}",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 11,
+      "area": "ctm",
+      "file": "packages/ctm/lib/approval-scope.js",
+      "line_text": "// (default 'bash') names it; `'powershell'` is never parsed here — the scope",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/instance-lock.js",
+      "line_text": "// single-instance guard. A Unix-domain socket `listen()`ed on `<dataDir>/ctm-instance.sock` is an",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/instance-lock.js",
+      "line_text": "// ceiling: a longer `<dataDir>/ctm-instance.sock` cannot be bound on macOS, so a long data dir falls",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/instance-lock.js",
+      "line_text": "* The socket path for a data dir: `<dataDir>/ctm-instance.sock`, or — when that exceeds",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/instance-lock.js",
+      "line_text": "* `sun_path`'s ceiling — a short, deterministic `ctm-instance-<sha1(dataDir)[:width]>.sock` under",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/host-registry.js",
+      "line_text": "// kernel appends). A deep CTM_DATA_DIR pushes `session-hosts/<id>.sock` past",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/host-registry.js",
+      "line_text": "// `${sessionId}-${bootSlug}.sock`); the intended path is computed under the",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 4,
+      "area": "ctm",
+      "file": "packages/ctm/lib/access-methods-forwards.js",
+      "line_text": "* @param {number} [input.uid] the `gui/<uid>` domain (default `process.getuid()`)",
+      "reason": "comment naming the primitive, not an invocation (the code default now resolves through @memda/shared/platform/secure-fs.js currentUserKey)"
+    },
+    {
+      "pattern": 4,
+      "area": "ctm",
+      "file": "packages/ctm/lib/access-methods/launch-agents.js",
+      "line_text": "* @param {number} [input.uid] the `gui/<uid>` domain (default `process.getuid()`)",
+      "reason": "comment naming the primitive, not an invocation (the code default now resolves through @memda/shared/platform/secure-fs.js currentUserKey)"
+    },
+    {
+      "pattern": 6,
+      "area": "ctm",
+      "file": "packages/ctm/lib/presence-helper.js",
+      "line_text": "fs.mkdirSync(path.dirname(execPath), { recursive: true, mode: 0o700 });",
+      "reason": "a mkdir-only site: the seam's directory export (secure-fs.js ensurePrivateRootSync) is not equivalent -- it additionally chmods a PRE-EXISTING directory to 0700 and wraps failures as PRIVATE_ROOT_SETUP (an earlier probe), and no exported constant names 0700 (windows-service-record.js keeps DIR_MODE private)."
+    },
+    {
+      "pattern": 8,
+      "area": "ctm",
+      "file": "packages/ctm/lib/access-methods.js",
+      "line_text": "text: `An ssh forward is still running while outbound-only is in force and ${links.length} pool link(s) are up.`,",
+      "reason": "the word `link(s)` (a pool link), not the fs.link primitive -- no invocation on the line"
+    },
+    {
+      "pattern": 13,
+      "area": "ctm",
+      "file": "packages/ctm/lib/access-methods.js",
+      "line_text": "const socketPath = path.join(dataDir, 'relay', 'ingress.sock');",
+      "reason": "a Unix socket path literal: local-endpoint.js createEndpoint takes socketPath from the caller and builds no path, and fs-path.js has no socket helper, so no seam export constructs it."
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/bin/outbound-only-check.js",
+      "line_text": "* `/proc/<pid>/environ` (NUL-separated), the same shape `ps -E` prints on macOS/BSD — the branch",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/backup-impact-record.js",
+      "line_text": "// `/proc/pressure/io` `some`/`full` avg10 readings taken before the copy began and after it ended.",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/fd-evidence.js",
+      "line_text": "// Linux only: derive the limits path from the seam's own fd dir so this file carries no `/proc/`",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/instance-lock.js",
+      "line_text": "// The repo's one synchronous start-token reader (Linux `/proc/<pid>/stat` field 22; darwin one `ps -o",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/program/lane-evidence-readers.js",
+      "line_text": "* stale heartbeat, one command-line probe: `ps` off Linux, `/proc/<pid>/cmdline` on it —",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/restart-ledger.js",
+      "line_text": "* -p ExecMainStatus`, the unit parsed from `/proc/self/cgroup`. macOS: the last exit code from",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 15,
+      "area": "ctm",
+      "file": "packages/ctm/lib/self-restart-watchdog.js",
+      "line_text": "* session costs two SYNCHRONOUS reads of `/proc/<pid>/cgroup` (lib/restart-survival.js:78-79). Reading",
+      "reason": "comment naming the primitive, not an invocation"
+    },
+    {
+      "pattern": 16,
+      "area": "ctm",
+      "file": "packages/ctm/lib/owner-asks-traffic.js",
+      "line_text": "actions: ['open', 'dismiss'],",
+      "reason": "'open' is the owner-ask card's UI action name (the same action list owner-asks.js uses), not a desktop program spawn."
+    }
+  ],
+  "patterns": [
+    {
+      "n": 1,
+      "name": "Group kill by negative pid",
+      "regex": "kill\\(-[a-zA-Z_(]"
+    },
+    {
+      "n": 2,
+      "name": "/tmp literal",
+      "regex": "['\"`]/(private/)?tmp(/|['\"`])"
+    },
+    {
+      "n": 3,
+      "name": "HOME read",
+      "regex": "process\\.env\\.HOME\\b|env\\.HOME\\b"
+    },
+    {
+      "n": 4,
+      "name": "User id",
+      "regex": "\\bget(e)?uid\\b"
+    },
+    {
+      "n": 5,
+      "name": "chmod call",
+      "regex": "\\b(f)?chmod(Sync)?\\("
+    },
+    {
+      "n": 6,
+      "name": "Owner-only mode literal",
+      "regex": "0o[67]00\\b"
+    },
+    {
+      "n": 7,
+      "name": "Symlink creation",
+      "regex": "\\bsymlink(Sync)?\\("
+    },
+    {
+      "n": 8,
+      "name": "Hard-link creation",
+      "regex": "(?<!\\$)\\blink(Sync)?\\(",
+      "note": "The `$` lookbehind keeps the split-entry glue `srv.$link()` out of the count. `\\blink(` matched it because `$` is a non-word character, so the boundary sat before the `link` of the generated `srv.$link();` line -- and a split entry carries one such line per section, which is what inflated this cell after the 1,500-line splits. `fs.link(`/`fs.linkSync(`/`promises.link(` still match (the character before `link` is `.`), and the cell is still a superset of real hard-link creation."
+    },
+    {
+      "n": 9,
+      "name": "ps/lsof/pgrep/pkill as a program name",
+      "regex": "['\"]([^'\"]*/)?(ps|lsof|pgrep|pkill)['\"]"
+    },
+    {
+      "n": 10,
+      "name": "which as a program name",
+      "regex": "['\"]which['\"]"
+    },
+    {
+      "n": 11,
+      "name": "POSIX shell literal",
+      "regex": "['\"](/bin/)?(bash|zsh)['\"]|['\"]/bin/sh['\"]"
+    },
+    {
+      "n": 12,
+      "name": "Service-manager program",
+      "regex": "['\"](launchctl|systemctl|systemd-run|busctl|journalctl)['\"]"
+    },
+    {
+      "n": 13,
+      "name": "Socket file path",
+      "regex": "\\.sock\\b"
+    },
+    {
+      "n": 14,
+      "name": "Signal listener",
+      "regex": "process\\.on\\(['\"]SIG"
+    },
+    {
+      "n": 15,
+      "name": "/proc/ literal",
+      "regex": "['\"`]/proc/"
+    },
+    {
+      "n": 16,
+      "name": "Desktop program",
+      "regex": "['\"](osascript|pbcopy|pbpaste|xdg-open|open|screencapture|codesign|security|caffeinate)['\"]"
+    },
+    {
+      "n": 17,
+      "name": "detached: true",
+      "regex": "detached:\\s*true"
+    },
+    {
+      "n": 18,
+      "name": "shell: true",
+      "regex": "shell:\\s*true"
+    },
+    {
+      "n": 19,
+      "name": "Rename",
+      "regex": "\\brename(Sync)?\\("
+    },
+    {
+      "n": 20,
+      "name": "fs.watch / fs.watchFile",
+      "regex": "fs\\.watch(File)?\\("
+    }
+  ],
+  "doc": {
+    "source": "reference cells (matching lines), measured at a pinned base",
+    "counts": {
+      "1": {
+        "ctm": 14,
+        "memda": 3,
+        "packages/shared": 0,
+        "infra": 20
+      },
+      "2": {
+        "ctm": 53,
+        "memda": 15,
+        "packages/shared": 1,
+        "infra": 53
+      },
+      "3": {
+        "ctm": 140,
+        "memda": 75,
+        "packages/shared": 13,
+        "infra": 60
+      },
+      "4": {
+        "ctm": 45,
+        "memda": 8,
+        "packages/shared": 5,
+        "infra": 33
+      },
+      "5": {
+        "ctm": 84,
+        "memda": 24,
+        "packages/shared": 9,
+        "infra": 112
+      },
+      "6": {
+        "ctm": 262,
+        "memda": 94,
+        "packages/shared": 32,
+        "infra": 277
+      },
+      "7": {
+        "ctm": 8,
+        "memda": 1,
+        "packages/shared": 0,
+        "infra": 26
+      },
+      "8": {
+        "ctm": 27,
+        "memda": 2,
+        "packages/shared": 3,
+        "infra": 8
+      },
+      "9": {
+        "ctm": 41,
+        "memda": 7,
+        "packages/shared": 0,
+        "infra": 40
+      },
+      "10": {
+        "ctm": 5,
+        "memda": 15,
+        "packages/shared": 1,
+        "infra": 2
+      },
+      "11": {
+        "ctm": 54,
+        "memda": 128,
+        "packages/shared": 9,
+        "infra": 30
+      },
+      "12": {
+        "ctm": 27,
+        "memda": 0,
+        "packages/shared": 4,
+        "infra": 60
+      },
+      "13": {
+        "ctm": 12,
+        "memda": 0,
+        "packages/shared": 0,
+        "infra": 25
+      },
+      "14": {
+        "ctm": 13,
+        "memda": 9,
+        "packages/shared": 0,
+        "infra": 8
+      },
+      "15": {
+        "ctm": 20,
+        "memda": 2,
+        "packages/shared": 2,
+        "infra": 28
+      },
+      "16": {
+        "ctm": 195,
+        "memda": 83,
+        "packages/shared": 17,
+        "infra": 35
+      },
+      "17": {
+        "ctm": 38,
+        "memda": 2,
+        "packages/shared": 0,
+        "infra": 13
+      },
+      "18": {
+        "ctm": 2,
+        "memda": 2,
+        "packages/shared": 0,
+        "infra": 1
+      },
+      "19": {
+        "ctm": 128,
+        "memda": 34,
+        "packages/shared": 11,
+        "infra": 135
+      },
+      "20": {
+        "ctm": 4,
+        "memda": 2,
+        "packages/shared": 0,
+        "infra": 4
+      }
+    }
+  }
+}

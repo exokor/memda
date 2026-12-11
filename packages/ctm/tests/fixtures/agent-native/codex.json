@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "recorded": true,
+    "sanitized": true,
+    "recordedAt": "2026-07-14",
+    "cliVersion": "codex-cli 0.144.1",
+    "sourceFormat": "codex exec JSON/App Server + CTM runtime controls",
+    "note": "Field values and identifiers are synthetic; native record shapes come from local Codex JSON output and rollout transcripts."
+  },
+  "provider": "codex",
+  "streamRecords": [
+    { "timestamp": "2026-07-14T10:00:00.050Z", "type": "event_msg", "payload": { "type": "item_completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "started_at_ms": 1792000000000, "completed_at_ms": 1792000001000, "item": { "type": "CommandExecution", "id": "c-native-exec-a", "command": ["/bin/zsh", "-c", "pwd"], "cwd": "file:///repo/.worktrees/fixture-a/nested/checkout", "parsed_cmd": [], "source": "unified_exec_startup", "status": "completed", "exit_code": 0, "aggregated_output": "fixture output that never crosses the narrow activity boundary" } } },
+    { "timestamp": "2026-07-14T10:00:00.070Z", "type": "event_msg", "payload": { "type": "item_completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "started_at_ms": 1792000002000, "completed_at_ms": 1792000003000, "item": { "type": "CommandExecution", "id": "c-native-exec-b", "command": ["/bin/zsh", "-c", "git status"], "cwd": "file:///repo/.worktrees/fixture-b/nested/checkout", "parsed_cmd": [], "source": "unified_exec_startup", "status": "completed", "exit_code": 0, "aggregated_output": "fixture output that never crosses the narrow activity boundary" } } },
+    { "timestamp": "2026-07-14T10:00:00.090Z", "type": "event_msg", "payload": { "type": "item_completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "started_at_ms": 1792000004000, "completed_at_ms": 1792000005000, "item": { "type": "CommandExecution", "id": "c-native-exec-c", "command": ["/bin/zsh", "-c", "pwd"], "cwd": "file:///repo/.worktrees/fixture-a/nested/checkout", "parsed_cmd": [], "source": "unified_exec_startup", "status": "completed", "exit_code": 0, "aggregated_output": "fixture output that never crosses the narrow activity boundary" } } },
+    { "timestamp": "2026-07-14T10:00:00.000Z", "type": "response_item", "payload": { "type": "function_call", "name": "read_file", "call_id": "c-stream-read", "arguments": "{\"path\":\"package.json\"}" } },
+    { "timestamp": "2026-07-14T10:00:00.100Z", "type": "response_item", "payload": { "type": "function_call_output", "call_id": "c-stream-read", "output": "package metadata read" } },
+    { "timestamp": "2026-07-14T10:00:00.200Z", "type": "response_item", "payload": { "type": "function_call", "name": "exec_command", "call_id": "c-stream-shell", "arguments": "{\"command\":\"npm test\"}" } },
+    { "timestamp": "2026-07-14T10:00:00.300Z", "type": "response_item", "payload": { "type": "function_call_output", "call_id": "c-stream-shell", "output": "{\"output\":\"tests passed\",\"metadata\":{\"exit_code\":0}}" } },
+    { "timestamp": "2026-07-14T10:00:00.400Z", "type": "response_item", "payload": { "type": "custom_tool_call", "name": "apply_patch", "call_id": "c-stream-patch", "input": "*** Begin Patch\n*** Update File: fixture.js\n@@\n-old\n+new\n*** End Patch" } },
+    { "timestamp": "2026-07-14T10:00:00.500Z", "type": "response_item", "payload": { "type": "custom_tool_call_output", "call_id": "c-stream-patch", "output": "fixture updated" } },
+    { "timestamp": "2026-07-14T10:00:00.600Z", "type": "event_msg", "payload": { "type": "task_complete", "turn_id": "c-stream-turn", "last_agent_message": "Implemented and verified the change." } }
+  ],
+  "records": [
+    { "type": "event_msg", "timestamp": "2026-07-14T11:00:00.000Z", "payload": { "type": "item_completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "started_at_ms": 1792000000000, "completed_at_ms": 1792000001000, "item": { "type": "CommandExecution", "id": "c-native-exec-a", "command": ["/bin/zsh", "-c", "pwd"], "cwd": "file:///repo/.worktrees/fixture-a/nested/checkout", "parsed_cmd": [], "source": "unified_exec_startup", "status": "completed", "exit_code": 0, "aggregated_output": "fixture output that never crosses the narrow activity boundary" } } },
+    { "type": "event_msg", "timestamp": "2026-07-14T11:00:01.000Z", "payload": { "type": "item_completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "started_at_ms": 1792000002000, "completed_at_ms": 1792000003000, "item": { "type": "CommandExecution", "id": "c-native-exec-b", "command": ["/bin/zsh", "-c", "git status"], "cwd": "file:///repo/.worktrees/fixture-b/nested/checkout", "parsed_cmd": [], "source": "unified_exec_startup", "status": "completed", "exit_code": 0, "aggregated_output": "fixture output that never crosses the narrow activity boundary" } } },
+    { "type": "item.completed", "thread_id": "recorded-codex-thread", "turn_id": "c-native-turn", "item": { "type": "command_execution", "id": "c-legacy-exec", "command": "npm test", "cwd": "file:///repo/.worktrees/fixture-a/nested/checkout", "source": "agent", "status": "completed", "exit_code": 0, "aggregated_output": "legacy fixture output" } },
+    { "id": "c-restore", "type": "session.restoring", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reload" } },
+    { "type": "thread.started", "thread_id": "recorded-codex-thread" },
+    { "id": "c-prompt", "type": "message.completed", "source": "ctm-control", "fidelity": "runtime", "role": "user", "text": "Inspect the fixture and implement the requested change.", "data": { "attachments": [{ "kind": "file", "name": "spec.md", "ref": "attachment:spec" }] } },
+    { "type": "turn.started", "turn_id": "c-turn" },
+    { "type": "item.started", "turn_id": "c-turn", "item": { "id": "c-read-call", "type": "mcp_tool_call", "name": "read_file", "status": "in_progress", "arguments": { "path": "package.json" } } },
+    { "type": "item.completed", "turn_id": "c-turn", "item": { "id": "c-read-call", "type": "mcp_tool_call", "name": "read_file", "status": "completed", "output": "package metadata read" } },
+    { "type": "item.completed", "turn_id": "c-turn", "item": { "id": "c-shell-call", "type": "command_execution", "command": "npm test", "status": "completed", "aggregated_output": "tests passed", "exit_code": 0 } },
+    { "type": "item.completed", "turn_id": "c-turn", "item": { "id": "c-patch-call", "type": "file_change", "status": "completed", "changes": [{ "path": "fixture.js", "kind": "update" }] } },
+    { "id": 7, "method": "item/commandExecution/requestApproval", "params": { "turnId": "c-turn", "itemId": "c-shell-call", "reason": "Command needs confirmation", "scope": "once" } },
+    { "id": "c-queue", "type": "queue.updated", "source": "ctm-control", "fidelity": "runtime", "data": { "mode": "manual", "status": "running", "items": [{ "id": "c-q1", "text": "Run the focused tests", "status": "pending" }] } },
+    { "id": "c-cancel", "type": "turn.cancelled", "source": "ctm-control", "fidelity": "runtime", "turnId": "c-cancelled-turn", "data": { "reason": "user" } },
+    { "type": "item.completed", "turn_id": "c-turn", "item": { "id": "c-final-message", "type": "agent_message", "role": "assistant", "status": "completed", "text": "Implemented and verified the change." } },
+    { "type": "turn.completed", "turn_id": "c-turn", "usage": { "input_tokens": 100, "output_tokens": 30 } },
+    { "id": "c-ready", "type": "session.ready", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reconnected" } }
+  ]
+}

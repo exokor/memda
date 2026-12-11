@@ -1,0 +1,657 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/native-subagent-tree.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          80,
+          92
+        ],
+        [
+          114,
+          142
+        ],
+        [
+          142,
+          151
+        ],
+        [
+          151,
+          164
+        ],
+        [
+          164,
+          183
+        ],
+        [
+          183,
+          189
+        ],
+        [
+          189,
+          197
+        ],
+        [
+          197,
+          205
+        ],
+        [
+          205,
+          210
+        ],
+        [
+          210,
+          217
+        ],
+        [
+          217,
+          223
+        ],
+        [
+          223,
+          231
+        ],
+        [
+          231,
+          238
+        ],
+        [
+          238,
+          245
+        ],
+        [
+          245,
+          250
+        ],
+        [
+          250,
+          261
+        ],
+        [
+          261,
+          271
+        ],
+        [
+          271,
+          276
+        ],
+        [
+          276,
+          289
+        ],
+        [
+          289,
+          294
+        ],
+        [
+          294,
+          306
+        ],
+        [
+          306,
+          315
+        ],
+        [
+          315,
+          323
+        ],
+        [
+          323,
+          331
+        ],
+        [
+          331,
+          339
+        ],
+        [
+          339,
+          348
+        ],
+        [
+          348,
+          364
+        ],
+        [
+          364,
+          372
+        ],
+        [
+          372,
+          383
+        ],
+        [
+          398,
+          411
+        ],
+        [
+          411,
+          422
+        ],
+        [
+          422,
+          445
+        ],
+        [
+          445,
+          470
+        ],
+        [
+          470,
+          478
+        ],
+        [
+          478,
+          491
+        ],
+        [
+          507,
+          532
+        ],
+        [
+          532,
+          554
+        ],
+        [
+          554,
+          586
+        ],
+        [
+          586,
+          608
+        ],
+        [
+          608,
+          619
+        ],
+        [
+          619,
+          636
+        ],
+        [
+          636,
+          650
+        ],
+        [
+          847,
+          899
+        ],
+        [
+          899,
+          916
+        ],
+        [
+          916,
+          954
+        ],
+        [
+          954,
+          984
+        ],
+        [
+          984,
+          1013
+        ],
+        [
+          1013,
+          1060
+        ],
+        [
+          1060,
+          1098
+        ],
+        [
+          1114,
+          1126
+        ],
+        [
+          1126,
+          1159
+        ],
+        [
+          1159,
+          1207
+        ],
+        [
+          1207,
+          1232
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1232,
+          1262
+        ],
+        [
+          1262,
+          1317
+        ],
+        [
+          1317,
+          1353
+        ],
+        [
+          1353,
+          1391
+        ],
+        [
+          1391,
+          1418
+        ],
+        [
+          1418,
+          1438
+        ],
+        [
+          1438,
+          1465
+        ],
+        [
+          1465,
+          1487
+        ],
+        [
+          1487,
+          1503
+        ],
+        [
+          1503,
+          1535
+        ],
+        [
+          1535,
+          1581
+        ],
+        [
+          1581,
+          1605
+        ],
+        [
+          1605,
+          1623
+        ],
+        [
+          1623,
+          1643
+        ],
+        [
+          1643,
+          1664
+        ],
+        [
+          1664,
+          1694
+        ],
+        [
+          1694,
+          1719
+        ],
+        [
+          1719,
+          1763
+        ],
+        [
+          1763,
+          1785
+        ],
+        [
+          1785,
+          1830
+        ],
+        [
+          1830,
+          1863
+        ],
+        [
+          1863,
+          1894
+        ],
+        [
+          2014,
+          2060
+        ],
+        [
+          2060,
+          2086
+        ],
+        [
+          2086,
+          2153
+        ],
+        [
+          2153,
+          2173
+        ],
+        [
+          2173,
+          2190
+        ],
+        [
+          2190,
+          2206
+        ],
+        [
+          2206,
+          2237
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/native-subagent-tree.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmkFixture",
+      "id": "01-mk-fixture",
+      "names": [
+        "mkFixture",
+        "writeJsonl",
+        "writeMeta",
+        "makeClaudeItemPair",
+        "assistantLine",
+        "makeCodexDb",
+        "insertAgentRow",
+        "buildAc0aFixture",
+        "buildManyClaudeItems",
+        "spyReadTranscriptTail",
+        "loadPageModule",
+        "pageSecret",
+        "instrumentFileOps",
+        "assertTypedError",
+        "claudeTarget",
+        "readAllPages",
+        "coverageTotals",
+        "readPagesExpectingNoRaw",
+        "mintPageCursor",
+        "codexTarget",
+        "codexChainFixture",
+        "loadReviewApiModule",
+        "makeWorkerDb",
+        "insertWorkerRow",
+        "workerResolverDeps",
+        "workerTargetFor",
+        "codexExecRolloutLines",
+        "claudeWorkerLines",
+        "metadataKinds"
+      ],
+      "ranges": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          56
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          60,
+          67
+        ],
+        [
+          67,
+          76
+        ],
+        [
+          92,
+          114
+        ],
+        [
+          383,
+          398
+        ],
+        [
+          491,
+          507
+        ],
+        [
+          650,
+          663
+        ],
+        [
+          663,
+          668
+        ],
+        [
+          668,
+          696
+        ],
+        [
+          696,
+          708
+        ],
+        [
+          708,
+          726
+        ],
+        [
+          726,
+          753
+        ],
+        [
+          753,
+          770
+        ],
+        [
+          770,
+          790
+        ],
+        [
+          790,
+          831
+        ],
+        [
+          831,
+          847
+        ],
+        [
+          1098,
+          1114
+        ],
+        [
+          1894,
+          1905
+        ],
+        [
+          1905,
+          1915
+        ],
+        [
+          1915,
+          1920
+        ],
+        [
+          1920,
+          1932
+        ],
+        [
+          1932,
+          1936
+        ],
+        [
+          1936,
+          1968
+        ],
+        [
+          1968,
+          2004
+        ],
+        [
+          2004,
+          2014
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "93c1e56b7087bf2ba6880a25f88e0d7d32a835b45fe07ef54ebf12e4d6539289",
+  "state": {
+    "bound": [
+      "createClaudeLifecycle",
+      "onClaudeToolHook",
+      "onClaudeTaskNotification",
+      "onClaudeSessionStart",
+      "onClaudeStop",
+      "claudeItemStatus",
+      "codexStatusFromTail",
+      "readTail",
+      "listClaudeItems",
+      "queryCodexDescendants",
+      "resolveCodexChildModel",
+      "buildNativeSubagentList",
+      "TAIL_BYTES",
+      "MAX_ITEMS",
+      "MAX_DEPTH",
+      "_memoSizesForTests",
+      "_resetMemosForTests",
+      "transcriptSource",
+      "LATEST_QUALIFIED_CODEX_VERSION",
+      "HOUR_MS",
+      "AGENT_SESSION_COLUMNS",
+      "openDbs"
+    ],
+    "kinds": {
+      "AGENT_SESSION_COLUMNS": "const",
+      "Database": "const",
+      "HOUR_MS": "const",
+      "LATEST_QUALIFIED_CODEX_VERSION": "const",
+      "MAX_DEPTH": "const",
+      "MAX_ITEMS": "const",
+      "TAIL_BYTES": "const",
+      "_memoSizesForTests": "const",
+      "_resetMemosForTests": "const",
+      "assert": "const",
+      "buildNativeSubagentList": "const",
+      "claudeItemStatus": "const",
+      "codexStatusFromTail": "const",
+      "createClaudeLifecycle": "const",
+      "crypto": "const",
+      "fixtureSeq": "let",
+      "fs": "const",
+      "listClaudeItems": "const",
+      "onClaudeSessionStart": "const",
+      "onClaudeStop": "const",
+      "onClaudeTaskNotification": "const",
+      "onClaudeToolHook": "const",
+      "openDbs": "const",
+      "os": "const",
+      "path": "const",
+      "queryCodexDescendants": "const",
+      "readTail": "const",
+      "resolveCodexChildModel": "const",
+      "test": "const",
+      "tmpDir": "let",
+      "transcriptSource": "const"
+    },
+    "mutable": [
+      "tmpDir",
+      "fixtureSeq"
+    ],
+    "pure": [
+      "test",
+      "assert",
+      "crypto",
+      "fs",
+      "os",
+      "path",
+      "Database"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

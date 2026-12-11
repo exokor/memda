@@ -1,0 +1,1024 @@
+{
+  "version": 1,
+  "entry": "packages/shared/plugin-host/index.js",
+  "planSha256": "73daf2cfc23fac8d6f3003d8e8597862064c418d12c0723c6f249dfbb6889701",
+  "files": {
+    "packages/shared/plugin-host/index/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:resolveRepoRoot",
+          "lines": 19
+        },
+        {
+          "key": "const:MANIFEST_CODES,SUPPORTED_API_VERSIONS,HOST_API_FEATURES,checkManifestApiVersion,checkManifestRequiredFeatures,checkManifest,validateSettingsSchema",
+          "lines": 4
+        },
+        {
+          "key": "const:readDisabled,readSecrets,mergedConfig",
+          "lines": 2
+        },
+        {
+          "key": "const:RISK_LEVELS",
+          "lines": 5
+        },
+        {
+          "key": "const:NETWORK_CLASSES",
+          "lines": 4
+        },
+        {
+          "key": "const:REMOTE_OP_KINDS",
+          "lines": 1
+        },
+        {
+          "key": "const:MCP_ANNOTATIONS",
+          "lines": 1
+        },
+        {
+          "key": "const:PLUGIN_CODES",
+          "lines": 9
+        },
+        {
+          "key": "const:FEATURE_ADAPTER_METHODS",
+          "lines": 8
+        },
+        {
+          "key": "const:BUILTIN_AUTH_METHODS",
+          "lines": 8
+        },
+        {
+          "key": "const:PLUGIN_ROUTE_METHODS",
+          "lines": 7
+        },
+        {
+          "key": "const:PLUGIN_ROUTE_ACCESS",
+          "lines": 1
+        },
+        {
+          "key": "const:PLUGIN_ROUTE_HOSTS",
+          "lines": 1
+        },
+        {
+          "key": "const:ACCESS_METHOD_STATES",
+          "lines": 1
+        },
+        {
+          "key": "const:ACCESS_SNAPSHOT_SCHEMA,ACCESS_SNAPSHOT_STRING_MAX,ACCESS_AVAILABILITY,ACCESS_CONNECTORS,ACCESS_SERVICES,ACCESS_REASONS,readOwnValue,normalizePublicHttpsOrigin,normalizeAccessAction,previewRouteRegistration,projectSafeAccessSnapshot,validateActionBody,validateVisibleIf",
+          "lines": 2
+        },
+        {
+          "key": "const:state",
+          "lines": 17
+        },
+        {
+          "key": "const:corePlugins",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 78
+        },
+        {
+          "key": "stmt:if (!globalThis[Symbol.for('memda.plugin-host')]) globalThis[Symbol.for('memda.plugin-host')] = module.exports;",
+          "lines": 5
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 16
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 4,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 15
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 7,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 17
+        },
+        {
+          "kind": "drop",
+          "ri": 18,
+          "di": 8,
+          "surplus": 6
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 27
+        }
+      ]
+    },
+    "packages/shared/plugin-host/index/parts/01-plugin-error.js": {
+      "blocks": [
+        {
+          "key": "fn:pluginError",
+          "lines": 6
+        },
+        {
+          "key": "fn:supportedHostFeatures",
+          "lines": 10
+        },
+        {
+          "key": "fn:requireHostAdapter",
+          "lines": 9
+        },
+        {
+          "key": "fn:validatePluginOrigin",
+          "lines": 11
+        },
+        {
+          "key": "fn:emptyRegistries",
+          "lines": 27
+        },
+        {
+          "key": "fn:validateIngressTrust",
+          "lines": 10
+        },
+        {
+          "key": "fn:requireHttpsOrigin",
+          "lines": 16
+        },
+        {
+          "key": "fn:validateFsPolicy",
+          "lines": 8
+        },
+        {
+          "key": "fn:resolveAccessPreviewRoute",
+          "lines": 12
+        },
+        {
+          "key": "fn:readAccessMethodSnapshot",
+          "lines": 7
+        },
+        {
+          "key": "fn:normalizePluginRoutePath",
+          "lines": 8
+        },
+        {
+          "key": "fn:addDiagnostic",
+          "lines": 7
+        },
+        {
+          "key": "fn:reportSettingDiagnostic",
+          "lines": 3
+        },
+        {
+          "key": "fn:defaultConfigPath",
+          "lines": 8
+        },
+        {
+          "key": "fn:splitPluginList",
+          "lines": 9
+        },
+        {
+          "key": "fn:readConfiguredPlugins",
+          "lines": 29
+        },
+        {
+          "key": "fn:currentConfigPath",
+          "lines": 7
+        },
+        {
+          "key": "fn:currentDataRoot",
+          "lines": 9
+        },
+        {
+          "key": "fn:deepFreeze",
+          "lines": 9
+        },
+        {
+          "key": "fn:readPluginConfig",
+          "lines": 27
+        },
+        {
+          "key": "fn:resolvePluginDataDir",
+          "lines": 8
+        },
+        {
+          "key": "fn:discoverInTreePlugins",
+          "lines": 11
+        },
+        {
+          "key": "fn:expandHome",
+          "lines": 6
+        },
+        {
+          "key": "fn:pluginSearchPaths",
+          "lines": 9
+        },
+        {
+          "key": "fn:requireString",
+          "lines": 7
+        },
+        {
+          "key": "fn:createApi",
+          "lines": 446
+        },
+        {
+          "key": "fn:inTreePluginDirs",
+          "lines": 30
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        }
+      ]
+    },
+    "packages/shared/plugin-host/index/parts/02-run-credential.js": {
+      "blocks": [
+        {
+          "key": "fn:readPluginPackage",
+          "lines": 18
+        },
+        {
+          "key": "fn:checkApiVersion",
+          "lines": 14
+        },
+        {
+          "key": "fn:checkRequiredFeatures",
+          "lines": 10
+        },
+        {
+          "key": "fn:reportFailure",
+          "lines": 7
+        },
+        {
+          "key": "fn:setRemoteCaller",
+          "lines": 10
+        },
+        {
+          "key": "fn:setHostAdapters",
+          "lines": 13
+        },
+        {
+          "key": "fn:clearHostAdapters",
+          "lines": 5
+        },
+        {
+          "key": "fn:getHostAdapters",
+          "lines": 5
+        },
+        {
+          "key": "fn:resolvePluginSpec",
+          "lines": 9
+        },
+        {
+          "key": "fn:activateOne",
+          "lines": 59
+        },
+        {
+          "key": "fn:loadPlugins",
+          "lines": 43
+        },
+        {
+          "key": "fn:resetPluginHost",
+          "lines": 12
+        },
+        {
+          "key": "fn:activateCorePlugin",
+          "lines": 13
+        },
+        {
+          "key": "fn:registerCorePlugin",
+          "lines": 10
+        },
+        {
+          "key": "fn:listCorePluginIds",
+          "lines": 4
+        },
+        {
+          "key": "fn:getStatus",
+          "lines": 14
+        },
+        {
+          "key": "fn:getDiagnostics",
+          "lines": 4
+        },
+        {
+          "key": "fn:ensureLoaded",
+          "lines": 6
+        },
+        {
+          "key": "fn:listCredentialDetectors",
+          "lines": 7
+        },
+        {
+          "key": "fn:getCredentialDetector",
+          "lines": 5
+        },
+        {
+          "key": "fn:runCredentialDetector",
+          "lines": 25
+        },
+        {
+          "key": "fn:runCredentialDetectors",
+          "lines": 10
+        },
+        {
+          "key": "fn:maskSecret",
+          "lines": 7
+        },
+        {
+          "key": "fn:describeCredentialDetectors",
+          "lines": 18
+        },
+        {
+          "key": "fn:serializeHeaders",
+          "lines": 4
+        },
+        {
+          "key": "fn:applyDetectedCredentialEnv",
+          "lines": 25
+        },
+        {
+          "key": "fn:listAuthMethods",
+          "lines": 7
+        },
+        {
+          "key": "fn:getAuthMethod",
+          "lines": 5
+        },
+        {
+          "key": "fn:getValidAuthMethods",
+          "lines": 5
+        },
+        {
+          "key": "fn:isValidAuthMethod",
+          "lines": 5
+        },
+        {
+          "key": "fn:getKeylessPluginAuthMethods",
+          "lines": 7
+        },
+        {
+          "key": "fn:listManagedMcpServers",
+          "lines": 7
+        },
+        {
+          "key": "fn:listRestrictedHosts",
+          "lines": 5
+        },
+        {
+          "key": "fn:listDevAllowlist",
+          "lines": 5
+        },
+        {
+          "key": "fn:listTools",
+          "lines": 5
+        },
+        {
+          "key": "fn:getTool",
+          "lines": 5
+        },
+        {
+          "key": "fn:listToolDefinitions",
+          "lines": 5
+        },
+        {
+          "key": "fn:listContextFragments",
+          "lines": 5
+        },
+        {
+          "key": "fn:listSkillDirs",
+          "lines": 5
+        },
+        {
+          "key": "fn:listMcpSuggestions",
+          "lines": 5
+        },
+        {
+          "key": "fn:listToolRiskOverrides",
+          "lines": 5
+        },
+        {
+          "key": "fn:listCliWrapperDenyPatterns",
+          "lines": 5
+        },
+        {
+          "key": "fn:listHelperProfilePatterns",
+          "lines": 5
+        },
+        {
+          "key": "fn:listIngressListeners",
+          "lines": 8
+        },
+        {
+          "key": "fn:getIngressListener",
+          "lines": 5
+        },
+        {
+          "key": "fn:listManagedTunnelSuffixes",
+          "lines": 4
+        },
+        {
+          "key": "fn:managedTunnelProviderFor",
+          "lines": 12
+        },
+        {
+          "key": "fn:defaultManagedTunnelOrigin",
+          "lines": 8
+        },
+        {
+          "key": "fn:listHttpRoutes",
+          "lines": 4
+        },
+        {
+          "key": "fn:matchHttpRoute",
+          "lines": 9
+        },
+        {
+          "key": "fn:listAccessMethods",
+          "lines": 4
+        },
+        {
+          "key": "fn:listHealthProbes",
+          "lines": 4
+        },
+        {
+          "key": "fn:getPluginConfig",
+          "lines": 8
+        },
+        {
+          "key": "fn:pluginDataDir",
+          "lines": 6
+        },
+        {
+          "key": "fn:listJobs",
+          "lines": 5
+        },
+        {
+          "key": "fn:listSearchProviders",
+          "lines": 5
+        },
+        {
+          "key": "fn:listRouteRules",
+          "lines": 5
+        },
+        {
+          "key": "fn:getRemoteOp",
+          "lines": 5
+        },
+        {
+          "key": "fn:listMcpTools",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 58
+        }
+      ]
+    }
+  }
+}

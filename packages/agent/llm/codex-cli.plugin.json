@@ -1,0 +1,24 @@
+{
+  "id": "codex-cli",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Codex CLI provider — shells out to `codex exec` so token usage bills against the user's ChatGPT subscription instead of an OpenAI API key. No tool use in v1.",
+  "entry": "./codex-cli.js",
+  "factoryExport": "createCodexCliProvider",
+  "envFactoryExport": "createCodexCliFromEnv",
+  "label": "OpenAI Codex (subscription)",
+  "defaultModel": "gpt-5.5",
+  "modelPrefixes": [],
+  "modelAliases": ["gpt-5.5", "gpt-5.4", "gpt-5.4-mini"],
+  "capabilities": {
+    "chat": true,
+    "tools": false,
+    "vision": false,
+    "thinking": true,
+    "streaming": false
+  },
+  "requires": {
+    "binary": "codex"
+  }
+}

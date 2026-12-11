@@ -1,0 +1,260 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/client.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          63,
+          69
+        ],
+        [
+          729,
+          767
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/client",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ],
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "normalizeProviderType",
+        "createClient",
+        "getDefaultProviderType",
+        "getDefaultModel",
+        "getDefaultModelForProvider",
+        "getDefaultAuthMethod",
+        "resolveCompatibleModel",
+        "_modelMatchesProvider",
+        "_configFromProviderRow",
+        "_resolveProviderRowCandidate",
+        "_resolvePrimaryDefault",
+        "_notifyDefaultFallback",
+        "_notifyDefaultExhausted",
+        "_clearDefaultRoutingNotice",
+        "_recordDefaultProviderHealthFailure",
+        "_recordDefaultProviderHealthOk",
+        "_defaultProviderModelCircuitBlocks",
+        "_resolveHealthAwareIsDown",
+        "getDefaultClient",
+        "_getProviderKeyFromDb",
+        "_hasProviderConnectionConfig",
+        "_applyProviderEnvConfig",
+        "getProviderRuntimeConfig",
+        "getProviderRuntimeRow",
+        "_getProviderConfigFromDb",
+        "resetDefaultClient"
+      ],
+      "ranges": [
+        [
+          21,
+          29
+        ],
+        [
+          29,
+          63
+        ],
+        [
+          69,
+          90
+        ],
+        [
+          90,
+          108
+        ],
+        [
+          108,
+          113
+        ],
+        [
+          113,
+          130
+        ],
+        [
+          130,
+          137
+        ],
+        [
+          137,
+          147
+        ],
+        [
+          147,
+          161
+        ],
+        [
+          161,
+          201
+        ],
+        [
+          201,
+          347
+        ],
+        [
+          347,
+          399
+        ],
+        [
+          399,
+          429
+        ],
+        [
+          429,
+          433
+        ],
+        [
+          433,
+          464
+        ],
+        [
+          464,
+          478
+        ],
+        [
+          478,
+          507
+        ],
+        [
+          507,
+          522
+        ],
+        [
+          522,
+          596
+        ],
+        [
+          596,
+          612
+        ],
+        [
+          612,
+          622
+        ],
+        [
+          622,
+          662
+        ],
+        [
+          662,
+          672
+        ],
+        [
+          672,
+          688
+        ],
+        [
+          688,
+          721
+        ],
+        [
+          721,
+          729
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "590e2d54f504ffde936bd8638ca62fff902d3635c28eb33a52d91811a7030374",
+  "state": {
+    "bound": [
+      "DEFAULT_TIER_MODELS",
+      "providerRegistry",
+      "isPortkeyProviderConfig",
+      "effectiveAuthMethod",
+      "isPortkeyIntegrationRow",
+      "portkeyRequestHeaders",
+      "withProviderMessageGuard",
+      "withStreamFallback",
+      "withUsageAccounting",
+      "errorSink",
+      "withRuntimeExecutionSignal",
+      "LOCAL_PROVIDER_TYPES",
+      "DEFAULT_PROVIDER_HEALTH_FAILURE_TYPES"
+    ],
+    "kinds": {
+      "DEFAULT_PROVIDER_HEALTH_FAILURE_TYPES": "const",
+      "DEFAULT_TIER_MODELS": "const",
+      "LOCAL_PROVIDER_TYPES": "const",
+      "_defaultClient": "let",
+      "effectiveAuthMethod": "const",
+      "errorSink": "const",
+      "isPortkeyIntegrationRow": "const",
+      "isPortkeyProviderConfig": "const",
+      "portkeyRequestHeaders": "const",
+      "providerRegistry": "const",
+      "withProviderMessageGuard": "const",
+      "withRuntimeExecutionSignal": "const",
+      "withStreamFallback": "const",
+      "withUsageAccounting": "const"
+    },
+    "mutable": [
+      "_defaultClient"
+    ],
+    "pure": []
+  },
+  "target": 622,
+  "version": 1
+}

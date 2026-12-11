@@ -1,0 +1,21 @@
+{
+  "id": "claude-memory",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Claude Code auto-memory files (~/.claude/projects/<project>/memory/*.md) as Memda memories; feedback and user notes also become knowledge",
+  "entry": "./claude-memory.js",
+  "label": "Claude Code memory",
+  "mode": "poll",
+  "intervalMs": 300000,
+  "configKey": "claude-memory",
+  "network": "local",
+  "enabledByDefault": true,
+  "classExport": true,
+  "capabilities": {
+    "live": false,
+    "incremental": true,
+    "memoryTypes": ["user", "feedback", "project", "reference"]
+  },
+  "requires": {}
+}

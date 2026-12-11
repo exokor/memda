@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/kernel/diag-log.js",
+  "planSha256": "ca27ec3e01a0334fc9f6e06d83179880018000ebb63889ae876b75925b33b592",
+  "files": {
+    "packages/ctm/lib/kernel/diag-log/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:makeDedupeLogger",
+          "lines": 23
+        },
+        {
+          "key": "const:envFlags",
+          "lines": 1
+        },
+        {
+          "key": "const:createEvidenceRing,EVIDENCE_LANE_NOOP_STATS",
+          "lines": 1
+        },
+        {
+          "key": "const:RECONNECT_DIAG_LOG_EVENTS",
+          "lines": 56
+        },
+        {
+          "key": "const:MAINLOOP_DIAG_LOG_EVENTS",
+          "lines": 34
+        },
+        {
+          "key": "const:DEFAULT_COALESCE_EVENTS",
+          "lines": 23
+        },
+        {
+          "key": "const:DIAG_LOG_CHANNELS",
+          "lines": 8
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 32
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 1,
+          "surplus": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 3,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 6,
+          "surplus": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 13
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 8,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 16
+        }
+      ]
+    },
+    "packages/ctm/lib/kernel/diag-log/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:scrubLogText",
+          "lines": 7
+        },
+        {
+          "key": "fn:boundedKv",
+          "lines": 16
+        },
+        {
+          "key": "fn:createDiagLogChannel",
+          "lines": 35
+        },
+        {
+          "key": "fn:createReconnectDiagLogger",
+          "lines": 69
+        },
+        {
+          "key": "fn:createMainloopDiagLogger",
+          "lines": 32
+        },
+        {
+          "key": "fn:nonNegSafeInt",
+          "lines": 15
+        },
+        {
+          "key": "fn:negativeAllowedSafeInt",
+          "lines": 4
+        },
+        {
+          "key": "fn:sanitizeLoafScript",
+          "lines": 14
+        },
+        {
+          "key": "fn:sanitizeLoafBurstEntries",
+          "lines": 42
+        },
+        {
+          "key": "fn:routeLoafBurstToMainloopDiag",
+          "lines": 18
+        },
+        {
+          "key": "fn:routeKeyboardIncidentToMainloopDiag",
+          "lines": 10
+        },
+        {
+          "key": "fn:createSessionDiagnostics",
+          "lines": 42
+        },
+        {
+          "key": "fn:sanitizeDetails",
+          "lines": 19
+        },
+        {
+          "key": "fn:createSessionDiagnosticCoalescer",
+          "lines": 73
+        },
+        {
+          "key": "fn:createSessionDiagnosticBatcher",
+          "lines": 148
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        }
+      ]
+    }
+  }
+}

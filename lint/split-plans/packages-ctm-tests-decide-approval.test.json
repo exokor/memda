@@ -1,0 +1,326 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/decide-approval.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          41
+        ],
+        [
+          41,
+          50
+        ],
+        [
+          50,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          58
+        ],
+        [
+          58,
+          59
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          69
+        ],
+        [
+          82,
+          87
+        ],
+        [
+          87,
+          93
+        ],
+        [
+          93,
+          103
+        ],
+        [
+          103,
+          104
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          105,
+          108
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          112,
+          113
+        ],
+        [
+          113,
+          114
+        ],
+        [
+          114,
+          115
+        ],
+        [
+          115,
+          123
+        ],
+        [
+          123,
+          125
+        ],
+        [
+          125,
+          126
+        ],
+        [
+          126,
+          155
+        ],
+        [
+          155,
+          365
+        ],
+        [
+          365,
+          522
+        ],
+        [
+          522,
+          601
+        ],
+        [
+          601,
+          935
+        ],
+        [
+          935,
+          965
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          965,
+          1178
+        ],
+        [
+          1178,
+          1318
+        ],
+        [
+          1318,
+          1483
+        ],
+        [
+          1483,
+          1723
+        ],
+        [
+          1723,
+          1828
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1828,
+          1985
+        ],
+        [
+          1985,
+          2133
+        ],
+        [
+          2133,
+          2163
+        ],
+        [
+          2163,
+          2371
+        ],
+        [
+          2371,
+          2429
+        ],
+        [
+          2429,
+          2454
+        ],
+        [
+          2454,
+          2538
+        ],
+        [
+          2538,
+          2595
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/decide-approval.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "loadTest",
+      "id": "01-load-test",
+      "names": [
+        "loadTestParser"
+      ],
+      "ranges": [
+        [
+          69,
+          82
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ec4272738182509e4dbad875343d5c77869961fea7a7f54feb81703f249a1d2f",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "after",
+      "afterEach",
+      "RM_ROOT_PATTERN",
+      "HALT_PATTERN",
+      "DEFAULT_BLOCKLIST_CONFIG",
+      "state",
+      "mockDb",
+      "dbPath",
+      "savedCache",
+      "shellSemanticClientPath",
+      "savedShellSemanticClientCache",
+      "realShellSemanticClient",
+      "createShellSemanticAnalyzer",
+      "analyzeShellCommandForApproval",
+      "decideApproval",
+      "_splitShellClauses",
+      "setApprovalRuleAuditRecorder",
+      "handleApprovalCheck",
+      "handleApprovalRescueCandidate",
+      "getApprovalBlocklistPolicyRevision",
+      "classifyBlockReason",
+      "setLifecyclePtyWriter",
+      "_setApprovalClock",
+      "createFakeApprovalClock",
+      "isApprovalReason",
+      "parseCodexApprovalRequest",
+      "decideCodexApprovalRequest",
+      "ctx",
+      "SESSION",
+      "registerFrozenApprovalContextCases",
+      "LIVE_FALSE_ASK_FIXTURES"
+    ],
+    "kinds": {
+      "DEFAULT_BLOCKLIST_CONFIG": "const",
+      "HALT_PATTERN": "const",
+      "LIVE_FALSE_ASK_FIXTURES": "const",
+      "RM_ROOT_PATTERN": "const",
+      "SESSION": "const",
+      "_setApprovalClock": "const",
+      "_splitShellClauses": "const",
+      "after": "const",
+      "afterEach": "const",
+      "analyzeShellCommandForApproval": "const",
+      "assert": "const",
+      "classifyBlockReason": "const",
+      "createFakeApprovalClock": "const",
+      "createShellSemanticAnalyzer": "const",
+      "ctx": "const",
+      "dbPath": "const",
+      "decideApproval": "const",
+      "decideCodexApprovalRequest": "const",
+      "describe": "const",
+      "getApprovalBlocklistPolicyRevision": "const",
+      "handleApprovalCheck": "const",
+      "handleApprovalRescueCandidate": "const",
+      "isApprovalReason": "const",
+      "it": "const",
+      "mockDb": "const",
+      "parseCodexApprovalRequest": "const",
+      "realShellSemanticClient": "const",
+      "registerFrozenApprovalContextCases": "const",
+      "savedCache": "const",
+      "savedShellSemanticClientCache": "const",
+      "setApprovalRuleAuditRecorder": "const",
+      "setLifecyclePtyWriter": "const",
+      "shellSemanticClientPath": "const",
+      "state": "const",
+      "testLanguage": "let"
+    },
+    "mutable": [
+      "testLanguage"
+    ],
+    "pure": [
+      "assert"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

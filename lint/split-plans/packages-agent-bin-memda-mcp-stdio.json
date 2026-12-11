@@ -1,0 +1,482 @@
+{
+  "cap": 1200,
+  "entry": "packages/agent/bin/memda-mcp-stdio.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          55
+        ],
+        [
+          55,
+          65
+        ],
+        [
+          65,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          70
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          71,
+          87
+        ],
+        [
+          87,
+          89
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          780,
+          785
+        ],
+        [
+          785,
+          789
+        ],
+        [
+          789,
+          797
+        ],
+        [
+          797,
+          802
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/bin/memda-mcp-stdio",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pdaemonBreaker",
+      "id": "01-daemon-breaker",
+      "names": [
+        "_breakerCooldownMs",
+        "_daemonBreaker",
+        "_daemonBreakerEnabled",
+        "_daemonBreakerSnapshot",
+        "_executeDaemonRequest",
+        "_http",
+        "log",
+        "writeMessage",
+        "_memdaPort",
+        "_ctmPort",
+        "_embeddedDbFallbackEnabled",
+        "_boundedPositiveIntEnv",
+        "_embeddedDbMaxAgeMs",
+        "_embeddedDbMaxOps",
+        "_embeddedDaemonProbeIntervalMs",
+        "_localControlPlaneEnabled",
+        "_localControlResponseOne",
+        "_localControlResponse",
+        "_clampTimeoutMs",
+        "_explicitProxyTimeoutMs",
+        "_toolNameForMessage",
+        "_toolArgsForMessage",
+        "_proxyTimeoutForOne",
+        "_proxyTimeoutForMessage",
+        "_breakerProbeTimeoutMs",
+        "daemonHostname",
+        "_daemonRequestParts",
+        "_sendDaemonMessage",
+        "_daemonProbe",
+        "_messageLabel",
+        "_proxyDebugEnabled",
+        "proxyMcpMessage",
+        "_resumableWaitFor",
+        "proxyMcpMessageWithResume",
+        "_stopEmbeddedDaemonProbe",
+        "_closeEmbeddedBrain",
+        "_embeddedRecycleReason",
+        "_flushEmbeddedLifecycle",
+        "_probeEmbeddedDaemon",
+        "_ensureEmbeddedDaemonProbe",
+        "initializeLocalBrain",
+        "handleLocal",
+        "handleOne",
+        "handleLine",
+        "shutdown",
+        "main",
+        "handleControlMessage"
+      ],
+      "ranges": [
+        [
+          90,
+          96
+        ],
+        [
+          96,
+          101
+        ],
+        [
+          101,
+          105
+        ],
+        [
+          105,
+          119
+        ],
+        [
+          119,
+          124
+        ],
+        [
+          124,
+          129
+        ],
+        [
+          129,
+          133
+        ],
+        [
+          133,
+          137
+        ],
+        [
+          137,
+          145
+        ],
+        [
+          145,
+          152
+        ],
+        [
+          152,
+          160
+        ],
+        [
+          160,
+          166
+        ],
+        [
+          166,
+          170
+        ],
+        [
+          170,
+          174
+        ],
+        [
+          174,
+          182
+        ],
+        [
+          182,
+          188
+        ],
+        [
+          188,
+          205
+        ],
+        [
+          205,
+          214
+        ],
+        [
+          214,
+          220
+        ],
+        [
+          220,
+          226
+        ],
+        [
+          226,
+          231
+        ],
+        [
+          231,
+          236
+        ],
+        [
+          236,
+          254
+        ],
+        [
+          254,
+          258
+        ],
+        [
+          258,
+          262
+        ],
+        [
+          262,
+          269
+        ],
+        [
+          269,
+          289
+        ],
+        [
+          289,
+          379
+        ],
+        [
+          379,
+          392
+        ],
+        [
+          392,
+          401
+        ],
+        [
+          401,
+          409
+        ],
+        [
+          409,
+          484
+        ],
+        [
+          484,
+          495
+        ],
+        [
+          495,
+          516
+        ],
+        [
+          516,
+          522
+        ],
+        [
+          522,
+          539
+        ],
+        [
+          539,
+          547
+        ],
+        [
+          547,
+          560
+        ],
+        [
+          560,
+          579
+        ],
+        [
+          579,
+          588
+        ],
+        [
+          588,
+          614
+        ],
+        [
+          614,
+          635
+        ],
+        [
+          635,
+          711
+        ],
+        [
+          711,
+          734
+        ],
+        [
+          734,
+          741
+        ],
+        [
+          741,
+          780
+        ],
+        [
+          802,
+          807
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7d2b511ec6e7a28492341102ae6169f8231e417af4f48f71fc430f17c236e1d2",
+  "state": {
+    "bound": [
+      "getMcpRuntimeDiagnostics",
+      "resolveCtmPort",
+      "resolveMemdaPort",
+      "resolveEndpointCtmPort",
+      "handleProtocolMessage",
+      "fetchExploreCellState",
+      "httpJsonGet",
+      "leadAgentFromClientInfo",
+      "createMcpStdioReplies",
+      "attachDelegateCallerContext",
+      "resolveCallerParentAgentSessionId",
+      "callerBearerHeader",
+      "proxyCallerDoorResponse",
+      "callerBearerStatus",
+      "withCallerBearerStatus",
+      "admittedToolTimeoutMs",
+      "LAUNCH_TOOL_PROXY_TIMEOUT_MS",
+      "RESUMABLE_WAIT_TOOLS",
+      "isReachabilityError",
+      "McpDaemonBreaker",
+      "normalizeWaitToolBudget",
+      "runResumableWait",
+      "mcpDiagnostics",
+      "_proxyUnavailableResponse",
+      "_degradedResponse",
+      "_daemonRecoveringResponse",
+      "_toolTimeoutResponse",
+      "_responseTooLarge",
+      "embeddedState",
+      "MAX_PROXY_TIMEOUT_MS",
+      "TOOL_PROXY_TIMEOUTS_MS"
+    ],
+    "kinds": {
+      "DEFAULT_EMBEDDED_DAEMON_PROBE_INTERVAL_MS": "const",
+      "DEFAULT_EMBEDDED_DB_MAX_AGE_MS": "const",
+      "DEFAULT_EMBEDDED_DB_MAX_OPS": "const",
+      "DEFAULT_PROXY_TIMEOUT_MS": "const",
+      "LAUNCH_TOOL_PROXY_TIMEOUT_MS": "const",
+      "MAX_PROXY_TIMEOUT_MS": "const",
+      "McpDaemonBreaker": "const",
+      "RESUMABLE_WAIT_TOOLS": "const",
+      "TOOL_PROXY_TIMEOUTS_MS": "const",
+      "_daemonRecoveringResponse": "const",
+      "_degradedResponse": "const",
+      "_proxyUnavailableResponse": "const",
+      "_responseTooLarge": "const",
+      "_toolTimeoutResponse": "const",
+      "admittedToolTimeoutMs": "const",
+      "attachDelegateCallerContext": "const",
+      "callerBearerHeader": "const",
+      "callerBearerStatus": "const",
+      "createMcpStdioReplies": "const",
+      "daemonBreaker": "let",
+      "embeddedState": "const",
+      "fetchExploreCellState": "const",
+      "getMcpRuntimeDiagnostics": "const",
+      "handleProtocolMessage": "const",
+      "http": "let",
+      "httpJsonGet": "const",
+      "isReachabilityError": "const",
+      "leadAgentFromClientInfo": "const",
+      "localBrain": "let",
+      "localHandleMcpMessage": "let",
+      "mcpDiagnostics": "const",
+      "normalizeWaitToolBudget": "const",
+      "proxyCallerDoorResponse": "const",
+      "resolveCallerParentAgentSessionId": "const",
+      "resolveCtmPort": "const",
+      "resolveEndpointCtmPort": "const",
+      "resolveMemdaPort": "const",
+      "runResumableWait": "const",
+      "withCallerBearerStatus": "const"
+    },
+    "mutable": [
+      "localBrain",
+      "localHandleMcpMessage",
+      "daemonBreaker",
+      "http"
+    ],
+    "pure": [
+      "DEFAULT_PROXY_TIMEOUT_MS",
+      "DEFAULT_EMBEDDED_DB_MAX_AGE_MS",
+      "DEFAULT_EMBEDDED_DB_MAX_OPS",
+      "DEFAULT_EMBEDDED_DAEMON_PROBE_INTERVAL_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

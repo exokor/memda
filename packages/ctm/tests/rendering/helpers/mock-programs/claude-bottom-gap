@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+'use strict';
+
+// A hermetic Claude-named PTY fixture. Its basename makes both the server launch
+// classifier and the browser client take the production Claude geometry path.
+process.stdin.setRawMode?.(true);
+process.stdin.resume();
+process.stdin.setEncoding('utf8');
+
+function render() {
+  const rows = process.stdout.rows || 24;
+  process.stdout.write(
+    '\x1b[?1049h\x1b[2J\x1b[HClaude-shaped alternate screen\r\nBOTTOM_GAP_READY\r\n› deterministic input owner',
+  );
+  process.stdout.write(`\x1b[${rows};1HBOTTOM_GAP_FOOTER`);
+}
+
+process.stdout.on('resize', render);
+process.stdin.on('data', (data) => {
+  const rows = process.stdout.rows || 24;
+  process.stdout.write('\x1b[4;1HBOTTOM_GAP_ECHO_' + Buffer.from(String(data)).toString('hex'));
+  process.stdout.write(`\x1b[${rows};1HBOTTOM_GAP_FOOTER`);
+});
+
+render();
+setInterval(() => {}, 60_000);

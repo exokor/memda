@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/domain-split-migration.js",
+  "kind": "cjs",
+  "sourceSha256": "7aa1565b39d7fc584182335028b10916ea2b06e3db3a2f6d50e7323f9e9f80f8",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/domain-split-migration",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "setErrorSink",
+        "ensureSplitStateSchema",
+        "getDomainSplitState",
+        "getAllDomainSplitStates",
+        "_upsertSplitState",
+        "currentClassificationHash",
+        "_persistedTableOwners",
+        "_classificationError",
+        "_setRoutingFlag",
+        "isDomainFlipped",
+        "listFlippedDomains",
+        "_ifNotExistsify",
+        "_tableCreateSql",
+        "isFtsTable",
+        "rebuildFtsIndex",
+        "cloneTableSchema",
+        "extractableTablesForDomain",
+        "_domainHasNoData",
+        "_reconciledTablesForState",
+        "computeClassificationDelta",
+        "reconcileEnrolledDomain",
+        "_tableRowCountInHandle",
+        "_tableExistsInHandle",
+        "_postReclaimAuthoritativeAddition",
+        "computeUnparkPlan",
+        "applyUnpark",
+        "enrollOrFastForwardDomain",
+        "runBootEnroll",
+        "runClassificationReconcile",
+        "readClassificationBlocks",
+        "preSplitBackupPath",
+        "ensurePreSplitBackup",
+        "restorePreSplitBackup",
+        "_copyTableBatch",
+        "copyDomainStep",
+        "runCopyToCompletion",
+        "_hashTable",
+        "verifyDomain",
+        "flipDomain",
+        "_pagedRowidReader",
+        "syncTableDelta"
+      ],
+      "ranges": [
+        [
+          110,
+          113
+        ],
+        [
+          126,
+          167
+        ],
+        [
+          167,
+          178
+        ],
+        [
+          178,
+          184
+        ],
+        [
+          184,
+          224
+        ],
+        [
+          224,
+          234
+        ],
+        [
+          234,
+          245
+        ],
+        [
+          245,
+          256
+        ],
+        [
+          256,
+          264
+        ],
+        [
+          264,
+          275
+        ],
+        [
+          275,
+          290
+        ],
+        [
+          290,
+          307
+        ],
+        [
+          307,
+          316
+        ],
+        [
+          316,
+          319
+        ],
+        [
+          319,
+          345
+        ],
+        [
+          345,
+          357
+        ],
+        [
+          357,
+          372
+        ],
+        [
+          372,
+          385
+        ],
+        [
+          385,
+          411
+        ],
+        [
+          411,
+          453
+        ],
+        [
+          453,
+          549
+        ],
+        [
+          572,
+          586
+        ],
+        [
+          586,
+          596
+        ],
+        [
+          596,
+          610
+        ],
+        [
+          610,
+          671
+        ],
+        [
+          671,
+          685
+        ],
+        [
+          685,
+          722
+        ],
+        [
+          722,
+          742
+        ],
+        [
+          742,
+          767
+        ],
+        [
+          767,
+          792
+        ],
+        [
+          792,
+          800
+        ],
+        [
+          800,
+          818
+        ],
+        [
+          818,
+          827
+        ],
+        [
+          827,
+          874
+        ],
+        [
+          874,
+          925
+        ],
+        [
+          925,
+          941
+        ],
+        [
+          941,
+          976
+        ],
+        [
+          976,
+          1025
+        ],
+        [
+          1025,
+          1058
+        ],
+        [
+          1058,
+          1096
+        ],
+        [
+          1096,
+          1147
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "finalizeConvergingCutover",
+        "rollbackFlip",
+        "reclaimDomain",
+        "reclaimTimerDelayMs"
+      ],
+      "ranges": [
+        [
+          1147,
+          1266
+        ],
+        [
+          1266,
+          1289
+        ],
+        [
+          1289,
+          1312
+        ],
+        [
+          1324,
+          1328
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          101
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          103,
+          105
+        ],
+        [
+          105,
+          106
+        ],
+        [
+          106,
+          107
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          109,
+          110
+        ],
+        [
+          113,
+          114
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          117,
+          121
+        ],
+        [
+          121,
+          124
+        ],
+        [
+          124,
+          126
+        ],
+        [
+          549,
+          572
+        ],
+        [
+          1312,
+          1324
+        ],
+        [
+          1328,
+          1370
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "errorSink"
+    ],
+    "bound": [
+      "createErrorSink",
+      "TABLE_DOMAINS",
+      "BASE_RESIDENT_TABLES",
+      "FTS_REBUILD_SQL",
+      "resolveDomainDbPath",
+      "sweepBaseResidentStrays",
+      "NEVER_SPLIT_TABLES",
+      "EXTRACTABLE_DOMAINS",
+      "PHASES",
+      "LEGACY_RECREATED_SHELL_TABLES"
+    ],
+    "pure": [
+      "crypto",
+      "fs",
+      "RETIRED_PREFIX",
+      "SPLIT_STATE_TABLE",
+      "ROUTING_FLAG_SETTING_PREFIX",
+      "MAX_SETTIMEOUT_DELAY_MS"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "fs": "const",
+      "createErrorSink": "const",
+      "TABLE_DOMAINS": "const",
+      "BASE_RESIDENT_TABLES": "const",
+      "FTS_REBUILD_SQL": "const",
+      "resolveDomainDbPath": "const",
+      "sweepBaseResidentStrays": "const",
+      "RETIRED_PREFIX": "const",
+      "errorSink": "let",
+      "SPLIT_STATE_TABLE": "const",
+      "ROUTING_FLAG_SETTING_PREFIX": "const",
+      "NEVER_SPLIT_TABLES": "const",
+      "EXTRACTABLE_DOMAINS": "const",
+      "PHASES": "const",
+      "LEGACY_RECREATED_SHELL_TABLES": "const",
+      "MAX_SETTIMEOUT_DELAY_MS": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/provider-health-state.js",
+  "planSha256": "57cac4c914aa950a018d9afc6d15aa721f41bfb63a634ba9fa6728ea556e5626",
+  "files": {
+    "packages/agent/llm/provider-health-state/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:DEFAULT_PROVIDER_STATUS_MAX_AGE_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_MODEL_CIRCUIT_WINDOW_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_MODEL_CIRCUIT_PROBE_INTERVAL_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MODEL_CIRCUIT_MAX_PROBE_INTERVAL_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MODEL_CIRCUIT_FAST_WINDOW_MS",
+          "lines": 6
+        },
+        {
+          "key": "const:IMMEDIATE_CIRCUIT_ERROR_TYPES",
+          "lines": 6
+        },
+        {
+          "key": "const:NON_CIRCUIT_ERROR_TYPES",
+          "lines": 10
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 33
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 15
+        }
+      ]
+    },
+    "packages/agent/llm/provider-health-state/parts/01-public-model.js": {
+      "blocks": [
+        {
+          "key": "fn:nowIso",
+          "lines": 4
+        },
+        {
+          "key": "fn:canonicalProvider",
+          "lines": 4
+        },
+        {
+          "key": "fn:canonicalModel",
+          "lines": 4
+        },
+        {
+          "key": "fn:providerModelKey",
+          "lines": 13
+        },
+        {
+          "key": "fn:providerStatusIssueId",
+          "lines": 6
+        },
+        {
+          "key": "fn:parseProviderStatusIssueId",
+          "lines": 16
+        },
+        {
+          "key": "fn:parseStatusMap",
+          "lines": 11
+        },
+        {
+          "key": "fn:writeStatusMap",
+          "lines": 6
+        },
+        {
+          "key": "fn:numberOption",
+          "lines": 8
+        },
+        {
+          "key": "fn:modelCircuitOptions",
+          "lines": 15
+        },
+        {
+          "key": "fn:parseCircuitMap",
+          "lines": 11
+        },
+        {
+          "key": "fn:writeCircuitMap",
+          "lines": 6
+        },
+        {
+          "key": "fn:isoFromMs",
+          "lines": 4
+        },
+        {
+          "key": "fn:checkedMsFor",
+          "lines": 5
+        },
+        {
+          "key": "fn:eventMs",
+          "lines": 5
+        },
+        {
+          "key": "fn:errorType",
+          "lines": 4
+        },
+        {
+          "key": "fn:shouldTrackCircuitEvent",
+          "lines": 7
+        },
+        {
+          "key": "fn:isImmediateCircuitFailure",
+          "lines": 5
+        },
+        {
+          "key": "fn:consecutiveFailures",
+          "lines": 13
+        },
+        {
+          "key": "fn:nextProbeIntervalMs",
+          "lines": 8
+        },
+        {
+          "key": "fn:circuitStats",
+          "lines": 10
+        },
+        {
+          "key": "fn:publicModelCircuit",
+          "lines": 42
+        },
+        {
+          "key": "fn:publicModelCircuitStats",
+          "lines": 34
+        },
+        {
+          "key": "fn:pruneCircuitEntries",
+          "lines": 16
+        },
+        {
+          "key": "fn:updateProviderModelCircuit",
+          "lines": 193
+        },
+        {
+          "key": "fn:publicProviderStatus",
+          "lines": 23
+        },
+        {
+          "key": "fn:recordProviderHealthStatus",
+          "lines": 51
+        },
+        {
+          "key": "fn:getProviderHealthStatus",
+          "lines": 41
+        },
+        {
+          "key": "fn:listProviderHealthStatuses",
+          "lines": 23
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        }
+      ]
+    },
+    "packages/agent/llm/provider-health-state/parts/02-get-provider.js": {
+      "blocks": [
+        {
+          "key": "fn:clearProviderHealthStatus",
+          "lines": 35
+        },
+        {
+          "key": "fn:getProviderModelCircuit",
+          "lines": 13
+        },
+        {
+          "key": "fn:getProviderModelCircuitStats",
+          "lines": 13
+        },
+        {
+          "key": "fn:getFirstProviderModelCircuit",
+          "lines": 19
+        },
+        {
+          "key": "fn:getFirstProviderModelCircuitStats",
+          "lines": 12
+        },
+        {
+          "key": "fn:buildProviderModelCircuitLookup",
+          "lines": 32
+        },
+        {
+          "key": "fn:listProviderModelCircuits",
+          "lines": 19
+        },
+        {
+          "key": "fn:reserveProviderModelCircuitProbe",
+          "lines": 32
+        },
+        {
+          "key": "fn:isProviderModelCircuitOpen",
+          "lines": 4
+        },
+        {
+          "key": "fn:circuitStateFor",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+[test-gate] failing: phase=oss-isolation-lint rc=1 at=2026-11-17T00:00:00Z
+[test-gate] >>> oss-isolation-lint
+oss-isolation: docs/notes/unrouted-note.md unmapped (baseline 0, now 1)
+oss-isolation: packages/ctm/lib/newthing.js term example:slug (baseline 0, now 2)
+oss-isolation: fix it at the source (neutral fixture text, or move the behavior behind the plugin host), or route the path to the right bucket in bin/export/routing.json; review with: node bin/export.js routes --check --all
+[test-gate] FAIL  oss-isolation-lint (exit 1, 3s wall, 2.0 cpu-s, 0.9 cores, idle@start 1.0, foreign-test-procs 3)

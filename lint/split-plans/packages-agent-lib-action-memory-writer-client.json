@@ -1,0 +1,287 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/action-memory-writer-client.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          29
+        ],
+        [
+          29,
+          40
+        ],
+        [
+          40,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          263,
+          598
+        ],
+        [
+          598,
+          616
+        ],
+        [
+          644,
+          655
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/action-memory-writer-client",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pfiniteInt",
+      "id": "01-finite-int",
+      "names": [
+        "finiteInt",
+        "truncateUtf8",
+        "redactString",
+        "isSensitiveKey",
+        "sanitizeValue",
+        "allowlistedObject",
+        "normalizeOutcome",
+        "buildLiveActionMemoryEntry",
+        "buildWorkerEnv",
+        "killChild",
+        "killAndWaitForExit",
+        "getSharedActionMemoryWriterClient",
+        "setSharedActionMemoryWriterClient",
+        "closeSharedActionMemoryWriterClient"
+      ],
+      "ranges": [
+        [
+          51,
+          56
+        ],
+        [
+          56,
+          70
+        ],
+        [
+          70,
+          74
+        ],
+        [
+          74,
+          82
+        ],
+        [
+          82,
+          107
+        ],
+        [
+          107,
+          124
+        ],
+        [
+          124,
+          146
+        ],
+        [
+          146,
+          225
+        ],
+        [
+          225,
+          242
+        ],
+        [
+          242,
+          247
+        ],
+        [
+          247,
+          263
+        ],
+        [
+          616,
+          620
+        ],
+        [
+          620,
+          631
+        ],
+        [
+          631,
+          644
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "1632e303207036f989b78007bd8d51b65abf01b9f0eb157c9899707182079ab3",
+  "state": {
+    "bound": [
+      "fork",
+      "defaultActionMemoryArtifactsDir",
+      "defaultActionMemoryDbPath",
+      "redactPositionalSecretArray",
+      "redactSecretText",
+      "DEFAULT_WORKER_PATH",
+      "DEFAULT_MAX_IPC_BYTES",
+      "MAX_LIVE_ENTRY_BYTES",
+      "MAX_STRING_BYTES",
+      "MAX_PATCH_BYTES",
+      "OWNER_ENV_KEYS",
+      "SAFE_INPUT_KEYS",
+      "SAFE_CONTEXT_KEYS",
+      "SAFE_CONTEXT_METADATA_KEYS",
+      "ActionMemoryWriterClient",
+      "ActionMemoryOwnerStore"
+    ],
+    "kinds": {
+      "ActionMemoryOwnerStore": "class",
+      "ActionMemoryWriterClient": "class",
+      "DEFAULT_CLOSE_TIMEOUT_MS": "const",
+      "DEFAULT_MAX_IPC_BYTES": "const",
+      "DEFAULT_MAX_PENDING": "const",
+      "DEFAULT_REQUEST_TIMEOUT_MS": "const",
+      "DEFAULT_STARTUP_TIMEOUT_MS": "const",
+      "DEFAULT_WORKER_PATH": "const",
+      "MAX_ARRAY_ITEMS": "const",
+      "MAX_DEPTH": "const",
+      "MAX_LIVE_ENTRY_BYTES": "const",
+      "MAX_PATCH_BYTES": "const",
+      "MAX_STRING_BYTES": "const",
+      "OWNER_ENV_KEYS": "const",
+      "REDACTED": "const",
+      "SAFE_CONTEXT_KEYS": "const",
+      "SAFE_CONTEXT_METADATA_KEYS": "const",
+      "SAFE_INPUT_KEYS": "const",
+      "SENSITIVE_KEY": "const",
+      "crypto": "const",
+      "defaultActionMemoryArtifactsDir": "const",
+      "defaultActionMemoryDbPath": "const",
+      "fork": "const",
+      "path": "const",
+      "redactPositionalSecretArray": "const",
+      "redactSecretText": "const",
+      "sharedActionMemoryWriterClient": "let",
+      "sharedActionMemoryWriterClosePromise": "let"
+    },
+    "mutable": [
+      "sharedActionMemoryWriterClient",
+      "sharedActionMemoryWriterClosePromise"
+    ],
+    "pure": [
+      "crypto",
+      "path",
+      "DEFAULT_MAX_PENDING",
+      "DEFAULT_STARTUP_TIMEOUT_MS",
+      "DEFAULT_REQUEST_TIMEOUT_MS",
+      "DEFAULT_CLOSE_TIMEOUT_MS",
+      "MAX_ARRAY_ITEMS",
+      "MAX_DEPTH",
+      "REDACTED",
+      "SENSITIVE_KEY"
+    ]
+  },
+  "target": 524,
+  "version": 1
+}

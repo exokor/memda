@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "entry": "tools/privacy/scan/parts/02-run-gitleaks.js",
+  "kind": "cjs",
+  "planSha256": "1cb3e0dfa56bf31e13c1604a4b595ef25f836ca3dfa118440e66f45ab2ee1e5d",
+  "state": "tools/privacy/scan/parts/02-run-gitleaks/state.js",
+  "files": [
+    "tools/privacy/scan/parts/02-run-gitleaks.js",
+    "tools/privacy/scan/parts/02-run-gitleaks/state.js",
+    "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "tools/privacy/scan/parts/02-run-gitleaks/init/01.js"
+  ],
+  "names": {
+    "runGitleaks": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "severityFor": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "adaptFinding": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "renderFinding": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "walkTree": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "readTreeFile": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "blobReadFailure": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "readBlobs": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "gitPublicPolicyText": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+    "stagedPublicPolicyText": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "withSourcePublicPolicy": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "stagedEntries": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "changedEntries": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "indexModes": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "safeErrorCode": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "workingTreeEntries": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "commitRecords": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "historyObjects": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "historyLocator": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "gitTreeObject": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "compareTreeEntries": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "computeTreeHash": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "buildPrivateIndex": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "routingFor": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "resolveChecks": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "appliesToPath": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "sourceOrigin": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "emptyTermClass": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "countScannedFiles": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "isWholeTreeSource": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "materializeFiles": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "policyInputExcluder": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "maskSourceFiles": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "untrackedPaths": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "addedLinesDiff": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "readSource": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "runMainPass": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "runStringsPass": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "runCommitsPass": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "scanFile": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "bindingProblems": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "mergeDuplicates": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "mapDestinationPath": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "termClassOfRule": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "destinationAllowEntry": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "allowByDestination": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "finalize": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+    "scan": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js"
+  },
+  "splices": [
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "runGitleaks",
+      "originalLine": 19
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "severityFor",
+      "originalLine": 51
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "adaptFinding",
+      "originalLine": 66
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "renderFinding",
+      "originalLine": 98
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "walkTree",
+      "originalLine": 142
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "readTreeFile",
+      "originalLine": 160
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "blobReadFailure",
+      "originalLine": 168
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "readBlobs",
+      "originalLine": 177
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/01-run-gitleaks.js",
+      "name": "gitPublicPolicyText",
+      "originalLine": 196
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "stagedPublicPolicyText",
+      "originalLine": 213
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "withSourcePublicPolicy",
+      "originalLine": 234
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "stagedEntries",
+      "originalLine": 255
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "changedEntries",
+      "originalLine": 329
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "indexModes",
+      "originalLine": 348
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "safeErrorCode",
+      "originalLine": 359
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "workingTreeEntries",
+      "originalLine": 369
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "commitRecords",
+      "originalLine": 445
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "historyObjects",
+      "originalLine": 464
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "historyLocator",
+      "originalLine": 490
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "gitTreeObject",
+      "originalLine": 512
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "compareTreeEntries",
+      "originalLine": 519
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "computeTreeHash",
+      "originalLine": 525
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "buildPrivateIndex",
+      "originalLine": 551
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "routingFor",
+      "originalLine": 615
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "resolveChecks",
+      "originalLine": 623
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "appliesToPath",
+      "originalLine": 640
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "sourceOrigin",
+      "originalLine": 656
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "emptyTermClass",
+      "originalLine": 689
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "countScannedFiles",
+      "originalLine": 696
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "isWholeTreeSource",
+      "originalLine": 707
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "materializeFiles",
+      "originalLine": 721
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "policyInputExcluder",
+      "originalLine": 740
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "maskSourceFiles",
+      "originalLine": 758
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "untrackedPaths",
+      "originalLine": 781
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "addedLinesDiff",
+      "originalLine": 786
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "readSource",
+      "originalLine": 804
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "runMainPass",
+      "originalLine": 957
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "runStringsPass",
+      "originalLine": 986
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "runCommitsPass",
+      "originalLine": 1025
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "scanFile",
+      "originalLine": 1073
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "bindingProblems",
+      "originalLine": 1126
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "mergeDuplicates",
+      "originalLine": 1142
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "mapDestinationPath",
+      "originalLine": 1167
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "termClassOfRule",
+      "originalLine": 1183
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "destinationAllowEntry",
+      "originalLine": 1197
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "allowByDestination",
+      "originalLine": 1244
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "finalize",
+      "originalLine": 1256
+    },
+    {
+      "file": "tools/privacy/scan/parts/02-run-gitleaks/parts/02-staged-public.js",
+      "name": "scan",
+      "originalLine": 1278
+    }
+  ],
+  "oversize": []
+}

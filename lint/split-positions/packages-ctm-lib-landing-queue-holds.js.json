@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/landing/queue-holds.js",
+  "planSha256": "88e67684401aee83c10b01af1c184991a0a33ebb4b7bf2bc2621866786d4a7dc",
+  "files": {
+    "packages/ctm/lib/landing/queue-holds/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:attentionLib",
+          "lines": 31
+        },
+        {
+          "key": "const:trustedRepos",
+          "lines": 1
+        },
+        {
+          "key": "const:conflictRemedy",
+          "lines": 3
+        },
+        {
+          "key": "const:runGitRaw",
+          "lines": 9
+        },
+        {
+          "key": "const:mutexHoldWriters",
+          "lines": 1
+        },
+        {
+          "key": "const:refundedStarts",
+          "lines": 2
+        },
+        {
+          "key": "const:HOUR_MS",
+          "lines": 6
+        },
+        {
+          "key": "const:queueOwnedSeams",
+          "lines": 37
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 100
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 30
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 2,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 3,
+          "surplus": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 4,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 5,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 6,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 14
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 7,
+          "surplus": 42
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 9,
+          "surplus": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 18
+        }
+      ]
+    },
+    "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js": {
+      "blocks": [
+        {
+          "key": "fn:isHeld",
+          "lines": 7
+        },
+        {
+          "key": "fn:isRunnableJob",
+          "lines": 11
+        },
+        {
+          "key": "fn:isQueueOwned",
+          "lines": 24
+        },
+        {
+          "key": "fn:conflictFirstSince",
+          "lines": 16
+        },
+        {
+          "key": "fn:conflictFirstAttempt",
+          "lines": 15
+        },
+        {
+          "key": "fn:escalationReasonOf",
+          "lines": 11
+        },
+        {
+          "key": "fn:holdEscalatedFor",
+          "lines": 9
+        },
+        {
+          "key": "fn:heldConflictOf",
+          "lines": 34
+        },
+        {
+          "key": "fn:formatAge",
+          "lines": 10
+        },
+        {
+          "key": "fn:holdText",
+          "lines": 82
+        },
+        {
+          "key": "fn:previewSignature",
+          "lines": 9
+        },
+        {
+          "key": "fn:holdTextOf",
+          "lines": 12
+        },
+        {
+          "key": "fn:remoteHoldCarry",
+          "lines": 23
+        },
+        {
+          "key": "fn:sessionOf",
+          "lines": 4
+        },
+        {
+          "key": "fn:noticeTargetIsLocal",
+          "lines": 22
+        },
+        {
+          "key": "fn:queueOwnedRetryOf",
+          "lines": 28
+        },
+        {
+          "key": "fn:queueOwnedTargetTip",
+          "lines": 20
+        },
+        {
+          "key": "fn:queueOwnedFixUnits",
+          "lines": 21
+        },
+        {
+          "key": "fn:setQueueOwnedSeams",
+          "lines": 14
+        },
+        {
+          "key": "fn:queueOwnedSeam",
+          "lines": 7
+        },
+        {
+          "key": "fn:queueOwnedRetryFor",
+          "lines": 39
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        }
+      ]
+    },
+    "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js": {
+      "blocks": [
+        {
+          "key": "fn:queueOwnedQuarantineEntries",
+          "lines": 34
+        },
+        {
+          "key": "fn:appendQueueOwnedMetric",
+          "lines": 8
+        },
+        {
+          "key": "fn:releaseQueueOwned",
+          "lines": 45
+        },
+        {
+          "key": "fn:runGitOrNull",
+          "lines": 11
+        },
+        {
+          "key": "fn:gitLines",
+          "lines": 4
+        },
+        {
+          "key": "fn:isLedgerPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:fenceTipDelta",
+          "lines": 15
+        },
+        {
+          "key": "fn:fenceLedgersMatch",
+          "lines": 18
+        },
+        {
+          "key": "fn:fenceSupersedePatch",
+          "lines": 17
+        },
+        {
+          "key": "fn:releaseFenceHolds",
+          "lines": 113
+        },
+        {
+          "key": "fn:releaseRevertPendingHolds",
+          "lines": 49
+        },
+        {
+          "key": "fn:jobWorktree",
+          "lines": 16
+        },
+        {
+          "key": "fn:positionInOrder",
+          "lines": 5
+        },
+        {
+          "key": "fn:buildHoldAttention",
+          "lines": 28
+        },
+        {
+          "key": "fn:createQueueHolds",
+          "lines": 554
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        }
+      ]
+    }
+  }
+}

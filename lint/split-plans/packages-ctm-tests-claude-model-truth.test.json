@@ -1,0 +1,366 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/claude-model-truth.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          42
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          55
+        ],
+        [
+          55,
+          88
+        ],
+        [
+          88,
+          99
+        ],
+        [
+          99,
+          109
+        ],
+        [
+          109,
+          118
+        ],
+        [
+          118,
+          146
+        ],
+        [
+          146,
+          190
+        ],
+        [
+          190,
+          265
+        ],
+        [
+          265,
+          323
+        ],
+        [
+          323,
+          690
+        ],
+        [
+          690,
+          901
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          901,
+          1199
+        ],
+        [
+          1199,
+          1216
+        ],
+        [
+          1216,
+          1318
+        ],
+        [
+          1318,
+          1346
+        ],
+        [
+          1346,
+          1487
+        ],
+        [
+          1487,
+          1557
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1557,
+          2952
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          2952,
+          2992
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "ranges": [
+        [
+          2992,
+          4139
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "ranges": [
+        [
+          4139,
+          4726
+        ],
+        [
+          4726,
+          4968
+        ],
+        [
+          4968,
+          5010
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "ranges": [
+        [
+          5010,
+          6412
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "ranges": [
+        [
+          6412,
+          6451
+        ],
+        [
+          6451,
+          6521
+        ],
+        [
+          6521,
+          6641
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/claude-model-truth.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 42 alone holds 1396 lines, more than target 1000",
+    "init statement 44 alone holds 1148 lines, more than target 1000",
+    "init statement 48 alone holds 1403 lines, more than target 1000"
+  ],
+  "parts": [],
+  "refusals": [],
+  "sourceSha256": "77c583cf6fc2107ed3ff7486d354c042628292d95530db061099659e172cfcfc",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "beforeEach",
+      "afterEach",
+      "reduceModelObservation",
+      "validateModelState",
+      "modelAdapters",
+      "modelScan",
+      "leadModelObserver",
+      "resolveAgentModelsRead",
+      "historyPreparationMessage",
+      "ROUTE_REFUSAL_MESSAGES",
+      "MODEL_PRESENTATION",
+      "createCodingSessionModelRuntime",
+      "LATEST_QUALIFIED_CODEX_VERSION",
+      "CODEX_CONTROL_ADAPTER",
+      "CODEX_COMPACTION_SCHEMA_RECEIPT",
+      "CODEX_HISTORICAL_TOOLS_FILTER_RECEIPT",
+      "SOURCE_RANK",
+      "SYNC_INTERVAL_MS",
+      "normalizeClaudeModelId",
+      "classifyClaudeSelection",
+      "createClaudeModelTruth",
+      "registerFailedFirstTurnCases",
+      "registerRoutedSwitchCases",
+      "registerEffortAndObserverCases",
+      "registerCodexLastTurnContextCases",
+      "registerConditionalApplyCases",
+      "registerRuntimeRouteRefusalCases",
+      "registerRuntimeDeploymentCases",
+      "registerRuntimeCommitCases",
+      "registerRuntimeConditionalApplyCases",
+      "registrationGlobals"
+    ],
+    "kinds": {
+      "CODEX_COMPACTION_SCHEMA_RECEIPT": "const",
+      "CODEX_CONTROL_ADAPTER": "const",
+      "CODEX_HISTORICAL_TOOLS_FILTER_RECEIPT": "const",
+      "FUTURE_UNMEASURED_CODEX_VERSION": "const",
+      "GENERIC_ROUTE_REFUSAL": "const",
+      "INSTALLED_UNMEASURED_CODEX_VERSION": "const",
+      "LATEST_QUALIFIED_CODEX_VERSION": "const",
+      "MODEL_PRESENTATION": "const",
+      "ROUTE_REFUSAL_MESSAGES": "const",
+      "SOURCE_RANK": "const",
+      "SYNC_INTERVAL_MS": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "beforeEach": "const",
+      "classifyClaudeSelection": "const",
+      "createClaudeModelTruth": "const",
+      "createCodingSessionModelRuntime": "const",
+      "describe": "const",
+      "fs": "const",
+      "historyPreparationMessage": "const",
+      "leadModelObserver": "const",
+      "modelAdapters": "const",
+      "modelScan": "const",
+      "normalizeClaudeModelId": "const",
+      "os": "const",
+      "path": "const",
+      "reduceModelObservation": "const",
+      "registerCodexLastTurnContextCases": "const",
+      "registerConditionalApplyCases": "const",
+      "registerEffortAndObserverCases": "const",
+      "registerFailedFirstTurnCases": "const",
+      "registerRoutedSwitchCases": "const",
+      "registerRuntimeCommitCases": "const",
+      "registerRuntimeConditionalApplyCases": "const",
+      "registerRuntimeDeploymentCases": "const",
+      "registerRuntimeRouteRefusalCases": "const",
+      "registrationGlobals": "const",
+      "resolveAgentModelsRead": "const",
+      "test": "const",
+      "validateModelState": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "GENERIC_ROUTE_REFUSAL",
+      "FUTURE_UNMEASURED_CODEX_VERSION",
+      "INSTALLED_UNMEASURED_CODEX_VERSION"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

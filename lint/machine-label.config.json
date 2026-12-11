@@ -1,0 +1,41 @@
+{
+  "projectRoot": "..",
+  "roots": [
+    "packages/ctm",
+    "packages/agent",
+    "packages/shared"
+  ],
+  "exclude": [
+    "node_modules",
+    ".git",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "tests-slow",
+    "test-fixtures",
+    "fixtures",
+    "vendor",
+    "eval",
+    "*.test.js",
+    "*.min.js"
+  ],
+  "baselinePath": "machine-label-baseline.json",
+  "helpers": [
+    "packages/shared/machine-owner-label.js",
+    "packages/ctm/lib/machine-owner-label.js",
+    "packages/ctm/public/js/core/machine-owner-label.js"
+  ],
+  "ownerText": [
+    "packages/ctm/lib/mobile-notification-dispatcher.js",
+    "packages/ctm/lib/api/owner-asks**",
+    "packages/ctm/lib/owner-ask**",
+    "packages/ctm/lib/situation-notice.js",
+    "packages/ctm/lib/hub-bridge**",
+    "packages/ctm/lib/remote-machine**",
+    "packages/ctm/lib/program/**",
+    "packages/ctm/public/**",
+    "packages/agent/lib/hub-bridge-client**",
+    "packages/agent/lib/mcp-protocol-contract**",
+    "packages/agent/lib/owner-**"
+  ]
+}

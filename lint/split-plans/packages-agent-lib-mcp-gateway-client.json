@@ -1,0 +1,218 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/mcp-gateway-client.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          54,
+          581
+        ],
+        [
+          581,
+          583
+        ],
+        [
+          587,
+          597
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/mcp-gateway-client",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "getMcp",
+      "id": "01-get-mcp",
+      "names": [
+        "getMcpGatewayClient"
+      ],
+      "ranges": [
+        [
+          583,
+          587
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "60ba6bf2e5cf8ab76581d89e97a2d402b5cd8bba35a6615446194db15b758f35",
+  "state": {
+    "bound": [
+      "fork",
+      "expectedGenerationFor",
+      "resolveConfigPathFor",
+      "moveToOwnScope",
+      "logProbeOutcome",
+      "noteFork",
+      "noteReady",
+      "logAdoptedHeartbeatMiss",
+      "logRestartScheduled",
+      "logScopeMove",
+      "defaultAdminTokenFile",
+      "readAdminToken",
+      "probeHealthz",
+      "postAdmin",
+      "isGatewayDisabled",
+      "resolvePort",
+      "isSurviveEnabled",
+      "extractStderrExcerpt",
+      "DEFAULT_STARTUP_TIMEOUT_MS",
+      "DEFAULT_BACKOFF_MAX_MS",
+      "HEALTHY_RESET_AFTER_MS",
+      "McpGatewayClient"
+    ],
+    "kinds": {
+      "DEFAULT_ADMIN_SHUTDOWN_TIMEOUT_MS": "const",
+      "DEFAULT_ADOPTED_HEALTH_POLL_MS": "const",
+      "DEFAULT_ADOPT_ACTION_TIMEOUT_MS": "const",
+      "DEFAULT_ADOPT_PROBE_TIMEOUT_MS": "const",
+      "DEFAULT_ADOPT_STATUS_TIMEOUT_MS": "const",
+      "DEFAULT_BACKOFF_BASE_MS": "const",
+      "DEFAULT_BACKOFF_MAX_MS": "const",
+      "DEFAULT_PORT_CLOSE_POLL_MS": "const",
+      "DEFAULT_STARTUP_TIMEOUT_MS": "const",
+      "DEFAULT_STATUS_FETCH_TIMEOUT_MS": "const",
+      "HEALTHY_RESET_AFTER_MS": "const",
+      "McpGatewayClient": "class",
+      "STDERR_TAIL_MAX_BYTES": "const",
+      "defaultAdminTokenFile": "const",
+      "expectedGenerationFor": "const",
+      "extractStderrExcerpt": "const",
+      "fork": "const",
+      "http": "const",
+      "isGatewayDisabled": "const",
+      "isSurviveEnabled": "const",
+      "logAdoptedHeartbeatMiss": "const",
+      "logProbeOutcome": "const",
+      "logRestartScheduled": "const",
+      "logScopeMove": "const",
+      "moveToOwnScope": "const",
+      "noteFork": "const",
+      "noteReady": "const",
+      "path": "const",
+      "postAdmin": "const",
+      "probeHealthz": "const",
+      "readAdminToken": "const",
+      "resolveConfigPathFor": "const",
+      "resolvePort": "const",
+      "packages/shared": "let"
+    },
+    "mutable": [
+      "packages/shared"
+    ],
+    "pure": [
+      "path",
+      "http",
+      "DEFAULT_BACKOFF_BASE_MS",
+      "DEFAULT_STATUS_FETCH_TIMEOUT_MS",
+      "DEFAULT_ADOPT_PROBE_TIMEOUT_MS",
+      "DEFAULT_ADOPT_STATUS_TIMEOUT_MS",
+      "DEFAULT_ADOPT_ACTION_TIMEOUT_MS",
+      "DEFAULT_ADMIN_SHUTDOWN_TIMEOUT_MS",
+      "DEFAULT_PORT_CLOSE_POLL_MS",
+      "DEFAULT_ADOPTED_HEALTH_POLL_MS",
+      "STDERR_TAIL_MAX_BYTES"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

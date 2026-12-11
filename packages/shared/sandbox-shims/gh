@@ -1,0 +1,10 @@
+#!/bin/sh
+# Sandboxed runs must never start a login or open a browser.
+name=$(basename "$0")
+if [ -n "$CTM_SANDBOX_TRIPWIRE_LOG" ]; then
+  printf '{"ts":%s,"shim":"%s","argv":"%s","pid":%s,"ppid":%s}\n' \
+    "$(date +%s)" "$name" "$(printf '%s ' "$@" | tr -d '"\\' | cut -c1-200)" "$$" "$PPID" \
+    >> "$CTM_SANDBOX_TRIPWIRE_LOG" 2>/dev/null
+fi
+echo "sandbox-cli: $name is disabled in sandboxed runs" >&2
+exit 97

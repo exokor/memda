@@ -1,0 +1,216 @@
+'use strict';
+
+// Vendored implementation of the original Porter (1980) English stemming
+// algorithm (the algorithm and its reference JavaScript conversion are public
+// domain). Written from the published algorithm description -- no npm dependency.
+//
+// UMD wrapper matches public/js/session-search-utils.js so this module loads
+// the same way under Node (tests/CLI) and in the browser bundle.
+(function (root, factory) {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.PorterStemmer = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const step2list = {
+    ational: 'ate',
+    tional: 'tion',
+    enci: 'ence',
+    anci: 'ance',
+    izer: 'ize',
+    bli: 'ble',
+    alli: 'al',
+    entli: 'ent',
+    eli: 'e',
+    ousli: 'ous',
+    ization: 'ize',
+    ation: 'ate',
+    ator: 'ate',
+    alism: 'al',
+    iveness: 'ive',
+    fulness: 'ful',
+    ousness: 'ous',
+    aliti: 'al',
+    iviti: 'ive',
+    biliti: 'ble',
+    logi: 'log',
+  };
+
+  const step3list = {
+    icate: 'ic',
+    ative: '',
+    alize: 'al',
+    iciti: 'ic',
+    ical: 'ic',
+    ful: '',
+    ness: '',
+  };
+
+  const c = '[^aeiou]'; // consonant
+  const v = '[aeiouy]'; // vowel
+  const C = c + '[^aeiouy]*'; // consonant sequence
+  const V = v + '[aeiou]*'; // vowel sequence
+
+  const mgr0 = '^(' + C + ')?' + V + C; // [C]VC... is m>0
+  const meq1 = '^(' + C + ')?' + V + C + '(' + V + ')?$'; // [C]VC[V] is m=1
+  const mgr1 = '^(' + C + ')?' + V + C + V + C; // [C]VCVC... is m>1
+  const s_v = '^(' + C + ')?' + v; // vowel in stem
+
+  const re_mgr0 = new RegExp(mgr0);
+  const re_mgr1 = new RegExp(mgr1);
+  const re_meq1 = new RegExp(meq1);
+  const re_s_v = new RegExp(s_v);
+
+  const re_1a = /^(.+?)(ss|i)es$/;
+  const re2_1a = /^(.+?)([^s])s$/;
+
+  const re_1b = /^(.+?)eed$/;
+  const re2_1b = /^(.+?)(ed|ing)$/;
+  const re_1b_2 = /.$/;
+  const re2_1b_2 = /(at|bl|iz)$/;
+  const re3_1b_2 = new RegExp('([^aeiouylsz])\\1$');
+  const re4_1b_2 = new RegExp('^' + C + v + '[^aeiouwxy]$');
+
+  const re_1c = /^(.+?[^aeiou])y$/;
+  const re_2 = /^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/;
+
+  const re_3 = /^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/;
+
+  const re_4 = /^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/;
+  const re2_4 = /^(.+?)(s|t)(ion)$/;
+
+  const re_5 = /^(.+?)e$/;
+  const re_5_1 = /ll$/;
+  const re3_5 = new RegExp('^' + C + v + '[^aeiouwxy]$');
+
+  function stem(input) {
+    let word = String(input || '').toLowerCase();
+    if (word.length < 3) return word;
+
+    let firstch = word.substr(0, 1);
+    if (firstch === 'y') {
+      word = firstch.toUpperCase() + word.substr(1);
+    }
+
+    // Step 1a
+    let re = re_1a;
+    let re2 = re2_1a;
+    if (re.test(word)) {
+      word = word.replace(re, '$1$2');
+    } else if (re2.test(word)) {
+      word = word.replace(re2, '$1$2');
+    }
+
+    // Step 1b
+    re = re_1b;
+    re2 = re2_1b;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      re = re_mgr0;
+      if (re.test(fp[1])) {
+        re = re_1b_2;
+        word = word.replace(re, '');
+      }
+    } else if (re2.test(word)) {
+      const fp = re2.exec(word);
+      const stemPart = fp[1];
+      re2 = re_s_v;
+      if (re2.test(stemPart)) {
+        word = stemPart;
+        re2 = re2_1b_2;
+        const re3 = re3_1b_2;
+        const re4 = re4_1b_2;
+        if (re2.test(word)) {
+          word = word + 'e';
+        } else if (re3.test(word)) {
+          re = re_1b_2;
+          word = word.replace(re, '');
+        } else if (re4.test(word)) {
+          word = word + 'e';
+        }
+      }
+    }
+
+    // Step 1c - (*v*) Y -> I: replace suffix y or Y by i when the stem
+    // (word minus the y) contains a vowel (so happy -> happi, but sky -> sky
+    // because "sk" has no vowel).
+    re = re_1c;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      if (re_s_v.test(fp[1])) {
+        word = fp[1] + 'i';
+      }
+    }
+
+    // Step 2
+    re = re_2;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      const stemPart = fp[1];
+      const suffix = fp[2];
+      re = re_mgr0;
+      if (re.test(stemPart)) {
+        word = stemPart + step2list[suffix];
+      }
+    }
+
+    // Step 3
+    re = re_3;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      const stemPart = fp[1];
+      const suffix = fp[2];
+      re = re_mgr0;
+      if (re.test(stemPart)) {
+        word = stemPart + step3list[suffix];
+      }
+    }
+
+    // Step 4
+    re = re_4;
+    re2 = re2_4;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      const stemPart = fp[1];
+      re = re_mgr1;
+      if (re.test(stemPart)) {
+        word = stemPart;
+      }
+    } else if (re2.test(word)) {
+      const fp = re2.exec(word);
+      const stemPart = fp[1] + fp[2];
+      re2 = re_mgr1;
+      if (re2.test(stemPart)) {
+        word = stemPart;
+      }
+    }
+
+    // Step 5
+    re = re_5;
+    if (re.test(word)) {
+      const fp = re.exec(word);
+      const stemPart = fp[1];
+      re = re_mgr1;
+      re2 = re_meq1;
+      const re3 = re3_5;
+      if (re.test(stemPart) || (re2.test(stemPart) && !re3.test(stemPart))) {
+        word = stemPart;
+      }
+    }
+
+    re = re_5_1;
+    re2 = re_mgr1;
+    if (re.test(word) && re2.test(word)) {
+      re = re_1b_2;
+      word = word.replace(re, '');
+    }
+
+    // and turn initial Y back to y
+    if (firstch === 'y') {
+      word = firstch.toLowerCase() + word.substr(1);
+    }
+
+    return word;
+  }
+
+  return { stem };
+});

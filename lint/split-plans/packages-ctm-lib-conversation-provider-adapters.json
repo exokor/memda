@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-provider-adapters.js",
+  "kind": "cjs",
+  "sourceSha256": "80fe20d2433e9ed2557dc0740bb0185a06fbdddc4507d322a591d5b0fcaa13d6",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/conversation-provider-adapters",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_projectionSourceHwmEnabled",
+        "_explicitDestructiveFlag",
+        "normalizeProjectionAuthority",
+        "_hash",
+        "_messageText",
+        "_messageMeta",
+        "_renderObject",
+        "sourceEventKeyForMessage",
+        "messageIdentity",
+        "messagesToMutations",
+        "_stableJson",
+        "sourceCursorFingerprintV2",
+        "sourceCursorMatches",
+        "_opaqueTurnId",
+        "humanTurnIdForMessage",
+        "_identityKind",
+        "_positionKey",
+        "sourcePositionKey",
+        "_createdAtMs",
+        "_nativeParts",
+        "_summaryKind",
+        "_truncateToBytes",
+        "_storedOwnerAt",
+        "_batchOwnerBefore",
+        "messagesToDurableItems",
+        "_cursorFromOptions",
+        "_commitProviderV2",
+        "metadataPatchFromMessages",
+        "commitProviderSnapshot",
+        "commitProviderAppend"
+      ],
+      "ranges": [
+        [
+          19,
+          27
+        ],
+        [
+          27,
+          38
+        ],
+        [
+          38,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          51,
+          57
+        ],
+        [
+          57,
+          64
+        ],
+        [
+          64,
+          75
+        ],
+        [
+          75,
+          99
+        ],
+        [
+          99,
+          119
+        ],
+        [
+          119,
+          151
+        ],
+        [
+          151,
+          157
+        ],
+        [
+          157,
+          163
+        ],
+        [
+          163,
+          170
+        ],
+        [
+          170,
+          181
+        ],
+        [
+          181,
+          191
+        ],
+        [
+          191,
+          204
+        ],
+        [
+          204,
+          213
+        ],
+        [
+          213,
+          238
+        ],
+        [
+          238,
+          245
+        ],
+        [
+          245,
+          260
+        ],
+        [
+          260,
+          271
+        ],
+        [
+          279,
+          296
+        ],
+        [
+          296,
+          308
+        ],
+        [
+          308,
+          321
+        ],
+        [
+          321,
+          505
+        ],
+        [
+          505,
+          529
+        ],
+        [
+          529,
+          552
+        ],
+        [
+          552,
+          569
+        ],
+        [
+          569,
+          654
+        ],
+        [
+          654,
+          770
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          271,
+          277
+        ],
+        [
+          277,
+          279
+        ],
+        [
+          770,
+          786
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "sessionTokenUsage",
+      "STRUCTURED_META_VERSION",
+      "MAX_REASONING_BYTES",
+      "admitDurableText",
+      "classifyNativePart",
+      "normalizeProvider",
+      "stableKeyFor",
+      "userRowKind",
+      "PROJECTION_AUTHORITY",
+      "TOOL_METAKINDS"
+    ],
+    "pure": [
+      "crypto",
+      "MAX_MUTATIONS",
+      "TRUNCATION_MARKER"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "sessionTokenUsage": "const",
+      "STRUCTURED_META_VERSION": "const",
+      "MAX_REASONING_BYTES": "const",
+      "admitDurableText": "const",
+      "classifyNativePart": "const",
+      "normalizeProvider": "const",
+      "stableKeyFor": "const",
+      "userRowKind": "const",
+      "MAX_MUTATIONS": "const",
+      "PROJECTION_AUTHORITY": "const",
+      "TOOL_METAKINDS": "const",
+      "TRUNCATION_MARKER": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

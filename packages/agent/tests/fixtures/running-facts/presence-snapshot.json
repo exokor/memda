@@ -1,0 +1,81 @@
+{
+  "_synthetic": true,
+  "_note": "Invented fixture for tests/running-facts-adapters.test.js. Every value here is made up; it reproduces the read-model SHAPE only.",
+  "_source": "The wire SHAPE of `GET /api/owner-presence` on a CTM that has read no owner surface yet: `active` is null, and every top-level key the route writes appears under `recorded_body`.",
+  "_why_variant_rows": "A fresh dev instance has no owner surface, so `active` is null and the recorded body exercises only the no-observation case. `rows` below are `active` projections in the SAME wire shape with each presence state, plus the absences (null active, disabled read) that must map to no observation.",
+  "_adapter_mapping": "memory/fact-adapters.js#mapOwnerState: active->available, idle->limited, away->away, everything else (incl. gone) -> null (no observation).",
+  "recorded_body": {
+    "ok": true,
+    "at": 1795490935875,
+    "self": {
+      "instanceId": "box-a",
+      "displayName": "box-a"
+    },
+    "active": null,
+    "surfaces": [],
+    "machines": [
+      {
+        "instanceId": "box-a",
+        "displayName": "box-a",
+        "lastOwnerInputAgeMs": null,
+        "confidence": "local",
+        "heardAgeMs": 0,
+        "hops": 1
+      }
+    ],
+    "coverage": {
+      "heard": [],
+      "stale": [],
+      "neverHeard": []
+    },
+    "routing": {
+      "first": null,
+      "push": {
+        "sendNow": true,
+        "deferMs": 0,
+        "reason": "no-active-desktop-surface"
+      }
+    },
+    "summary": "No owner surface known.",
+    "observedBy": {
+      "instanceId": "box-a",
+      "displayName": "box-a"
+    }
+  },
+  "rows": [
+    {
+      "active": {
+        "state": "active"
+      },
+      "expected_state": "available"
+    },
+    {
+      "active": {
+        "state": "idle"
+      },
+      "expected_state": "limited"
+    },
+    {
+      "active": {
+        "state": "away"
+      },
+      "expected_state": "away"
+    },
+    {
+      "active": {
+        "state": "gone"
+      },
+      "expected_state": null
+    },
+    {
+      "active": null,
+      "expected_state": null
+    },
+    {
+      "active": {
+        "state": "wat"
+      },
+      "expected_state": null
+    }
+  ]
+}

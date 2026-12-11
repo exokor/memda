@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/auth-rules.js",
+  "planSha256": "93758434633483429f0a7f042bebc62b7b04b50c808cb81c8475240581002d88",
+  "files": {
+    "packages/ctm/lib/auth-rules/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:ALL_SCOPES",
+          "lines": 2
+        },
+        {
+          "key": "const:WS_AUTH_RULES",
+          "lines": 151
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 9
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        }
+      ]
+    },
+    "packages/ctm/lib/auth-rules/init/02.js": {
+      "blocks": [
+        {
+          "key": "const:HTTP_AUTH_RULES",
+          "lines": 1121
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/lib/auth-rules/init/03.js": {
+      "blocks": [
+        {
+          "key": "const:REACH_NEVER",
+          "lines": 37
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 15
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    },
+    "packages/ctm/lib/auth-rules/parts/01-rule.js": {
+      "blocks": [
+        {
+          "key": "fn:rule",
+          "lines": 4
+        },
+        {
+          "key": "fn:peerControl",
+          "lines": 10
+        },
+        {
+          "key": "fn:exact",
+          "lines": 4
+        },
+        {
+          "key": "fn:regex",
+          "lines": 4
+        },
+        {
+          "key": "fn:pluginRouteAuthRule",
+          "lines": 17
+        },
+        {
+          "key": "fn:getHttpAuthRule",
+          "lines": 12
+        },
+        {
+          "key": "fn:getWsAuthRule",
+          "lines": 4
+        },
+        {
+          "key": "fn:hasScope",
+          "lines": 10
+        },
+        {
+          "key": "fn:hasPeerControlScope",
+          "lines": 5
+        },
+        {
+          "key": "fn:authorize",
+          "lines": 50
+        },
+        {
+          "key": "fn:publicRule",
+          "lines": 18
+        },
+        {
+          "key": "fn:listHttpAuthRules",
+          "lines": 4
+        },
+        {
+          "key": "fn:listWsAuthRules",
+          "lines": 4
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        }
+      ]
+    }
+  }
+}

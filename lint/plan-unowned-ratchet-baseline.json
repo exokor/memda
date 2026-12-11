@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "reason": "Unowned-path ratchet. G-6 guarded: this ledger matches the hook's `lint/*baseline*.json` rule (bin/check-isolated-commit.js#isLintBaseline), so it may only change in its own isolated commit -- never hand-edited alongside a behaviour change. `window` is the smallest sample large enough to read a rate from; `ceiling` is set from the observed rate with slack for a routine manifest deletion (each is one row) but nowhere near what the ratchet exists to catch would add: a planner that stopped resolving unowned inputs to a component adds tens of rows per plan, not tens per hundred.",
+  "window": 100,
+  "ceiling": 10
+}

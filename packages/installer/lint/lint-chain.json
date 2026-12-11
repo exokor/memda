@@ -1,0 +1,32 @@
+{
+  "_comment": "Each entry runs through the installer's own bin/run-tools.js, which resolves the repo root and the tools dir (bin/ in the tools checkout, tools/ in the OSS export) instead of spelling a depth that is only right in one of them. The script named after run-tools.js must exist in that resolved tools dir in both layouts.",
+  "_dropped": [
+    {
+      "script": "rewrite-cross-package-requires.js",
+      "args": [
+        "--check",
+        "--package",
+        "."
+      ],
+      "reason": "no such script exists in this repo: the cross-package require rewrite was a one-shot codemod of the earlier split, and the export's package-name rewriting now lives in tools/export/lib/transform.js (tools-only, so it is not in the exported tools dir either)"
+    }
+  ],
+  "scripts": [
+    [
+      "node",
+      "bin/run-tools.js",
+      "file-size-lint.js",
+      "--config",
+      "lint/file-size.config.json"
+    ]
+  ],
+  "entries": {
+    "node bin/run-tools.js file-size-lint.js --config lint/file-size.config.json": {
+      "remedy": "Shrink the installer file below its frozen size (or below config.maxFileLines) -- split it or extract a helper. `--write-freeze`/`--update-baseline` only lower a value and belong in their own isolated commit.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    }
+  }
+}

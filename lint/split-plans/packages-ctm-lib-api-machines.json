@@ -1,0 +1,462 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/api/machines.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          38
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          47,
+          50
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          54,
+          56
+        ],
+        [
+          335,
+          353
+        ],
+        [
+          415,
+          420
+        ],
+        [
+          420,
+          424
+        ],
+        [
+          1402,
+          1428
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/api/machines",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "selfHub",
+      "id": "01-self-hub",
+      "names": [
+        "configure",
+        "_dataDir",
+        "_hubHomeDir",
+        "_hubEnv",
+        "_now",
+        "ready",
+        "_send",
+        "_instanceId",
+        "_pool",
+        "_peerHeadersFor",
+        "_fetchJson",
+        "_accessOrigin",
+        "_accessRevision",
+        "_accessSchema",
+        "_accessStamp",
+        "_probeUrl",
+        "_accessBlockFor",
+        "_probePathFor",
+        "_hubRoleFacade",
+        "_populationConfigurationFacade",
+        "_hubObservedForSelf",
+        "_bulkBudgetSnapshot",
+        "_peerWireTrafficSnapshot",
+        "_trafficBlock",
+        "_populationDataSnapshot",
+        "_responsibilitiesForSelf",
+        "_selfHubBlock",
+        "_populationForSelf",
+        "_selfHub",
+        "handleMachinesList"
+      ],
+      "ranges": [
+        [
+          56,
+          120
+        ],
+        [
+          120,
+          126
+        ],
+        [
+          126,
+          131
+        ],
+        [
+          131,
+          135
+        ],
+        [
+          135,
+          140
+        ],
+        [
+          140,
+          151
+        ],
+        [
+          151,
+          158
+        ],
+        [
+          158,
+          168
+        ],
+        [
+          168,
+          175
+        ],
+        [
+          175,
+          191
+        ],
+        [
+          191,
+          222
+        ],
+        [
+          222,
+          236
+        ],
+        [
+          236,
+          246
+        ],
+        [
+          246,
+          251
+        ],
+        [
+          251,
+          257
+        ],
+        [
+          257,
+          274
+        ],
+        [
+          274,
+          323
+        ],
+        [
+          323,
+          335
+        ],
+        [
+          353,
+          360
+        ],
+        [
+          360,
+          371
+        ],
+        [
+          371,
+          384
+        ],
+        [
+          384,
+          396
+        ],
+        [
+          396,
+          415
+        ],
+        [
+          424,
+          479
+        ],
+        [
+          479,
+          495
+        ],
+        [
+          495,
+          519
+        ],
+        [
+          519,
+          539
+        ],
+        [
+          539,
+          571
+        ],
+        [
+          571,
+          612
+        ],
+        [
+          612,
+          737
+        ]
+      ]
+    },
+    {
+      "alias": "handleMachine",
+      "id": "02-handle-machine",
+      "names": [
+        "handleMachinesCreate",
+        "handleMachinesPair",
+        "handleMachineRemove",
+        "_machineRow",
+        "_dialUrlsFor",
+        "_callBox",
+        "_credentialMissing",
+        "_skillFail",
+        "_invalidateSkillsCaches",
+        "_boxTransports",
+        "handleMachineSkillsImport",
+        "handleMachineSkillsRetire",
+        "handleMachineSkillsPreview",
+        "handleMachineSkillsExcludePlugins",
+        "_nativeLoginState",
+        "_delegateDefaults",
+        "handleModelsAvailability",
+        "_readObjectBody",
+        "_invalidRouteIds",
+        "handleModelsRemove",
+        "_machineUnreachable",
+        "handleMachineModelsRemove",
+        "_memda",
+        "_modelsBlockFor",
+        "_boxRouteRows",
+        "_originUnreachableOn",
+        "_routeModelOf",
+        "handleMachineModelsCopyable",
+        "_copyableAuthMethod",
+        "_dialBoxImport",
+        "handleMachineModelsCopy",
+        "handleModelsImport",
+        "_healthTransitions",
+        "handleMachineHealthHistory",
+        "register"
+      ],
+      "ranges": [
+        [
+          737,
+          764
+        ],
+        [
+          764,
+          775
+        ],
+        [
+          775,
+          780
+        ],
+        [
+          780,
+          791
+        ],
+        [
+          791,
+          801
+        ],
+        [
+          801,
+          819
+        ],
+        [
+          819,
+          831
+        ],
+        [
+          831,
+          844
+        ],
+        [
+          844,
+          852
+        ],
+        [
+          852,
+          867
+        ],
+        [
+          867,
+          903
+        ],
+        [
+          903,
+          932
+        ],
+        [
+          932,
+          970
+        ],
+        [
+          970,
+          994
+        ],
+        [
+          994,
+          1019
+        ],
+        [
+          1019,
+          1032
+        ],
+        [
+          1032,
+          1056
+        ],
+        [
+          1056,
+          1077
+        ],
+        [
+          1077,
+          1085
+        ],
+        [
+          1085,
+          1106
+        ],
+        [
+          1106,
+          1120
+        ],
+        [
+          1120,
+          1155
+        ],
+        [
+          1155,
+          1175
+        ],
+        [
+          1175,
+          1182
+        ],
+        [
+          1182,
+          1188
+        ],
+        [
+          1188,
+          1196
+        ],
+        [
+          1196,
+          1204
+        ],
+        [
+          1204,
+          1254
+        ],
+        [
+          1254,
+          1261
+        ],
+        [
+          1261,
+          1271
+        ],
+        [
+          1271,
+          1319
+        ],
+        [
+          1319,
+          1337
+        ],
+        [
+          1337,
+          1349
+        ],
+        [
+          1349,
+          1363
+        ],
+        [
+          1363,
+          1402
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "0a18ae770f18fdb25e4b12efad40f83863dc0edcd0a77eeed1a909d2351e334b",
+  "state": {
+    "bound": [
+      "registerApiRoutes",
+      "machinePairing",
+      "skillTransfer",
+      "modelAvailability",
+      "machineDirectoryPairing",
+      "populationDirectoryApi",
+      "SELF_HUB_RESPONSIBILITIES"
+    ],
+    "kinds": {
+      "MAX_TRAFFIC_PEERS": "const",
+      "PAIR_PUSH_TIMEOUT_MS": "const",
+      "SELF_HUB_RESPONSIBILITIES": "const",
+      "TRAFFIC_BASIS": "const",
+      "_deps": "let",
+      "machineDirectoryPairing": "const",
+      "machinePairing": "const",
+      "modelAvailability": "const",
+      "os": "const",
+      "populationDirectoryApi": "const",
+      "registerApiRoutes": "const",
+      "skillTransfer": "const"
+    },
+    "mutable": [
+      "_deps"
+    ],
+    "pure": [
+      "os",
+      "PAIR_PUSH_TIMEOUT_MS",
+      "MAX_TRAFFIC_PEERS",
+      "TRAFFIC_BASIS"
+    ]
+  },
+  "target": 1050,
+  "version": 1
+}

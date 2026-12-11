@@ -1,0 +1,406 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/session-lifecycle.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          66,
+          139
+        ],
+        [
+          139,
+          170
+        ],
+        [
+          170,
+          196
+        ],
+        [
+          196,
+          233
+        ],
+        [
+          233,
+          246
+        ],
+        [
+          246,
+          259
+        ],
+        [
+          259,
+          291
+        ],
+        [
+          291,
+          301
+        ],
+        [
+          301,
+          310
+        ],
+        [
+          310,
+          320
+        ],
+        [
+          320,
+          329
+        ],
+        [
+          329,
+          348
+        ],
+        [
+          348,
+          370
+        ],
+        [
+          370,
+          408
+        ],
+        [
+          408,
+          426
+        ],
+        [
+          426,
+          437
+        ],
+        [
+          437,
+          460
+        ],
+        [
+          460,
+          471
+        ],
+        [
+          471,
+          487
+        ],
+        [
+          487,
+          506
+        ],
+        [
+          506,
+          513
+        ],
+        [
+          513,
+          535
+        ],
+        [
+          535,
+          553
+        ],
+        [
+          553,
+          569
+        ],
+        [
+          569,
+          581
+        ],
+        [
+          581,
+          604
+        ],
+        [
+          604,
+          629
+        ],
+        [
+          629,
+          639
+        ],
+        [
+          639,
+          673
+        ],
+        [
+          673,
+          690
+        ],
+        [
+          690,
+          718
+        ],
+        [
+          718,
+          754
+        ],
+        [
+          754,
+          763
+        ],
+        [
+          763,
+          781
+        ],
+        [
+          781,
+          795
+        ],
+        [
+          795,
+          811
+        ],
+        [
+          811,
+          826
+        ],
+        [
+          826,
+          851
+        ],
+        [
+          851,
+          865
+        ],
+        [
+          865,
+          876
+        ],
+        [
+          876,
+          883
+        ],
+        [
+          883,
+          894
+        ],
+        [
+          894,
+          901
+        ],
+        [
+          901,
+          920
+        ],
+        [
+          920,
+          933
+        ],
+        [
+          933,
+          941
+        ],
+        [
+          941,
+          951
+        ],
+        [
+          951,
+          956
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          956,
+          1061
+        ],
+        [
+          1061,
+          1103
+        ],
+        [
+          1103,
+          1144
+        ],
+        [
+          1144,
+          1198
+        ],
+        [
+          1198,
+          1204
+        ],
+        [
+          1204,
+          1213
+        ],
+        [
+          1213,
+          1249
+        ],
+        [
+          1249,
+          1307
+        ],
+        [
+          1307,
+          1358
+        ],
+        [
+          1358,
+          1373
+        ],
+        [
+          1373,
+          1435
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/session-lifecycle.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pidleSession",
+      "id": "01-idle-session",
+      "names": [
+        "idleSession"
+      ],
+      "ranges": [
+        [
+          42,
+          66
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "c4dd3c9421e385ba81ab66ab1f11f4d835da396b25fd330187f094d829aba3cb",
+  "state": {
+    "bound": [
+      "describe",
+      "extractFunctionSource",
+      "composerDraftVerdict",
+      "readComposerDraft",
+      "PARK_COMPOSER_READ_TIMEOUT_MS",
+      "root",
+      "row",
+      "ActivationGate",
+      "LifecycleDiagnostics",
+      "MemoryBudgetController",
+      "PressureController",
+      "WAKE_SKIP_REASONS",
+      "classifyWakeOutcome",
+      "derivePressure",
+      "describePressureCause",
+      "lifecycleConfigFromEnv",
+      "automaticParkSweepPolicy",
+      "defaultSessionRssBudgetMB",
+      "evaluateManualPark",
+      "evaluatePark",
+      "summarizeParkEligibility",
+      "selectParkVictim",
+      "sessionMemoryMB",
+      "statusSampleCadenceMs",
+      "STATUS_FAST_SAMPLE_MS"
+    ],
+    "kinds": {
+      "ActivationGate": "const",
+      "LifecycleDiagnostics": "const",
+      "MemoryBudgetController": "const",
+      "PARK_COMPOSER_READ_TIMEOUT_MS": "const",
+      "PressureController": "const",
+      "STATUS_FAST_SAMPLE_MS": "const",
+      "WAKE_SKIP_REASONS": "const",
+      "assert": "const",
+      "automaticParkSweepPolicy": "const",
+      "classifyWakeOutcome": "const",
+      "composerDraftVerdict": "const",
+      "defaultSessionRssBudgetMB": "const",
+      "derivePressure": "const",
+      "describe": "const",
+      "describePressureCause": "const",
+      "evaluateManualPark": "const",
+      "evaluatePark": "const",
+      "extractFunctionSource": "const",
+      "fs": "const",
+      "lifecycleConfigFromEnv": "const",
+      "path": "const",
+      "readComposerDraft": "const",
+      "root": "const",
+      "row": "const",
+      "selectParkVictim": "const",
+      "sessionMemoryMB": "const",
+      "statusSampleCadenceMs": "const",
+      "summarizeParkEligibility": "const",
+      "test": "const",
+      "vm": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "fs",
+      "path",
+      "vm"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/client.js",
+  "kind": "cjs",
+  "planSha256": "2a14c0ef0536524911f443581d0f591668b0f4b75bc59c9b77d83c66e1d9da81",
+  "state": "packages/agent/llm/client/state.js",
+  "files": [
+    "packages/agent/llm/client.js",
+    "packages/agent/llm/client/state.js",
+    "packages/agent/llm/client/parts/01-functions.js",
+    "packages/agent/llm/client/init/01.js"
+  ],
+  "names": {
+    "normalizeProviderType": "packages/agent/llm/client/parts/01-functions.js",
+    "createClient": "packages/agent/llm/client/parts/01-functions.js",
+    "getDefaultProviderType": "packages/agent/llm/client/parts/01-functions.js",
+    "getDefaultModel": "packages/agent/llm/client/parts/01-functions.js",
+    "getDefaultModelForProvider": "packages/agent/llm/client/parts/01-functions.js",
+    "getDefaultAuthMethod": "packages/agent/llm/client/parts/01-functions.js",
+    "resolveCompatibleModel": "packages/agent/llm/client/parts/01-functions.js",
+    "_modelMatchesProvider": "packages/agent/llm/client/parts/01-functions.js",
+    "_configFromProviderRow": "packages/agent/llm/client/parts/01-functions.js",
+    "_resolveProviderRowCandidate": "packages/agent/llm/client/parts/01-functions.js",
+    "_resolvePrimaryDefault": "packages/agent/llm/client/parts/01-functions.js",
+    "_notifyDefaultFallback": "packages/agent/llm/client/parts/01-functions.js",
+    "_notifyDefaultExhausted": "packages/agent/llm/client/parts/01-functions.js",
+    "_clearDefaultRoutingNotice": "packages/agent/llm/client/parts/01-functions.js",
+    "_recordDefaultProviderHealthFailure": "packages/agent/llm/client/parts/01-functions.js",
+    "_recordDefaultProviderHealthOk": "packages/agent/llm/client/parts/01-functions.js",
+    "_defaultProviderModelCircuitBlocks": "packages/agent/llm/client/parts/01-functions.js",
+    "_resolveHealthAwareIsDown": "packages/agent/llm/client/parts/01-functions.js",
+    "getDefaultClient": "packages/agent/llm/client/parts/01-functions.js",
+    "_getProviderKeyFromDb": "packages/agent/llm/client/parts/01-functions.js",
+    "_hasProviderConnectionConfig": "packages/agent/llm/client/parts/01-functions.js",
+    "_applyProviderEnvConfig": "packages/agent/llm/client/parts/01-functions.js",
+    "getProviderRuntimeConfig": "packages/agent/llm/client/parts/01-functions.js",
+    "getProviderRuntimeRow": "packages/agent/llm/client/parts/01-functions.js",
+    "_getProviderConfigFromDb": "packages/agent/llm/client/parts/01-functions.js",
+    "resetDefaultClient": "packages/agent/llm/client/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "normalizeProviderType",
+      "originalLine": 21
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "createClient",
+      "originalLine": 29
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getDefaultProviderType",
+      "originalLine": 69
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getDefaultModel",
+      "originalLine": 90
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getDefaultModelForProvider",
+      "originalLine": 108
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getDefaultAuthMethod",
+      "originalLine": 113
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "resolveCompatibleModel",
+      "originalLine": 130
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_modelMatchesProvider",
+      "originalLine": 137
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_configFromProviderRow",
+      "originalLine": 147
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_resolveProviderRowCandidate",
+      "originalLine": 161
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_resolvePrimaryDefault",
+      "originalLine": 201
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_notifyDefaultFallback",
+      "originalLine": 347
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_notifyDefaultExhausted",
+      "originalLine": 399
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_clearDefaultRoutingNotice",
+      "originalLine": 429
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_recordDefaultProviderHealthFailure",
+      "originalLine": 433
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_recordDefaultProviderHealthOk",
+      "originalLine": 464
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_defaultProviderModelCircuitBlocks",
+      "originalLine": 478
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_resolveHealthAwareIsDown",
+      "originalLine": 507
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getDefaultClient",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_getProviderKeyFromDb",
+      "originalLine": 596
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_hasProviderConnectionConfig",
+      "originalLine": 612
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_applyProviderEnvConfig",
+      "originalLine": 622
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getProviderRuntimeConfig",
+      "originalLine": 662
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "getProviderRuntimeRow",
+      "originalLine": 672
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "_getProviderConfigFromDb",
+      "originalLine": 688
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "name": "resetDefaultClient",
+      "originalLine": 721
+    }
+  ],
+  "oversize": []
+}

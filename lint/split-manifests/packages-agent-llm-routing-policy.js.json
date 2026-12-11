@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/routing-policy.js",
+  "kind": "cjs",
+  "planSha256": "cac8d057d7f17e6d8c79f3618e37de3c9fa8850769a8aea20cd43b57fc850f8a",
+  "state": "packages/agent/llm/routing-policy/state.js",
+  "files": [
+    "packages/agent/llm/routing-policy.js",
+    "packages/agent/llm/routing-policy/state.js",
+    "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "packages/agent/llm/routing-policy/parts/02-functions.js",
+    "packages/agent/llm/routing-policy/init/01.js"
+  ],
+  "names": {
+    "nowIso": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "normalizeProviderType": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "providerDisplayName": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "getKv": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "setKv": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "kvBool": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "getRoutingPolicySettings": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "setRoutingPolicySettings": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "modelMatchesProvider": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "defaultModelForProvider": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "modelForProvider": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "providerRuntimeType": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "providerRuntimeAccess": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "uniqueTruthy": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "firstRuntimeHealthWithEvidence": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "firstPersistedHealthStatus": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "failureRateSummary": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "candidateHealth": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "publicRuntimeHealth": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "loadProviderRows": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "firstEnabledModelForProvider": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "rowCandidate": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "envCandidate": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "cliCandidate": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "providerTypeOrderScore": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "dedupeProviderCandidates": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "orderCandidates": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "primaryFromCandidates": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "applyDefaultRepair": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "buildRoutingPolicy": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_persistedSettings": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_defaultFromPersisted": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_hydratePersistedRouteHealth": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_routeCircuitOpen": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_circuitExcludedRoute": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_routeKey": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "routeIdentity": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_assertOwnerWritable": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_readSnapshot": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_storedRoutes": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_dedupeByIdentity": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_seedPolicy": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_storedRowFrom": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_listed": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_writeList": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_routeStatus": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_publicFallbackRoute": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "getFallbackPolicy": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "getFallbackRoutes": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "seedFallbackRoutes": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_requestedIdentity": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "setFallbackRoutes": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "safeDefaultHealth": "packages/agent/llm/routing-policy/parts/01-functions.js",
+    "_resolvePrimaryIdentity": "packages/agent/llm/routing-policy/parts/02-functions.js",
+    "setFallbackPrimary": "packages/agent/llm/routing-policy/parts/02-functions.js",
+    "getPersistedRoutingPolicy": "packages/agent/llm/routing-policy/parts/02-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "nowIso",
+      "originalLine": 26
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "normalizeProviderType",
+      "originalLine": 30
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "providerDisplayName",
+      "originalLine": 38
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "getKv",
+      "originalLine": 49
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "setKv",
+      "originalLine": 53
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "kvBool",
+      "originalLine": 67
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "getRoutingPolicySettings",
+      "originalLine": 76
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "setRoutingPolicySettings",
+      "originalLine": 110
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "modelMatchesProvider",
+      "originalLine": 148
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "defaultModelForProvider",
+      "originalLine": 157
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "modelForProvider",
+      "originalLine": 162
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "providerRuntimeType",
+      "originalLine": 172
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "providerRuntimeAccess",
+      "originalLine": 182
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "uniqueTruthy",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "firstRuntimeHealthWithEvidence",
+      "originalLine": 207
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "firstPersistedHealthStatus",
+      "originalLine": 224
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "failureRateSummary",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "candidateHealth",
+      "originalLine": 294
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "publicRuntimeHealth",
+      "originalLine": 299
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "loadProviderRows",
+      "originalLine": 348
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "firstEnabledModelForProvider",
+      "originalLine": 368
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "rowCandidate",
+      "originalLine": 379
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "envCandidate",
+      "originalLine": 418
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "cliCandidate",
+      "originalLine": 445
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "providerTypeOrderScore",
+      "originalLine": 472
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "dedupeProviderCandidates",
+      "originalLine": 483
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "orderCandidates",
+      "originalLine": 515
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "primaryFromCandidates",
+      "originalLine": 532
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "applyDefaultRepair",
+      "originalLine": 544
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "buildRoutingPolicy",
+      "originalLine": 574
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_persistedSettings",
+      "originalLine": 699
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_defaultFromPersisted",
+      "originalLine": 713
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_hydratePersistedRouteHealth",
+      "originalLine": 749
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_routeCircuitOpen",
+      "originalLine": 772
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_circuitExcludedRoute",
+      "originalLine": 776
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_routeKey",
+      "originalLine": 792
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "routeIdentity",
+      "originalLine": 825
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_assertOwnerWritable",
+      "originalLine": 837
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_readSnapshot",
+      "originalLine": 846
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_storedRoutes",
+      "originalLine": 851
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_dedupeByIdentity",
+      "originalLine": 856
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_seedPolicy",
+      "originalLine": 868
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_storedRowFrom",
+      "originalLine": 882
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_listed",
+      "originalLine": 901
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_writeList",
+      "originalLine": 912
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_routeStatus",
+      "originalLine": 917
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_publicFallbackRoute",
+      "originalLine": 932
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "getFallbackPolicy",
+      "originalLine": 945
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "getFallbackRoutes",
+      "originalLine": 1001
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "seedFallbackRoutes",
+      "originalLine": 1034
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "_requestedIdentity",
+      "originalLine": 1056
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "setFallbackRoutes",
+      "originalLine": 1070
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "name": "safeDefaultHealth",
+      "originalLine": 1153
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/02-functions.js",
+      "name": "_resolvePrimaryIdentity",
+      "originalLine": 1104
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/02-functions.js",
+      "name": "setFallbackPrimary",
+      "originalLine": 1121
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/02-functions.js",
+      "name": "getPersistedRoutingPolicy",
+      "originalLine": 1146
+    }
+  ],
+  "oversize": []
+}

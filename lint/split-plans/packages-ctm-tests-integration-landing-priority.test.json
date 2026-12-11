@@ -1,0 +1,483 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/landing-priority.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          298,
+          309
+        ],
+        [
+          309,
+          327
+        ],
+        [
+          327,
+          447
+        ],
+        [
+          447,
+          507
+        ],
+        [
+          507,
+          535
+        ],
+        [
+          535,
+          595
+        ],
+        [
+          595,
+          638
+        ],
+        [
+          638,
+          672
+        ],
+        [
+          672,
+          715
+        ],
+        [
+          715,
+          764
+        ],
+        [
+          764,
+          870
+        ],
+        [
+          870,
+          892
+        ],
+        [
+          946,
+          988
+        ],
+        [
+          1026,
+          1053
+        ],
+        [
+          1053,
+          1077
+        ],
+        [
+          1077,
+          1091
+        ],
+        [
+          1091,
+          1117
+        ],
+        [
+          1117,
+          1143
+        ],
+        [
+          1222,
+          1316
+        ],
+        [
+          1316,
+          1343
+        ],
+        [
+          1343,
+          1360
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1360,
+          1385
+        ],
+        [
+          1385,
+          1416
+        ],
+        [
+          1416,
+          1438
+        ],
+        [
+          1438,
+          1457
+        ],
+        [
+          1457,
+          1483
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/landing-priority.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmkTmp",
+      "id": "01-mk-tmp",
+      "names": [
+        "mkTmp",
+        "gitEnv",
+        "runOk",
+        "delay",
+        "waitUntil",
+        "initRepo",
+        "mkWorld",
+        "makeBranch",
+        "addWorktree",
+        "addJobs",
+        "sentinelPath",
+        "readSentinel",
+        "gateCount",
+        "releaseGates",
+        "landingDir",
+        "jobs",
+        "jobById",
+        "queueOrder",
+        "metricLines",
+        "leasePathOf",
+        "landEnv",
+        "startLand",
+        "landAsync",
+        "landSync",
+        "payloadOf",
+        "waitTerminal",
+        "waitAllTerminal",
+        "waitNoRunner",
+        "submit",
+        "mkStopWorld",
+        "commitFile",
+        "groupAlive",
+        "writeLease",
+        "writeHeldJob",
+        "reapedPid",
+        "mkPreemptWorld",
+        "gatePgids",
+        "heldJob",
+        "writeJobFile",
+        "writeLiveLease"
+      ],
+      "ranges": [
+        [
+          45,
+          51
+        ],
+        [
+          51,
+          61
+        ],
+        [
+          61,
+          67
+        ],
+        [
+          67,
+          71
+        ],
+        [
+          71,
+          81
+        ],
+        [
+          81,
+          87
+        ],
+        [
+          87,
+          113
+        ],
+        [
+          113,
+          127
+        ],
+        [
+          127,
+          132
+        ],
+        [
+          132,
+          142
+        ],
+        [
+          142,
+          148
+        ],
+        [
+          148,
+          157
+        ],
+        [
+          157,
+          161
+        ],
+        [
+          161,
+          167
+        ],
+        [
+          167,
+          171
+        ],
+        [
+          171,
+          183
+        ],
+        [
+          183,
+          187
+        ],
+        [
+          187,
+          191
+        ],
+        [
+          191,
+          209
+        ],
+        [
+          209,
+          213
+        ],
+        [
+          213,
+          234
+        ],
+        [
+          234,
+          253
+        ],
+        [
+          253,
+          257
+        ],
+        [
+          257,
+          263
+        ],
+        [
+          263,
+          271
+        ],
+        [
+          271,
+          278
+        ],
+        [
+          278,
+          285
+        ],
+        [
+          285,
+          291
+        ],
+        [
+          291,
+          298
+        ],
+        [
+          892,
+          925
+        ],
+        [
+          925,
+          935
+        ],
+        [
+          935,
+          946
+        ],
+        [
+          988,
+          998
+        ],
+        [
+          998,
+          1021
+        ],
+        [
+          1021,
+          1026
+        ],
+        [
+          1143,
+          1168
+        ],
+        [
+          1168,
+          1173
+        ],
+        [
+          1173,
+          1200
+        ],
+        [
+          1200,
+          1207
+        ],
+        [
+          1207,
+          1222
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b8006cc3816e91909fd44618072575f230ebd857391612a5ddcf9abe10f6ede0",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "after",
+      "afterEach",
+      "spawn",
+      "spawnSync",
+      "sanitizedGitEnv",
+      "queue",
+      "state",
+      "gate",
+      "detachedFixtureNodeOptions",
+      "CTM_ROOT",
+      "LAND",
+      "SENTINEL",
+      "IDENTITY",
+      "TERMINAL",
+      "tmpDirs",
+      "children",
+      "STOP_GATE",
+      "REGEN_SLEEP",
+      "PREEMPT_GATE"
+    ],
+    "kinds": {
+      "CTM_ROOT": "const",
+      "IDENTITY": "const",
+      "LAND": "const",
+      "PREEMPT_GATE": "const",
+      "REGEN_SLEEP": "const",
+      "SENTINEL": "const",
+      "STOP_GATE": "const",
+      "TERMINAL": "const",
+      "after": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "children": "const",
+      "describe": "const",
+      "detachedFixtureNodeOptions": "const",
+      "fs": "const",
+      "gate": "const",
+      "os": "const",
+      "path": "const",
+      "queue": "const",
+      "sanitizedGitEnv": "const",
+      "spawn": "const",
+      "spawnSync": "const",
+      "state": "const",
+      "test": "const",
+      "tmpDirs": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

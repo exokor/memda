@@ -1,0 +1,16 @@
+{
+  "fixture": "codex-child.jsonl",
+  "provider": "codex",
+  "cli_version": "0.160.0",
+  "thread_id": "0190aaaa-0000-7000-8000-000000000002",
+  "parent_thread_id": "0190aaaa-0000-7000-8000-000000000001",
+  "line_count": 7,
+  "token_usage_record_lines": 3,
+  "expected_attempts": 2,
+  "attempt_ids": ["codex:resp_FixtureChild0001", "codex:resp_FixtureChild0002"],
+  "by_model": {
+    "gpt-5.6-terra": { "attempts": 2, "input_tokens": 1600, "cached_input_tokens": 1300, "cache_write_input_tokens": 0, "output_tokens": 100, "reasoning_output_tokens": 10, "total_tokens": 1700 }
+  },
+  "diagnostics": { "foreign_thread_skipped": 1, "model_join_miss": 0 },
+  "last_event_msg": "task_complete"
+}

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/landing/batch-runner.js",
+  "kind": "cjs",
+  "planSha256": "fa7b67e3e9e13bf5263d9e04c5bb24835d56490157269951cf542bee06918e8b",
+  "state": "packages/ctm/lib/landing/batch-runner/state.js",
+  "files": [
+    "packages/ctm/lib/landing/batch-runner.js",
+    "packages/ctm/lib/landing/batch-runner/state.js",
+    "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "packages/ctm/lib/landing/batch-runner/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "chooseWindow": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "fastPathApplies": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "provenFirstEnabled": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "trainJobIds": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "admitMax": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "syncFastPathApplies": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "provableJob": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "takeOptions": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "provenFirstOptions": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "fastPathMembers": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "batchConfigOf": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "decideFailedBatch": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "settleBaseRedForBatch": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "memberPathsOf": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "attributeEnabled": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+    "failMemoReplay": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "pathExists": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "newIdentitiesOf": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "culpritRecord": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "settleVerdict": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "readLogText": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "runTrain": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "admitInline": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "trainTick": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "trainSettled": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "idleWait": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "runGateFirst": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "queuedPublishJobId": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "runSingle": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "failMember": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "dropStoppedMembers": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "batchJob": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "retargetSyncMembers": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "targetConflictsFor": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "settleTrainSkip": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "buildBatchTrain": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "holdInconclusiveMembers": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "settleWithCulpritScan": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "runBatchOnce": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+    "landBaseRedTrain": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "configure",
+      "originalLine": 59
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "chooseWindow",
+      "originalLine": 64
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "fastPathApplies",
+      "originalLine": 108
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "provenFirstEnabled",
+      "originalLine": 139
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "trainJobIds",
+      "originalLine": 145
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "admitMax",
+      "originalLine": 151
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "syncFastPathApplies",
+      "originalLine": 159
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "provableJob",
+      "originalLine": 168
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "takeOptions",
+      "originalLine": 200
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "provenFirstOptions",
+      "originalLine": 211
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "fastPathMembers",
+      "originalLine": 222
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "batchConfigOf",
+      "originalLine": 253
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "decideFailedBatch",
+      "originalLine": 266
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "settleBaseRedForBatch",
+      "originalLine": 338
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "memberPathsOf",
+      "originalLine": 346
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/01-fast-path.js",
+      "name": "attributeEnabled",
+      "originalLine": 369
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "failMemoReplay",
+      "originalLine": 375
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "pathExists",
+      "originalLine": 385
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "newIdentitiesOf",
+      "originalLine": 398
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "culpritRecord",
+      "originalLine": 413
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "settleVerdict",
+      "originalLine": 424
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "readLogText",
+      "originalLine": 465
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "runTrain",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "admitInline",
+      "originalLine": 509
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "trainTick",
+      "originalLine": 517
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "trainSettled",
+      "originalLine": 523
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "idleWait",
+      "originalLine": 528
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "runGateFirst",
+      "originalLine": 533
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "queuedPublishJobId",
+      "originalLine": 573
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "runSingle",
+      "originalLine": 585
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "failMember",
+      "originalLine": 598
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "dropStoppedMembers",
+      "originalLine": 612
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "batchJob",
+      "originalLine": 674
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "retargetSyncMembers",
+      "originalLine": 686
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "targetConflictsFor",
+      "originalLine": 718
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "settleTrainSkip",
+      "originalLine": 733
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "buildBatchTrain",
+      "originalLine": 766
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "holdInconclusiveMembers",
+      "originalLine": 834
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "settleWithCulpritScan",
+      "originalLine": 878
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "runBatchOnce",
+      "originalLine": 992
+    },
+    {
+      "file": "packages/ctm/lib/landing/batch-runner/parts/02-fail-memo.js",
+      "name": "landBaseRedTrain",
+      "originalLine": 1355
+    }
+  ],
+  "oversize": []
+}

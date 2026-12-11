@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/anthropic.js",
+  "planSha256": "6aa32a79a3dde3b8a2b2926ea3129bbc53a86c0ffcd22b6072385aa563fdf811",
+  "files": {
+    "packages/agent/llm/anthropic/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:fetchWithRetry",
+          "lines": 3
+        },
+        {
+          "key": "const:filterToSupportedModels,supportedModelsForProvider",
+          "lines": 1
+        },
+        {
+          "key": "const:isPortkeyProviderConfig,portkeyUsageMetadataHeader",
+          "lines": 1
+        },
+        {
+          "key": "const:getUsageContext",
+          "lines": 0
+        },
+        {
+          "key": "const:isAllowlistedAnthropicSamplingCompatibilityError,stripAnthropicUnsupportedParams",
+          "lines": 1
+        },
+        {
+          "key": "const:providerReasoningParams",
+          "lines": 1
+        },
+        {
+          "key": "const:guardProviderFactory",
+          "lines": 1
+        },
+        {
+          "key": "stmt:require('./anthropic-history');",
+          "lines": 1
+        },
+        {
+          "key": "const:captureReplayArtifact",
+          "lines": 1
+        },
+        {
+          "key": "const:createAnthropicToolNameCodec,annotateProviderToolOrdinal,assertWireToolNames",
+          "lines": 1
+        },
+        {
+          "key": "const:MODELS",
+          "lines": 6
+        },
+        {
+          "key": "const:EPHEMERAL",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        }
+      ]
+    },
+    "packages/agent/llm/anthropic/parts/01-portkey-messages.js": {
+      "blocks": [
+        {
+          "key": "fn:buildClientOptsFromEnv",
+          "lines": 64
+        },
+        {
+          "key": "fn:reasoningCaptureEnabled",
+          "lines": 4
+        },
+        {
+          "key": "fn:portkeyMessagesUrl",
+          "lines": 6
+        },
+        {
+          "key": "fn:portkeyMessagesHeaders",
+          "lines": 16
+        },
+        {
+          "key": "fn:normalizeAnthropicUsage",
+          "lines": 11
+        },
+        {
+          "key": "fn:markCompatibilityRepairAttempted",
+          "lines": 10
+        },
+        {
+          "key": "fn:captureAnthropicProviderResponse",
+          "lines": 17
+        },
+        {
+          "key": "fn:parseAnthropicSse",
+          "lines": 29
+        },
+        {
+          "key": "fn:normalizeAnthropicStream",
+          "lines": 155
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        }
+      ]
+    },
+    "packages/agent/llm/anthropic/parts/02-create-anthropic.js": {
+      "blocks": [
+        {
+          "key": "fn:_stripCacheControl",
+          "lines": 8
+        },
+        {
+          "key": "fn:_blockSupportsCacheControl",
+          "lines": 8
+        },
+        {
+          "key": "fn:applyAnthropicPromptCaching",
+          "lines": 69
+        },
+        {
+          "key": "fn:_prettyAnthropicName",
+          "lines": 17
+        },
+        {
+          "key": "fn:createAnthropicProvider",
+          "lines": 344
+        },
+        {
+          "key": "fn:createAnthropicFromEnv",
+          "lines": 16
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        }
+      ]
+    }
+  }
+}

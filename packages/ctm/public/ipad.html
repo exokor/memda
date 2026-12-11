@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CTM iPad Preview</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111827;
+      --panel: #182235;
+      --panel-strong: #202c43;
+      --line: #34435f;
+      --text: #e5edf9;
+      --muted: #94a3b8;
+      --blue: #7aa2ff;
+      --green: #81c784;
+      --shadow: rgba(0, 0, 0, 0.36);
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    input {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #121a2a;
+      color: var(--text);
+    }
+
+    button {
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    button:hover,
+    button[aria-pressed="true"] {
+      border-color: color-mix(in srgb, var(--blue) 76%, var(--line));
+      background: color-mix(in srgb, var(--blue) 20%, #121a2a);
+      color: #f8fbff;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 94%, transparent);
+      box-shadow: 0 14px 40px var(--shadow);
+      z-index: 2;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .device-group {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0f1726;
+    }
+
+    .device-group button {
+      min-height: 34px;
+      border-color: transparent;
+      white-space: nowrap;
+    }
+
+    .source-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: min(520px, 100%);
+    }
+
+    .source-form input {
+      width: min(360px, 38vw);
+      padding: 0 11px;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .preview-meta {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      pointer-events: none;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 16%, transparent);
+    }
+
+    .device-slot {
+      position: relative;
+    }
+
+    .device {
+      transform-origin: top left;
+      border-radius: 34px;
+      background:
+        linear-gradient(145deg, #3b465f, #111827 52%, #050812);
+      padding: 16px;
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        inset 0 0 0 7px rgba(255, 255, 255, 0.04);
+    }
+
+    .screen-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #0b1020;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+
+    iframe {
+      display: block;
+      border: 0;
+      background: #101419;
+    }
+
+    .home-indicator {
+      position: absolute;
+      left: 50%;
+      bottom: 7px;
+      width: 110px;
+      height: 4px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+    }
+
+    .camera {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 42px;
+      height: 5px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        justify-content: flex-start;
+      }
+
+      .source-form,
+      .source-form input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <h1 id="preview-title">CTM iPad Preview</h1>
+      <p>Same-origin preview of the mobile CTM app. Use this for quick iPad layout checks before testing on a real iPad.</p>
+    </div>
+    <div class="controls" aria-label="Preview controls">
+      <div class="device-group" role="group" aria-label="Device size">
+        <button type="button" data-device="ipad-test-portrait">Test Portrait</button>
+        <button type="button" data-device="ipad-test-landscape">Test Landscape</button>
+        <button type="button" data-device="ipad-11-portrait">11 Portrait</button>
+        <button type="button" data-device="ipad-11-landscape">11 Landscape</button>
+      </div>
+      <form id="source-form" class="source-form">
+        <label for="preview-src">Source</label>
+        <input id="preview-src" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="/m/">
+        <button id="preview-load" type="submit">Load</button>
+        <button id="preview-reload" type="button">Reload</button>
+        <button id="preview-open" type="button">Open</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="stage" class="stage">
+    <div id="device-slot" class="device-slot">
+      <section id="device" class="device" aria-label="iPad preview device">
+        <div class="camera" aria-hidden="true"></div>
+        <div id="screen-shell" class="screen-shell">
+          <iframe id="preview-frame" title="CTM mobile app iPad preview" src="/m/"></iframe>
+        </div>
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+    </div>
+    <div class="preview-meta" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="preview-size">768 x 1024</span>
+      <span id="preview-scale">100%</span>
+    </div>
+  </main>
+
+  <script>
+  (function initIpadPreview() {
+    var DEVICES = {
+      'ipad-test-portrait': { label: 'Test Portrait', width: 768, height: 1024 },
+      'ipad-test-landscape': { label: 'Test Landscape', width: 1024, height: 768 },
+      'ipad-11-portrait': { label: '11 Portrait', width: 834, height: 1194 },
+      'ipad-11-landscape': { label: '11 Landscape', width: 1194, height: 834 },
+    };
+    var params = new URLSearchParams(window.location.search || '');
+    var stage = document.getElementById('stage');
+    var slot = document.getElementById('device-slot');
+    var device = document.getElementById('device');
+    var screen = document.getElementById('screen-shell');
+    var frame = document.getElementById('preview-frame');
+    var srcInput = document.getElementById('preview-src');
+    var sizeLabel = document.getElementById('preview-size');
+    var scaleLabel = document.getElementById('preview-scale');
+    var currentDevice = DEVICES[params.get('device')] ? params.get('device') : 'ipad-test-portrait';
+
+    function normalizeSrc(value) {
+      var raw = String(value || '').trim() || '/m/';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (raw.charAt(0) !== '/') raw = '/' + raw;
+      return raw;
+    }
+
+    function setPressed(key) {
+      document.querySelectorAll('[data-device]').forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-device') === key ? 'true' : 'false');
+      });
+    }
+
+    function updateUrl() {
+      var next = new URL(window.location.href);
+      next.searchParams.set('device', currentDevice);
+      next.searchParams.set('src', srcInput.value);
+      window.history.replaceState(null, '', next);
+    }
+
+    function fitDevice() {
+      var spec = DEVICES[currentDevice] || DEVICES['ipad-test-portrait'];
+      var outerW = spec.width + 32;
+      var outerH = spec.height + 32;
+      screen.style.width = spec.width + 'px';
+      screen.style.height = spec.height + 'px';
+      frame.style.width = spec.width + 'px';
+      frame.style.height = spec.height + 'px';
+      device.style.width = outerW + 'px';
+      device.style.height = outerH + 'px';
+      var availableW = Math.max(320, stage.clientWidth - 42);
+      var availableH = Math.max(320, stage.clientHeight - 42);
+      var scale = Math.min(1, availableW / outerW, availableH / outerH);
+      device.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      slot.style.width = Math.ceil(outerW * scale) + 'px';
+      slot.style.height = Math.ceil(outerH * scale) + 'px';
+      sizeLabel.textContent = spec.width + ' x ' + spec.height;
+      scaleLabel.textContent = Math.round(scale * 100) + '%';
+      setPressed(currentDevice);
+    }
+
+    function loadFrame(value) {
+      var src = normalizeSrc(value);
+      srcInput.value = src;
+      frame.setAttribute('src', src);
+      updateUrl();
+    }
+
+    document.querySelectorAll('[data-device]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        currentDevice = btn.getAttribute('data-device') || currentDevice;
+        fitDevice();
+        updateUrl();
+      });
+    });
+
+    document.getElementById('source-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      loadFrame(srcInput.value);
+    });
+    document.getElementById('preview-reload').addEventListener('click', function() {
+      try { frame.contentWindow.location.reload(); } catch (_) { frame.setAttribute('src', frame.getAttribute('src') || '/m/'); }
+    });
+    document.getElementById('preview-open').addEventListener('click', function() {
+      window.open(frame.getAttribute('src') || '/m/', '_blank', 'noopener,noreferrer');
+    });
+    window.addEventListener('resize', fitDevice);
+
+    srcInput.value = normalizeSrc(params.get('src') || '/m/');
+    frame.setAttribute('src', srcInput.value);
+    fitDevice();
+  })();
+  </script>
+  <!-- The iPad surface's owner-presence
+       beat. This page is a preview shell over /m/, which loads the same module in its own document, so
+       the tag here is inert for the shell itself (no socket of its own) and keeps the surface list
+       complete if this page is ever served without the frame. -->
+  <script src="/js/core/owner-presence-beat.js?v=__CTM_MOBILE_ASSET__"></script>
+</body>
+</html>

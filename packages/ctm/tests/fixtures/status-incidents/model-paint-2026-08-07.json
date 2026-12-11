@@ -1,0 +1,88 @@
+{
+ "name": "model-paint",
+ "description": "Idle session; /model selector paint bursts arrive as viewer output, then a ready composer is sighted while viewer-provoked. Must stay idle.",
+ "provider": "claude-code",
+ "events": [
+  {
+   "t": -1000,
+   "kind": "agent:turn-end",
+   "source": "prior-stop"
+  },
+  {
+   "t": 1000,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 1300,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 1600,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 1900,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 2200,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 2500,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 2800,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 3100,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 3400,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 3700,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 4000,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 4300,
+   "kind": "viewer:output",
+   "source": "model-paint"
+  },
+  {
+   "t": 6000,
+   "kind": "viewer:output",
+   "source": "ready-composer-viewer-provoked",
+   "classified": "agent:ready-composer sighted with viewerProvoked=true -> viewer:output"
+  }
+ ],
+ "expect": {
+  "idleThroughout": true,
+  "probeAfterMs": [
+   0,
+   1000,
+   3000,
+   6000,
+   30000
+  ]
+ }
+}

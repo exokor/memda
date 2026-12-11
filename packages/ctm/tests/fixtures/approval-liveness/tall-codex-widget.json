@@ -1,0 +1,15 @@
+{
+  "fixtureVersion": 1,
+  "provider": "codex",
+  "frameGeneration": 33,
+  "bufferKind": "alternate",
+  "physicalRowCount": 57,
+  "logicalRows": [
+    { "text": "Would you like to run the following command?", "physicalStart": 0, "physicalEnd": 0, "styled": false },
+    { "text": "1. Yes, proceed", "physicalStart": 1, "physicalEnd": 1, "styled": true, "selected": true },
+    { "text": "2. Yes, and don't ask again for this exact command in this session", "physicalStart": 2, "physicalEnd": 52, "styled": false },
+    { "text": "3. No, tell the agent what to do differently", "physicalStart": 53, "physicalEnd": 54, "styled": false },
+    { "text": "Press enter to confirm or esc to cancel", "physicalStart": 55, "physicalEnd": 56, "styled": true }
+  ],
+  "expected": { "valid": true, "selectedLogicalRow": 1 }
+}

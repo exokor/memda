@@ -1,0 +1,12 @@
+{"type":"user","uuid":"u1","parentUuid":null,"timestamp":"2026-09-24T00:01:01Z","message":{"role":"user","content":"run the checks"}}
+{"type":"assistant","uuid":"call0","parentUuid":"u1","timestamp":"2026-09-24T00:01:02Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_0","name":"Bash","input":{"command":"npm test"}}]}}
+{"type":"user","uuid":"result0","parentUuid":"call0","timestamp":"2026-09-24T00:01:03Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_0","content":"ok"}]}}
+{"type":"assistant","uuid":"call1","parentUuid":"result0","timestamp":"2026-09-24T00:01:04Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_1","name":"Bash","input":{"command":"npm run lint"}}]}}
+{"type":"user","uuid":"result1","parentUuid":"call1","timestamp":"2026-09-24T00:01:05Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_1","content":"ok"}]}}
+{"type":"assistant","uuid":"call2","parentUuid":"result1","timestamp":"2026-09-24T00:01:06Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_2","name":"Bash","input":{"command":"npm run build"}}]}}
+{"type":"user","uuid":"result2","parentUuid":"call2","timestamp":"2026-09-24T00:01:07Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_2","content":"ok"}]}}
+{"type":"assistant","uuid":"call3","parentUuid":"result2","timestamp":"2026-09-24T00:01:08Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_3","name":"Bash","input":{"command":"npm run typecheck"}}]}}
+{"type":"user","uuid":"result3","parentUuid":"call3","timestamp":"2026-09-24T00:01:09Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_3","content":"ok"}]}}
+{"type":"assistant","uuid":"read0","parentUuid":"result3","timestamp":"2026-09-24T00:01:20Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"toolu_read0","name":"Read","input":{"file_path":"/a.js"}}]}}
+{"type":"user","uuid":"readresult0","parentUuid":"read0","timestamp":"2026-09-24T00:01:21Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_read0","content":"file body"}]}}
+{"type":"assistant","uuid":"a1","parentUuid":"readresult0","timestamp":"2026-09-24T00:01:22Z","message":{"role":"assistant","content":[{"type":"text","text":"All checks passed."}]}}

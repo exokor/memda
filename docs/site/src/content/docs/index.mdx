@@ -1,0 +1,32 @@
+---
+title: Memda Documentation
+description: Your personal digital twin — learn how to install, configure, and extend Memda.
+template: splash
+hero:
+  title: Memda
+  tagline: Your personal digital twin — an AI agent that learns from your Slack, email, and calendar.
+  actions:
+    - text: Get Started
+      link: /docs/guides/quickstart/
+      icon: right-arrow
+    - text: Visit Website
+      link: https://memda.sh
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Quickstart" icon="rocket">
+    Get Memda running in under 2 minutes with `npx create-memda`.
+  </Card>
+  <Card title="Configuration" icon="setting">
+    Environment variables, data directories, and integration settings.
+  </Card>
+  <Card title="Skills" icon="puzzle">
+    14 bundled skills for Slack, email, calendar, and more. Create your own.
+  </Card>
+  <Card title="API Reference" icon="open-book">
+    HTTP endpoints for CTM and Memda.
+  </Card>
+</CardGrid>

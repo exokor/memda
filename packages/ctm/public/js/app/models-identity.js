@@ -1,0 +1,2 @@
+// @split-classic-entry v3 served-classic-program
+// {"version":3,"kind":"browser-classic","entry":"packages/ctm/public/js/app/models-identity.js","entryUrl":"/js/app/models-identity.js","sourceSha256":"121576367776443f58a19a5aaf6efd6785d3a980c97cd5bbb9f3647a2a40de7a","members":[{"file":"packages/ctm/public/js/app/models-identity/parts/01.js","url":"/js/app/models-identity/parts/01.js","mode":"100644","sha256":"121576367776443f58a19a5aaf6efd6785d3a980c97cd5bbb9f3647a2a40de7a","payloadBytes":36327,"originalRange":[0,36327],"headerLines":2}]}

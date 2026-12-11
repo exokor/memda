@@ -1,0 +1,11 @@
+# Rendered by tools/mdm/mdm-kit.js. This kit NEVER runs or reloads a proxy; the owner serves this
+# file with their own Caddy after O-1/O-4, using the certificate pair named below.
+{{publicHost}}:{{publicPort}} {
+	tls {{certFile}} {{keyFile}}
+	handle /mdm* {
+		reverse_proxy http://{{nanomdmListen}}
+	}
+	handle /scep* {
+		reverse_proxy http://{{scepListen}}
+	}
+}

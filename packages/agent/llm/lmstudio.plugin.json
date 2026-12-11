@@ -1,0 +1,23 @@
+{
+  "id": "lmstudio",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "LM Studio local-model provider (OpenAI-compatible HTTP at http://localhost:1234/v1 by default)",
+  "entry": "./lmstudio.js",
+  "factoryExport": "createLmStudioProvider",
+  "label": "LM Studio (local)",
+  "defaultModel": "lmstudio:default",
+  "modelPrefixes": [],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": false,
+    "thinking": false,
+    "streaming": true,
+    "local": true
+  },
+  "requires": {
+    "envOneOf": []
+  }
+}

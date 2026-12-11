@@ -1,0 +1,325 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests/brain-migrations-module.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          56,
+          123
+        ],
+        [
+          167,
+          206
+        ],
+        [
+          206,
+          248
+        ],
+        [
+          248,
+          287
+        ],
+        [
+          287,
+          357
+        ],
+        [
+          357,
+          376
+        ],
+        [
+          376,
+          427
+        ],
+        [
+          427,
+          483
+        ],
+        [
+          483,
+          562
+        ],
+        [
+          562,
+          653
+        ],
+        [
+          653,
+          656
+        ],
+        [
+          656,
+          657
+        ],
+        [
+          657,
+          658
+        ],
+        [
+          658,
+          659
+        ],
+        [
+          659,
+          660
+        ],
+        [
+          660,
+          718
+        ],
+        [
+          718,
+          761
+        ],
+        [
+          761,
+          792
+        ],
+        [
+          792,
+          833
+        ],
+        [
+          833,
+          924
+        ],
+        [
+          924,
+          1029
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1029,
+          1126
+        ],
+        [
+          1126,
+          1193
+        ],
+        [
+          1193,
+          1356
+        ],
+        [
+          1356,
+          1420
+        ],
+        [
+          1420,
+          1461
+        ],
+        [
+          1461,
+          1533
+        ],
+        [
+          1533,
+          1594
+        ],
+        [
+          1594,
+          1630
+        ],
+        [
+          1630,
+          1644
+        ],
+        [
+          1644,
+          1750
+        ],
+        [
+          1750,
+          1768
+        ],
+        [
+          1768,
+          1796
+        ],
+        [
+          1858,
+          1983
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests/brain-migrations-module.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pnoop",
+      "id": "01-noop",
+      "names": [
+        "noop",
+        "makeDeps",
+        "builtWithInstrumentedContract",
+        "runBaselineCreateTables",
+        "legacyMemoriesDb",
+        "memoryColumns",
+        "triggerNames",
+        "recallHintRow",
+        "memoryIdentityRow",
+        "matchIds",
+        "assertFtsIndexMatchesContent"
+      ],
+      "ranges": [
+        [
+          21,
+          23
+        ],
+        [
+          23,
+          36
+        ],
+        [
+          123,
+          167
+        ],
+        [
+          1796,
+          1809
+        ],
+        [
+          1809,
+          1823
+        ],
+        [
+          1823,
+          1827
+        ],
+        [
+          1827,
+          1832
+        ],
+        [
+          1832,
+          1836
+        ],
+        [
+          1836,
+          1841
+        ],
+        [
+          1841,
+          1849
+        ],
+        [
+          1849,
+          1858
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "98dc715c5db2c6c383ebfce0a5de736ac065664115bb4b0c56104c939f37994d",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "beforeEach",
+      "createMigrationsModule",
+      "assertMigrationRegistry",
+      "releaseSchemaContract",
+      "mod",
+      "store",
+      "VENDOR_DEFAULT",
+      "clear",
+      "code",
+      "RECALL_HINT_TRIGGERS"
+    ],
+    "kinds": {
+      "Database": "const",
+      "LEGACY_MEMORIES_DDL": "const",
+      "RECALL_HINT_TRIGGERS": "const",
+      "VENDOR_DEFAULT": "const",
+      "after": "const",
+      "assert": "const",
+      "assertMigrationRegistry": "const",
+      "before": "const",
+      "beforeEach": "const",
+      "clear": "const",
+      "code": "const",
+      "createMigrationsModule": "const",
+      "describe": "const",
+      "fs": "const",
+      "it": "const",
+      "mod": "const",
+      "path": "const",
+      "prefsDb": "let",
+      "releaseSchemaContract": "const",
+      "store": "const"
+    },
+    "mutable": [
+      "prefsDb"
+    ],
+    "pure": [
+      "assert",
+      "Database",
+      "fs",
+      "path",
+      "LEGACY_MEMORIES_DDL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

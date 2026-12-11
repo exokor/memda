@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/golive-plan.js",
+  "planSha256": "64bf7cf24e48b68a9cbae7b9093640ef85b83a06ec2f79f4a7f03801d59cb13a",
+  "files": {
+    "packages/ctm/lib/golive-plan/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:atomicWriteFileSync",
+          "lines": 21
+        },
+        {
+          "key": "const:STEP_IDS",
+          "lines": 12
+        },
+        {
+          "key": "const:STEP_TITLES",
+          "lines": 12
+        },
+        {
+          "key": "const:STATUSES",
+          "lines": 7
+        },
+        {
+          "key": "const:GOLIVE_SNAPSHOT_FRESH_MS",
+          "lines": 3
+        },
+        {
+          "key": "const:STEP_HANDLERS",
+          "lines": 17
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 11
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 19
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 3,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 13
+        }
+      ]
+    },
+    "packages/ctm/lib/golive-plan/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:stateFilePath",
+          "lines": 8
+        },
+        {
+          "key": "fn:defaultStepState",
+          "lines": 4
+        },
+        {
+          "key": "fn:defaultState",
+          "lines": 11
+        },
+        {
+          "key": "fn:loadState",
+          "lines": 22
+        },
+        {
+          "key": "fn:saveState",
+          "lines": 6
+        },
+        {
+          "key": "fn:recordEvidenceHistory",
+          "lines": 6
+        },
+        {
+          "key": "fn:verified",
+          "lines": 8
+        },
+        {
+          "key": "fn:pendingResult",
+          "lines": 4
+        },
+        {
+          "key": "fn:failedResult",
+          "lines": 4
+        },
+        {
+          "key": "fn:userAction",
+          "lines": 4
+        },
+        {
+          "key": "fn:errMessage",
+          "lines": 4
+        },
+        {
+          "key": "fn:safeCall",
+          "lines": 9
+        },
+        {
+          "key": "fn:golivenBackupsDir",
+          "lines": 8
+        },
+        {
+          "key": "fn:listGoliveSnapshots",
+          "lines": 15
+        },
+        {
+          "key": "fn:snapshotTimestampMs",
+          "lines": 9
+        },
+        {
+          "key": "fn:isoToSnapshotName",
+          "lines": 4
+        },
+        {
+          "key": "fn:defaultCopyLiveDb",
+          "lines": 3
+        },
+        {
+          "key": "fn:verifyPreflight",
+          "lines": 35
+        },
+        {
+          "key": "fn:runPreflight",
+          "lines": 72
+        },
+        {
+          "key": "fn:routerCheckScanNote",
+          "lines": 17
+        },
+        {
+          "key": "fn:verifyRouterCheck",
+          "lines": 16
+        },
+        {
+          "key": "fn:runRouterCheck",
+          "lines": 26
+        },
+        {
+          "key": "fn:verifyIdentityLock",
+          "lines": 38
+        },
+        {
+          "key": "fn:runIdentityLock",
+          "lines": 12
+        },
+        {
+          "key": "fn:verifyPrivatePath",
+          "lines": 56
+        },
+        {
+          "key": "fn:runPrivatePath",
+          "lines": 11
+        },
+        {
+          "key": "fn:resolveTunnelDeps",
+          "lines": 37
+        },
+        {
+          "key": "fn:verifyTunnelSignin",
+          "lines": 40
+        },
+        {
+          "key": "fn:runTunnelSignin",
+          "lines": 14
+        },
+        {
+          "key": "fn:verifyTunnelCreate",
+          "lines": 39
+        },
+        {
+          "key": "fn:runTunnelCreate",
+          "lines": 10
+        },
+        {
+          "key": "fn:verifyOriginLock",
+          "lines": 36
+        },
+        {
+          "key": "fn:runOriginLock",
+          "lines": 15
+        },
+        {
+          "key": "fn:verifyPairPasskey",
+          "lines": 28
+        },
+        {
+          "key": "fn:runPairPasskey",
+          "lines": 7
+        },
+        {
+          "key": "fn:priorStepsSettled",
+          "lines": 8
+        },
+        {
+          "key": "fn:verifyAcceptance",
+          "lines": 57
+        },
+        {
+          "key": "fn:runAcceptance",
+          "lines": 6
+        },
+        {
+          "key": "fn:redactGolivePlanSteps",
+          "lines": 20
+        },
+        {
+          "key": "fn:normalizeDeps",
+          "lines": 12
+        },
+        {
+          "key": "fn:stepTitle",
+          "lines": 7
+        },
+        {
+          "key": "fn:createGolivePlan",
+          "lines": 139
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        }
+      ]
+    }
+  }
+}

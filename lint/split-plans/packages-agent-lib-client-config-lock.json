@@ -1,0 +1,436 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/client-config-lock.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          956,
+          959
+        ],
+        [
+          1548,
+          1562
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/client-config-lock",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pfsOps",
+      "id": "01-fs-ops",
+      "names": [
+        "_fsOps"
+      ],
+      "ranges": [
+        [
+          52,
+          61
+        ]
+      ]
+    },
+    {
+      "alias": "perrno",
+      "id": "02-errno",
+      "names": [
+        "_errno",
+        "_fail",
+        "_cleanupCode",
+        "_pushIssue",
+        "_mergeSecondaryIssues",
+        "_exactInteger",
+        "_identityOf",
+        "_uidOf",
+        "_uidMatches",
+        "_nlinkOf",
+        "_sizeOf",
+        "_modeBits",
+        "_isGroupOrOtherWritable",
+        "_hasStickyBit",
+        "_sameIdentity",
+        "_decimalIdentity",
+        "resolveHomeDirectory",
+        "resolveLockDirectory",
+        "_admitDirectoryComponent",
+        "_canonicalizePath",
+        "_resolveWithDeferredTail",
+        "_materializeDeferredParents",
+        "_prepareDeferredParents",
+        "_assertParentBinding",
+        "_holdDirectoryGuard",
+        "_unwindSourceHandles",
+        "_releaseGuard",
+        "_validateExistingDatabaseStat",
+        "admitMutexDatabase",
+        "refuseLegacyLock",
+        "isBusyError",
+        "_quickCheckOk",
+        "_defaultNow",
+        "_defaultSchedule",
+        "_validateTimeout",
+        "_validateSeam",
+        "createClientConfigLock",
+        "_admitAncestors",
+        "_deadlineFrom",
+        "_awaitSeam",
+        "_assertUnchanged",
+        "_releaseDatabase",
+        "_releaseAll",
+        "_carryAttribution",
+        "_newError",
+        "_primaryError",
+        "_callbackContext"
+      ],
+      "ranges": [
+        [
+          61,
+          65
+        ],
+        [
+          65,
+          73
+        ],
+        [
+          73,
+          83
+        ],
+        [
+          83,
+          88
+        ],
+        [
+          88,
+          111
+        ],
+        [
+          111,
+          121
+        ],
+        [
+          121,
+          125
+        ],
+        [
+          125,
+          129
+        ],
+        [
+          129,
+          133
+        ],
+        [
+          133,
+          137
+        ],
+        [
+          137,
+          142
+        ],
+        [
+          142,
+          146
+        ],
+        [
+          146,
+          150
+        ],
+        [
+          150,
+          154
+        ],
+        [
+          154,
+          158
+        ],
+        [
+          158,
+          165
+        ],
+        [
+          165,
+          203
+        ],
+        [
+          203,
+          228
+        ],
+        [
+          228,
+          265
+        ],
+        [
+          265,
+          289
+        ],
+        [
+          289,
+          315
+        ],
+        [
+          315,
+          362
+        ],
+        [
+          362,
+          389
+        ],
+        [
+          389,
+          416
+        ],
+        [
+          416,
+          441
+        ],
+        [
+          441,
+          471
+        ],
+        [
+          471,
+          487
+        ],
+        [
+          487,
+          506
+        ],
+        [
+          506,
+          549
+        ],
+        [
+          549,
+          563
+        ],
+        [
+          563,
+          574
+        ],
+        [
+          574,
+          585
+        ],
+        [
+          585,
+          589
+        ],
+        [
+          589,
+          595
+        ],
+        [
+          595,
+          601
+        ],
+        [
+          601,
+          606
+        ],
+        [
+          606,
+          825
+        ],
+        [
+          825,
+          848
+        ],
+        [
+          848,
+          854
+        ],
+        [
+          854,
+          860
+        ],
+        [
+          860,
+          880
+        ],
+        [
+          880,
+          899
+        ],
+        [
+          899,
+          903
+        ],
+        [
+          903,
+          910
+        ],
+        [
+          910,
+          928
+        ],
+        [
+          928,
+          945
+        ],
+        [
+          945,
+          956
+        ]
+      ]
+    },
+    {
+      "alias": "observeSidecar",
+      "id": "03-observe-sidecar",
+      "names": [
+        "_observeSidecarIdentities",
+        "_parseDecimalIdentity",
+        "_contextIdentity",
+        "assertNotReserved",
+        "_readAll",
+        "_decodeFatalUtf8",
+        "_writeAll",
+        "captureClientConfigFile",
+        "_clientConfigSource",
+        "atomicWriteFileSync"
+      ],
+      "ranges": [
+        [
+          959,
+          985
+        ],
+        [
+          985,
+          993
+        ],
+        [
+          993,
+          1002
+        ],
+        [
+          1002,
+          1040
+        ],
+        [
+          1040,
+          1072
+        ],
+        [
+          1072,
+          1080
+        ],
+        [
+          1080,
+          1091
+        ],
+        [
+          1091,
+          1237
+        ],
+        [
+          1237,
+          1521
+        ],
+        [
+          1521,
+          1548
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "5a15cd0c105cbf68a65411c340ee3d580070dd46a70b6b07af2165f6356c46f6",
+  "state": {
+    "bound": [
+      "ClientConfigError",
+      "isClientConfigError",
+      "isWritableOnlyByOwner",
+      "SIDECAR_SUFFIXES",
+      "withClientConfigLock"
+    ],
+    "kinds": {
+      "ClientConfigError": "const",
+      "DB_FILE_NAME": "const",
+      "DEFAULT_TIMEOUT_MS": "const",
+      "LEGACY_LOCK_FILE_NAME": "const",
+      "POLL_MS": "const",
+      "SIDECAR_SUFFIXES": "const",
+      "crypto": "const",
+      "fs": "const",
+      "isClientConfigError": "const",
+      "isWritableOnlyByOwner": "const",
+      "os": "const",
+      "path": "const",
+      "withClientConfigLock": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto",
+      "fs",
+      "os",
+      "path",
+      "POLL_MS",
+      "DEFAULT_TIMEOUT_MS",
+      "DB_FILE_NAME",
+      "LEGACY_LOCK_FILE_NAME"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

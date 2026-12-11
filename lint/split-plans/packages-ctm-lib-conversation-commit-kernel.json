@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-commit-kernel.js",
+  "kind": "cjs",
+  "sourceSha256": "9ed152e83d2d7726cf84eedcadc33dc20f1544b5118374c16b8b21fb47ca669b",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/conversation-commit-kernel",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_projectionSourceHwmEnabled",
+        "memdaLineageGroup",
+        "_projectionAuthority",
+        "isChronologicalOrderKeyEnabled",
+        "chronologicalOrderBy",
+        "_hash",
+        "_stableRowUuid",
+        "_contentHash",
+        "_rowMeta",
+        "classifyConversationRowKind",
+        "_orderKey",
+        "_validate",
+        "_inject",
+        "orderKeyMigrationEnabled",
+        "_reindexBoundedLoadEnabled",
+        "_cursorDecoupleEnabled",
+        "_isCanonicalOrderKey",
+        "_memdaOrdinalCeiling",
+        "_orderKeyLaunderGuardBlockedCount",
+        "_resetOrderKeyLaunderGuardBlockedCountForTest",
+        "_normalizedOrderKey",
+        "_legacyBackfillIdentityKey",
+        "seedConversationOrderKeyMigrationDebt",
+        "_loadReindexRows",
+        "_reindexBoundary",
+        "_reindexDense",
+        "_recordReindexDebt",
+        "_resolveInlineMaxRows",
+        "_nextAppendIndex",
+        "_maybeReindexDense",
+        "_tableExists",
+        "_hasOpenTranscriptGap",
+        "_reindexAtomicDrainEnabled",
+        "_giantSessionRowCap",
+        "_giantSessionIdleMs",
+        "_quarantineThreshold",
+        "_rowCountForSession",
+        "_recordReindexFailure",
+        "_drainConversationReindexDebtAtomic",
+        "_readReindexCompletionStats",
+        "_completeReindexDebt",
+        "_reindexDebtSnapshotMatches",
+        "_readReindexPlanProgress",
+        "_deletePreparedPlanRows",
+        "_prepareReindexSlice",
+        "_reindexDebtCounts"
+      ],
+      "ranges": [
+        [
+          20,
+          25
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          37,
+          43
+        ],
+        [
+          43,
+          53
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          77,
+          87
+        ],
+        [
+          87,
+          98
+        ],
+        [
+          98,
+          118
+        ],
+        [
+          118,
+          122
+        ],
+        [
+          122,
+          136
+        ],
+        [
+          136,
+          169
+        ],
+        [
+          169,
+          173
+        ],
+        [
+          175,
+          180
+        ],
+        [
+          180,
+          189
+        ],
+        [
+          189,
+          198
+        ],
+        [
+          198,
+          203
+        ],
+        [
+          218,
+          230
+        ],
+        [
+          230,
+          234
+        ],
+        [
+          234,
+          239
+        ],
+        [
+          239,
+          263
+        ],
+        [
+          263,
+          267
+        ],
+        [
+          267,
+          330
+        ],
+        [
+          330,
+          352
+        ],
+        [
+          352,
+          359
+        ],
+        [
+          359,
+          454
+        ],
+        [
+          454,
+          501
+        ],
+        [
+          501,
+          511
+        ],
+        [
+          511,
+          524
+        ],
+        [
+          524,
+          602
+        ],
+        [
+          602,
+          606
+        ],
+        [
+          606,
+          612
+        ],
+        [
+          612,
+          619
+        ],
+        [
+          619,
+          624
+        ],
+        [
+          624,
+          634
+        ],
+        [
+          634,
+          639
+        ],
+        [
+          639,
+          644
+        ],
+        [
+          644,
+          669
+        ],
+        [
+          669,
+          808
+        ],
+        [
+          808,
+          815
+        ],
+        [
+          815,
+          854
+        ],
+        [
+          854,
+          867
+        ],
+        [
+          867,
+          882
+        ],
+        [
+          882,
+          890
+        ],
+        [
+          890,
+          1024
+        ],
+        [
+          1024,
+          1050
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "drainConversationReindexDebt",
+        "_drainConversationReindexDebtStaged",
+        "repairConversationOrderKeys"
+      ],
+      "ranges": [
+        [
+          1050,
+          1082
+        ],
+        [
+          1082,
+          1398
+        ],
+        [
+          1398,
+          1419
+        ]
+      ]
+    },
+    {
+      "id": "03-functions",
+      "alias": "functions3",
+      "names": [
+        "commitConversationDelta",
+        "activateConversationSourceGeneration"
+      ],
+      "ranges": [
+        [
+          1419,
+          2158
+        ],
+        [
+          2158,
+          2386
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          53,
+          69
+        ],
+        [
+          173,
+          175
+        ],
+        [
+          203,
+          215
+        ],
+        [
+          215,
+          216
+        ],
+        [
+          216,
+          217
+        ],
+        [
+          217,
+          218
+        ],
+        [
+          2386,
+          2405
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_laundryGuardBlockedCount"
+    ],
+    "bound": [
+      "runBoundedImmediateTransaction",
+      "assertConversationIngestionEnabled",
+      "ensureConversationKernelTables",
+      "enrollConversationSource",
+      "getConversationSource",
+      "upsertConversationSourceMember",
+      "resolveMaxInlineBytes",
+      "boundRecoverableMutation",
+      "classifyMemdaRowKind",
+      "MEMDA_HISTORY_PROJECTOR_VERSION",
+      "markProjectionSuspect",
+      "recordProjectionShrinkLegitimacy",
+      "readProjectionSourceHwm",
+      "hasActiveProjectionSource",
+      "MAX_INLINE_ROW_BYTES",
+      "PROJECTION_AUTHORITY",
+      "CHRONOLOGICAL_ORDER_COLUMNS",
+      "REINDEX_ORDER_BY",
+      "_laundryGuardWarnedSessions"
+    ],
+    "pure": [
+      "crypto",
+      "MAX_MUTATIONS",
+      "MIN_RECOVERY_PROGRESS_ROWS",
+      "MEMDA_ORDINAL_CEILING_SLACK",
+      "MEMDA_ORDINAL_CEILING_FALLBACK"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "runBoundedImmediateTransaction": "const",
+      "assertConversationIngestionEnabled": "const",
+      "ensureConversationKernelTables": "const",
+      "enrollConversationSource": "const",
+      "getConversationSource": "const",
+      "upsertConversationSourceMember": "const",
+      "resolveMaxInlineBytes": "const",
+      "boundRecoverableMutation": "const",
+      "classifyMemdaRowKind": "const",
+      "MEMDA_HISTORY_PROJECTOR_VERSION": "const",
+      "markProjectionSuspect": "const",
+      "recordProjectionShrinkLegitimacy": "const",
+      "readProjectionSourceHwm": "const",
+      "hasActiveProjectionSource": "const",
+      "MAX_MUTATIONS": "const",
+      "MAX_INLINE_ROW_BYTES": "const",
+      "MIN_RECOVERY_PROGRESS_ROWS": "const",
+      "PROJECTION_AUTHORITY": "const",
+      "CHRONOLOGICAL_ORDER_COLUMNS": "const",
+      "REINDEX_ORDER_BY": "const",
+      "MEMDA_ORDINAL_CEILING_SLACK": "const",
+      "MEMDA_ORDINAL_CEILING_FALLBACK": "const",
+      "_laundryGuardWarnedSessions": "const",
+      "_laundryGuardBlockedCount": "let"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

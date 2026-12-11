@@ -1,0 +1,23 @@
+{
+  "id": "anthropic",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Anthropic Claude provider",
+  "entry": "./anthropic.js",
+  "factoryExport": "createAnthropicProvider",
+  "envFactoryExport": "createAnthropicFromEnv",
+  "label": "Anthropic Claude",
+  "defaultModel": "claude-haiku-4-5-20251001",
+  "modelPrefixes": ["claude-"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": true,
+    "thinking": true,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["ANTHROPIC_API_KEY"]
+  }
+}

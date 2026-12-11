@@ -1,0 +1,524 @@
+{
+  "cap": 1500,
+  "date": "2026-11-04",
+  "entry": "packages/ctm/tests/client-health-memory.test.js",
+  "fragments": [
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/client-health-memory.01.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22"
+      ],
+      "units": [
+        {
+          "range": [
+            34,
+            41
+          ]
+        },
+        {
+          "range": [
+            216,
+            228
+          ]
+        },
+        {
+          "range": [
+            230,
+            235
+          ]
+        },
+        {
+          "range": [
+            239,
+            256
+          ]
+        },
+        {
+          "range": [
+            258,
+            270
+          ]
+        },
+        {
+          "range": [
+            272,
+            286
+          ]
+        },
+        {
+          "range": [
+            290,
+            300
+          ]
+        },
+        {
+          "range": [
+            302,
+            313
+          ]
+        },
+        {
+          "range": [
+            315,
+            327
+          ]
+        },
+        {
+          "range": [
+            329,
+            338
+          ]
+        },
+        {
+          "range": [
+            340,
+            364
+          ]
+        },
+        {
+          "range": [
+            366,
+            449
+          ]
+        },
+        {
+          "range": [
+            451,
+            488
+          ]
+        },
+        {
+          "range": [
+            492,
+            535
+          ]
+        },
+        {
+          "range": [
+            537,
+            568
+          ]
+        },
+        {
+          "range": [
+            570,
+            584
+          ]
+        },
+        {
+          "range": [
+            596,
+            639
+          ]
+        },
+        {
+          "range": [
+            643,
+            668
+          ]
+        },
+        {
+          "range": [
+            670,
+            680
+          ]
+        },
+        {
+          "range": [
+            682,
+            690
+          ]
+        },
+        {
+          "range": [
+            692,
+            697
+          ]
+        },
+        {
+          "range": [
+            699,
+            717
+          ]
+        },
+        {
+          "range": [
+            719,
+            731
+          ]
+        },
+        {
+          "range": [
+            733,
+            845
+          ]
+        },
+        {
+          "range": [
+            847,
+            900
+          ]
+        },
+        {
+          "range": [
+            902,
+            996
+          ]
+        },
+        {
+          "range": [
+            998,
+            1045
+          ]
+        }
+      ]
+    },
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/client-health-memory.02.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p10",
+        "p21",
+        "p22",
+        "p23"
+      ],
+      "units": [
+        {
+          "range": [
+            1047,
+            1096
+          ]
+        },
+        {
+          "range": [
+            1098,
+            1140
+          ]
+        },
+        {
+          "range": [
+            1142,
+            1179
+          ]
+        },
+        {
+          "range": [
+            1181,
+            1243
+          ]
+        },
+        {
+          "range": [
+            1245,
+            1302
+          ]
+        },
+        {
+          "range": [
+            1304,
+            1345
+          ]
+        },
+        {
+          "range": [
+            1347,
+            1413
+          ]
+        },
+        {
+          "range": [
+            1415,
+            1460
+          ]
+        },
+        {
+          "range": [
+            1462,
+            1495
+          ]
+        },
+        {
+          "range": [
+            1497,
+            1521
+          ]
+        },
+        {
+          "range": [
+            1523,
+            1549
+          ]
+        }
+      ]
+    }
+  ],
+  "header": [
+    1,
+    0
+  ],
+  "kind": "node-test",
+  "preamble": [
+    {
+      "id": "p1",
+      "names": [
+        "test"
+      ],
+      "range": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "p2",
+      "names": [
+        "assert"
+      ],
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "p3",
+      "names": [
+        "fs"
+      ],
+      "range": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p4",
+      "names": [
+        "path"
+      ],
+      "range": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "p5",
+      "names": [
+        "vm"
+      ],
+      "range": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "p6",
+      "names": [
+        "parseFile"
+      ],
+      "range": [
+        8,
+        8
+      ]
+    },
+    {
+      "id": "p7",
+      "names": [
+        "ClientHealthCore"
+      ],
+      "range": [
+        9,
+        9
+      ]
+    },
+    {
+      "id": "p8",
+      "names": [
+        "PrivateStateScope"
+      ],
+      "range": [
+        10,
+        10
+      ]
+    },
+    {
+      "id": "p9",
+      "names": [
+        "RootPrivateStateRuntime"
+      ],
+      "range": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "p10",
+      "names": [
+        "DesktopOwnerAccessModule"
+      ],
+      "range": [
+        12,
+        12
+      ]
+    },
+    {
+      "id": "p11",
+      "names": [
+        "ClientHealth"
+      ],
+      "range": [
+        14,
+        14
+      ]
+    },
+    {
+      "id": "p12",
+      "names": [
+        "sanitizeClientHealthMemorySample"
+      ],
+      "range": [
+        15,
+        15
+      ]
+    },
+    {
+      "id": "p13",
+      "names": [
+        "SCOPED_HEALTH_DB"
+      ],
+      "range": [
+        16,
+        16
+      ]
+    },
+    {
+      "id": "p14",
+      "names": [
+        "root"
+      ],
+      "range": [
+        18,
+        18
+      ]
+    },
+    {
+      "id": "p15",
+      "names": [
+        "readDbSource"
+      ],
+      "range": [
+        21,
+        21
+      ]
+    },
+    {
+      "id": "p16",
+      "names": [
+        "readDiagnosticsApiSource"
+      ],
+      "range": [
+        26,
+        29
+      ]
+    },
+    {
+      "id": "p17",
+      "names": [
+        "readServerSource"
+      ],
+      "range": [
+        30,
+        30
+      ]
+    },
+    {
+      "id": "p18",
+      "names": [
+        "readClientHealthMainSource"
+      ],
+      "range": [
+        31,
+        31
+      ]
+    },
+    {
+      "id": "p19",
+      "names": [
+        "readClientHealthWorkerSource"
+      ],
+      "range": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "p20",
+      "names": [
+        "createPrivateContextFixture"
+      ],
+      "range": [
+        43,
+        81
+      ]
+    },
+    {
+      "id": "p21",
+      "names": [
+        "createOwnerTransportFixture"
+      ],
+      "range": [
+        83,
+        183
+      ]
+    },
+    {
+      "id": "p22",
+      "names": [
+        "deferredResult"
+      ],
+      "range": [
+        185,
+        190
+      ]
+    },
+    {
+      "id": "p23",
+      "names": [
+        "createReconnectClock"
+      ],
+      "range": [
+        192,
+        212
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b5e0b03eaa2b70053e5bc79638b79f993a49904a70159e0b1c9dee2bfeead95d",
+  "target": 1000,
+  "titles": {
+    "count": 38,
+    "sha256": "730ef2e4492ed5abcd7cbcb0a5a2410b5d70222f0548eff871318627dd7203cf"
+  },
+  "version": 1
+}

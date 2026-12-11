@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/runtime-work-registry.js",
+  "planSha256": "446039a4dfcfc37af00090a0c51cf9292820156d0d4820d67de41ec8c6a683ae",
+  "files": {
+    "packages/ctm/lib/runtime-work-registry/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:TS",
+          "lines": 4
+        },
+        {
+          "key": "const:dispatchOwnerMutation",
+          "lines": 1
+        },
+        {
+          "key": "const:ACTIVE_STATUSES",
+          "lines": 6
+        },
+        {
+          "key": "const:TERMINAL_STATUSES",
+          "lines": 1
+        },
+        {
+          "key": "const:RECENT_COMPLETED_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:ACTIVE_TASK_STALE_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:STOPPING_STALE_MS",
+          "lines": 4
+        },
+        {
+          "key": "assign:RuntimeWorkRegistry",
+          "lines": 540
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 9
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/ctm/lib/runtime-work-registry/parts/01-tool-event.js": {
+      "blocks": [
+        {
+          "key": "fn:nowDefault",
+          "lines": 4
+        },
+        {
+          "key": "fn:cleanText",
+          "lines": 7
+        },
+        {
+          "key": "fn:stableJsonPreview",
+          "lines": 10
+        },
+        {
+          "key": "fn:toolEventName",
+          "lines": 4
+        },
+        {
+          "key": "fn:toolEventId",
+          "lines": 4
+        },
+        {
+          "key": "fn:kindForTool",
+          "lines": 8
+        },
+        {
+          "key": "fn:taskPublicShape",
+          "lines": 27
+        },
+        {
+          "key": "fn:normalizeDbTask",
+          "lines": 28
+        },
+        {
+          "key": "fn:publicTaskWithStaleActiveGuard",
+          "lines": 20
+        },
+        {
+          "key": "fn:buildRuntimeWorkSnapshot",
+          "lines": 53
+        },
+        {
+          "key": "fn:createRuntimeWorkRegistry",
+          "lines": 4
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        }
+      ]
+    }
+  }
+}

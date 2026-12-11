@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/agent-session-kernel.js",
+  "planSha256": "81364dee113221355d9e5535c70578d884879cb0a76c331eef5a7d4a88c11af9",
+  "files": {
+    "packages/ctm/lib/agent-session-kernel/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:translateProviderRecord",
+          "lines": 3
+        },
+        {
+          "key": "const:dispatchOwnerMutation,isPromiseLike",
+          "lines": 1
+        },
+        {
+          "key": "const:configuredSessionCacheCap",
+          "lines": 14
+        },
+        {
+          "key": "const:MAX_CACHED_SESSIONS",
+          "lines": 3
+        },
+        {
+          "key": "const:_sequenceBySession",
+          "lines": 2
+        },
+        {
+          "key": "const:_eventBySession",
+          "lines": 1
+        },
+        {
+          "key": "const:_pendingCanonicalRetries",
+          "lines": 1
+        },
+        {
+          "key": "const:_reportedSequenceGaps",
+          "lines": 1
+        },
+        {
+          "key": "let:_isOwnerDegraded",
+          "lines": 10
+        },
+        {
+          "key": "let:_diagnosticFallback",
+          "lines": 1
+        },
+        {
+          "key": "const:_CANONICAL_EVENT_TYPE_CLEANED",
+          "lines": 2
+        },
+        {
+          "key": "const:_INPUT_STATUS_TYPES",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 2,
+          "surplus": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 21
+        }
+      ]
+    },
+    "packages/ctm/lib/agent-session-kernel/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:configureDegradedDiagnostics",
+          "lines": 5
+        },
+        {
+          "key": "fn:_hash",
+          "lines": 4
+        },
+        {
+          "key": "fn:_cleanType",
+          "lines": 4
+        },
+        {
+          "key": "fn:normalizeClientMessageId",
+          "lines": 5
+        },
+        {
+          "key": "fn:_boundedProviderData",
+          "lines": 11
+        },
+        {
+          "key": "fn:_fallbackIdentityValue",
+          "lines": 9
+        },
+        {
+          "key": "fn:_eventId",
+          "lines": 16
+        },
+        {
+          "key": "fn:canonicalizeStreamEvent",
+          "lines": 58
+        },
+        {
+          "key": "fn:buildStreamInitPayload",
+          "lines": 19
+        },
+        {
+          "key": "fn:canonicalizeProviderRecords",
+          "lines": 41
+        },
+        {
+          "key": "fn:canonicalizeRuntimeEvent",
+          "lines": 40
+        },
+        {
+          "key": "fn:_canonicalRows",
+          "lines": 28
+        },
+        {
+          "key": "fn:_rememberEvent",
+          "lines": 8
+        },
+        {
+          "key": "fn:_sessionEventCache",
+          "lines": 21
+        },
+        {
+          "key": "fn:_lastSequence",
+          "lines": 5
+        },
+        {
+          "key": "fn:_isNativeFidelityUpgrade",
+          "lines": 4
+        },
+        {
+          "key": "fn:_clearSessionRetryState",
+          "lines": 10
+        },
+        {
+          "key": "fn:_rememberReportedGap",
+          "lines": 7
+        },
+        {
+          "key": "fn:_reportSequenceGap",
+          "lines": 32
+        },
+        {
+          "key": "fn:_applyStoredCanonicalEvent",
+          "lines": 7
+        },
+        {
+          "key": "fn:_retryCanonicalWrite",
+          "lines": 29
+        },
+        {
+          "key": "fn:hydrateCanonicalEventCache",
+          "lines": 17
+        },
+        {
+          "key": "fn:recordCanonicalEvent",
+          "lines": 82
+        },
+        {
+          "key": "fn:replayCanonicalEvents",
+          "lines": 27
+        },
+        {
+          "key": "fn:resetSequenceCache",
+          "lines": 7
+        },
+        {
+          "key": "fn:forgetSession",
+          "lines": 9
+        },
+        {
+          "key": "fn:hasSessionCache",
+          "lines": 4
+        },
+        {
+          "key": "fn:getCacheStats",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        }
+      ]
+    }
+  }
+}

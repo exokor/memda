@@ -1,0 +1,125 @@
+/* Conv view UX — turn cards.
+ *
+ * Desktop only: public/index.html links this sheet after app.css; the phone (public/m/) never loads
+ * it. Every rule is scoped under .conversation-view, the Conv scroller, so the Review tab
+ * (#review-messages, which mounts the same turn nodes) renders exactly as before.
+ *
+ * Specificity notes: app.css themes the prompt card with `html[data-theme="light"]
+ * .prompt-turn-prompt.review-msg` (0,3,1) and `.review-msg.user.key-msg` (0,3,0), so the prompt-card
+ * overrides below use four classes (0,4,0). The pill colour is wrapped in :where() so it ties with
+ * the base `.prompt-turn-badge` rule (and wins by load order) while the Latest/Running/alert pills,
+ * which carry their own colours at higher specificity, keep them.
+ */
+
+/* The scroller is the container the narrow layout queries. */
+.conversation-view {
+  container-type: inline-size;
+  container-name: conv-view;
+}
+
+/* a readable line length — turn content at most 1100 px wide, centred in the scroller. */
+.conversation-view .conversation-turn-list {
+  width: 100%;
+  max-width: min(100%, 1100px);
+  margin-inline: auto;
+}
+
+/* one card per turn. The owner prompt is no longer a bordered, tinted card inside the
+ * turn card; the turn keeps its single 3 px left accent. "You" stays a text label. */
+.conversation-view .prompt-turn-header .prompt-turn-prompt.review-msg.user {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.conversation-view .prompt-turn-header .prompt-turn-prompt.review-msg .msg-header {
+  margin-bottom: 4px;
+}
+.conversation-view .prompt-turn-header .prompt-turn-prompt .msg-time {
+  white-space: nowrap;
+}
+.conversation-view .prompt-turn-chevron {
+  margin-top: 4px;
+}
+
+/* the expanded answer reads as full-width prose, not a tinted card. */
+.conversation-view .prompt-turn-response > .review-msg.assistant:not(.memda-error-msg) {
+  padding-left: 0;
+  padding-right: 0;
+  border-left: 0;
+  background: transparent;
+}
+
+/* the collapsed turn's answer preview — "Agent" + the first two lines of the final answer. */
+.conversation-view .prompt-turn-answer-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: 8px;
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.conversation-view .prompt-turn-answer-preview > b {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.conversation-view .prompt-turn.expanded .prompt-turn-answer-preview {
+  display: none;
+}
+
+/* image attachments are 96 px tall, cropped to fill (cover), at most 160 px wide. */
+.conversation-view .prompt-turn-prompt .msg-attachment-strip {
+  gap: 6px;
+  margin-top: 8px;
+}
+.conversation-view .prompt-turn-prompt .msg-image-attachment {
+  width: auto;
+  max-width: 172px;
+  padding: 4px;
+  gap: 4px;
+}
+.conversation-view .prompt-turn-prompt .msg-image-attachment img {
+  width: auto;
+  min-width: 48px;
+  max-width: 160px;
+  height: 96px;
+  object-fit: cover;
+}
+
+/* "Thinking 3" keeps its space (inline-flex drops the whitespace text node), and the
+ * dark pill text is --fg-muted (≥ 4.5:1 on the card; --fg-dim was ≈ 2.45:1). Light keeps its own
+ * --conversation-chip-fg rule from app.css. */
+:where(.conversation-view) .prompt-turn-badge {
+  gap: 4px;
+}
+:where(html:not([data-theme="light"]) .conversation-view) .prompt-turn-badge {
+  color: var(--fg-muted);
+}
+
+/* in a narrow Conv view the pills leave their 118 px column and wrap under the prompt. */
+@container conv-view (max-width: 820px) {
+  .prompt-turn-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "chevron main"
+      ".       meta";
+    row-gap: 6px;
+  }
+  .prompt-turn-header > .prompt-turn-chevron { grid-area: chevron; }
+  .prompt-turn-header > .prompt-turn-head-main { grid-area: main; }
+  .prompt-turn-header > .prompt-turn-meta {
+    grid-area: meta;
+    justify-content: flex-start;
+    min-width: 0;
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/population-directory.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          144,
+          149
+        ],
+        [
+          149,
+          180
+        ],
+        [
+          180,
+          194
+        ],
+        [
+          194,
+          215
+        ],
+        [
+          215,
+          236
+        ],
+        [
+          236,
+          261
+        ],
+        [
+          261,
+          279
+        ],
+        [
+          279,
+          287
+        ],
+        [
+          287,
+          304
+        ],
+        [
+          325,
+          349
+        ],
+        [
+          349,
+          359
+        ],
+        [
+          359,
+          373
+        ],
+        [
+          373,
+          401
+        ],
+        [
+          401,
+          423
+        ],
+        [
+          423,
+          455
+        ],
+        [
+          455,
+          510
+        ],
+        [
+          510,
+          523
+        ],
+        [
+          523,
+          537
+        ],
+        [
+          537,
+          546
+        ],
+        [
+          546,
+          553
+        ],
+        [
+          553,
+          574
+        ],
+        [
+          574,
+          606
+        ],
+        [
+          606,
+          622
+        ],
+        [
+          622,
+          634
+        ],
+        [
+          634,
+          647
+        ],
+        [
+          647,
+          677
+        ],
+        [
+          677,
+          713
+        ],
+        [
+          713,
+          762
+        ],
+        [
+          762,
+          773
+        ],
+        [
+          773,
+          820
+        ],
+        [
+          836,
+          883
+        ],
+        [
+          883,
+          917
+        ],
+        [
+          917,
+          933
+        ],
+        [
+          969,
+          1000
+        ],
+        [
+          1000,
+          1010
+        ],
+        [
+          1035,
+          1058
+        ],
+        [
+          1058,
+          1096
+        ],
+        [
+          1158,
+          1174
+        ],
+        [
+          1174,
+          1191
+        ],
+        [
+          1191,
+          1224
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1224,
+          1270
+        ],
+        [
+          1270,
+          1311
+        ],
+        [
+          1311,
+          1339
+        ],
+        [
+          1339,
+          1378
+        ],
+        [
+          1378,
+          1413
+        ],
+        [
+          1413,
+          1461
+        ],
+        [
+          1461,
+          1496
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/population-directory.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmakeRows",
+      "id": "01-make-rows",
+      "names": [
+        "makeRows",
+        "makePool",
+        "makeFakeResponse",
+        "makeTransport",
+        "assignmentOf",
+        "fixedIds",
+        "assertRefusal",
+        "configuredReceiver",
+        "makeRouteRes",
+        "removalFixture",
+        "leafLookupFixture",
+        "rosterFakes",
+        "postRoster"
+      ],
+      "ranges": [
+        [
+          26,
+          55
+        ],
+        [
+          55,
+          74
+        ],
+        [
+          74,
+          112
+        ],
+        [
+          112,
+          126
+        ],
+        [
+          126,
+          131
+        ],
+        [
+          131,
+          136
+        ],
+        [
+          136,
+          144
+        ],
+        [
+          304,
+          325
+        ],
+        [
+          820,
+          836
+        ],
+        [
+          933,
+          969
+        ],
+        [
+          1010,
+          1035
+        ],
+        [
+          1096,
+          1142
+        ],
+        [
+          1142,
+          1158
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "4b69e9a9d9c03e5c0cb70ed46d864f4f8ad4a23ebe78415b5368b4913dae441d",
+  "state": {
+    "bound": [
+      "test",
+      "beforeEach",
+      "directory",
+      "directoryApi",
+      "pairingApi",
+      "machinePoolApi",
+      "contract"
+    ],
+    "kinds": {
+      "FIXED_URL": "const",
+      "SELF": "const",
+      "assert": "const",
+      "beforeEach": "const",
+      "contract": "const",
+      "directory": "const",
+      "directoryApi": "const",
+      "fs": "const",
+      "machinePoolApi": "const",
+      "pairingApi": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "SELF",
+      "FIXED_URL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

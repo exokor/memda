@@ -1,0 +1,13 @@
+/* list-reorder-drag.css — shared reorder feedback for the Pointer Events primitive
+   The indicator lives outside every
+   list, on document.body, because the lists re-render their rows mid-drag. */
+.reorder-drop-indicator {
+  position: fixed; height: 2px; background: var(--accent); border-radius: 1px;
+  pointer-events: none; z-index: 70;
+}
+.reorder-dragging { opacity: .45; }
+html.reorder-active, html.reorder-active * { cursor: grabbing !important; user-select: none !important; }
+[data-reorder-handle] { touch-action: none; }
+/* the row armed for a drag-INTO (the group drop target) — the class
+   public/js/list-reorder-drag.js#paintIntoMarker sets. Same accent as the reorder indicator. */
+.group-drop-target { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }

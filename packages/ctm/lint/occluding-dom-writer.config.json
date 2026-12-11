@@ -1,0 +1,9 @@
+{
+  "projectRoot": "..",
+  "baselinePath": "occluding-dom-writer-baseline.json",
+  "roots": ["public/index.html", "public/js"],
+  "exclude": ["public/js/presentation-arbiter.js"],
+  "projectionRegistry": "public/js/presentation-projection-registry.js",
+  "writeVerbs": ["show", "dismiss", "render", "set", "clear", "install", "hide", "mark", "queue", "force", "release", "ensure", "arm", "run", "schedule"],
+  "coverNouns": ["Overlay", "Cover", "Banner", "Modal", "Backstop", "Chip"]
+}

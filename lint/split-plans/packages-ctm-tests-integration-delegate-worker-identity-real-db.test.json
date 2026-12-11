@@ -1,0 +1,264 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/delegate-worker-identity-real-db.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          49,
+          54
+        ],
+        [
+          54,
+          79
+        ],
+        [
+          79,
+          100
+        ],
+        [
+          100,
+          182
+        ],
+        [
+          182,
+          231
+        ],
+        [
+          231,
+          249
+        ],
+        [
+          249,
+          372
+        ],
+        [
+          372,
+          425
+        ],
+        [
+          425,
+          470
+        ],
+        [
+          470,
+          522
+        ],
+        [
+          522,
+          636
+        ],
+        [
+          636,
+          686
+        ],
+        [
+          748,
+          827
+        ],
+        [
+          827,
+          862
+        ],
+        [
+          862,
+          903
+        ],
+        [
+          903,
+          919
+        ],
+        [
+          919,
+          948
+        ],
+        [
+          948,
+          990
+        ],
+        [
+          990,
+          1014
+        ],
+        [
+          1014,
+          1017
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1017,
+          1275
+        ],
+        [
+          1275,
+          1385
+        ],
+        [
+          1385,
+          1407
+        ],
+        [
+          1407,
+          1453
+        ],
+        [
+          1453,
+          1486
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/delegate-worker-identity-real-db.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "makeTmp",
+      "id": "01-make-tmp",
+      "names": [
+        "makeTmpProject",
+        "makeRealDeps"
+      ],
+      "ranges": [
+        [
+          686,
+          693
+        ],
+        [
+          693,
+          748
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "5ab7506f1ab5f3c6b254f6934d0f713f21b82b95e0a1dc6379c70ae81a6f3448",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "tempDb",
+      "delegateWorker",
+      "workerAdmission",
+      "migrateToV35",
+      "migrateToV51",
+      "db",
+      "describe",
+      "beforeAllCal",
+      "afterAllCal"
+    ],
+    "kinds": {
+      "BetterSqlite": "const",
+      "after": "const",
+      "afterAllCal": "const",
+      "assert": "const",
+      "before": "const",
+      "beforeAllCal": "const",
+      "db": "const",
+      "dbDir": "let",
+      "delegateWorker": "const",
+      "describe": "const",
+      "fs": "const",
+      "migrateToV35": "const",
+      "migrateToV51": "const",
+      "os": "const",
+      "path": "const",
+      "tempDb": "const",
+      "test": "const",
+      "workerAdmission": "const"
+    },
+    "mutable": [
+      "dbDir"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "BetterSqlite"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,282 @@
+{
+  "cap": 506,
+  "entry": "packages/agent/server.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          42,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          121,
+          124
+        ],
+        [
+          455,
+          457
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/server",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "githubBoot",
+      "id": "01-github-boot",
+      "names": [
+        "githubBootReconcileUnavailable",
+        "warmCodingTurnModuleGraph",
+        "runBootIdentityRebuild",
+        "printModelFactsBootCensus"
+      ],
+      "ranges": [
+        [
+          32,
+          42
+        ],
+        [
+          57,
+          64
+        ],
+        [
+          64,
+          94
+        ],
+        [
+          94,
+          121
+        ]
+      ]
+    },
+    {
+      "alias": "autoConfigure",
+      "id": "02-auto-configure",
+      "names": [
+        "autoConfigureMemdaMcp",
+        "startServer"
+      ],
+      "ranges": [
+        [
+          124,
+          133
+        ],
+        [
+          133,
+          455
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "bb8a80a68f1d4f097c1b457a3ce775f8ccbb67eab91e9a436f3c8e7e12690811",
+  "state": {
+    "bound": [
+      "routeMemdaApi",
+      "getAllowedOrigin",
+      "isAuthorizedRequest",
+      "rejectInvalidOriginRequest",
+      "bootstrapHttpRouteHandlers",
+      "isMcpHandlerReady",
+      "startPortkeyModelSyncLoop",
+      "startBootGatewayResolution",
+      "getBrainCapabilities",
+      "isShuttingDown",
+      "readLivenessHeartbeatAgeMs",
+      "getSqliteConnectionBudgetStatus",
+      "Scheduler",
+      "walCheckpointGuard",
+      "eventLoopMonitor",
+      "getResourceGovernor",
+      "getWriteLockStatus",
+      "getMcpGatewayClient",
+      "handlePluginOpsRequest",
+      "isLoopbackRequest",
+      "startMcpGatewayEarly",
+      "getGatewayMigrateOutcome",
+      "_startGatewayWithMigration",
+      "readDepsReadiness",
+      "composeHealthz",
+      "probeSafe",
+      "brainReadPoolClient",
+      "apiSnapshotStore",
+      "getIncompleteCount",
+      "runMemdaHttpRequest",
+      "PORT",
+      "HOST",
+      "readBrainSchemaState"
+    ],
+    "kinds": {
+      "HOST": "const",
+      "PORT": "const",
+      "Scheduler": "const",
+      "_startGatewayWithMigration": "const",
+      "apiSnapshotStore": "const",
+      "bootstrapHttpRouteHandlers": "const",
+      "brainReadPoolClient": "const",
+      "composeHealthz": "const",
+      "eventLoopMonitor": "const",
+      "getAllowedOrigin": "const",
+      "getBrainCapabilities": "const",
+      "getGatewayMigrateOutcome": "const",
+      "getIncompleteCount": "const",
+      "getMcpGatewayClient": "const",
+      "getResourceGovernor": "const",
+      "getSqliteConnectionBudgetStatus": "const",
+      "getWriteLockStatus": "const",
+      "handlePluginOpsRequest": "const",
+      "http": "const",
+      "isAuthorizedRequest": "const",
+      "isLoopbackRequest": "const",
+      "isMcpHandlerReady": "const",
+      "isShuttingDown": "const",
+      "probeSafe": "const",
+      "readBrainSchemaState": "const",
+      "readDepsReadiness": "const",
+      "readLivenessHeartbeatAgeMs": "const",
+      "rejectInvalidOriginRequest": "const",
+      "routeMemdaApi": "const",
+      "runMemdaHttpRequest": "const",
+      "startBootGatewayResolution": "const",
+      "startMcpGatewayEarly": "const",
+      "startPortkeyModelSyncLoop": "const",
+      "walCheckpointGuard": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "http"
+    ]
+  },
+  "target": 379,
+  "version": 1
+}

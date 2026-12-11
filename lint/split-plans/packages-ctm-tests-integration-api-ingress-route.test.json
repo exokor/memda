@@ -1,0 +1,172 @@
+{
+  "cap": 250,
+  "entry": "packages/ctm/tests-integration/api-ingress-route.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          58,
+          78
+        ],
+        [
+          78,
+          90
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          100,
+          121
+        ],
+        [
+          121,
+          160
+        ],
+        [
+          160,
+          168
+        ],
+        [
+          168,
+          179
+        ],
+        [
+          179,
+          196
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          196,
+          224
+        ],
+        [
+          224,
+          259
+        ],
+        [
+          259,
+          287
+        ],
+        [
+          287,
+          320
+        ],
+        [
+          320,
+          350
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/api-ingress-route.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "presponseRecorder",
+      "id": "01-response-recorder",
+      "names": [
+        "responseRecorder",
+        "request",
+        "baseDeps"
+      ],
+      "ranges": [
+        [
+          11,
+          32
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          40,
+          58
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7db8b5fc2197a27e9d711414fe7d4fb467c483441d0a24b8579c7dd20985a785",
+  "state": {
+    "bound": [
+      "EventEmitter",
+      "ingressApi",
+      "normalizeWorkspaceActivity",
+      "listRegisteredRoutes"
+    ],
+    "kinds": {
+      "EventEmitter": "const",
+      "assert": "const",
+      "fs": "const",
+      "ingressApi": "const",
+      "listRegisteredRoutes": "const",
+      "normalizeWorkspaceActivity": "const",
+      "path": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "test"
+    ]
+  },
+  "target": 180,
+  "version": 1
+}

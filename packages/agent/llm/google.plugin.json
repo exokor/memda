@@ -1,0 +1,22 @@
+{
+  "id": "google",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Google Gemini provider (api-key + Gemini-CLI OAuth modes)",
+  "entry": "./google.js",
+  "factoryExport": "createGoogleProvider",
+  "label": "Google Gemini",
+  "defaultModel": "gemini-2.5-flash",
+  "modelPrefixes": ["gemini-", "gemma-"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": true,
+    "thinking": false,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["GOOGLE_API_KEY", "GEMINI_API_KEY", "GOOGLE_REFRESH_TOKEN"]
+  }
+}

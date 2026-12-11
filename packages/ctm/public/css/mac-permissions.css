@@ -1,0 +1,275 @@
+/* the Setup -> "Mac permissions" tab.
+ *
+ * The tab's markup is built by public/js/setup-mac-permissions.js, which never ships a stylesheet link
+ * of its own (public/index.html is size-frozen), so this file is the tab's only styling. Every rule is
+ * scoped under `#setup-section-macperms` so nothing here can leak into another Setup section, and every
+ * colour comes from an existing app.css variable -- no raw hex, so the light theme needs no override.
+ *
+ * The class coverage is enforced by tests/mac-permissions-css-coverage.test.js: each `mac-perm-*` token
+ * the client module emits must appear as a selector here.
+ */
+
+#setup-section-macperms {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- header + identity ------------------------------------------------------------------------- */
+
+#setup-section-macperms .mac-perm-header {
+  margin: 0;
+  color: var(--fg-dim);
+  line-height: 1.45;
+}
+
+#setup-section-macperms .mac-perm-identity {
+  margin: 0;
+  color: var(--fg-muted);
+  font-family: var(--ctm-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+#setup-section-macperms .mac-perm-tier3 {
+  margin: 0;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+
+/* --- the required / optional groups ------------------------------------------------------------ */
+
+#setup-section-macperms .mac-perm-required,
+#setup-section-macperms .mac-perm-optional {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#setup-section-macperms .mac-perm-optional-heading {
+  cursor: pointer;
+  color: var(--fg-dim);
+  font-weight: 600;
+}
+
+/* --- one permission row ------------------------------------------------------------------------ */
+
+#setup-section-macperms .mac-perm-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-light);
+}
+
+#setup-section-macperms .mac-perm-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#setup-section-macperms .mac-perm-row-label {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+#setup-section-macperms .mac-perm-row-desc {
+  margin: 0;
+  color: var(--fg-dim);
+  line-height: 1.45;
+}
+
+/* The status chip is a pill: green On, red Off, amber Unknown. */
+#setup-section-macperms .mac-perm-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#setup-section-macperms .mac-perm-status-on {
+  background: var(--green);
+  color: var(--bg);
+}
+
+#setup-section-macperms .mac-perm-status-off {
+  background: var(--red);
+  color: var(--bg);
+}
+
+#setup-section-macperms .mac-perm-status-unknown {
+  background: var(--yellow);
+  color: var(--bg);
+}
+
+/* --- the row's actions ------------------------------------------------------------------------- */
+
+#setup-section-macperms .mac-perm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#setup-section-macperms .mac-perm-ask,
+#setup-section-macperms .mac-perm-open,
+#setup-section-macperms .mac-perm-copy,
+#setup-section-macperms .mac-perm-reveal,
+#setup-section-macperms .mac-perm-loss-dismiss,
+#setup-section-macperms .mac-perm-launcher-copy,
+#setup-section-macperms .mac-perm-launcher-dismiss {
+  flex: 0 0 auto;
+}
+
+/* --- the "Make macOS show 'Memda'" launcher-switch card --------------------------- */
+
+#setup-section-macperms .mac-perm-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--bg-light);
+}
+
+#setup-section-macperms .mac-perm-launcher-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#setup-section-macperms .mac-perm-launcher-title {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+#setup-section-macperms .mac-perm-launcher-body {
+  margin: 0;
+  color: var(--fg-dim);
+  line-height: 1.45;
+}
+
+#setup-section-macperms .mac-perm-launcher-cmd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#setup-section-macperms .mac-perm-launcher-command {
+  flex: 1 1 auto;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--ctm-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+#setup-section-macperms .mac-perm-launcher-warning {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#setup-section-macperms .mac-perm-inline {
+  color: var(--red);
+  font-size: 12px;
+}
+
+/* The FDA row's "add this program" lead-in, the path code and the ⌘⇧G steps each own a full line. */
+#setup-section-macperms .mac-perm-fda-add {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--fg-dim);
+}
+
+#setup-section-macperms .mac-perm-path {
+  flex-basis: 100%;
+  display: block;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--ctm-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+#setup-section-macperms .mac-perm-steps {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--fg-dim);
+}
+
+#setup-section-macperms .mac-perm-steps li {
+  line-height: 1.4;
+}
+
+/* --- the dismissable loss notice --------------------------------------------------------------- */
+
+#setup-section-macperms .mac-perm-loss {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--yellow);
+  border-radius: 10px;
+  background: var(--warning-soft);
+}
+
+#setup-section-macperms .mac-perm-loss-text {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--fg);
+}
+
+/* --- the all-set note and the collapsed legacy list ------------------------------------------- */
+
+#setup-section-macperms .mac-perm-done {
+  margin: 0;
+  color: var(--green);
+}
+
+#setup-section-macperms .mac-perm-legacy {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--fg-dim);
+}
+
+#setup-section-macperms .mac-perm-legacy-summary {
+  cursor: pointer;
+  color: var(--fg-dim);
+  font-weight: 600;
+}
+
+#setup-section-macperms .mac-perm-legacy-text {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+
+#setup-section-macperms .mac-perm-legacy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#setup-section-macperms .mac-perm-legacy-path {
+  font-family: var(--ctm-mono);
+  font-size: 12px;
+  word-break: break-all;
+}

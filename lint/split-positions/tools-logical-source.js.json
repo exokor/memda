@@ -1,0 +1,640 @@
+{
+  "version": 1,
+  "entry": "tools/logical-source.js",
+  "planSha256": "b7396f1bd8d2f7e071ec9d5d44de2f86659e669c775d709797a0192e193e71f0",
+  "files": {
+    "tools/logical-source/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:maskNonCode",
+          "lines": 54
+        },
+        {
+          "key": "const:MANIFEST_DIR_SEGMENTS",
+          "lines": 2
+        },
+        {
+          "key": "const:PLAN_DIR_SEGMENTS",
+          "lines": 1
+        },
+        {
+          "key": "const:POSITIONS_DIR_SEGMENTS",
+          "lines": 6
+        },
+        {
+          "key": "let:cachedRepoRoot",
+          "lines": 4
+        },
+        {
+          "key": "const:manifestIndexCache",
+          "lines": 4
+        },
+        {
+          "key": "const:planCache",
+          "lines": 4
+        },
+        {
+          "key": "const:positionsCache",
+          "lines": 5
+        },
+        {
+          "key": "const:planDigestCache",
+          "lines": 4
+        },
+        {
+          "key": "let:acornModule",
+          "lines": 18
+        },
+        {
+          "key": "const:collapseWhitespace",
+          "lines": 22
+        },
+        {
+          "key": "const:fallbackNoted",
+          "lines": 2
+        },
+        {
+          "key": "const:viewCache",
+          "lines": 10
+        },
+        {
+          "key": "const:entryDigestCache",
+          "lines": 5
+        },
+        {
+          "key": "stmt:if (require.main === module) {",
+          "lines": 20
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 51
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 14
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 6,
+          "surplus": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 9,
+          "surplus": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 20,
+          "di": 10,
+          "surplus": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 26
+        }
+      ]
+    },
+    "tools/logical-source/parts/01-collect-header.js": {
+      "blocks": [
+        {
+          "key": "fn:repoRoot",
+          "lines": 17
+        },
+        {
+          "key": "fn:manifestDir",
+          "lines": 4
+        },
+        {
+          "key": "fn:loadManifestIndex",
+          "lines": 42
+        },
+        {
+          "key": "fn:manifestNameFor",
+          "lines": 8
+        },
+        {
+          "key": "fn:manifestFor",
+          "lines": 5
+        },
+        {
+          "key": "fn:planSlug",
+          "lines": 8
+        },
+        {
+          "key": "fn:planPathFor",
+          "lines": 7
+        },
+        {
+          "key": "fn:planFor",
+          "lines": 27
+        },
+        {
+          "key": "fn:positionsPathFor",
+          "lines": 10
+        },
+        {
+          "key": "fn:positionsFor",
+          "lines": 29
+        },
+        {
+          "key": "fn:planDigestFor",
+          "lines": 27
+        },
+        {
+          "key": "fn:applicablePositions",
+          "lines": 9
+        },
+        {
+          "key": "fn:loadAcorn",
+          "lines": 13
+        },
+        {
+          "key": "fn:restoreDestructures",
+          "lines": 38
+        },
+        {
+          "key": "fn:collectHeaderPureDeclsParsed",
+          "lines": 16
+        },
+        {
+          "key": "fn:collectHeaderPureDecls",
+          "lines": 15
+        },
+        {
+          "key": "fn:restoreShorthandMembers",
+          "lines": 34
+        },
+        {
+          "key": "fn:escapeRegExp",
+          "lines": 4
+        },
+        {
+          "key": "fn:restoreDeclarationKeywords",
+          "lines": 41
+        },
+        {
+          "key": "fn:restoreEntrySeams",
+          "lines": 12
+        },
+        {
+          "key": "fn:restorePartAliases",
+          "lines": 19
+        },
+        {
+          "key": "fn:restoreStateNames",
+          "lines": 12
+        },
+        {
+          "key": "fn:rebaseRequiresToEntry",
+          "lines": 27
+        },
+        {
+          "key": "fn:emittedHeaderEnd",
+          "lines": 22
+        },
+        {
+          "key": "fn:generatedHeaderText",
+          "lines": 11
+        },
+        {
+          "key": "fn:normalizeEmittedFile",
+          "lines": 50
+        },
+        {
+          "key": "fn:postSplitStateNames",
+          "lines": 24
+        },
+        {
+          "key": "fn:normalizationContext",
+          "lines": 51
+        },
+        {
+          "key": "fn:containersByFile",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        }
+      ]
+    },
+    "tools/logical-source/parts/02-read-logical.js": {
+      "blocks": [
+        {
+          "key": "fn:flattenBindingNames",
+          "lines": 23
+        },
+        {
+          "key": "fn:blockKey",
+          "lines": 15
+        },
+        {
+          "key": "fn:statementBlocks",
+          "lines": 38
+        },
+        {
+          "key": "fn:lcsMatches",
+          "lines": 30
+        },
+        {
+          "key": "fn:alignFromSidecar",
+          "lines": 70
+        },
+        {
+          "key": "fn:pairContainer",
+          "lines": 46
+        },
+        {
+          "key": "fn:noteFallback",
+          "lines": 6
+        },
+        {
+          "key": "fn:positionExtras",
+          "lines": 33
+        },
+        {
+          "key": "fn:directiveSlots",
+          "lines": 15
+        },
+        {
+          "key": "fn:provedDirectiveFragment",
+          "lines": 12
+        },
+        {
+          "key": "fn:reassembleSourceOrder",
+          "lines": 164
+        },
+        {
+          "key": "fn:invalidateLogicalSourceInputs",
+          "lines": 13
+        },
+        {
+          "key": "fn:readLogicalSource",
+          "lines": 61
+        },
+        {
+          "key": "fn:readLogicalSourceMasked",
+          "lines": 9
+        },
+        {
+          "key": "fn:entryDigests",
+          "lines": 28
+        },
+        {
+          "key": "fn:writePositions",
+          "lines": 47
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/message-guard.js",
+  "planSha256": "509c08b642eb1f753ae0e7b59c29edb84c0d68255101e8f36ccc7feaf03ceae7",
+  "files": {
+    "packages/agent/llm/message-guard/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:repairToolPairing",
+          "lines": 2
+        },
+        {
+          "key": "stmt:require('./anthropic-history');",
+          "lines": 1
+        },
+        {
+          "key": "const:prepareReplayArtifact,replayRequestInvariantError",
+          "lines": 1
+        },
+        {
+          "key": "const:WIRE_MESSAGE_FIELDS",
+          "lines": 2
+        },
+        {
+          "key": "const:WIRE_BLOCK_FIELDS",
+          "lines": 15
+        },
+        {
+          "key": "const:KNOWN_MESSAGE_ROLES",
+          "lines": 1
+        },
+        {
+          "key": "const:KNOWN_BLOCK_TYPES",
+          "lines": 11
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        }
+      ]
+    },
+    "packages/agent/llm/message-guard/parts/01-is-non.js": {
+      "blocks": [
+        {
+          "key": "fn:_isNonEmptyString",
+          "lines": 4
+        },
+        {
+          "key": "fn:_wireContent",
+          "lines": 17
+        },
+        {
+          "key": "fn:toWireMessages",
+          "lines": 42
+        },
+        {
+          "key": "fn:_messageHasPayload",
+          "lines": 14
+        },
+        {
+          "key": "fn:_emptyMessagesError",
+          "lines": 27
+        },
+        {
+          "key": "fn:_invalidMessagesError",
+          "lines": 27
+        },
+        {
+          "key": "fn:_assertBlockPayload",
+          "lines": 86
+        },
+        {
+          "key": "fn:assertProviderMessages",
+          "lines": 28
+        },
+        {
+          "key": "fn:assertWireMessages",
+          "lines": 23
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        }
+      ]
+    },
+    "packages/agent/llm/message-guard/parts/02-is-tool.js": {
+      "blocks": [
+        {
+          "key": "fn:_isToolUseBlock",
+          "lines": 4
+        },
+        {
+          "key": "fn:_isToolResultBlock",
+          "lines": 4
+        },
+        {
+          "key": "fn:_unpairedToolBlocksError",
+          "lines": 27
+        },
+        {
+          "key": "fn:_toolPairingIssue",
+          "lines": 44
+        },
+        {
+          "key": "fn:_pairRepairEnabled",
+          "lines": 5
+        },
+        {
+          "key": "fn:assertToolPairing",
+          "lines": 16
+        },
+        {
+          "key": "fn:guardProviderFactory",
+          "lines": 14
+        },
+        {
+          "key": "fn:_prepareProviderRequest",
+          "lines": 25
+        },
+        {
+          "key": "fn:withProviderMessageGuard",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/routing-policy.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          285,
+          294
+        ],
+        [
+          801,
+          811
+        ],
+        [
+          811,
+          816
+        ],
+        [
+          816,
+          825
+        ],
+        [
+          1157,
+          1180
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/routing-policy",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ],
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "nowIso",
+        "normalizeProviderType",
+        "providerDisplayName",
+        "getKv",
+        "setKv",
+        "kvBool",
+        "getRoutingPolicySettings",
+        "setRoutingPolicySettings",
+        "modelMatchesProvider",
+        "defaultModelForProvider",
+        "modelForProvider",
+        "providerRuntimeType",
+        "providerRuntimeAccess",
+        "uniqueTruthy",
+        "firstRuntimeHealthWithEvidence",
+        "firstPersistedHealthStatus",
+        "failureRateSummary",
+        "candidateHealth",
+        "publicRuntimeHealth",
+        "loadProviderRows",
+        "firstEnabledModelForProvider",
+        "rowCandidate",
+        "envCandidate",
+        "cliCandidate",
+        "providerTypeOrderScore",
+        "dedupeProviderCandidates",
+        "orderCandidates",
+        "primaryFromCandidates",
+        "applyDefaultRepair",
+        "buildRoutingPolicy",
+        "_persistedSettings",
+        "_defaultFromPersisted",
+        "_hydratePersistedRouteHealth",
+        "_routeCircuitOpen",
+        "_circuitExcludedRoute",
+        "_routeKey",
+        "routeIdentity",
+        "_assertOwnerWritable",
+        "_readSnapshot",
+        "_storedRoutes",
+        "_dedupeByIdentity",
+        "_seedPolicy",
+        "_storedRowFrom",
+        "_listed",
+        "_writeList",
+        "_routeStatus",
+        "_publicFallbackRoute",
+        "getFallbackPolicy",
+        "getFallbackRoutes",
+        "seedFallbackRoutes",
+        "_requestedIdentity",
+        "setFallbackRoutes",
+        "safeDefaultHealth"
+      ],
+      "ranges": [
+        [
+          26,
+          30
+        ],
+        [
+          30,
+          38
+        ],
+        [
+          38,
+          49
+        ],
+        [
+          49,
+          53
+        ],
+        [
+          53,
+          67
+        ],
+        [
+          67,
+          76
+        ],
+        [
+          76,
+          110
+        ],
+        [
+          110,
+          148
+        ],
+        [
+          148,
+          157
+        ],
+        [
+          157,
+          162
+        ],
+        [
+          162,
+          172
+        ],
+        [
+          172,
+          182
+        ],
+        [
+          182,
+          193
+        ],
+        [
+          193,
+          207
+        ],
+        [
+          207,
+          224
+        ],
+        [
+          224,
+          235
+        ],
+        [
+          235,
+          285
+        ],
+        [
+          294,
+          299
+        ],
+        [
+          299,
+          348
+        ],
+        [
+          348,
+          368
+        ],
+        [
+          368,
+          379
+        ],
+        [
+          379,
+          418
+        ],
+        [
+          418,
+          445
+        ],
+        [
+          445,
+          472
+        ],
+        [
+          472,
+          483
+        ],
+        [
+          483,
+          515
+        ],
+        [
+          515,
+          532
+        ],
+        [
+          532,
+          544
+        ],
+        [
+          544,
+          574
+        ],
+        [
+          574,
+          699
+        ],
+        [
+          699,
+          713
+        ],
+        [
+          713,
+          749
+        ],
+        [
+          749,
+          772
+        ],
+        [
+          772,
+          776
+        ],
+        [
+          776,
+          792
+        ],
+        [
+          792,
+          801
+        ],
+        [
+          825,
+          837
+        ],
+        [
+          837,
+          846
+        ],
+        [
+          846,
+          851
+        ],
+        [
+          851,
+          856
+        ],
+        [
+          856,
+          868
+        ],
+        [
+          868,
+          882
+        ],
+        [
+          882,
+          901
+        ],
+        [
+          901,
+          912
+        ],
+        [
+          912,
+          917
+        ],
+        [
+          917,
+          932
+        ],
+        [
+          932,
+          945
+        ],
+        [
+          945,
+          1001
+        ],
+        [
+          1001,
+          1034
+        ],
+        [
+          1034,
+          1056
+        ],
+        [
+          1056,
+          1070
+        ],
+        [
+          1070,
+          1104
+        ],
+        [
+          1153,
+          1157
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "_resolvePrimaryIdentity",
+        "setFallbackPrimary",
+        "getPersistedRoutingPolicy"
+      ],
+      "ranges": [
+        [
+          1104,
+          1121
+        ],
+        [
+          1121,
+          1146
+        ],
+        [
+          1146,
+          1153
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ea2da7cc1a8accd1a52d847aec1fdf60d54d7105f374fc702bb6604ea749b116",
+  "state": {
+    "bound": [
+      "providerRegistry",
+      "isCliBinaryAvailable",
+      "fallbackInternals",
+      "effectiveAuthMethod",
+      "DEFAULT_PROVIDER_STATUS_MAX_AGE_MS",
+      "getFirstProviderModelCircuit",
+      "getFirstProviderModelCircuitStats",
+      "getProviderHealthStatus",
+      "listProviderModelCircuits",
+      "POLICY_KEYS",
+      "ROUTING_POLICY_DISPLAY_HEALTH_MAX_AGE_MS",
+      "VALID_MODES",
+      "LOCAL_PROVIDER_TYPES",
+      "DECIDE_ONLY_PROVIDER_TYPES",
+      "isDecideOnlyModel",
+      "GATEWAY_ONLY_TYPES",
+      "NEUTRAL_HEALTH",
+      "SEED_SETTINGS",
+      "RoutingPolicyError"
+    ],
+    "kinds": {
+      "DECIDE_ONLY_PROVIDER_TYPES": "const",
+      "DEFAULT_PROVIDER_STATUS_MAX_AGE_MS": "const",
+      "FALLBACK_POLICY_ID": "const",
+      "GATEWAY_ONLY_TYPES": "const",
+      "LOCAL_PROVIDER_TYPES": "const",
+      "NEUTRAL_HEALTH": "const",
+      "POLICY_KEYS": "const",
+      "ROUTING_POLICY_DISPLAY_HEALTH_MAX_AGE_MS": "const",
+      "RoutingPolicyError": "class",
+      "SEED_SETTINGS": "const",
+      "VALID_MODES": "const",
+      "effectiveAuthMethod": "const",
+      "fallbackInternals": "const",
+      "getFirstProviderModelCircuit": "const",
+      "getFirstProviderModelCircuitStats": "const",
+      "getProviderHealthStatus": "const",
+      "isCliBinaryAvailable": "const",
+      "isDecideOnlyModel": "const",
+      "listProviderModelCircuits": "const",
+      "providerRegistry": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "FALLBACK_POLICY_ID"
+    ]
+  },
+  "target": 946,
+  "version": 1
+}

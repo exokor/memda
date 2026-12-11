@@ -1,0 +1,200 @@
+[gate] job=verify-example train=example-train base=1111111111111111111111111111111111111111 tip=2222222222222222222222222222222222222222 tree=3333333333333333333333333333333333333333
+[cachePaths] node_modules
+$ npm run lint && npm test
+
+> ws-root@0.1.0 lint
+> node tooling/lint/boundary.js
+
+boundary: clean (17 package(s))
+
+> ws-root@0.1.0 test
+> npm run test --workspaces --if-present
+
+
+> @ws/pkg-alpha@0.1.0 test
+> node tests/run.js
+
+/w/trains/example-train/plugins/pkg-alpha/tests/helpers/core-dir.js:49
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/plugins/pkg-alpha (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/plugins/pkg-alpha/tests/helpers/core-dir.js:49:13)
+    at coreDir (/w/trains/example-train/plugins/pkg-alpha/tests/helpers/core-dir.js:56:50)
+    at corePath (/w/trains/example-train/plugins/pkg-alpha/tests/helpers/core-dir.js:68:16)
+    at Object.<anonymous> (/w/trains/example-train/plugins/pkg-alpha/tests/run.js:15:42)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/plugins/pkg-alpha
+npm error workspace @ws/pkg-alpha@0.1.0
+npm error location /w/trains/example-train/plugins/pkg-alpha
+npm error command failed
+npm error command sh -c node tests/run.js
+
+
+> @ws/pkg-beta@0.1.0 test
+> node tests/run.js
+
+/w/trains/example-train/plugins/pkg-beta/tests/helpers/core-dir.js:49
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/plugins/pkg-beta (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/plugins/pkg-beta/tests/helpers/core-dir.js:49:13)
+    at coreDir (/w/trains/example-train/plugins/pkg-beta/tests/helpers/core-dir.js:56:50)
+    at Object.<anonymous> (/w/trains/example-train/plugins/pkg-beta/tests/run.js:21:42)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/plugins/pkg-beta
+npm error workspace @ws/pkg-beta@0.1.0
+npm error location /w/trains/example-train/plugins/pkg-beta
+npm error command failed
+npm error command sh -c node tests/run.js
+
+
+> @ws/pkg-gamma@0.1.0 test
+> node tests/run.js
+
+/w/trains/example-train/plugins/pkg-gamma/tests/helpers/core-dir.js:51
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/plugins/pkg-gamma (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/plugins/pkg-gamma/tests/helpers/core-dir.js:51:13)
+    at coreDir (/w/trains/example-train/plugins/pkg-gamma/tests/helpers/core-dir.js:58:50)
+    at Object.<anonymous> (/w/trains/example-train/plugins/pkg-gamma/tests/run.js:15:42)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/plugins/pkg-gamma
+npm error workspace @ws/pkg-gamma@0.1.0
+npm error location /w/trains/example-train/plugins/pkg-gamma
+npm error command failed
+npm error command sh -c node tests/run.js
+
+
+> @ws/pkg-delta@0.1.0 test
+> node tests/run.js
+
+/w/trains/example-train/plugins/pkg-delta/tests/helpers/core-dir.js:49
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/plugins/pkg-delta (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/plugins/pkg-delta/tests/helpers/core-dir.js:49:13)
+    at coreDir (/w/trains/example-train/plugins/pkg-delta/tests/helpers/core-dir.js:56:50)
+    at Object.<anonymous> (/w/trains/example-train/plugins/pkg-delta/tests/run.js:19:42)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/plugins/pkg-delta
+npm error workspace @ws/pkg-delta@0.1.0
+npm error location /w/trains/example-train/plugins/pkg-delta
+npm error command failed
+npm error command sh -c node tests/run.js
+
+
+> @ws/pkg-epsilon@0.1.0 test
+> node tests/run.js
+
+/w/trains/example-train/services/pkg-epsilon/tests/helpers/core-dir.js:49
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/services/pkg-epsilon (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/services/pkg-epsilon/tests/helpers/core-dir.js:49:13)
+    at coreDir (/w/trains/example-train/services/pkg-epsilon/tests/helpers/core-dir.js:56:50)
+    at Object.<anonymous> (/w/trains/example-train/services/pkg-epsilon/tests/run.js:15:42)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/services/pkg-epsilon
+npm error workspace @ws/pkg-epsilon@0.1.0
+npm error location /w/trains/example-train/services/pkg-epsilon
+npm error command failed
+npm error command sh -c node tests/run.js
+
+
+> @ws/pkg-zeta@0.1.0 test
+> node run.js
+
+/w/trains/example-train/tooling/pkg-zeta/helpers/core-dir.js:49
+      throw new Error(`core checkout not found above ${INTERNAL} (${NOT_FOUND}); set CORE_DIR to a core checkout`);
+      ^
+
+Error: core checkout not found above /w/trains/example-train/tooling (no lib/core or packages/lib/core); set CORE_DIR to a core checkout
+    at defaultCoreDir (/w/trains/example-train/tooling/pkg-zeta/helpers/core-dir.js:49:13)
+    at coreDir (/w/trains/example-train/tooling/pkg-zeta/helpers/core-dir.js:56:50)
+    at Object.<anonymous> (/w/trains/example-train/tooling/pkg-zeta/run.js:27:61)
+    at Module._compile (node:internal/modules/cjs/loader:1760:14)
+    at Object..js (node:internal/modules/cjs/loader:1892:10)
+    at Module.load (node:internal/modules/cjs/loader:1480:32)
+
+Node.js v25.2.1
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/tooling/pkg-zeta
+npm error workspace @ws/pkg-zeta@0.1.0
+npm error location /w/trains/example-train/tooling/pkg-zeta
+npm error command failed
+npm error command sh -c node run.js
+
+
+> @ws/pkg-eta@0.1.0 test
+> node --test tests/*.test.js
+
+✔ example test 1 (1.0ms)
+✔ example test 2 (1.0ms)
+✔ example test 3 (1.0ms)
+✖ example test 4 (1.0ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1000
+
+✖ failing tests:
+
+test at tests/example.test.js:315:1
+✖ example test 4 (1.0ms)
+  Error: core checkout not found at /w/trains/core-checkout-x (no lib/core or packages/lib/core); set CORE_DIR
+      at coreDir (/w/trains/example-train/plugins/pkg-eta/tooling/core-path/index.js:60:11)
+      at corePath (/w/trains/example-train/plugins/pkg-eta/tooling/core-path/index.js:91:16)
+      at TestContext.<anonymous> (/w/trains/example-train/plugins/pkg-eta/tests/example.test.js:317:36)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /w/trains/example-train/plugins/pkg-eta
+npm error workspace @ws/pkg-eta@0.1.0
+npm error location /w/trains/example-train/plugins/pkg-eta
+npm error command failed
+npm error command sh -c node --test tests/*.test.js
+
+[gate] ws-root-gate: exited 1

@@ -1,0 +1,349 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/landing-quarantine-release.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          52,
+          56
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          60,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          70
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          71,
+          72
+        ],
+        [
+          82,
+          90
+        ],
+        [
+          135,
+          186
+        ],
+        [
+          186,
+          283
+        ],
+        [
+          283,
+          355
+        ],
+        [
+          355,
+          427
+        ],
+        [
+          427,
+          594
+        ],
+        [
+          594,
+          701
+        ],
+        [
+          701,
+          725
+        ],
+        [
+          725,
+          820
+        ],
+        [
+          820,
+          965
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          965,
+          1245
+        ],
+        [
+          1245,
+          1361
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/landing-quarantine-release.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pgitIn",
+      "id": "01-git-in",
+      "names": [
+        "gitIn",
+        "head",
+        "entryFor",
+        "ledgerText",
+        "streakKey",
+        "persistentStreaksFile",
+        "writePersistentStreaks",
+        "ctmLedgerWorld"
+      ],
+      "ranges": [
+        [
+          72,
+          78
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          90,
+          102
+        ],
+        [
+          102,
+          106
+        ],
+        [
+          106,
+          110
+        ],
+        [
+          110,
+          121
+        ],
+        [
+          121,
+          128
+        ],
+        [
+          128,
+          135
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b08c6bf98d83b0ae53c5b7e4a5c37dc3af20fc9d5440fef27a8452a870bfb6fe",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "after",
+      "afterEach",
+      "EventEmitter",
+      "loadCache",
+      "runProjectTestFiles",
+      "autoQuarantine",
+      "autoRevert",
+      "queue",
+      "verifyQuarantine",
+      "quarantineLib",
+      "releaseGuard",
+      "exportDeflake",
+      "checkIsolated",
+      "taskVerdict",
+      "projectDirs",
+      "resolveAgentDir",
+      "runGitRaw",
+      "mkWorld",
+      "commitFile",
+      "landingDir",
+      "jobs",
+      "jobById",
+      "seedJob",
+      "cleanup",
+      "killChildren",
+      "DIRS",
+      "REPO_ROOT",
+      "CTM_DIR",
+      "CTM_PROJECT",
+      "CTM_LEDGER",
+      "AGENT_DIR",
+      "AGENT_LEDGER",
+      "day"
+    ],
+    "kinds": {
+      "AGENT_DIR": "const",
+      "AGENT_LEDGER": "const",
+      "CTM_DIR": "const",
+      "CTM_LEDGER": "const",
+      "CTM_PROJECT": "const",
+      "DIRS": "const",
+      "EventEmitter": "const",
+      "REPO_ROOT": "const",
+      "ROOT_LEDGER": "const",
+      "after": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "autoQuarantine": "const",
+      "autoRevert": "const",
+      "checkIsolated": "const",
+      "cleanup": "const",
+      "commitFile": "const",
+      "day": "const",
+      "describe": "const",
+      "exportDeflake": "const",
+      "fs": "const",
+      "jobById": "const",
+      "jobs": "const",
+      "killChildren": "const",
+      "landingDir": "const",
+      "loadCache": "const",
+      "mkWorld": "const",
+      "os": "const",
+      "path": "const",
+      "projectDirs": "const",
+      "quarantineLib": "const",
+      "queue": "const",
+      "releaseGuard": "const",
+      "resolveAgentDir": "const",
+      "runGitRaw": "const",
+      "runProjectTestFiles": "const",
+      "seedJob": "const",
+      "taskVerdict": "const",
+      "test": "const",
+      "verifyQuarantine": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "ROOT_LEDGER"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

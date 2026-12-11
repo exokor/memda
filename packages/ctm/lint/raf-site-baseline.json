@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "primitiveFile": "packages/ctm/public/js/core/frame-slot.js",
+  "sites": [
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "<top-level>",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "tabbar-scroll wheel gesture handler"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "<top-level>",
+      "ordinal": 2,
+      "reason": "G",
+      "note": "tabbar-scroll scroll gesture handler"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_beginAwayWake",
+      "ordinal": 1,
+      "reason": "B",
+      "note": "wake episode: one frame per WAKE_PAINT transition, guarded by _rootWakeLifetime (not a repeating driver)"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_requestTerminalScrollOverlayRefresh",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "writer._scrollOverlayRaf",
+      "note": "per-terminal overlay refresh: returns while writer._scrollOverlayRaf is pending, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_reviewScrollToEl",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "review search / prompt-nav jump: scrollIntoView settles one frame after the navigation gesture"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_scheduleAutoGrowTextarea",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "metrics.resizeFrame",
+      "note": "auto-grow textarea metrics: skips while resizeFrame is non-null, cleared in the callback"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_schedulePromptAnchorRebuild",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._promptAnchorRebuildRaf",
+      "note": "per-session prompt-anchor rebuild: returns while the slot is pending, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_terminalRenderAttachmentDraft",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "chip pointerenter gesture: position attachment popovers once per hover"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_terminalRenderAttachmentDraft",
+      "ordinal": 2,
+      "reason": "G",
+      "note": "chip focusin gesture: position attachment popovers once per focus"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_terminalScheduleAttachmentShelfGeometry",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._terminalAttachmentShelfGeometryRaf",
+      "note": "per-terminal shelf geometry: cancelAnimationFrame + latest-wins slot, sequence-checked, ends at the inner frame"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "_terminalScheduleAttachmentShelfGeometry",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the shelf-geometry pair: runs only from the outer frame (sequence-guarded)"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "check",
+      "ordinal": 1,
+      "reason": "F",
+      "note": "jank detector re-arms from inside its own rAF callback: exactly one outstanding frame"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "initJankDetector",
+      "ordinal": 1,
+      "reason": "B",
+      "note": "boot: the jank detector is armed once per load"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "onMove",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "rafId",
+      "note": "pane-divider drag: mousemove gesture, coalesced by the closure rafId (skips while pending, cleared in the callback)"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "onServerReady",
+      "ordinal": 1,
+      "reason": "B",
+      "note": "boot/attach: one frame per server-ready handshake before focusing the active terminal"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "pinDragStart",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "pinDragStart dragstart gesture: opacity nudge for the drag image"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "requestFrame",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "the wheel seam requestFrame handed to the alt-screen wheel client: only wheel gestures call it"
+    },
+    {
+      "file": "packages/ctm/public/index.html",
+      "fn": "scheduleTabNavigationRefresh",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "_tabNavRefreshPending",
+      "note": "tab-bar nav refresh: the pending record (p.rafId) coalesces every render, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/client-health-main.js",
+      "fn": "scheduleRunFrame",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "run.paintFrame",
+      "note": "client-health paint-progress loop: startPaintProgressLoop refuses while run.paintFrame is set, and the handle is dropped from run.frames when it fires"
+    },
+    {
+      "file": "packages/ctm/public/js/core/02-toast.js",
+      "fn": "showPendingToasts",
+      "ordinal": 1,
+      "reason": "F",
+      "note": "runs inside showPendingToasts, which is itself the requestOwnerFrame callback that shows the pending toasts"
+    },
+    {
+      "file": "packages/ctm/public/js/core/frame-slot.js",
+      "fn": "ownerFrameOuter",
+      "ordinal": 1,
+      "reason": "F",
+      "note": "inner frame of the primitive own frames:2 pair (ownerFrameOuter): one frame after the outer request"
+    },
+    {
+      "file": "packages/ctm/public/js/core/wake-first-tick.js",
+      "fn": "createWakeFirstTickReporter",
+      "ordinal": 1,
+      "reason": "B",
+      "note": "package-internal globalThis.requestAnimationFrame capture, built once per wake-first-tick reporter"
+    },
+    {
+      "file": "packages/ctm/public/js/history-scroller.js",
+      "fn": "scheduleFrame",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "c[keys.raf]",
+      "note": "history-scroller frame work: one latched schedule per context (c[keys.latch]); the frame and its timer fallback are both cancelled in cancelFrame"
+    },
+    {
+      "file": "packages/ctm/public/js/prompts.js",
+      "fn": "toggleSendDropdown",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "send-dropdown toggle gesture: focus the search input one frame later"
+    },
+    {
+      "file": "packages/ctm/public/js/reviews.js",
+      "fn": "_setupScrollSpy",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "ticking",
+      "note": "review scroll-spy: the ticking latch coalesces every scroll event, cleared at the top of the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/setup.js",
+      "fn": "<top-level>",
+      "ordinal": 1,
+      "reason": "B",
+      "note": "boot: setup-panel init when the hash already targets the setup surface"
+    },
+    {
+      "file": "packages/ctm/public/js/setup.js",
+      "fn": "_scrollToProviderCard",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "provider-card click: focus the credential input one frame after the card expands"
+    },
+    {
+      "file": "packages/ctm/public/js/sidebar-active-reveal.js",
+      "fn": "scheduleBatch",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "batchScheduled",
+      "note": "sidebar reveal mutation batch: one frame per batch (batchScheduled latch, cleared in runBatch)"
+    },
+    {
+      "file": "packages/ctm/public/js/stream-view.js",
+      "fn": "_jumpToConversationTurn",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "jump-to-conversation-turn: one frame between scroll steps of a user navigation (_ctmJumpInFlight guarded)"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-03.js",
+      "fn": "_claimActivationFocusAfterCoverRelease",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "activation focus claim after the cover releases: one frame per activation"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-10.js",
+      "fn": "_flushTerminalWriterQueue",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s.writer.scheduled",
+      "note": "terminal writer queue flush: skips while writer.scheduled is set, cleared in both branches (snapshot-gen guarded)"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-10.js",
+      "fn": "_scheduleInputFollowMaintenance",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._inputFollowMaintenanceScheduled",
+      "note": "input-follow maintenance: skips while scheduled, cleared in the callback, interval-rate-limited"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-12.js",
+      "fn": "_runOnNextIdleAfterPaint",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._outgoingCapturePending",
+      "note": "deferred outgoing capture: caller-side latch (both callers set and clear s._outgoingCapturePending around the idle callback)"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-13.js",
+      "fn": "_jumpCodexTerminalToBottom",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "jump-to-bottom chip click / Ctrl+End keydown"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-13.js",
+      "fn": "_jumpTerminalCurrentPromptTarget",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "current-prompt chip jump: one frame to refresh the chip on a chip/nav gesture"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-13.js",
+      "fn": "_scheduleCodexTerminalAffordanceUpdate",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._codexAffordanceRaf",
+      "note": "codex affordance update: skips while the slot is set, cleared in the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-14.js",
+      "fn": "_completeRoutedActivationPaint",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "routed activation paint: session activation (tab/row click, hash target); restore announcements never activate"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-14.js",
+      "fn": "_completeRoutedActivationPaint",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the activation-paint pair: runs only from the outer frame"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_queueTerminalFlushBatchLayout",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "layout.raf",
+      "note": "terminal flush-batch layout: skips while layout.raf is set or a batch is in flight, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_scheduleStateSyncTerminalPaintObservation",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._stateSyncPaintObservationRaf",
+      "note": "state-sync paint observation: boolean slot skips while pending, cleared first in the inner frame"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_scheduleStateSyncTerminalPaintObservation",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the paint-observation pair"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_scheduleTerminalRenderSettled",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._renderSettledRaf",
+      "note": "render-settled verify: boolean slot skips while pending, cleared first in the inner frame"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_scheduleTerminalRenderSettled",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the render-settled pair"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-15.js",
+      "fn": "_scheduleTerminalWriterQueueFlush",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s.writer.scheduled",
+      "note": "terminal writer queue flush (second caller): skips while scheduled, cleared in both branches"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-16.js",
+      "fn": "_schedulePaintedReceiptAfterAnimationFrame",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._stateSyncPaintReceiptAnimationFrame",
+      "note": "paint-receipt sampling: skips while the slot is set; the outer frame re-arms the inner one"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-16.js",
+      "fn": "_schedulePaintedReceiptAfterAnimationFrame",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the receipt pair: survives one full render opportunity"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-18.js",
+      "fn": "_queueTerminalActivationGridCorrection",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._terminalGeometryCorrectionQueued",
+      "note": "activation grid correction: boolean slot skips while pending, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-20.js",
+      "fn": "_ackLifecycleWakeTuiPaintedAfterFrame",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "s._wakeTuiPaintAckScheduled",
+      "note": "wake TUI paint ack: boolean slot skips while pending, cleared in the inner frame before send()"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-20.js",
+      "fn": "_ackLifecycleWakeTuiPaintedAfterFrame",
+      "ordinal": 2,
+      "reason": "F",
+      "note": "inner frame of the wake-ack pair"
+    },
+    {
+      "file": "packages/ctm/public/js/terminal/runtime-21.js",
+      "fn": "fitActiveTerminal",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "_fitDebounce",
+      "note": "terminal fit: module-level debounce slot, cleared first in the callback"
+    },
+    {
+      "file": "packages/ctm/public/js/memda-session.js",
+      "fn": "nextFrame",
+      "ordinal": 1,
+      "reason": "G",
+      "note": "shared nextFrame helper: callers are slotted (ws._scrollGuardReleaseFrame, ws.messageRenderFrame, scrollState._sessionScrollCaptureFrame) or activation/present-scroll driven"
+    },
+    {
+      "file": "packages/ctm/public/js/memda-session.js",
+      "fn": "syncComposerPreview",
+      "ordinal": 1,
+      "reason": "S1",
+      "field": "pending.frame",
+      "note": "composer preview render: per-session pending record (timer + frame), cleared and identity-checked in the callback"
+    }
+  ]
+}

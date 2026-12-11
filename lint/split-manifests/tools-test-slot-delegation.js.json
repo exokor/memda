@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "entry": "tools/test-slot-delegation.js",
+  "kind": "cjs",
+  "planSha256": "17e1b6785b2951b852e3117ab8e2afebba14aa1f98643b9bcb7fa554ce89d50e",
+  "state": "tools/test-slot-delegation/state.js",
+  "files": [
+    "tools/test-slot-delegation.js",
+    "tools/test-slot-delegation/state.js",
+    "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "tools/test-slot-delegation/parts/02-release-loan.js",
+    "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "tools/test-slot-delegation/init/01.js"
+  ],
+  "names": {
+    "admissionError": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isCoded": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "abortError": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "ownerIdentity": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "sameIdentity": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isValidIdentity": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "normalizeRequester": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "sameRequester": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "safeReadJson": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isAlive": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isStale": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "markerPath": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "portsForSlot": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "sleep": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "parentPidOf": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isDescendantOf": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "invalidDescriptor": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "unusableDescriptor": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isPort": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "validateDescriptorShape": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "isOwnV2Stamp": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "requireStampVersion": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "validateDescriptor": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+    "identityCopy": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "coverageCopy": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "slotsCopy": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "cloneOwnedValue": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "freezeOwnedValue": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "authorityCopy": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "declaredAuthorityValue": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "sameAuthorityValue": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "observeGuardProof": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "recordGuardObservation": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "proofIsClean": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "safeRetryTeardown": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "safeGuardClose": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "emitExitDiagnostic": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "releaseExitListener": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "installExitListener": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "outstandingRequestedLoans": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "hasEligibleDebt": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "syncExitListener": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "claimOwnClaim": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "releaseOwnClaim": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "markFailed": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "drainIfClean": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "runCleanupPass": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "cleanupFailedOnce": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "retryFailedBorrowsOf": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "recoverySnapshot": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "buildLoan": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "completeLoan": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "releaseFailure": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "unverifiedReleasePass": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "unchangedRemainingClaims": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "releaseLoanPass": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "releaseLoan": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "waiterPollInterval": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "readReleaseWaitPolicy": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "finishReleaseWaitFailure": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "driveLogicalReleaseWait": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "logicalReleaseWaiter": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "registerLogicalReleaseGrant": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "getLogicalReleaseWaiter": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "attemptBorrow": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "guardedBorrow": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "privateState": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "defaultGuardFactory": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "normalizeCount": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "normalizeMemory": "tools/test-slot-delegation/parts/02-release-loan.js",
+    "observedRecordOpenFlags": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "requireObservedCounter": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "effectiveAuthoritySlots": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "unobservedSlotRow": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "readObservedOwnerRecord": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "observedOwnerMetadata": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "observedSlotRow": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "logicalAdmissionFacts": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "assembleLogicalAdmissionDetails": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "buildLogicalAdmissionDetails": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "mintLogicalAdmissionTimeout": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "acquireExactOf": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "runExactAcquisition": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "requireOwnerBinding": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "borrowReservation": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "acquireExactReservation": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "descriptorFromGrant": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "withExcludedPorts": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "encodeDescriptor": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+    "decodeDescriptor": "tools/test-slot-delegation/parts/03-acquire-exact.js"
+  },
+  "splices": [
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "admissionError",
+      "originalLine": 56
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isCoded",
+      "originalLine": 63
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "abortError",
+      "originalLine": 67
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "ownerIdentity",
+      "originalLine": 73
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "sameIdentity",
+      "originalLine": 82
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isValidIdentity",
+      "originalLine": 90
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "normalizeRequester",
+      "originalLine": 97
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "sameRequester",
+      "originalLine": 104
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "safeReadJson",
+      "originalLine": 108
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isAlive",
+      "originalLine": 112
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isStale",
+      "originalLine": 117
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "markerPath",
+      "originalLine": 121
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "portsForSlot",
+      "originalLine": 125
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "sleep",
+      "originalLine": 130
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "parentPidOf",
+      "originalLine": 198
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isDescendantOf",
+      "originalLine": 204
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "invalidDescriptor",
+      "originalLine": 215
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "unusableDescriptor",
+      "originalLine": 225
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isPort",
+      "originalLine": 229
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "validateDescriptorShape",
+      "originalLine": 233
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "isOwnV2Stamp",
+      "originalLine": 300
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "requireStampVersion",
+      "originalLine": 306
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "name": "validateDescriptor",
+      "originalLine": 312
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "identityCopy",
+      "originalLine": 356
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "coverageCopy",
+      "originalLine": 362
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "slotsCopy",
+      "originalLine": 368
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "cloneOwnedValue",
+      "originalLine": 372
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "freezeOwnedValue",
+      "originalLine": 383
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "authorityCopy",
+      "originalLine": 398
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "declaredAuthorityValue",
+      "originalLine": 405
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "sameAuthorityValue",
+      "originalLine": 428
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "observeGuardProof",
+      "originalLine": 437
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "recordGuardObservation",
+      "originalLine": 457
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "proofIsClean",
+      "originalLine": 467
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "safeRetryTeardown",
+      "originalLine": 480
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "safeGuardClose",
+      "originalLine": 486
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "emitExitDiagnostic",
+      "originalLine": 492
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "releaseExitListener",
+      "originalLine": 503
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "installExitListener",
+      "originalLine": 520
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "outstandingRequestedLoans",
+      "originalLine": 569
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "hasEligibleDebt",
+      "originalLine": 580
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "syncExitListener",
+      "originalLine": 586
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "claimOwnClaim",
+      "originalLine": 604
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "releaseOwnClaim",
+      "originalLine": 623
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "markFailed",
+      "originalLine": 652
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "drainIfClean",
+      "originalLine": 659
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "runCleanupPass",
+      "originalLine": 664
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "cleanupFailedOnce",
+      "originalLine": 679
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "retryFailedBorrowsOf",
+      "originalLine": 714
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "recoverySnapshot",
+      "originalLine": 726
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "buildLoan",
+      "originalLine": 740
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "completeLoan",
+      "originalLine": 791
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "releaseFailure",
+      "originalLine": 797
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "unverifiedReleasePass",
+      "originalLine": 806
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "unchangedRemainingClaims",
+      "originalLine": 811
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "releaseLoanPass",
+      "originalLine": 819
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "releaseLoan",
+      "originalLine": 900
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "waiterPollInterval",
+      "originalLine": 908
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "readReleaseWaitPolicy",
+      "originalLine": 914
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "finishReleaseWaitFailure",
+      "originalLine": 925
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "driveLogicalReleaseWait",
+      "originalLine": 930
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "logicalReleaseWaiter",
+      "originalLine": 987
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "registerLogicalReleaseGrant",
+      "originalLine": 1016
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "getLogicalReleaseWaiter",
+      "originalLine": 1022
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "attemptBorrow",
+      "originalLine": 1026
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "guardedBorrow",
+      "originalLine": 1140
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "privateState",
+      "originalLine": 1169
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "defaultGuardFactory",
+      "originalLine": 1175
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "normalizeCount",
+      "originalLine": 1181
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "name": "normalizeMemory",
+      "originalLine": 1187
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "observedRecordOpenFlags",
+      "originalLine": 1214
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "requireObservedCounter",
+      "originalLine": 1229
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "effectiveAuthoritySlots",
+      "originalLine": 1240
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "unobservedSlotRow",
+      "originalLine": 1269
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "readObservedOwnerRecord",
+      "originalLine": 1273
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "observedOwnerMetadata",
+      "originalLine": 1314
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "observedSlotRow",
+      "originalLine": 1330
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "logicalAdmissionFacts",
+      "originalLine": 1351
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "assembleLogicalAdmissionDetails",
+      "originalLine": 1378
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "buildLogicalAdmissionDetails",
+      "originalLine": 1406
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "mintLogicalAdmissionTimeout",
+      "originalLine": 1415
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "acquireExactOf",
+      "originalLine": 1435
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "runExactAcquisition",
+      "originalLine": 1447
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "requireOwnerBinding",
+      "originalLine": 1656
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "borrowReservation",
+      "originalLine": 1689
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "acquireExactReservation",
+      "originalLine": 1701
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "descriptorFromGrant",
+      "originalLine": 1714
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "withExcludedPorts",
+      "originalLine": 1749
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "encodeDescriptor",
+      "originalLine": 1755
+    },
+    {
+      "file": "tools/test-slot-delegation/parts/03-acquire-exact.js",
+      "name": "decodeDescriptor",
+      "originalLine": 1764
+    }
+  ],
+  "oversize": []
+}

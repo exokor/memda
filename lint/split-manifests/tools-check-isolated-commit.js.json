@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "entry": "tools/check-isolated-commit.js",
+  "kind": "cjs",
+  "planSha256": "ee693964509870be260758c0f89a0f3e49d6f41af4274222dc8a36ebaef9b2d4",
+  "state": "tools/check-isolated-commit/state.js",
+  "files": [
+    "tools/check-isolated-commit.js",
+    "tools/check-isolated-commit/state.js",
+    "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "tools/check-isolated-commit/init/01.js"
+  ],
+  "names": {
+    "inScope": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isCompanionGolden": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isQuarantineLedger": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isLintBaseline": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isFreezeLedger": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "parseFreezeDiff": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isFreezeLowerOrRemoveDiff": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isFreezeSplitRelocationDiff": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "freezeWithinParents": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "freezeWithinBound": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "emittedFreezeKeysFor": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "freezeLedgerRaises": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "committedFileExists": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isSafeRepoRelative": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "planPathFor": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "parseSplitTrailer": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isSplitManifest": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "stagedBytes": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "parentBytes": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "inheritedFromParent": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "stagedRawChanges": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isProvedMetadataRelocation": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isStagedDeletion": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "detectSplitCommit": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "testFamilyRelocations": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "inheritedBrowserFamily": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "browserMetadataSelection": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "detectSplitBatch": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "browserCohortPeers": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "splitVerifyResult": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "checkCommitMessage": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isGoldenFile": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isRatchetFile": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isSensitive": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isDeflakeEvidence": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "classifyFiles": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isSourcePins": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "owningProjectDir": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "declaredDynamicRequireFiles": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "rafBaselineRemovedRows": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "ratchetCompanionScope": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "isCompanionRatchet": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "checkIsolatedCommit": "tools/check-isolated-commit/parts/01-is-freeze.js",
+    "mergeCommitInProgress": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "listStagedFiles": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "resolveFiles": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "unchangedCtmRelocations": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "stagedCtmRelocations": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "parseKeyLine": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "keysPairExactly": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "isKeyMoveOnlyDiff": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "stagedIdenticalRenames": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "retargetRenamedPaths": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "isRenameRetargetOnlyLedger": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "keyMoveOnlyLedgers": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "stagedRelocations": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "optionValue": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "checkCommitMessageMode": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "classifyJsonMode": "tools/check-isolated-commit/parts/02-merge-commit.js",
+    "main": "tools/check-isolated-commit/parts/02-merge-commit.js"
+  },
+  "splices": [
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "inScope",
+      "originalLine": 70
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isCompanionGolden",
+      "originalLine": 74
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isQuarantineLedger",
+      "originalLine": 82
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isLintBaseline",
+      "originalLine": 93
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isFreezeLedger",
+      "originalLine": 111
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "parseFreezeDiff",
+      "originalLine": 118
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isFreezeLowerOrRemoveDiff",
+      "originalLine": 150
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isFreezeSplitRelocationDiff",
+      "originalLine": 165
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "freezeWithinParents",
+      "originalLine": 188
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "freezeWithinBound",
+      "originalLine": 216
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "emittedFreezeKeysFor",
+      "originalLine": 239
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "freezeLedgerRaises",
+      "originalLine": 251
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "committedFileExists",
+      "originalLine": 329
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isSafeRepoRelative",
+      "originalLine": 372
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "planPathFor",
+      "originalLine": 379
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "parseSplitTrailer",
+      "originalLine": 385
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isSplitManifest",
+      "originalLine": 398
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "stagedBytes",
+      "originalLine": 406
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "parentBytes",
+      "originalLine": 422
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "inheritedFromParent",
+      "originalLine": 438
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "stagedRawChanges",
+      "originalLine": 450
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isProvedMetadataRelocation",
+      "originalLine": 482
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isStagedDeletion",
+      "originalLine": 498
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "detectSplitCommit",
+      "originalLine": 519
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "testFamilyRelocations",
+      "originalLine": 542
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "inheritedBrowserFamily",
+      "originalLine": 592
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "browserMetadataSelection",
+      "originalLine": 615
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "detectSplitBatch",
+      "originalLine": 663
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "browserCohortPeers",
+      "originalLine": 680
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "splitVerifyResult",
+      "originalLine": 699
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "checkCommitMessage",
+      "originalLine": 744
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isGoldenFile",
+      "originalLine": 781
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isRatchetFile",
+      "originalLine": 803
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isSensitive",
+      "originalLine": 818
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isDeflakeEvidence",
+      "originalLine": 822
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "classifyFiles",
+      "originalLine": 828
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isSourcePins",
+      "originalLine": 864
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "owningProjectDir",
+      "originalLine": 871
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "declaredDynamicRequireFiles",
+      "originalLine": 880
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "rafBaselineRemovedRows",
+      "originalLine": 909
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "ratchetCompanionScope",
+      "originalLine": 935
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "isCompanionRatchet",
+      "originalLine": 956
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/01-is-freeze.js",
+      "name": "checkIsolatedCommit",
+      "originalLine": 965
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "mergeCommitInProgress",
+      "originalLine": 1059
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "listStagedFiles",
+      "originalLine": 1074
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "resolveFiles",
+      "originalLine": 1079
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "unchangedCtmRelocations",
+      "originalLine": 1092
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "stagedCtmRelocations",
+      "originalLine": 1113
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "parseKeyLine",
+      "originalLine": 1128
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "keysPairExactly",
+      "originalLine": 1141
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "isKeyMoveOnlyDiff",
+      "originalLine": 1166
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "stagedIdenticalRenames",
+      "originalLine": 1183
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "retargetRenamedPaths",
+      "originalLine": 1207
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "isRenameRetargetOnlyLedger",
+      "originalLine": 1222
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "keyMoveOnlyLedgers",
+      "originalLine": 1237
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "stagedRelocations",
+      "originalLine": 1278
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "optionValue",
+      "originalLine": 1286
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "checkCommitMessageMode",
+      "originalLine": 1291
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "classifyJsonMode",
+      "originalLine": 1320
+    },
+    {
+      "file": "tools/check-isolated-commit/parts/02-merge-commit.js",
+      "name": "main",
+      "originalLine": 1327
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "packages/ctm/server.js",
+    "reason": "the CTM server ENTRY: requiring it runs the boot sequence and binds listeners (server/init/14.js calls _bootAndArmListener() at load), so a load smoke would open ports 3456/3457. Anti-goal: the smoke is not a boot test."
+  },
+  {
+    "file": "packages/agent/server.js",
+    "reason": "the Memda server entry: same shape as packages/ctm/server.js — loading it starts the daemon instead of checking that it parses and resolves."
+  },
+  {
+    "file": "packages/agent/mcp-server.js",
+    "reason": "the MCP server entry: its load-time role check refuses (or opens the brain DB) depending on CTM_PROCESS_ROLE, which is a process side effect, not a loadability fact."
+  },
+  {
+    "file": "packages/agent/agent.js",
+    "reason": "the Memda daemon ENTRY (the same category as packages/agent/server.js): requiring it runs the boot sequence — it arms the external-network guard, installs the log-timestamp prefix, runs the deps preflight and asserts the pinned Node runtime. That last guard refuses a SYMLINKED `package.json`, which is what every overlay carries by construction, and exits 78 (EX_CONFIG): 'package manifest must not be a symlink: package.json' (the file is refused as shipped today). A tree changing it would otherwise be refused for a fact about the smoke, not about the tree."
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "cap": 1500,
+  "container": {
+    "file": "public/index.html",
+    "src": "iife-assign.js"
+  },
+  "entry": "public/js/iife-assign.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          36,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          42,
+          51
+        ]
+      ]
+    }
+  ],
+  "kind": "browser-iife",
+  "layout": {
+    "dir": "public/js/iife-assign",
+    "init": "init",
+    "name": null,
+    "parts": "parts",
+    "state": "core.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pbump",
+      "id": "01-bump",
+      "names": [
+        "bump",
+        "read"
+      ],
+      "ranges": [
+        [
+          12,
+          17
+        ],
+        [
+          17,
+          21
+        ]
+      ]
+    },
+    {
+      "alias": "preset",
+      "id": "02-reset",
+      "names": [
+        "reset",
+        "describe"
+      ],
+      "ranges": [
+        [
+          21,
+          26
+        ],
+        [
+          26,
+          30
+        ]
+      ]
+    },
+    {
+      "alias": "prun",
+      "id": "03-run",
+      "names": [
+        "run"
+      ],
+      "ranges": [
+        [
+          30,
+          36
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "11772a29a0eb9d5a245b6d52e930920d5d4219d4d9d9b28b19639e2ffef54de0",
+  "state": {
+    "bound": [],
+    "kinds": {
+      "WRAPPED": "var",
+      "count": "var",
+      "label": "var"
+    },
+    "mutable": [
+      "count",
+      "label",
+      "WRAPPED"
+    ],
+    "pure": []
+  },
+  "target": 12,
+  "version": 1
+}

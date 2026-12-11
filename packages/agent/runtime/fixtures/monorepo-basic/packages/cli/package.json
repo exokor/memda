@@ -1,0 +1,11 @@
+{
+  "name": "@monorepo/cli",
+  "version": "1.0.0",
+  "main": "index.js",
+  "bin": {
+    "monorepo-cli": "index.js"
+  },
+  "dependencies": {
+    "@monorepo/shared": "file:../shared"
+  }
+}

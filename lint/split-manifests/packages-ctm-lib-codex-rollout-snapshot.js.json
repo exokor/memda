@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-rollout-snapshot.js",
+  "kind": "cjs",
+  "planSha256": "9e445f98525858ea6f9edd3f04dca22c7208ca0763abfb655029ffd93657f326",
+  "state": "packages/ctm/lib/codex-rollout-snapshot/state.js",
+  "files": [
+    "packages/ctm/lib/codex-rollout-snapshot.js",
+    "packages/ctm/lib/codex-rollout-snapshot/state.js",
+    "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "packages/ctm/lib/codex-rollout-snapshot/init/01.js"
+  ],
+  "names": {
+    "snapshotScrollbackFingerprint": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "stripAnsi": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "normalizeLine": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "SEAM_NEWER_TRANSCRIPT_TEXT": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "markSeamNewerTranscript": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "seamText": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "seamLine": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "appendSeam": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "splitLines": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "normalizeRenderedText": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "lineStartOffset": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "trimHistoryAtViewportSuffix": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "firstFullyWitnessedLine": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "trimHistoryAtGridSuffix": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "viewportEntersAltScreen": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "capHistoryAnsiLines": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "composeCodexHistorySnapshot": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "codexViewportLooksSettled": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "cachedSnapshotServeDecision": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "durableScrollbackSeedDecision": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "frameOwnedCacheReplayDecision": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "liveRolloutSnapshotComposeDecision": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+    "shouldSuppressMidTurnRestore": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "snapshotScrollbackFingerprint",
+      "originalLine": 6
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "stripAnsi",
+      "originalLine": 13
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "normalizeLine",
+      "originalLine": 36
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "SEAM_NEWER_TRANSCRIPT_TEXT",
+      "originalLine": 50
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "markSeamNewerTranscript",
+      "originalLine": 55
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "seamText",
+      "originalLine": 64
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "seamLine",
+      "originalLine": 72
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "appendSeam",
+      "originalLine": 82
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "splitLines",
+      "originalLine": 93
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "normalizeRenderedText",
+      "originalLine": 98
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "lineStartOffset",
+      "originalLine": 107
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "trimHistoryAtViewportSuffix",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "firstFullyWitnessedLine",
+      "originalLine": 182
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "trimHistoryAtGridSuffix",
+      "originalLine": 205
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "viewportEntersAltScreen",
+      "originalLine": 292
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "capHistoryAnsiLines",
+      "originalLine": 308
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "composeCodexHistorySnapshot",
+      "originalLine": 407
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "codexViewportLooksSettled",
+      "originalLine": 567
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "cachedSnapshotServeDecision",
+      "originalLine": 578
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "durableScrollbackSeedDecision",
+      "originalLine": 592
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "frameOwnedCacheReplayDecision",
+      "originalLine": 613
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "liveRolloutSnapshotComposeDecision",
+      "originalLine": 626
+    },
+    {
+      "file": "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js",
+      "name": "shouldSuppressMidTurnRestore",
+      "originalLine": 636
+    }
+  ],
+  "oversize": []
+}

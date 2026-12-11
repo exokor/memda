@@ -1,0 +1,386 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/hub-bridge-mesh.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          94,
+          99
+        ],
+        [
+          99,
+          124
+        ],
+        [
+          124,
+          139
+        ],
+        [
+          139,
+          166
+        ],
+        [
+          166,
+          191
+        ],
+        [
+          191,
+          208
+        ],
+        [
+          208,
+          233
+        ],
+        [
+          233,
+          269
+        ],
+        [
+          269,
+          300
+        ],
+        [
+          300,
+          325
+        ],
+        [
+          325,
+          350
+        ],
+        [
+          350,
+          371
+        ],
+        [
+          371,
+          385
+        ],
+        [
+          393,
+          396
+        ],
+        [
+          400,
+          429
+        ],
+        [
+          429,
+          449
+        ],
+        [
+          449,
+          475
+        ],
+        [
+          475,
+          494
+        ],
+        [
+          494,
+          526
+        ],
+        [
+          526,
+          563
+        ],
+        [
+          563,
+          580
+        ],
+        [
+          580,
+          589
+        ],
+        [
+          589,
+          590
+        ],
+        [
+          590,
+          591
+        ],
+        [
+          591,
+          592
+        ],
+        [
+          592,
+          594
+        ],
+        [
+          594,
+          595
+        ],
+        [
+          699,
+          701
+        ],
+        [
+          701,
+          724
+        ],
+        [
+          724,
+          742
+        ],
+        [
+          742,
+          776
+        ],
+        [
+          776,
+          816
+        ],
+        [
+          816,
+          839
+        ],
+        [
+          839,
+          853
+        ],
+        [
+          853,
+          886
+        ],
+        [
+          886,
+          900
+        ],
+        [
+          900,
+          911
+        ],
+        [
+          911,
+          924
+        ],
+        [
+          924,
+          951
+        ],
+        [
+          951,
+          978
+        ],
+        [
+          978,
+          1000
+        ],
+        [
+          1000,
+          1026
+        ],
+        [
+          1026,
+          1045
+        ],
+        [
+          1045,
+          1067
+        ],
+        [
+          1067,
+          1097
+        ],
+        [
+          1097,
+          1136
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1136,
+          1172
+        ],
+        [
+          1172,
+          1176
+        ],
+        [
+          1176,
+          1177
+        ],
+        [
+          1193,
+          1238
+        ],
+        [
+          1238,
+          1250
+        ],
+        [
+          1250,
+          1269
+        ],
+        [
+          1269,
+          1285
+        ],
+        [
+          1285,
+          1310
+        ],
+        [
+          1310,
+          1345
+        ],
+        [
+          1345,
+          1364
+        ],
+        [
+          1364,
+          1382
+        ],
+        [
+          1382,
+          1409
+        ],
+        [
+          1409,
+          1444
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/hub-bridge-mesh.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pharness",
+      "id": "01-harness",
+      "names": [
+        "harness",
+        "reachableRow",
+        "hubRoster",
+        "sumLengths",
+        "planAll",
+        "popAssignment",
+        "popDigest",
+        "buildFleet",
+        "deferredRuntime",
+        "ackBody",
+        "jsonResponse"
+      ],
+      "ranges": [
+        [
+          23,
+          90
+        ],
+        [
+          90,
+          94
+        ],
+        [
+          385,
+          389
+        ],
+        [
+          389,
+          393
+        ],
+        [
+          396,
+          400
+        ],
+        [
+          595,
+          600
+        ],
+        [
+          600,
+          604
+        ],
+        [
+          604,
+          672
+        ],
+        [
+          672,
+          695
+        ],
+        [
+          695,
+          699
+        ],
+        [
+          1177,
+          1193
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "e478ce42ef1ed7260192c52e762bbdb409c03cd13133570d718f1062b0d6c624",
+  "state": {
+    "bound": [
+      "mesh",
+      "population",
+      "PLAN_TARGET_FIELDS",
+      "populationRuntime",
+      "populationContract",
+      "createPeerTrafficAccounting",
+      "waitFor",
+      "TRANSPORT_BODY",
+      "TRANSPORT_ROW"
+    ],
+    "kinds": {
+      "PLAN_TARGET_FIELDS": "const",
+      "POP_POOL": "const",
+      "TRANSPORT_BODY": "const",
+      "TRANSPORT_ROW": "const",
+      "WALL_T": "const",
+      "assert": "const",
+      "createPeerTrafficAccounting": "const",
+      "mesh": "const",
+      "population": "const",
+      "populationContract": "const",
+      "populationRuntime": "const",
+      "test": "const",
+      "waitFor": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "POP_POOL",
+      "WALL_T"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/browser-use-adapter.js",
+  "kind": "cjs",
+  "sourceSha256": "3afdfa5cf8e903ea02c98251b50056121c7550d83d0f42d5a6ab488f5b3f804c",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/browser-use-adapter",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "chromiumChildEnvironment"
+      ],
+      "ranges": [
+        [
+          22,
+          32
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          35,
+          670
+        ],
+        [
+          670,
+          678
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "normalizeBrowserUrl",
+      "browserError",
+      "MAX_FACT_TEXT_BYTES",
+      "MAX_DOWNLOAD_BYTES",
+      "CREDENTIALLESS_STATIC_TYPES",
+      "CREDENTIAL_HEADERS",
+      "AUTH_PREDICATE_REGISTRY",
+      "REAPED",
+      "BrowserUseAdapter"
+    ],
+    "pure": [
+      "crypto",
+      "fs",
+      "path",
+      "NAVIGATION_TIMEOUT_MS",
+      "MAX_FACTS",
+      "MAX_FACT_TEXT",
+      "MAX_TRAVERSED_NODES",
+      "MAX_HREF_LENGTH",
+      "MAX_CREDENTIALLESS_STATIC_REQUESTS",
+      "MAX_CREDENTIALLESS_STATIC_ORIGINS"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "fs": "const",
+      "path": "const",
+      "normalizeBrowserUrl": "const",
+      "browserError": "const",
+      "NAVIGATION_TIMEOUT_MS": "const",
+      "MAX_FACTS": "const",
+      "MAX_FACT_TEXT": "const",
+      "MAX_TRAVERSED_NODES": "const",
+      "MAX_FACT_TEXT_BYTES": "const",
+      "MAX_HREF_LENGTH": "const",
+      "MAX_DOWNLOAD_BYTES": "const",
+      "MAX_CREDENTIALLESS_STATIC_REQUESTS": "const",
+      "MAX_CREDENTIALLESS_STATIC_ORIGINS": "const",
+      "CREDENTIALLESS_STATIC_TYPES": "const",
+      "CREDENTIAL_HEADERS": "const",
+      "AUTH_PREDICATE_REGISTRY": "const",
+      "REAPED": "const",
+      "BrowserUseAdapter": "class"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

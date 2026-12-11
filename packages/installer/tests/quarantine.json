@@ -1,0 +1,70 @@
+{
+  "entries": [
+    {
+      "file": "tests-integration/cutover-rehearsal.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed (tier timeout while the file was still running, so far all records passed — split the file or move it to a different tier)",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/migrate-sync-converge.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; killed after its budget (possible synchronous spin)",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/pack-release.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-06",
+      "expires": "2026-12-13"
+    },
+    {
+      "file": "tests/cutover-aux-units.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; changed test failed on its first attempt",
+      "owner": "maintainer",
+      "created": "2026-12-08",
+      "expires": "2026-12-15"
+    },
+    {
+      "file": "tests/cutover-switch-pool.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; changed test failed on its first attempt",
+      "owner": "maintainer",
+      "created": "2026-12-08",
+      "expires": "2026-12-15"
+    },
+    {
+      "file": "tests/legacy-names.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-08",
+      "expires": "2026-12-15"
+    },
+    {
+      "file": "tests/migrate-rehearse-readonly-source.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; changed test failed on its first attempt",
+      "owner": "maintainer",
+      "created": "2026-12-08",
+      "expires": "2026-12-15"
+    },
+    {
+      "file": "tests/migrate-rehearse.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; changed test failed on its first attempt",
+      "owner": "maintainer",
+      "created": "2026-12-08",
+      "expires": "2026-12-15"
+    }
+  ]
+}

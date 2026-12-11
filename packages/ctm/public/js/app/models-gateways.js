@@ -1,0 +1,2 @@
+// @split-classic-entry v3 served-classic-program
+// {"version":3,"kind":"browser-classic","entry":"packages/ctm/public/js/app/models-gateways.js","entryUrl":"/js/app/models-gateways.js","sourceSha256":"3d860356625b233f3a6700f9a0060eb2d604434ddfb67aaf980f940281164dd2","members":[{"file":"packages/ctm/public/js/app/models-gateways/parts/01.js","url":"/js/app/models-gateways/parts/01.js","mode":"100644","sha256":"3d860356625b233f3a6700f9a0060eb2d604434ddfb67aaf980f940281164dd2","payloadBytes":46301,"originalRange":[0,46301],"headerLines":2}]}

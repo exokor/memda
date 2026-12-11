@@ -1,0 +1,472 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/codex-launch-health.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          318,
+          324
+        ],
+        [
+          812,
+          814
+        ],
+        [
+          814,
+          815
+        ],
+        [
+          982,
+          1029
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/codex-launch-health",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "parseToml",
+      "id": "01-parse-toml",
+      "names": [
+        "isCodexCommand",
+        "codexHome",
+        "readText",
+        "parseTomlDottedKeySegments",
+        "parseTomlTableHeader",
+        "stripTomlComment",
+        "parseTomlScalar",
+        "parseCodexMcpServers",
+        "codexMcpConfigPath",
+        "readCodexMcpServers",
+        "stripAnsi",
+        "extractCodexMcpFailures",
+        "sanitizeFailureSample",
+        "getFailureState",
+        "setFailureState",
+        "recordCodexMcpFailuresFromOutput",
+        "pruneFailureState",
+        "isOptionalRemoteMcpServer",
+        "quarantineTtlForReason",
+        "remediationForFailure",
+        "describeDisabledMcpServers",
+        "shouldAutoDisableFailure",
+        "tomlBareKey",
+        "codexProjectTrustConfigArg",
+        "isProjectTrustDisabled",
+        "isCodexHttpTransportEnabled",
+        "codexHttpTransportConfigArgs",
+        "argsContainCodexModelProviderOverride",
+        "codexProxyProviderArgs",
+        "codexWorkerProviderArgs",
+        "argsUseOssProvider",
+        "applyCodexHttpTransportOverride",
+        "applyCodexLeadDirectToolArgs",
+        "argsContainProjectTrustOverride",
+        "applyProjectTrustOverride",
+        "argsContainMcpOverride",
+        "applyLearnedMcpFailureOverrides",
+        "missingRequiredMcpEnv",
+        "applyMissingMcpEnvOverrides",
+        "parseSkillMd",
+        "parseSkillDescription",
+        "shortenDescription",
+        "yamlDoubleQuoted",
+        "replaceSkillDescription",
+        "findSkillFiles",
+        "realpathOrSelf",
+        "uniqueExistingSkillRoots",
+        "codexSkillRepairRoots",
+        "skillRootSignature",
+        "skillRepairScanSignature",
+        "validateAndRepairCodexSkillCache",
+        "skillRepairRetryDelayMs",
+        "prepareCodexLaunch",
+        "mcpGatewayPortForProbe",
+        "httpProbeOk",
+        "defaultMcpGatewayProbe",
+        "defaultMemdaReadinessProbe",
+        "mcpReadinessGate",
+        "_resetCodexLaunchHealthState"
+      ],
+      "ranges": [
+        [
+          33,
+          37
+        ],
+        [
+          37,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          91
+        ],
+        [
+          91,
+          130
+        ],
+        [
+          130,
+          157
+        ],
+        [
+          157,
+          203
+        ],
+        [
+          203,
+          244
+        ],
+        [
+          244,
+          251
+        ],
+        [
+          251,
+          255
+        ],
+        [
+          255,
+          262
+        ],
+        [
+          262,
+          293
+        ],
+        [
+          293,
+          305
+        ],
+        [
+          305,
+          314
+        ],
+        [
+          314,
+          318
+        ],
+        [
+          324,
+          345
+        ],
+        [
+          345,
+          355
+        ],
+        [
+          355,
+          360
+        ],
+        [
+          360,
+          367
+        ],
+        [
+          367,
+          382
+        ],
+        [
+          382,
+          399
+        ],
+        [
+          399,
+          409
+        ],
+        [
+          409,
+          416
+        ],
+        [
+          416,
+          421
+        ],
+        [
+          421,
+          426
+        ],
+        [
+          426,
+          431
+        ],
+        [
+          431,
+          443
+        ],
+        [
+          443,
+          461
+        ],
+        [
+          461,
+          489
+        ],
+        [
+          489,
+          508
+        ],
+        [
+          508,
+          515
+        ],
+        [
+          515,
+          534
+        ],
+        [
+          534,
+          548
+        ],
+        [
+          548,
+          558
+        ],
+        [
+          558,
+          576
+        ],
+        [
+          576,
+          585
+        ],
+        [
+          585,
+          605
+        ],
+        [
+          605,
+          611
+        ],
+        [
+          611,
+          629
+        ],
+        [
+          629,
+          641
+        ],
+        [
+          641,
+          661
+        ],
+        [
+          661,
+          669
+        ],
+        [
+          669,
+          673
+        ],
+        [
+          673,
+          696
+        ],
+        [
+          696,
+          720
+        ],
+        [
+          720,
+          724
+        ],
+        [
+          724,
+          738
+        ],
+        [
+          738,
+          747
+        ],
+        [
+          747,
+          762
+        ],
+        [
+          762,
+          772
+        ],
+        [
+          772,
+          812
+        ],
+        [
+          815,
+          824
+        ],
+        [
+          824,
+          886
+        ],
+        [
+          886,
+          891
+        ],
+        [
+          891,
+          917
+        ],
+        [
+          917,
+          925
+        ],
+        [
+          925,
+          933
+        ],
+        [
+          933,
+          976
+        ],
+        [
+          976,
+          982
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "55c8dd413f04587792aa047b2ea1c4fe4fe69c086e181b07073359fc9719fe61",
+  "state": {
+    "bound": [
+      "applyCodexTuiThreadToolExclusion",
+      "MCP_FAILURE_TTL_MS",
+      "QUARANTINE_TTL_STARTUP_MS",
+      "PROTECTED_MCP_SERVERS",
+      "CODEX_LEAD_DIRECT_TOOL_ARGS",
+      "_reauthWarnedThisProcess"
+    ],
+    "kinds": {
+      "CODEX_LEAD_DIRECT_TOOL_ARGS": "const",
+      "HTTP_TRANSPORT_ENV": "const",
+      "HTTP_TRANSPORT_PROVIDER_ID": "const",
+      "MCP_FAILURE_SETTING": "const",
+      "MCP_FAILURE_TTL_MS": "const",
+      "MCP_GATEWAY_HEALTHZ_PATH": "const",
+      "MCP_READINESS_PROBE_TIMEOUT_MS": "const",
+      "PROJECT_TRUST_ENV": "const",
+      "PROTECTED_MCP_SERVERS": "const",
+      "QUARANTINE_TTL_STARTUP_MS": "const",
+      "SKILL_DESCRIPTION_MAX": "const",
+      "SKILL_DESCRIPTION_REPAIR_TARGET": "const",
+      "MEMDA_HEALTHZ_PATH": "const",
+      "_reauthWarnedThisProcess": "const",
+      "applyCodexTuiThreadToolExclusion": "const",
+      "fs": "const",
+      "http": "const",
+      "lastSkillRepairSignature": "let",
+      "nextSkillRepairAt": "let",
+      "path": "const"
+    },
+    "mutable": [
+      "nextSkillRepairAt",
+      "lastSkillRepairSignature"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "http",
+      "MCP_FAILURE_SETTING",
+      "MCP_READINESS_PROBE_TIMEOUT_MS",
+      "MCP_GATEWAY_HEALTHZ_PATH",
+      "MEMDA_HEALTHZ_PATH",
+      "SKILL_DESCRIPTION_MAX",
+      "SKILL_DESCRIPTION_REPAIR_TARGET",
+      "PROJECT_TRUST_ENV",
+      "HTTP_TRANSPORT_ENV",
+      "HTTP_TRANSPORT_PROVIDER_ID"
+    ]
+  },
+  "target": 1050,
+  "version": 1
+}

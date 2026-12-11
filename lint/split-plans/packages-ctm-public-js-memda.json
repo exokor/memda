@@ -1,0 +1,720 @@
+{
+  "cap": 1200,
+  "companions": [
+    {
+      "file": "packages/ctm/public/index.html",
+      "mode": 420,
+      "originalTagOrAsset": "<script src=\"/js/memda.js?v=__CTM_ASSET_EPOCH__\"></script>",
+      "queryToken": "v=__CTM_ASSET_EPOCH__",
+      "role": "html"
+    }
+  ],
+  "container": {
+    "file": "packages/ctm/public/index.html",
+    "src": "memda.js"
+  },
+  "containers": [
+    {
+      "file": "packages/ctm/public/index.html",
+      "mode": 420,
+      "originalTagOrAsset": "<script src=\"/js/memda.js?v=__CTM_ASSET_EPOCH__\"></script>",
+      "queryToken": "v=__CTM_ASSET_EPOCH__",
+      "role": "html"
+    }
+  ],
+  "entry": "packages/ctm/public/js/memda.js",
+  "entryRole": "browser-identity",
+  "functionOwnLimit": 200,
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          110,
+          146
+        ],
+        [
+          146,
+          173
+        ],
+        [
+          173,
+          185
+        ],
+        [
+          185,
+          191
+        ],
+        [
+          191,
+          196
+        ],
+        [
+          196,
+          207
+        ],
+        [
+          207,
+          252
+        ],
+        [
+          252,
+          270
+        ],
+        [
+          270,
+          278
+        ],
+        [
+          278,
+          285
+        ],
+        [
+          285,
+          291
+        ],
+        [
+          291,
+          292
+        ],
+        [
+          292,
+          296
+        ],
+        [
+          354,
+          371
+        ],
+        [
+          371,
+          381
+        ],
+        [
+          381,
+          390
+        ],
+        [
+          390,
+          399
+        ],
+        [
+          399,
+          407
+        ],
+        [
+          407,
+          419
+        ],
+        [
+          419,
+          425
+        ],
+        [
+          440,
+          446
+        ],
+        [
+          446,
+          452
+        ],
+        [
+          452,
+          459
+        ],
+        [
+          459,
+          464
+        ],
+        [
+          464,
+          468
+        ],
+        [
+          468,
+          469
+        ],
+        [
+          469,
+          470
+        ],
+        [
+          470,
+          479
+        ],
+        [
+          534,
+          541
+        ],
+        [
+          541,
+          547
+        ]
+      ],
+      "statementIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          585,
+          595
+        ],
+        [
+          595,
+          651
+        ],
+        [
+          651,
+          657
+        ],
+        [
+          657,
+          658
+        ],
+        [
+          658,
+          659
+        ],
+        [
+          887,
+          891
+        ],
+        [
+          1051,
+          1081
+        ],
+        [
+          1121,
+          1129
+        ],
+        [
+          1129,
+          1135
+        ],
+        [
+          1135,
+          1161
+        ],
+        [
+          1193,
+          1213
+        ],
+        [
+          1213,
+          1227
+        ],
+        [
+          1227,
+          1252
+        ],
+        [
+          1252,
+          1255
+        ],
+        [
+          1255,
+          1258
+        ]
+      ],
+      "statementIds": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        82,
+        92,
+        96,
+        97,
+        98,
+        101,
+        102,
+        103,
+        104,
+        105
+      ]
+    }
+  ],
+  "kind": "browser-iife",
+  "layout": {
+    "dir": "packages/ctm/public/js/memda",
+    "init": "init",
+    "name": "Memda",
+    "parts": "parts",
+    "state": "core.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "browserPart1",
+      "id": "01-functions",
+      "names": [
+        "_normalizeProviderIssue",
+        "_rememberProviderIssue",
+        "_providerIssueDetails",
+        "_renderProviderIssueBlock",
+        "_memdaStorage",
+        "_mapMemdaView",
+        "_buildMemdaViews",
+        "_memdaTransport",
+        "_ensureShell",
+        "_rerenderChatPane",
+        "_forEachChatMessage",
+        "checkProviderStatus",
+        "renderProviderBanner",
+        "checkServiceAlerts",
+        "serviceAlertSkillName",
+        "serviceAlertProviderIssueType",
+        "serviceAlertIsStickyProviderIssue",
+        "serviceAlertMatchesActiveProvider",
+        "serviceAlertIsCurrentProviderIssue",
+        "publicServiceAlert",
+        "summarizeProviderIssueForHealth",
+        "buildClientServiceHealth",
+        "serviceAlertPresentation",
+        "safeServiceAlertId",
+        "serviceAlertActionHtml",
+        "serviceAlertItemHtml",
+        "serviceAlertById",
+        "serviceAlertSummaryMeta",
+        "serviceAlertDisplayTime",
+        "renderHealthIssue",
+        "renderHealthGroup",
+        "renderServiceHealthPanel",
+        "serviceAlertSearchText",
+        "isSessionsIntegrationAlert",
+        "ensureStandupServiceAlertsContainer",
+        "renderStandupServiceAlerts",
+        "pillModel",
+        "syncHealthPill",
+        "renderServiceAlerts"
+      ],
+      "ranges": [
+        [
+          33,
+          60
+        ],
+        [
+          60,
+          66
+        ],
+        [
+          66,
+          76
+        ],
+        [
+          76,
+          110
+        ],
+        [
+          296,
+          305
+        ],
+        [
+          305,
+          311
+        ],
+        [
+          311,
+          325
+        ],
+        [
+          325,
+          333
+        ],
+        [
+          333,
+          354
+        ],
+        [
+          425,
+          440
+        ],
+        [
+          479,
+          487
+        ],
+        [
+          487,
+          534
+        ],
+        [
+          547,
+          585
+        ],
+        [
+          659,
+          674
+        ],
+        [
+          674,
+          686
+        ],
+        [
+          686,
+          690
+        ],
+        [
+          690,
+          699
+        ],
+        [
+          699,
+          711
+        ],
+        [
+          711,
+          719
+        ],
+        [
+          719,
+          735
+        ],
+        [
+          735,
+          751
+        ],
+        [
+          751,
+          794
+        ],
+        [
+          794,
+          805
+        ],
+        [
+          805,
+          809
+        ],
+        [
+          809,
+          830
+        ],
+        [
+          830,
+          840
+        ],
+        [
+          840,
+          847
+        ],
+        [
+          847,
+          858
+        ],
+        [
+          858,
+          868
+        ],
+        [
+          868,
+          887
+        ],
+        [
+          891,
+          912
+        ],
+        [
+          912,
+          948
+        ],
+        [
+          948,
+          960
+        ],
+        [
+          960,
+          972
+        ],
+        [
+          972,
+          984
+        ],
+        [
+          984,
+          998
+        ],
+        [
+          998,
+          1022
+        ],
+        [
+          1022,
+          1029
+        ],
+        [
+          1029,
+          1051
+        ]
+      ],
+      "statementIds": [
+        17,
+        18,
+        19,
+        20,
+        34,
+        35,
+        36,
+        37,
+        38,
+        46,
+        55,
+        56,
+        59,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ]
+    },
+    {
+      "alias": "browserPart2",
+      "id": "02-functions",
+      "names": [
+        "providerForAlert",
+        "providerLabelForTest",
+        "testSetupProvider",
+        "findServiceAlert",
+        "pollGwsReauthFlow"
+      ],
+      "ranges": [
+        [
+          1081,
+          1086
+        ],
+        [
+          1086,
+          1094
+        ],
+        [
+          1094,
+          1121
+        ],
+        [
+          1161,
+          1168
+        ],
+        [
+          1168,
+          1193
+        ]
+      ],
+      "statementIds": [
+        93,
+        94,
+        95,
+        99,
+        100
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceMode": 420,
+  "sourceSha256": "6ecefba3bed16862e41113601f7cd45c253a26ee9fcd12b64c1191f410156d2c",
+  "state": {
+    "bound": [
+      "MD",
+      "MemdaCore",
+      "api",
+      "apiPost",
+      "apiPut",
+      "apiDelete",
+      "esc",
+      "resolveMemdaBase"
+    ],
+    "kinds": {
+      "MD": "const",
+      "MEMDA_BASE": "const",
+      "MemdaCore": "const",
+      "_activeProviderIssue": "let",
+      "_alertsPollTimer": "var",
+      "_cachedActiveModel": "let",
+      "_cachedSetupStatus": "let",
+      "_healthGroupDismissIds": "var",
+      "_inboxBadgeTimer": "var",
+      "_providerPollActive": "let",
+      "_providerPollTimer": "let",
+      "_providerStatus": "let",
+      "_repairIncident": "let",
+      "_serviceAlerts": "var",
+      "_serviceHealth": "var",
+      "_shell": "var",
+      "_shellViews": "var",
+      "api": "const",
+      "apiDelete": "const",
+      "apiPost": "const",
+      "apiPut": "const",
+      "cache": "let",
+      "currentView": "let",
+      "esc": "const",
+      "resolveMemdaBase": "const"
+    },
+    "mutable": [
+      "currentView",
+      "cache",
+      "_providerStatus",
+      "_providerPollTimer",
+      "_providerPollActive",
+      "_cachedActiveModel",
+      "_cachedSetupStatus",
+      "_activeProviderIssue",
+      "_repairIncident",
+      "_shell",
+      "_shellViews",
+      "_inboxBadgeTimer",
+      "_alertsPollTimer",
+      "_serviceAlerts",
+      "_serviceHealth",
+      "_healthGroupDismissIds"
+    ],
+    "pure": [
+      "MEMDA_BASE"
+    ]
+  },
+  "target": 1000,
+  "version": 2
+}

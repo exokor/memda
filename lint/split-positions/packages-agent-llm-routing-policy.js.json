@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/routing-policy.js",
+  "planSha256": "cac8d057d7f17e6d8c79f3618e37de3c9fa8850769a8aea20cd43b57fc850f8a",
+  "files": {
+    "packages/agent/llm/routing-policy/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:providerRegistry",
+          "lines": 2
+        },
+        {
+          "key": "const:isCliBinaryAvailable,fallbackInternals",
+          "lines": 1
+        },
+        {
+          "key": "const:effectiveAuthMethod",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_PROVIDER_STATUS_MAX_AGE_MS,getFirstProviderModelCircuit,getFirstProviderModelCircuitStats,getProviderHealthStatus,listProviderModelCircuits",
+          "lines": 1
+        },
+        {
+          "key": "const:POLICY_KEYS",
+          "lines": 7
+        },
+        {
+          "key": "const:ROUTING_POLICY_DISPLAY_HEALTH_MAX_AGE_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:VALID_MODES",
+          "lines": 1
+        },
+        {
+          "key": "const:LOCAL_PROVIDER_TYPES",
+          "lines": 1
+        },
+        {
+          "key": "const:DECIDE_ONLY_PROVIDER_TYPES,isDecideOnlyModel",
+          "lines": 2
+        },
+        {
+          "key": "const:GATEWAY_ONLY_TYPES",
+          "lines": 1
+        },
+        {
+          "key": "const:NEUTRAL_HEALTH",
+          "lines": 9
+        },
+        {
+          "key": "const:SEED_SETTINGS",
+          "lines": 15
+        },
+        {
+          "key": "assign:RoutingPolicyError",
+          "lines": 9
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 23
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 1,
+          "surplus": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        }
+      ]
+    },
+    "packages/agent/llm/routing-policy/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:nowIso",
+          "lines": 4
+        },
+        {
+          "key": "fn:normalizeProviderType",
+          "lines": 8
+        },
+        {
+          "key": "fn:providerDisplayName",
+          "lines": 11
+        },
+        {
+          "key": "fn:getKv",
+          "lines": 4
+        },
+        {
+          "key": "fn:setKv",
+          "lines": 14
+        },
+        {
+          "key": "fn:kvBool",
+          "lines": 9
+        },
+        {
+          "key": "fn:getRoutingPolicySettings",
+          "lines": 34
+        },
+        {
+          "key": "fn:setRoutingPolicySettings",
+          "lines": 38
+        },
+        {
+          "key": "fn:modelMatchesProvider",
+          "lines": 9
+        },
+        {
+          "key": "fn:defaultModelForProvider",
+          "lines": 5
+        },
+        {
+          "key": "fn:modelForProvider",
+          "lines": 10
+        },
+        {
+          "key": "fn:providerRuntimeType",
+          "lines": 10
+        },
+        {
+          "key": "fn:providerRuntimeAccess",
+          "lines": 11
+        },
+        {
+          "key": "fn:uniqueTruthy",
+          "lines": 14
+        },
+        {
+          "key": "fn:firstRuntimeHealthWithEvidence",
+          "lines": 17
+        },
+        {
+          "key": "fn:firstPersistedHealthStatus",
+          "lines": 11
+        },
+        {
+          "key": "fn:failureRateSummary",
+          "lines": 50
+        },
+        {
+          "key": "fn:candidateHealth",
+          "lines": 5
+        },
+        {
+          "key": "fn:publicRuntimeHealth",
+          "lines": 49
+        },
+        {
+          "key": "fn:loadProviderRows",
+          "lines": 20
+        },
+        {
+          "key": "fn:firstEnabledModelForProvider",
+          "lines": 11
+        },
+        {
+          "key": "fn:rowCandidate",
+          "lines": 39
+        },
+        {
+          "key": "fn:envCandidate",
+          "lines": 27
+        },
+        {
+          "key": "fn:cliCandidate",
+          "lines": 27
+        },
+        {
+          "key": "fn:providerTypeOrderScore",
+          "lines": 11
+        },
+        {
+          "key": "fn:dedupeProviderCandidates",
+          "lines": 32
+        },
+        {
+          "key": "fn:orderCandidates",
+          "lines": 17
+        },
+        {
+          "key": "fn:primaryFromCandidates",
+          "lines": 12
+        },
+        {
+          "key": "fn:applyDefaultRepair",
+          "lines": 30
+        },
+        {
+          "key": "fn:buildRoutingPolicy",
+          "lines": 125
+        },
+        {
+          "key": "fn:_persistedSettings",
+          "lines": 14
+        },
+        {
+          "key": "fn:_defaultFromPersisted",
+          "lines": 36
+        },
+        {
+          "key": "fn:_hydratePersistedRouteHealth",
+          "lines": 23
+        },
+        {
+          "key": "fn:_routeCircuitOpen",
+          "lines": 4
+        },
+        {
+          "key": "fn:_circuitExcludedRoute",
+          "lines": 16
+        },
+        {
+          "key": "fn:_routeKey",
+          "lines": 9
+        },
+        {
+          "key": "fn:routeIdentity",
+          "lines": 12
+        },
+        {
+          "key": "fn:_assertOwnerWritable",
+          "lines": 9
+        },
+        {
+          "key": "fn:_readSnapshot",
+          "lines": 5
+        },
+        {
+          "key": "fn:_storedRoutes",
+          "lines": 5
+        },
+        {
+          "key": "fn:_dedupeByIdentity",
+          "lines": 12
+        },
+        {
+          "key": "fn:_seedPolicy",
+          "lines": 14
+        },
+        {
+          "key": "fn:_storedRowFrom",
+          "lines": 19
+        },
+        {
+          "key": "fn:_listed",
+          "lines": 11
+        },
+        {
+          "key": "fn:_writeList",
+          "lines": 5
+        },
+        {
+          "key": "fn:_routeStatus",
+          "lines": 15
+        },
+        {
+          "key": "fn:_publicFallbackRoute",
+          "lines": 13
+        },
+        {
+          "key": "fn:getFallbackPolicy",
+          "lines": 56
+        },
+        {
+          "key": "fn:getFallbackRoutes",
+          "lines": 33
+        },
+        {
+          "key": "fn:seedFallbackRoutes",
+          "lines": 22
+        },
+        {
+          "key": "fn:_requestedIdentity",
+          "lines": 14
+        },
+        {
+          "key": "fn:setFallbackRoutes",
+          "lines": 34
+        },
+        {
+          "key": "fn:safeDefaultHealth",
+          "lines": 4
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 52
+        }
+      ]
+    },
+    "packages/agent/llm/routing-policy/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_resolvePrimaryIdentity",
+          "lines": 17
+        },
+        {
+          "key": "fn:setFallbackPrimary",
+          "lines": 25
+        },
+        {
+          "key": "fn:getPersistedRoutingPolicy",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        }
+      ]
+    }
+  }
+}

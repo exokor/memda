@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The scheduled nightly full-tier run, driven by a 30-minute launchd tick.
+
+  TEMPLATE, NOT AN INSTALLED PLIST. The four placeholders @ROOT@ (main checkout),
+  @BIN_DIR@ (the main checkout's entry-script directory: @ROOT@/bin/ in this repo's
+  tools layout, @ROOT@/tools/ in the OSS export), @HOME@ and @NODE_BIN@ are rendered
+  with sed and installed by install-nightly-schedule.sh (this file's sibling) into
+  @HOME@/Library/LaunchAgents/local.ctm-memda-nightly-gate.plist -- the directory
+  launchd loads at login. `launchctl bootstrap gui/$UID <plist-in-the-repo>` only
+  loads the job into the CURRENT session and nothing re-loads it after a logout or a
+  reboot: a job loaded that way does not survive the next reboot, and
+  `launchctl print gui/$UID/local.ctm-memda-nightly-gate` answers "Could
+  not find service". The directory is the persistence
+  mechanism, not the verb.
+
+  Label is DELIBERATELY `local.ctm-memda-nightly-gate`, NOT `com.ctm.*` and NOT
+  `com.memda.server` -- root CLAUDE.md's Service Management section names those two
+  patterns as the control jobs for the primary CTM/Memda instance ("launchctl against
+  com.memda.server == restarting the primary CTM... a mutating launchctl verb
+  targeting com.memda.server (or com.ctm.*)"). This job runs a test gate in an
+  isolated worktree; it must never be mistakable, by name or by a naive script
+  matching on a `com.ctm.` prefix, for a primary-instance control job. The installer
+  refuses every other label, and every `com.memda.*`/`com.ctm.*` label, before it
+  writes anything.
+
+  Triggers: StartInterval 1800 + RunAtLoad true; StartCalendarInterval is GONE. A
+  calendar fire is lost outright across a reboot, and per launchd.plist(5) an
+  interval firing is missed while the system is asleep or while the job is still
+  running; a cheap idempotent tick instead lets nightly-schedule.js decide
+  (anacron-style, "is a night due?") and catch up, so a sleep, a reboot or an
+  INCONCLUSIVE night is recovered at the next tick rather than lost.
+
+  Installing (the ONLY supported path -- this file is never loaded by any script in
+  this repo):
+    bash <this file's directory>/install-nightly-schedule.sh
+
+  To remove: launchctl bootout gui/$UID/local.ctm-memda-nightly-gate
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.ctm-memda-nightly-gate</string>
+
+  <!-- The tick, not the gate: it decides whether a nightly run is due, runs
+       `caffeinate -i bash @BIN_DIR@/nightly-gate.sh` if so, and keeps health.json
+       + the attempts ledger. @ROOT@/@BIN_DIR@ are the MAIN checkout, so the job executes
+       merged main, never a linked worktree. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>@NODE_BIN@/node</string>
+    <string>@BIN_DIR@/nightly-schedule.js</string>
+    <string>tick</string>
+  </array>
+
+  <!-- The PATH is the declared test environment, and launchd's default PATH carries
+       none of the developer toolchain. /opt/homebrew/bin is Homebrew's arm64 prefix
+       on this host -- `zstd` lives there and only there, so a PATH that omits it makes
+       tests-integration/transcript-archiver.test.js fail with `spawnSync zstd ENOENT`.
+       Fixed prefix, not the installer's $PATH: that carries session junk (worktree
+       bins, per-session dirs) the nightly run must never depend on. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>@NODE_BIN@:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+
+  <!-- Tick every 30 minutes. Each tick is a node start-up and one JSON read; a lost
+       tick costs nothing because the next one recovers the night. -->
+  <key>StartInterval</key>
+  <integer>1800</integer>
+
+  <!-- Also run once at load/bootstrap: a reboot is exactly the case a calendar fire
+       loses, and the first tick after login is how a missed 03:30 is caught up. The
+       tick itself is a no-op unless a night is actually due. -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Best-effort niceness: a full-tier run competing with an interactive session
+       for CPU is exactly the load-storm pattern orphaned test runners can create --
+       run it at the bottom of the priority queue. -->
+  <key>Nice</key>
+  <integer>10</integer>
+
+  <!-- Outside the repo checkout: the legacy in-repo logs (tests/.nightly/
+       launchd-std*.log) grew unbounded. The installer creates this
+       directory; the tick truncates a log above 5 MB at start. -->
+  <key>StandardOutPath</key>
+  <string>@HOME@/Library/Logs/ctm-memda-nightly/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>@HOME@/Library/Logs/ctm-memda-nightly/launchd.err.log</string>
+
+  <key>WorkingDirectory</key>
+  <string>@ROOT@</string>
+</dict>
+</plist>

@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "entry": "packages/installer/lib/migrate/files.js",
+  "kind": "cjs",
+  "planSha256": "38010e725bed601d76ec9b096e075e209f00321f7f945204f185404c252469f2",
+  "state": "packages/installer/lib/migrate/files/state.js",
+  "files": [
+    "packages/installer/lib/migrate/files.js",
+    "packages/installer/lib/migrate/files/state.js",
+    "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+    "packages/installer/lib/migrate/files/init/01.js"
+  ],
+  "names": {
+    "archiveDst": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "actionKind": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "escapeRegExp": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "globToRegExp": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "globMatch": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "readdirIfExists": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "resolveAction": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "brainPlan": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "readdirForPlan": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "appendAll": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "walkGlobFiles": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "nestedPlan": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "planFiles": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "familiesToObject": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "sumCounters": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+    "isInside": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "assertWritable": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "isRegularFileSync": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "lstatExists": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "manifestRel": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "recordedDone": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "sha256Of": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "recordCopy": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "snapshotEntry": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "copyEntry": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "childName": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "copyDir": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "parseJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "reserialize": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "assignKey": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformConfigJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformMcpGatewayJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformGwsAccountMapJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformBrainIdentityJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "dotenvProcessOwnedClass": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "mapDotenvValue": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformDotenv": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "isPathLike": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "mapPathLeaves": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformRecentSessionsCacheJson": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "renameRecordKey": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "transformSessionMetaJsonl": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "runTransformer": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "writeTransformed": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "applyFiles": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "markReached": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "regularFilesUnder": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "accountFiles": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "formatJsonlIdentifiers": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "formatBrandDirs": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "formatDotenvProcessOwned": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+    "translateOverlayJson": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+    "translateOverlayLayer": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+    "translateOverlayContainer": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+    "keyCarriesBrand": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+    "writeOverlayFile": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js"
+  },
+  "splices": [
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "archiveDst",
+      "originalLine": 65
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "actionKind",
+      "originalLine": 72
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "escapeRegExp",
+      "originalLine": 84
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "globToRegExp",
+      "originalLine": 90
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "globMatch",
+      "originalLine": 100
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "readdirIfExists",
+      "originalLine": 104
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "resolveAction",
+      "originalLine": 113
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "brainPlan",
+      "originalLine": 125
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "readdirForPlan",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "appendAll",
+      "originalLine": 244
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "walkGlobFiles",
+      "originalLine": 254
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "nestedPlan",
+      "originalLine": 277
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "planFiles",
+      "originalLine": 392
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "familiesToObject",
+      "originalLine": 589
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/01-archive-dst.js",
+      "name": "sumCounters",
+      "originalLine": 604
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "isInside",
+      "originalLine": 613
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "assertWritable",
+      "originalLine": 618
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "isRegularFileSync",
+      "originalLine": 628
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "lstatExists",
+      "originalLine": 639
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "manifestRel",
+      "originalLine": 650
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "recordedDone",
+      "originalLine": 656
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "sha256Of",
+      "originalLine": 675
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "recordCopy",
+      "originalLine": 679
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "snapshotEntry",
+      "originalLine": 684
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "copyEntry",
+      "originalLine": 742
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "childName",
+      "originalLine": 799
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "copyDir",
+      "originalLine": 818
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "parseJson",
+      "originalLine": 857
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "reserialize",
+      "originalLine": 868
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "assignKey",
+      "originalLine": 876
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformConfigJson",
+      "originalLine": 883
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformMcpGatewayJson",
+      "originalLine": 910
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformGwsAccountMapJson",
+      "originalLine": 938
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformBrainIdentityJson",
+      "originalLine": 960
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "dotenvProcessOwnedClass",
+      "originalLine": 1005
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "mapDotenvValue",
+      "originalLine": 1033
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformDotenv",
+      "originalLine": 1044
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "isPathLike",
+      "originalLine": 1106
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "mapPathLeaves",
+      "originalLine": 1119
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformRecentSessionsCacheJson",
+      "originalLine": 1134
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "renameRecordKey",
+      "originalLine": 1185
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "transformSessionMetaJsonl",
+      "originalLine": 1194
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "runTransformer",
+      "originalLine": 1280
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "writeTransformed",
+      "originalLine": 1291
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "applyFiles",
+      "originalLine": 1335
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "markReached",
+      "originalLine": 1406
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "regularFilesUnder",
+      "originalLine": 1428
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "accountFiles",
+      "originalLine": 1450
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "formatJsonlIdentifiers",
+      "originalLine": 1467
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "formatBrandDirs",
+      "originalLine": 1478
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/02-is-inside.js",
+      "name": "formatDotenvProcessOwned",
+      "originalLine": 1487
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+      "name": "translateOverlayJson",
+      "originalLine": 59
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+      "name": "translateOverlayLayer",
+      "originalLine": 188
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+      "name": "translateOverlayContainer",
+      "originalLine": 216
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+      "name": "keyCarriesBrand",
+      "originalLine": 47
+    },
+    {
+      "file": "packages/installer/lib/migrate/files/parts/03-translate-overlay.js",
+      "name": "writeOverlayFile",
+      "originalLine": 85
+    }
+  ],
+  "oversize": []
+}

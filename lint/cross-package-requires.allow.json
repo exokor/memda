@@ -1,0 +1,64 @@
+{
+  "allow": [
+    {
+      "file": "packages/ctm/lib/node-pin-guard.js",
+      "specifier": "../../shared/release-runtime-policy.js",
+      "reason": "Bootstrap guard: it validates against the policy module of its OWN payload root and must work in a root without node_modules/@memda links (payload copies, pre-install). A package-name lookup would walk up to an enclosing tree. tests-integration/bin-pinned-node-hint.test.js builds such roots."
+    },
+    {
+      "file": "packages/agent/bin/container-entry.js",
+      "specifier": "../../shared/public-runtime.js",
+      "reason": "Container BUILD mode (--install-dependencies) imports this entry BEFORE npm ci, from a payload root with no node_modules/@memda links, and the entry must resolve its shared owners against its OWN payload root (never an enclosing tree). packages/agent/tests-integration/container-entry-preinstall-import.test.js builds such a root."
+    },
+    {
+      "file": "packages/agent/bin/container-entry.js",
+      "specifier": "../../shared/release-filesystem.js",
+      "reason": "Container BUILD mode (--install-dependencies) imports this entry BEFORE npm ci, from a payload root with no node_modules/@memda links, and the entry must resolve its shared owners against its OWN payload root (never an enclosing tree). packages/agent/tests-integration/container-entry-preinstall-import.test.js builds such a root."
+    },
+    {
+      "file": "packages/agent/bin/container-entry.js",
+      "specifier": "../../shared/release-runtime-policy.js",
+      "reason": "Container BUILD mode (--install-dependencies) imports this entry BEFORE npm ci, from a payload root with no node_modules/@memda links, and the entry must resolve its shared owners against its OWN payload root (never an enclosing tree). packages/agent/tests-integration/container-entry-preinstall-import.test.js builds such a root."
+    },
+    {
+      "file": "packages/agent/bin/container-entry.js",
+      "specifier": "../../shared/managed-runtime.js",
+      "reason": "Container BUILD mode (--install-dependencies) imports this entry BEFORE npm ci, from a payload root with no node_modules/@memda links, and the entry must resolve its shared owners against its OWN payload root (never an enclosing tree). packages/agent/tests-integration/container-entry-preinstall-import.test.js builds such a root."
+    },
+    {
+      "file": "packages/agent/agent.js",
+      "specifier": "../ctm/lib/node-pin-guard",
+      "reason": "loadOptionalCtmLib: optional means the CTM sibling in THIS code root (a no-op when absent, e.g. a container payload). A package-name lookup would walk up to an enclosing checkout and load ITS ctm (node-pin-guard would enforce the enclosing tree pin). Stale-entry detection in --check pins this."
+    },
+    {
+      "file": "packages/agent/agent.js",
+      "specifier": "../ctm/lib/storage-migration",
+      "reason": "loadOptionalCtmLib: optional means the CTM sibling in THIS code root (a no-op when absent, e.g. a container payload). A package-name lookup would walk up to an enclosing checkout and load ITS ctm (node-pin-guard would enforce the enclosing tree pin). Stale-entry detection in --check pins this."
+    },
+    {
+      "file": "packages/agent/agent.js",
+      "specifier": "../ctm/lib/process-title",
+      "reason": "loadOptionalCtmLib: optional means the CTM sibling in THIS code root (a no-op when absent, e.g. a container payload). A package-name lookup would walk up to an enclosing checkout and load ITS ctm (node-pin-guard would enforce the enclosing tree pin). Stale-entry detection in --check pins this."
+    },
+    {
+      "file": "packages/ctm/lib/memda-mcp-auto-config.js",
+      "specifier": "../../agent/lib/mcp-integration",
+      "reason": "Own-root sibling: mcp-integration registers the MCP script beside its own file into the user's global agent configs; a package-name lookup could walk up to an enclosing checkout's @memda/agent when this root has no agent and register that tree's server."
+    },
+    {
+      "file": "packages/ctm/lib/memda-mcp-auto-config.js",
+      "specifier": "../../agent/lib/mcp-client-ownership",
+      "reason": "Own-root sibling, same rule as mcp-integration above: the one-owner-per-HOME decision must be made by THIS code root's ownership module (it compares the registered bridge script with this root's own script); a package-name lookup could resolve an enclosing checkout's module."
+    },
+    {
+      "file": "packages/agent/memory/ctm-session-context.js",
+      "specifier": "path.join(__dirname, '..', '..', 'ctm', 'node_modules', 'better-sqlite3')",
+      "reason": "Not a package-code edge: the fallback loads CTM's own INSTALLED better-sqlite3 in a CTM-only (pre-workspace) install. In the workspace layout better-sqlite3 is hoisted and the first require succeeds; there is no @memda/ctm subpath for it."
+    },
+    {
+      "file": "packages/installer/bin/run-tools.js",
+      "specifier": "../../shared/repo-root.js",
+      "reason": "Optional try/catch load; the published create-memda package has no @memda/shared dependency, so this edge must stay a relative require."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "fixture": "claude-subagent.jsonl",
+  "meta": "claude-subagent.meta.json",
+  "provider": "claude",
+  "cli_version": "2.1.288",
+  "agent_id": "a1b2c3d4e5f607182",
+  "agent_run_id": "claude:a1b2c3d4e5f607182",
+  "line_count": 8,
+  "assistant_lines": 5,
+  "known_main_message_ids": ["msg_01FixtureMainAaaa0001"],
+  "expected_attempts": 2,
+  "attempt_ids": [
+    "claude:msg_01FixtureSubAaaa0001:req_011FixtureSubAaaa0001",
+    "claude:msg_01FixtureSubAaaa0002:req_011FixtureSubAaaa0002"
+  ],
+  "by_model": {
+    "claude-fable-5-1": { "attempts": 1, "input_tokens": 3, "output_tokens": 400, "cache_read_input_tokens": 800, "cache_creation_input_tokens": 0, "cache_creation_5m": 0, "cache_creation_1h": 0 },
+    "claude-opus-5": { "attempts": 1, "input_tokens": 2, "output_tokens": 90, "cache_read_input_tokens": 400, "cache_creation_input_tokens": 50, "cache_creation_5m": 50, "cache_creation_1h": 0 }
+  },
+  "diagnostics": { "excluded_synthetic": 0, "excluded_no_request_id": 0, "replay_skipped": 1, "parse_errors": 0 },
+  "open_message_at_eof": false,
+  "growing_message": { "message_id": "msg_01FixtureSubAaaa0001", "lines": 3, "output_by_line": [20, 150, 400], "final_output": 400 }
+}

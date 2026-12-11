@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "phases": [
+    {
+      "phase": "derived-fresh",
+      "reason": "checkFresh cannot build its private replay tree (git will not answer), so it names no path: the phase's own command never ran. Not attributable to a file, and not a code red either.",
+      "logFingerprint": "derived-fresh: could not diff — could not build a private replay tree",
+      "declaredBy": "WP-2",
+      "declared": "2026-01-01"
+    },
+    {
+      "phase": "derived-fresh",
+      "reason": "a refresh entry's own command exited non-zero, so no owned path was compared: the failure names the command, never a file.",
+      "logFingerprint": "derived-fresh: refresh command failed",
+      "declaredBy": "WP-2",
+      "declared": "2026-01-01"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "entry": "packages/agent/coding/goal/goal-controller.js",
+  "planSha256": "7561ba80ce9a8b03bf84894f93ff126c40058ad35419b591d6f086ecf7f525d3",
+  "files": {
+    "packages/agent/coding/goal/goal-controller/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:captureOrDegrade,captureStartOrCancel,releaseAbortedDrive",
+          "lines": 4
+        },
+        {
+          "key": "const:parseObjectiveContract",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeAttemptEvidence",
+          "lines": 1
+        },
+        {
+          "key": "const:appendEvidenceRecords,bindAttemptProof,deriveGoalProofContext,durableEvidence,hostProofArtifactEntries,latestStoredVerification,retainRawRuntimeEvidenceAsInformative,verificationEvidence",
+          "lines": 1
+        },
+        {
+          "key": "const:createArtifactManifest",
+          "lines": 1
+        },
+        {
+          "key": "const:produceArtifactChecks",
+          "lines": 1
+        },
+        {
+          "key": "const:collectGoalFinalizationFacts",
+          "lines": 1
+        },
+        {
+          "key": "const:captureWorkspaceRevision",
+          "lines": 1
+        },
+        {
+          "key": "const:planVerification,runVerificationPlan",
+          "lines": 1
+        },
+        {
+          "key": "const:evaluateGoalCompletion",
+          "lines": 1
+        },
+        {
+          "key": "const:GoalStatus,GoalPhase,GoalVerdictAction,AttemptStopKind,AttemptErrorKind,createAttemptResult,createVerificationResult",
+          "lines": 1
+        },
+        {
+          "key": "const:buildCanonicalGoalContext,progressFingerprint,decideContinuation,isRecoverableBlockerCode",
+          "lines": 1
+        },
+        {
+          "key": "const:InputQueue",
+          "lines": 1
+        },
+        {
+          "key": "const:interactionRequest",
+          "lines": 1
+        },
+        {
+          "key": "const:SHARED_ACTIVE_GOAL_DRIVES",
+          "lines": 2
+        },
+        {
+          "key": "const:REQUIRED_STORE_METHODS",
+          "lines": 15
+        },
+        {
+          "key": "const:DURABLE_CHECKPOINTS",
+          "lines": 14
+        },
+        {
+          "key": "assign:GoalControllerAdapterError",
+          "lines": 8
+        },
+        {
+          "key": "assign:GoalControllerCheckpointError",
+          "lines": 10
+        },
+        {
+          "key": "assign:GoalControllerWaitConflictError",
+          "lines": 11
+        },
+        {
+          "key": "const:REDRIVE_BASE_MS",
+          "lines": 14
+        },
+        {
+          "key": "const:REDRIVE_MAX_MS",
+          "lines": 1
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 21
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 2,
+          "surplus": 12
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 24
+        },
+        {
+          "kind": "drop",
+          "ri": 25,
+          "di": 3,
+          "surplus": 1
+        }
+      ]
+    },
+    "packages/agent/coding/goal/goal-controller/init/02.js": {
+      "blocks": [
+        {
+          "key": "assign:GoalController",
+          "lines": 1222
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/agent/coding/goal/goal-controller/init/03.js": {
+      "blocks": [
+        {
+          "key": "assign:module.exports",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/agent/coding/goal/goal-controller/parts/01-revision-identity.js": {
+      "blocks": [
+        {
+          "key": "fn:requiredFunction",
+          "lines": 6
+        },
+        {
+          "key": "fn:revisionNumber",
+          "lines": 8
+        },
+        {
+          "key": "fn:revisionIdentity",
+          "lines": 8
+        },
+        {
+          "key": "fn:revisionIdentityKey",
+          "lines": 13
+        },
+        {
+          "key": "fn:sameRevisionIdentity",
+          "lines": 5
+        },
+        {
+          "key": "fn:latestAttempt",
+          "lines": 4
+        },
+        {
+          "key": "fn:currentContract",
+          "lines": 6
+        },
+        {
+          "key": "fn:contractAtVersion",
+          "lines": 7
+        },
+        {
+          "key": "fn:latestVerification",
+          "lines": 7
+        },
+        {
+          "key": "fn:projectedOutcomeLabel",
+          "lines": 11
+        },
+        {
+          "key": "fn:latestRequirementVerdicts",
+          "lines": 4
+        },
+        {
+          "key": "fn:firstNextAction",
+          "lines": 13
+        },
+        {
+          "key": "fn:budgetBlocker",
+          "lines": 10
+        },
+        {
+          "key": "fn:controllerBlocker",
+          "lines": 9
+        },
+        {
+          "key": "fn:providerRunId",
+          "lines": 4
+        },
+        {
+          "key": "fn:isVersionConflict",
+          "lines": 4
+        },
+        {
+          "key": "fn:isLeaseFenceConflict",
+          "lines": 4
+        },
+        {
+          "key": "fn:controllerCancelledError",
+          "lines": 7
+        },
+        {
+          "key": "fn:fullJitterRedriveDelayMs",
+          "lines": 9
+        },
+        {
+          "key": "fn:redriveEligible",
+          "lines": 16
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        }
+      ]
+    }
+  }
+}

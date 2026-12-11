@@ -1,0 +1,17 @@
+{
+  "name": "fixture-throws",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "memda": {
+    "plugin": true,
+    "apiVersion": 1,
+    "id": "fixture-throws",
+    "hooks": {
+      "preToolUse": {
+        "module": "./hooks/pre-tool-use.js",
+        "matcher": "Write"
+      }
+    }
+  }
+}

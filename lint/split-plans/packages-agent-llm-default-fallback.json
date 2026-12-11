@@ -1,0 +1,165 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/default-fallback.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          33,
+          42
+        ],
+        [
+          360,
+          369
+        ],
+        [
+          374,
+          376
+        ],
+        [
+          376,
+          377
+        ],
+        [
+          513,
+          533
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/default-fallback",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pclassify",
+      "id": "01-classify",
+      "names": [
+        "classify",
+        "isTransientClass",
+        "shouldFallThroughClass",
+        "defaultDelay",
+        "noEligibleProvidersError",
+        "isAbortError",
+        "isCliBinaryAvailable",
+        "makeResilientClient"
+      ],
+      "ranges": [
+        [
+          42,
+          50
+        ],
+        [
+          50,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          80,
+          93
+        ],
+        [
+          93,
+          111
+        ],
+        [
+          111,
+          349
+        ]
+      ]
+    },
+    {
+      "alias": "configFrom",
+      "id": "02-config-from",
+      "names": [
+        "_configFromRow",
+        "_hasEnvKey",
+        "_isCliRoute",
+        "buildDefaultProviderChain"
+      ],
+      "ranges": [
+        [
+          349,
+          360
+        ],
+        [
+          369,
+          374
+        ],
+        [
+          377,
+          381
+        ],
+        [
+          381,
+          513
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "eb7d015d8afde03fadc27eba47344c702b0ac9699dacf58c88c853c6d9584106",
+  "state": {
+    "bound": [
+      "classifyProviderError",
+      "portkeyRequestHeaders",
+      "TRANSIENT_CLASSES",
+      "FALLTHROUGH_CLASSES",
+      "_ENV_KEY_BY_TYPE",
+      "_CLI_BIN_BY_RUNTIME_TYPE",
+      "_CLI_LABEL_BY_RUNTIME_TYPE"
+    ],
+    "kinds": {
+      "FALLTHROUGH_CLASSES": "const",
+      "TRANSIENT_CLASSES": "const",
+      "_CLI_BIN_BY_RUNTIME_TYPE": "const",
+      "_CLI_LABEL_BY_RUNTIME_TYPE": "const",
+      "_ENV_KEY_BY_TYPE": "const",
+      "classifyProviderError": "const",
+      "portkeyRequestHeaders": "const"
+    },
+    "mutable": [],
+    "pure": []
+  },
+  "target": 436,
+  "version": 1
+}

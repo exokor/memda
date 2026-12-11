@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/jsonl-conversation-parser.js",
+  "planSha256": "04319645ebc430bf5d3874785262f7b3ecb65ad77347935b73de8b6c2136047b",
+  "files": {
+    "packages/ctm/lib/jsonl-conversation-parser/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:parseCodexJsonlIntoMessages,parseCodexJsonlFileIntoMessages,createCodexUserDeduper,codexRolloutIdFromPath",
+          "lines": 22
+        },
+        {
+          "key": "const:transcriptSource",
+          "lines": 1
+        },
+        {
+          "key": "const:claudeQueuedPromptEntry",
+          "lines": 1
+        },
+        {
+          "key": "const:sortTimelineMessagesInPlace",
+          "lines": 1
+        },
+        {
+          "key": "const:claudeUserRowShape",
+          "lines": 1
+        },
+        {
+          "key": "const:MemdaReasoningFold,turnTerminalNoticeMessage",
+          "lines": 1
+        },
+        {
+          "key": "const:structuredCaptureEnabled,compactBoundaryMessage,compactSummaryMessage,reasoningMessage,toolCallMessage,toolResultMessage",
+          "lines": 1
+        },
+        {
+          "key": "const:_usageMetadata,_normalizeExplicitSubagentInfo",
+          "lines": 1
+        },
+        {
+          "key": "const:LARGE_SESSION_TAIL_THRESHOLD_BYTES",
+          "lines": 6
+        },
+        {
+          "key": "const:LARGE_SESSION_TAIL_READ_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:LATENCY_SENSITIVE_SYNC_BUDGET_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:PARSE_MAX_SYNC_SIZE",
+          "lines": 1
+        },
+        {
+          "key": "const:PARSE_SMALL_FILE_THRESHOLD",
+          "lines": 1
+        },
+        {
+          "key": "const:_subagentFileInfoCache",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 20
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 18
+        }
+      ]
+    },
+    "packages/ctm/lib/jsonl-conversation-parser/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:claudeFileSessionId",
+          "lines": 8
+        },
+        {
+          "key": "fn:_jsonlContentText",
+          "lines": 16
+        },
+        {
+          "key": "fn:_isClaudeSubagentJsonlPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:_readSubagentFileInfo",
+          "lines": 19
+        },
+        {
+          "key": "fn:_parseJsonlIntoMessages",
+          "lines": 303
+        },
+        {
+          "key": "fn:_parseJsonlTailIntoMessages",
+          "lines": 20
+        },
+        {
+          "key": "fn:parseSessionFiles",
+          "lines": 137
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        }
+      ]
+    }
+  }
+}

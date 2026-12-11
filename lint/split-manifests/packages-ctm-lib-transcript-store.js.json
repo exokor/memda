@@ -1,0 +1,581 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/transcript-store.js",
+  "kind": "cjs",
+  "planSha256": "a86f824392037d76ba597a939dffe9271dc23e4365ba1a964df0cb087020f684",
+  "state": "packages/ctm/lib/transcript-store/state.js",
+  "files": [
+    "packages/ctm/lib/transcript-store.js",
+    "packages/ctm/lib/transcript-store/state.js",
+    "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "packages/ctm/lib/transcript-store/parts/04-ingest-jsonl.js",
+    "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "packages/ctm/lib/transcript-store/init/01.js"
+  ],
+  "names": {
+    "setErrorSink": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "_recordInsertChunkHold": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "getInsertChunkHoldStats": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "boundedImportSliceBudget": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "sha1": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "normalizedSemanticText": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "timestampMs": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "parseMetadataJson": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "normalizeProvider": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "validatedTruncatedJsonRecord": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "isProvenNonRetainedOversizedRecord": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "sourceIdFromPath": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "isHardTranscriptIngestError": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "ingestDeadletterEnabled": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "classifyTranscriptIngestError": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "sameFileShape": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "shouldSkipHardTranscriptFailure": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "isSubagentTranscriptPath": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "loadedTranscriptMessageFromRow": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "_ensureTranscriptEventsFts": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "ensureTranscriptTables": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "setConversationImportLowProgress": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "getFtsIndexDebt": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "drainFtsIndexDebt": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "listPendingConversationUpdates": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "markConversationUpdatePublished": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "markConversationUpdateUnresolvable": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "_adaptFtsChunkIds": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "backfillTranscriptEventsFtsBatch": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "hasTranscriptEventsFts": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+    "hasSessionMessageRows": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "ensureSessionMessageRowsCanonicalColumns": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "visibleTextFromClaudeContent": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "cleanClaudeUserText": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "estimateRowTokens": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "codexMessagesFromEntry": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "applyCodexAssistantSemanticIdentity": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "applyCodexSemanticIdentityAcrossPasses": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "messagesFromEntry": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "shouldDropInheritedClaudeEntry": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "claudeMessagesFromEntry": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "messageFromEntry": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "artifactText": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "capabilityRouteText": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "eventHash": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "canonicalRowMessage": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "sessionRowMeta": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "contentMessageUuid": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "stableMessageUuid": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+    "sourceRowHighWaterQuery": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "sourceRowHighWaterForFile": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "rekeyTranscriptCursorToNewPath": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "resolveOwningCtmSessionId": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "healSelfLinkedTranscriptRows": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "healSelfLinkedTranscriptKeys": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "tailFirstRecoveryOptions": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "resolveTranscriptParseWindow": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "transcriptRowBackfillCursorFor": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "updateTranscriptRowBackfillCursor": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_recordCursorReset": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_recordByteBackfillRange": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "parseTranscriptTail": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_conversationV2Enabled": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_safeCompleteLineOffset": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_storedHumanTurns": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_hasProvenanceColumn": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_ingestJsonlFileV2": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+    "_ingestJsonlFile": "packages/ctm/lib/transcript-store/parts/04-ingest-jsonl.js",
+    "_publishRowCursorSnapshots": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "_publishTranscriptIngestCursor": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "reconcileSeededCursor": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "ingestJsonlFile": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "dryRunTranscriptByteBackfill": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "drainTranscriptByteBackfill": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "ftsSearchTranscriptEvents": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "transcriptSourceIds": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "getLocalTranscriptLedger": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "loadTranscriptMessages": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "_resolveSessionRowIds": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "sessionMessagesRowsAvailable": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "_whereIds": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "countSessionMessages": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "getSessionMessagesPage": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "getSessionTurnsPage": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "enrichTranscriptRowsForSession": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "findUnenrichedSessions": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "getSessionTokenSum": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+    "mergeMessageLists": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "backfillSessionRowsFromTranscriptEvents": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "drainRowBackfillCursorReconcile": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "catchUpTranscriptFiles": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "markTranscriptFileError": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+    "markTranscriptFileStatus": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "setErrorSink",
+      "originalLine": 56
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "_recordInsertChunkHold",
+      "originalLine": 82
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "getInsertChunkHoldStats",
+      "originalLine": 87
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "boundedImportSliceBudget",
+      "originalLine": 100
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "sha1",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "normalizedSemanticText",
+      "originalLine": 109
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "timestampMs",
+      "originalLine": 113
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "parseMetadataJson",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "normalizeProvider",
+      "originalLine": 128
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "validatedTruncatedJsonRecord",
+      "originalLine": 135
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "isProvenNonRetainedOversizedRecord",
+      "originalLine": 172
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "sourceIdFromPath",
+      "originalLine": 180
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "isHardTranscriptIngestError",
+      "originalLine": 185
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "ingestDeadletterEnabled",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "classifyTranscriptIngestError",
+      "originalLine": 200
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "sameFileShape",
+      "originalLine": 212
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "shouldSkipHardTranscriptFailure",
+      "originalLine": 221
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "isSubagentTranscriptPath",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "loadedTranscriptMessageFromRow",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "_ensureTranscriptEventsFts",
+      "originalLine": 296
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "ensureTranscriptTables",
+      "originalLine": 322
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "setConversationImportLowProgress",
+      "originalLine": 499
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "getFtsIndexDebt",
+      "originalLine": 510
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "drainFtsIndexDebt",
+      "originalLine": 520
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "listPendingConversationUpdates",
+      "originalLine": 586
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "markConversationUpdatePublished",
+      "originalLine": 605
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "markConversationUpdateUnresolvable",
+      "originalLine": 620
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "_adaptFtsChunkIds",
+      "originalLine": 656
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "backfillTranscriptEventsFtsBatch",
+      "originalLine": 669
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js",
+      "name": "hasTranscriptEventsFts",
+      "originalLine": 792
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "hasSessionMessageRows",
+      "originalLine": 800
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "ensureSessionMessageRowsCanonicalColumns",
+      "originalLine": 808
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "visibleTextFromClaudeContent",
+      "originalLine": 840
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "cleanClaudeUserText",
+      "originalLine": 850
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "estimateRowTokens",
+      "originalLine": 865
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "codexMessagesFromEntry",
+      "originalLine": 872
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "applyCodexAssistantSemanticIdentity",
+      "originalLine": 922
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "applyCodexSemanticIdentityAcrossPasses",
+      "originalLine": 953
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "messagesFromEntry",
+      "originalLine": 982
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "shouldDropInheritedClaudeEntry",
+      "originalLine": 994
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "claudeMessagesFromEntry",
+      "originalLine": 1008
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "messageFromEntry",
+      "originalLine": 1204
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "artifactText",
+      "originalLine": 1285
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "capabilityRouteText",
+      "originalLine": 1296
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "eventHash",
+      "originalLine": 1303
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "canonicalRowMessage",
+      "originalLine": 1312
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "sessionRowMeta",
+      "originalLine": 1332
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "contentMessageUuid",
+      "originalLine": 1340
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/02-apply-codex.js",
+      "name": "stableMessageUuid",
+      "originalLine": 1351
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "sourceRowHighWaterQuery",
+      "originalLine": 1370
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "sourceRowHighWaterForFile",
+      "originalLine": 1401
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "rekeyTranscriptCursorToNewPath",
+      "originalLine": 1418
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "resolveOwningCtmSessionId",
+      "originalLine": 1448
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "healSelfLinkedTranscriptRows",
+      "originalLine": 1464
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "healSelfLinkedTranscriptKeys",
+      "originalLine": 1480
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "tailFirstRecoveryOptions",
+      "originalLine": 1522
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "resolveTranscriptParseWindow",
+      "originalLine": 1544
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "transcriptRowBackfillCursorFor",
+      "originalLine": 1576
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "updateTranscriptRowBackfillCursor",
+      "originalLine": 1600
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_recordCursorReset",
+      "originalLine": 1620
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_recordByteBackfillRange",
+      "originalLine": 1657
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "parseTranscriptTail",
+      "originalLine": 1697
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_conversationV2Enabled",
+      "originalLine": 1764
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_safeCompleteLineOffset",
+      "originalLine": 1779
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_storedHumanTurns",
+      "originalLine": 1785
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_hasProvenanceColumn",
+      "originalLine": 1817
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/03-source-row.js",
+      "name": "_ingestJsonlFileV2",
+      "originalLine": 1830
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/04-ingest-jsonl.js",
+      "name": "_ingestJsonlFile",
+      "originalLine": 2109
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "_publishRowCursorSnapshots",
+      "originalLine": 3352
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "_publishTranscriptIngestCursor",
+      "originalLine": 3365
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "reconcileSeededCursor",
+      "originalLine": 3375
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "ingestJsonlFile",
+      "originalLine": 3413
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "dryRunTranscriptByteBackfill",
+      "originalLine": 3442
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "drainTranscriptByteBackfill",
+      "originalLine": 3500
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "ftsSearchTranscriptEvents",
+      "originalLine": 3637
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "transcriptSourceIds",
+      "originalLine": 3677
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "getLocalTranscriptLedger",
+      "originalLine": 3700
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "loadTranscriptMessages",
+      "originalLine": 3723
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "_resolveSessionRowIds",
+      "originalLine": 3771
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "sessionMessagesRowsAvailable",
+      "originalLine": 3786
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "_whereIds",
+      "originalLine": 3819
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "countSessionMessages",
+      "originalLine": 3827
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "getSessionMessagesPage",
+      "originalLine": 3834
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "getSessionTurnsPage",
+      "originalLine": 3853
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "enrichTranscriptRowsForSession",
+      "originalLine": 3880
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "findUnenrichedSessions",
+      "originalLine": 3908
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/05-get-session.js",
+      "name": "getSessionTokenSum",
+      "originalLine": 3920
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "mergeMessageLists",
+      "originalLine": 3928
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "backfillSessionRowsFromTranscriptEvents",
+      "originalLine": 3946
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "drainRowBackfillCursorReconcile",
+      "originalLine": 4129
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "catchUpTranscriptFiles",
+      "originalLine": 4245
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "markTranscriptFileError",
+      "originalLine": 4515
+    },
+    {
+      "file": "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js",
+      "name": "markTranscriptFileStatus",
+      "originalLine": 4580
+    }
+  ],
+  "oversize": []
+}

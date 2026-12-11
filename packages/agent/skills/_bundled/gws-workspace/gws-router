@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""Generic gws account router (installed by Memda to <install root>/bin/gws, with a gws.state-dir sidecar; primary: ~/.memda/bin/gws, no sidecar).
+
+The `gws` CLI has no native multi-account concept and resolves credentials from its
+own keyring (default: macOS keychain), which is often empty or stale for accounts
+Memda connected — so connected accounts read as "auth_method: none" and agents loop
+on re-login. This wrapper routes the REAL gws to the right account by injecting a fresh
+access token (GOOGLE_WORKSPACE_CLI_TOKEN — gws's highest-priority credential source),
+obtained from Memda's stored refresh token. That bypasses gws's keyring entirely, so
+it works regardless of keyring state and never pops a browser for an already-connected
+account. It is org-agnostic: it reads Memda's account map (system or any helper
+profile) and does nothing special for any particular org. With no map / no accounts it
+is a clean passthrough, so users who don't use Memda are unaffected.
+
+Account selection (precedence): $GWS_ACCOUNT (if connected) > map "default" > sole account.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+
+_LEGACY_DATA_DIR = os.path.expanduser("~/.memda/data")
+_SIDECAR_NAME = "gws.state-dir"
+
+
+def _resolve_data_dir():
+    """The state dir this wrapper publishes its map into. The installer writes a one-line sidecar,
+    <wrapper dir>/gws.state-dir, naming it; the wrapper is found through realpath(__file__) so a symlinked
+    gws still reads its own sidecar. No sidecar (the primary writes none; run from the source tree or
+    copied elsewhere) means the historical ~/.memda/data. The wrapper never infers a data location from
+    where it sits."""
+    try:
+        here = os.path.dirname(os.path.realpath(__file__))
+        with open(os.path.join(here, _SIDECAR_NAME)) as f:
+            line = f.readline().strip()
+        if line and os.path.isabs(line):
+            return os.path.normpath(line)
+    except Exception:
+        pass
+    return _LEGACY_DATA_DIR
+
+
+DATA_DIR = _resolve_data_dir()
+MAP_PATH = os.path.join(DATA_DIR, "gws-account-map.json")
+TOKEN_CACHE_PATH = os.path.join(DATA_DIR, "gws-token-cache.json")
+SETUP_PATH_HINT = os.path.join(DATA_DIR, "gws-setup-path")
+TOKEN_SKEW_SECONDS = 120
+
+
+def _load_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _setup_js_path():
+    try:
+        p = open(SETUP_PATH_HINT).read().strip()
+        if p and os.path.exists(p):
+            return p
+    except Exception:
+        pass
+    return None
+
+
+def _run_setup(*flags):
+    setup = _setup_js_path()
+    if not setup:
+        return None
+    try:
+        env = dict(os.environ)
+        if os.path.normpath(DATA_DIR) != os.path.normpath(_LEGACY_DATA_DIR):
+            # An installer-made wrapper (sidecar names a state dir): make the setup script publish into THIS
+            # wrapper's map, never the primary's. Agent shells scrub the instance env, so the state dir
+            # comes only from the sidecar.
+            env["MEMDA_GWS_STATE_DIR"] = DATA_DIR
+        out = subprocess.run(["node", setup, *flags], timeout=30, env=env,
+                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if out.returncode == 0:
+            return out.stdout.decode("utf-8", "replace").strip()
+    except Exception:
+        pass
+    return None
+
+
+def _load_map():
+    mp = _load_json(MAP_PATH)
+    if not (isinstance(mp, dict) and isinstance(mp.get("accounts"), dict)):
+        _run_setup("--write-routing-map")  # lazy rebuild
+        mp = _load_json(MAP_PATH)
+    if isinstance(mp, dict) and isinstance(mp.get("accounts"), dict):
+        return mp
+    return None
+
+
+def _select(mp):
+    accounts = mp.get("accounts", {})
+    want = os.environ.get("GWS_ACCOUNT")
+    if want:
+        if want in accounts:
+            return want, accounts[want]
+        sys.stderr.write("[gws-router] ERROR: account '%s' is not connected. Connected: %s\n" %
+                         (want, ", ".join(sorted(accounts)) or "none"))
+        sys.exit(2)
+    default = mp.get("default")
+    if default and default in accounts:
+        return default, accounts[default]
+    if len(accounts) == 1:
+        return next(iter(accounts.items()))
+    return None, None
+
+
+def _cached_token(email):
+    cache = _load_json(TOKEN_CACHE_PATH) or {}
+    ent = cache.get(email)
+    if isinstance(ent, dict) and ent.get("token"):
+        exp = ent.get("exp", 0)
+        if not exp or exp - time.time() > TOKEN_SKEW_SECONDS:
+            return ent["token"]
+    return None
+
+
+def _store_token(email, token, exp):
+    try:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        cache = _load_json(TOKEN_CACHE_PATH) or {}
+        cache[email] = {"token": token, "exp": exp}
+        tmp = TOKEN_CACHE_PATH + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(cache, f)
+        os.replace(tmp, TOKEN_CACHE_PATH)
+        try:
+            os.chmod(TOKEN_CACHE_PATH, 0o600)
+        except Exception:
+            pass
+        return True
+    except Exception:
+        sys.stderr.write("[gws-router] note: token cache not writable (sandbox); using in-memory token for this call\n")
+        return False
+
+
+def _fresh_token(email):
+    tok = _cached_token(email)
+    if tok:
+        return tok, "cache"
+    out = _run_setup("--print-token", email)
+    if not out:
+        return None, None
+    try:
+        data = json.loads(out)
+        token = data.get("access_token")
+        if token:
+            _store_token(email, token, int(data.get("expires_at") or 0))
+            return token, "refresh"
+    except Exception:
+        pass
+    return None, None
+
+
+def _wrapper_deny_rules():
+    """Rules identifying a `gws` on PATH as ANOTHER wrapper rather than the real CLI.
+
+    Org-agnostic: core ships no rules. Memda writes plugin-registered rules
+    (shared/plugin-host api.cliWrappers.addDenyPattern) into the account map as
+    `wrapperDeny`; $MEMDA_GWS_WRAPPER_DENY (JSON list) is appended for overrides.
+    Each rule is {"pathContains": str} and/or {"siblingFile": bare file name}.
+    """
+    rules = []
+    data = _load_json(MAP_PATH) or {}
+    if isinstance(data.get("wrapperDeny"), list):
+        rules.extend(data["wrapperDeny"])
+    try:
+        extra = json.loads(os.environ.get("MEMDA_GWS_WRAPPER_DENY", "") or "[]")
+        if isinstance(extra, list):
+            rules.extend(extra)
+    except ValueError:
+        pass
+    return [r for r in rules if isinstance(r, dict)]
+
+
+def _is_wrapper(cand, d, rules):
+    for rule in rules:
+        sub = rule.get("pathContains")
+        if isinstance(sub, str) and sub and sub in cand:
+            return True
+        sib = rule.get("siblingFile")
+        if isinstance(sib, str) and sib and "/" not in sib and os.path.isfile(os.path.join(d, sib)):
+            return True
+    return False
+
+
+def _find_real_gws():
+    """Resolve the downstream `gws` to exec.
+
+    Prefer a REAL gws CLI (e.g. /opt/homebrew/bin/gws → @googleworkspace/cli) and
+    skip OTHER wrappers. A downstream wrapper that re-resolves `gws` back to this
+    router produces an infinite gws→wrapper→gws recursion — a process fork-bomb
+    that pegs CPU to load 100+ and freezes every UI on the machine. A wrapper is
+    identified by the configured deny rules (see _wrapper_deny_rules); the real
+    CLI matches none. If no real CLI exists we return the first wrapper as a
+    last-resort fallback, flagged so main() aborts on re-entry instead of
+    fork-bombing.
+
+    Returns (path, is_wrapper): path is None if nothing found; is_wrapper is True
+    when path is only a bouncing-wrapper fallback (no real CLI on PATH).
+    """
+    me = os.path.realpath(sys.argv[0])
+    rules = _wrapper_deny_rules()
+    fallback = None
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        if not d:
+            continue
+        cand = os.path.join(d, "gws")
+        try:
+            if not (os.path.isfile(cand) and os.access(cand, os.X_OK)):
+                continue
+            if os.path.realpath(cand) == me:
+                continue
+            if _is_wrapper(cand, d, rules):
+                if fallback is None:
+                    fallback = cand
+                continue
+            return cand, False  # real CLI — preferred, no recursion risk
+        except Exception:
+            continue
+    return fallback, (fallback is not None)
+
+
+def main():
+    real, real_is_wrapper = _find_real_gws()
+    if not real:
+        sys.stderr.write("[gws-router] no real `gws` found on PATH\n")
+        sys.exit(127)
+
+    try:
+        depth = int(os.environ.get("_MEMDA_GWS_DEPTH", "0") or "0")
+    except ValueError:
+        depth = 0
+
+    # Recursion backstop: if the only downstream `gws` is ANOTHER wrapper (it
+    # re-resolves back to this router) AND we have already routed once, refuse
+    # rather than exec it — otherwise the two wrappers fork-bomb the machine
+    # (load 100+, every UI freezes). The depth flag propagates because downstream
+    # wrappers copy os.environ. Users with a real CLI on PATH never hit this
+    # (real_is_wrapper is False → resolved straight to the real CLI, no re-entry).
+    # depth >= 2 is the classification-free backstop: the real CLI never calls
+    # back into this router, so a second re-entry means an unrecognised wrapper
+    # (e.g. an account map written before its plugin's wrapperDeny rules existed).
+    if (real_is_wrapper and depth >= 1) or depth >= 2:
+        sys.stderr.write(
+            "[gws-router] recursion guard: only a wrapper `gws` found on re-entry "
+            "(no real CLI on PATH); aborting to avoid a process fork-bomb. Install "
+            "the real Google Workspace CLI (e.g. npm i -g @googleworkspace/cli).\n")
+        sys.exit(127)
+
+    env = dict(os.environ)
+    env["_MEMDA_GWS_DEPTH"] = str(depth + 1)
+
+    # On re-entry (already routed once) skip token re-injection and pass straight
+    # through to `real`. First entry (depth 0) does the account routing below.
+    if depth >= 1:
+        try:
+            os.execve(real, [real] + sys.argv[1:], env)
+        except Exception as e:
+            sys.stderr.write("[gws-router] failed to exec %s: %s\n" % (real, e))
+            sys.exit(127)
+        return
+
+    mp = _load_map()
+    if mp:
+        email, info = _select(mp)
+        if info:
+            # Primary path: inject a fresh access token (keyring-independent).
+            token, tier = _fresh_token(email)
+            if "--memda-whoami" in sys.argv[1:]:
+                if token:
+                    sys.stdout.write("%s — %s\n" % (email, tier))
+                    return
+                if info.get("configDir"):
+                    sys.stdout.write("%s — config-dir\n" % email)
+                    return
+                sys.stderr.write("[gws-router] ERROR: token routing unavailable for %s (no configDir in map)\n" % email)
+                sys.exit(2)
+            if token:
+                env["GOOGLE_WORKSPACE_CLI_TOKEN"] = token
+                if info.get("configDir"):
+                    env["GOOGLE_WORKSPACE_CLI_CONFIG_DIR"] = os.path.expanduser(info["configDir"])
+                sys.stderr.write("[gws] → %s\n" % email)
+            elif info.get("configDir"):
+                # Fallback: point gws at the account's config dir + keyring backend.
+                env["GOOGLE_WORKSPACE_CLI_CONFIG_DIR"] = os.path.expanduser(info["configDir"])
+                if info.get("keyringBackend"):
+                    env["GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND"] = info["keyringBackend"]
+                sys.stderr.write("[gws-router] WARNING: token routing unavailable for %s (token refresh failed); this may use the WRONG account\n" % email)
+                sys.stderr.write("[gws] → %s (config-dir fallback)\n" % email)
+            else:
+                sys.stderr.write("[gws-router] WARNING: token routing unavailable for %s (no configDir in map); this may use the WRONG account\n" % email)
+        elif "--memda-whoami" in sys.argv[1:]:
+            sys.stderr.write("[gws-router] ERROR: no routed account is selected\n")
+            sys.exit(2)
+    elif "--memda-whoami" in sys.argv[1:]:
+        sys.stderr.write("[gws-router] ERROR: no Memda account routing map is available\n")
+        sys.exit(2)
+
+    try:
+        os.execve(real, [real] + sys.argv[1:], env)
+    except Exception as e:  # pragma: no cover - exec rarely fails
+        sys.stderr.write("[gws-router] failed to exec %s: %s\n" % (real, e))
+        sys.exit(127)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,21 @@
+{
+  "fixtureVersion": 1,
+  "description": "red fixture (spec 'Stable-frame delivery under load'). Redacted shape of a present-mirror session whose viewport is still repainting for the first two samples (differing fp = not yet stable) and settles by the third. Under the NEW stability-then-deliver contract this yields exactly one keystroke once two consecutive samples agree. Under the current contract there is no stability gate at all in the scheduler's own retry loop, so this fixture is expected to still land `unavailable` at HEAD (only after budget/stability work lands does it deliver).",
+  "sessionId": "c0de0017",
+  "provider": "codex",
+  "samples": [
+    { "contractVersion": 2, "text": "prompt A [rev1]", "fp": "fpA1", "writesPending": false, "missing": false },
+    { "contractVersion": 2, "text": "prompt A [rev2]", "fp": "fpA2", "writesPending": false, "missing": false },
+    { "contractVersion": 2, "text": "prompt A [rev2]", "fp": "fpA2", "writesPending": false, "missing": false }
+  ],
+  "expectedAfterFix": {
+    "keystrokes": 1,
+    "stableAtSample": 3,
+    "note": "samples 2 and 3 share fp fpA2 -> stable; delivery happens once"
+  },
+  "expectedAtHead_WP2": {
+    "outcome": "unavailable",
+    "keystrokes": 0,
+    "note": "(lib/approval-budget.js computeDeliveryBudget + requireStable scheduling) has not landed yet; the scheduler's own sample loop has no fp-stability gate to consume this fixture until then"
+  }
+}

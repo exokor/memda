@@ -1,0 +1,544 @@
+{
+  "version": 1,
+  "entry": "tools/dangling-global-lint.js",
+  "planSha256": "87f2b7cee921b89ddb51a17596a80ed59f626b0fcaf4558c2d0c00a2cf9734b3",
+  "files": {
+    "tools/dangling-global-lint/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:REPO_ROOT",
+          "lines": 74
+        },
+        {
+          "key": "const:CTM_ROOT",
+          "lines": 5
+        },
+        {
+          "key": "let:acorn",
+          "lines": 2
+        },
+        {
+          "key": "stmt:try {",
+          "lines": 14
+        },
+        {
+          "key": "stmt:if (!acorn) {",
+          "lines": 10
+        },
+        {
+          "key": "const:CLIENT_GLOBALS_PATH",
+          "lines": 2
+        },
+        {
+          "key": "const:SERVER_GLOBALS_PATH",
+          "lines": 1
+        },
+        {
+          "key": "const:SERVER_BASELINE_PATH",
+          "lines": 1
+        },
+        {
+          "key": "const:CJS_WRAPPER_GLOBALS",
+          "lines": 6
+        },
+        {
+          "key": "const:NODE_GLOBAL_NAMES",
+          "lines": 1
+        },
+        {
+          "key": "const:PAGE_CONTEXT_CALLEES",
+          "lines": 7
+        },
+        {
+          "key": "const:SERVER_TREE_DIRS",
+          "lines": 7
+        },
+        {
+          "key": "const:SERVER_TREE_EXCLUDES",
+          "lines": 4
+        },
+        {
+          "key": "const:BROWSER_BUILTINS",
+          "lines": 43
+        },
+        {
+          "key": "const:NODE_BUILTINS",
+          "lines": 27
+        },
+        {
+          "key": "let:clientDeclaredCache",
+          "lines": 5
+        },
+        {
+          "key": "let:clientAllowedGlobalsCache",
+          "lines": 8
+        },
+        {
+          "key": "const:SPECS_ROOT_REL",
+          "lines": 10
+        },
+        {
+          "key": "stmt:main();",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 71
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 16
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 3,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 22
+        }
+      ]
+    },
+    "tools/dangling-global-lint/parts/01-read-json.js": {
+      "blocks": [
+        {
+          "key": "fn:readJson",
+          "lines": 8
+        },
+        {
+          "key": "fn:option",
+          "lines": 4
+        },
+        {
+          "key": "fn:walk",
+          "lines": 25
+        },
+        {
+          "key": "fn:clientJsFiles",
+          "lines": 5
+        },
+        {
+          "key": "fn:relFromCtmRoot",
+          "lines": 6
+        },
+        {
+          "key": "fn:serverTreeRegime",
+          "lines": 13
+        },
+        {
+          "key": "fn:discoverServerTree",
+          "lines": 6
+        },
+        {
+          "key": "fn:extractInlineScripts",
+          "lines": 20
+        },
+        {
+          "key": "fn:extractScriptOrder",
+          "lines": 13
+        },
+        {
+          "key": "fn:parse",
+          "lines": 15
+        },
+        {
+          "key": "fn:walkBindingPattern",
+          "lines": 56
+        },
+        {
+          "key": "fn:walkReferencePattern",
+          "lines": 33
+        },
+        {
+          "key": "fn:umdRootParamFor",
+          "lines": 18
+        },
+        {
+          "key": "fn:collect",
+          "lines": 196
+        },
+        {
+          "key": "fn:resolvesLocally",
+          "lines": 11
+        },
+        {
+          "key": "fn:findModuleTopLevelGlobalCaptures",
+          "lines": 73
+        },
+        {
+          "key": "fn:runClient",
+          "lines": 129
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        }
+      ]
+    },
+    "tools/dangling-global-lint/parts/02-hoist-var.js": {
+      "blocks": [
+        {
+          "key": "fn:newScope",
+          "lines": 18
+        },
+        {
+          "key": "fn:declareName",
+          "lines": 4
+        },
+        {
+          "key": "fn:scopeResolves",
+          "lines": 7
+        },
+        {
+          "key": "fn:nearestFunctionScope",
+          "lines": 6
+        },
+        {
+          "key": "fn:declarePatternNames",
+          "lines": 19
+        },
+        {
+          "key": "fn:hoistVarDeclarations",
+          "lines": 27
+        },
+        {
+          "key": "fn:hoistVarDeclarationsInBody",
+          "lines": 4
+        },
+        {
+          "key": "fn:predeclareStatementLexicals",
+          "lines": 17
+        },
+        {
+          "key": "fn:pageContextCalleeName",
+          "lines": 20
+        },
+        {
+          "key": "fn:typeofGuardedNames",
+          "lines": 18
+        },
+        {
+          "key": "fn:withTypeofGuards",
+          "lines": 6
+        },
+        {
+          "key": "fn:collectFreeIdentifiers",
+          "lines": 307
+        },
+        {
+          "key": "fn:clientDeclaredNames",
+          "lines": 23
+        },
+        {
+          "key": "fn:readServerBaseline",
+          "lines": 33
+        },
+        {
+          "key": "fn:clientAllowedGlobals",
+          "lines": 4
+        },
+        {
+          "key": "fn:resolveFileReferences",
+          "lines": 45
+        },
+        {
+          "key": "fn:runSpecs",
+          "lines": 34
+        },
+        {
+          "key": "fn:runServer",
+          "lines": 134
+        },
+        {
+          "key": "fn:main",
+          "lines": 39
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        }
+      ]
+    }
+  }
+}

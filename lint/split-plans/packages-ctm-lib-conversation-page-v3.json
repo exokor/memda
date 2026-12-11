@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-page-v3.js",
+  "kind": "cjs",
+  "sourceSha256": "4c0ede4ff6353b5efe25d7bc8f6d23832044b24e3bbe8da78acf44c54fa67241",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/conversation-page-v3",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_hasTable",
+        "_hasColumn",
+        "_v2State",
+        "_state",
+        "_edge",
+        "_whereForDirection",
+        "_countPlacementsBefore",
+        "_countPlacementsAfter",
+        "_pageBaseOrdinal",
+        "_sourceRows",
+        "_exists",
+        "_boundaryRow",
+        "_cursor",
+        "_coverageCount",
+        "_emptyEnvelope",
+        "_timelineId",
+        "buildConversationPageV3",
+        "readConversationV3Diagnostics"
+      ],
+      "ranges": [
+        [
+          23,
+          27
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          32,
+          70
+        ],
+        [
+          70,
+          80
+        ],
+        [
+          80,
+          85
+        ],
+        [
+          85,
+          100
+        ],
+        [
+          100,
+          137
+        ],
+        [
+          137,
+          147
+        ],
+        [
+          147,
+          160
+        ],
+        [
+          160,
+          192
+        ],
+        [
+          192,
+          203
+        ],
+        [
+          203,
+          220
+        ],
+        [
+          220,
+          226
+        ],
+        [
+          226,
+          231
+        ],
+        [
+          231,
+          266
+        ],
+        [
+          266,
+          270
+        ],
+        [
+          270,
+          488
+        ],
+        [
+          488,
+          541
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          541,
+          549
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "Cursor",
+      "PROJECTOR_VERSION",
+      "_projectRows",
+      "_turnWindow",
+      "captureHistoryReaderContext",
+      "readHistoryViewProof",
+      "createErrorSink",
+      "DEFAULT_MAX_BYTES",
+      "errorSink"
+    ],
+    "pure": [
+      "CONTRACT_VERSION",
+      "PROOF_VERSION",
+      "DEFAULT_MAX_SOURCE_ROWS",
+      "HISTORY_VIEW",
+      "HISTORY_VIEW_OBSERVATION_SCOPE",
+      "NAMESPACE_READ_FAILED"
+    ],
+    "kinds": {
+      "Cursor": "const",
+      "PROJECTOR_VERSION": "const",
+      "_projectRows": "const",
+      "_turnWindow": "const",
+      "captureHistoryReaderContext": "const",
+      "readHistoryViewProof": "const",
+      "createErrorSink": "const",
+      "CONTRACT_VERSION": "const",
+      "PROOF_VERSION": "const",
+      "DEFAULT_MAX_SOURCE_ROWS": "const",
+      "DEFAULT_MAX_BYTES": "const",
+      "HISTORY_VIEW": "const",
+      "HISTORY_VIEW_OBSERVATION_SCOPE": "const",
+      "NAMESPACE_READ_FAILED": "const",
+      "errorSink": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

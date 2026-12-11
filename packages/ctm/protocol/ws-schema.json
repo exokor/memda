@@ -1,0 +1,2204 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "protocol/message-table.json",
+  "messages": {
+    "ack": {
+      "name": "ack",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "agent-linked": {
+      "name": "agent-linked",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "analysis-done": {
+      "name": "analysis-done",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "analysis-progress": {
+      "name": "analysis-progress",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approval-attention": {
+      "name": "approval-attention",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approval-decision": {
+      "name": "approval-decision",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approval-refinement-warning": {
+      "name": "approval-refinement-warning",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approval-resolution-result": {
+      "name": "approval-resolution-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approval-resolve": {
+      "name": "approval-resolve",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "approver-state": {
+      "name": "approver-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "assistant": {
+      "name": "assistant",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "attach": {
+      "name": "attach",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "attach-image": {
+      "name": "attach-image",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "attach-image-reference": {
+      "name": "attach-image-reference",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "authority-verdict": {
+      "name": "authority-verdict",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "geometry",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "authority-verdict-ack": {
+      "name": "authority-verdict-ack",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "auto-approval": {
+      "name": "auto-approval",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-diag": {
+      "name": "client-diag",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-error-rollup": {
+      "name": "client-error-rollup",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-info": {
+      "name": "client-info",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-socket-report": {
+      "name": "client-socket-report",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-theme-report": {
+      "name": "client-theme-report",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "client-update-available": {
+      "name": "client-update-available",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "conversation-content-generation": {
+      "name": "conversation-content-generation",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "conversation-updated": {
+      "name": "conversation-updated",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "create": {
+      "name": "create",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "create-accepted": {
+      "name": "create-accepted",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "created": {
+      "name": "created",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "cwd-conflict": {
+      "name": "cwd-conflict",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "data-changed": {
+      "name": "data-changed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "delegate-pref-changed": {
+      "name": "delegate-pref-changed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "detach": {
+      "name": "detach",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "error": {
+      "name": "error",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "exit": {
+      "name": "exit",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "files-changed": {
+      "name": "files-changed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "flow": {
+      "name": "flow",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "frame": {
+      "name": "frame",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "frame-receipt": {
+      "name": "frame-receipt",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "frame-superseded": {
+      "name": "frame-superseded",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "frame-v2": {
+      "name": "frame-v2",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "heartbeat": {
+      "name": "heartbeat",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "hello": {
+      "name": "hello",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "host-dead": {
+      "name": "host-dead",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "hub-bridge-hello": {
+      "name": "hub-bridge-hello",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "hub-bridge-response": {
+      "name": "hub-bridge-response",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "image-deliver-now": {
+      "name": "image-deliver-now",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "input": {
+      "name": "input",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "input-dropped": {
+      "name": "input-dropped",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "interrupt-session": {
+      "name": "interrupt-session",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "keyframe-nack": {
+      "name": "keyframe-nack",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "keyframe-refused": {
+      "name": "keyframe-refused",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "keyframe-req": {
+      "name": "keyframe-req",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "keyframe-request-status": {
+      "name": "keyframe-request-status",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "kill": {
+      "name": "kill",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "lead-model-request": {
+      "name": "lead-model-request",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "lifecycle-draft": {
+      "name": "lifecycle-draft",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "lifecycle-pressure": {
+      "name": "lifecycle-pressure",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "list": {
+      "name": "list",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "model-alert": {
+      "name": "model-alert",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "model-change": {
+      "name": "model-change",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "model-change-result": {
+      "name": "model-change-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "nack": {
+      "name": "nack",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "output": {
+      "name": "output",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "owner-presence": {
+      "name": "owner-presence",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "park": {
+      "name": "park",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "pin": {
+      "name": "pin",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "ping": {
+      "name": "ping",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "presence-beat": {
+      "name": "presence-beat",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "prewarm": {
+      "name": "prewarm",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "queue-state": {
+      "name": "queue-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "reconcile": {
+      "name": "reconcile",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "recovered-prompt-rescue": {
+      "name": "recovered-prompt-rescue",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "recovered-prompt-revalidate-result": {
+      "name": "recovered-prompt-revalidate-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "reflow": {
+      "name": "reflow",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "relay-link-state": {
+      "name": "relay-link-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "rename": {
+      "name": "rename",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "renamed": {
+      "name": "renamed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "request-error": {
+      "name": "request-error",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resize": {
+      "name": "resize",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "restarting": {
+      "name": "restarting",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "restore-applied": {
+      "name": "restore-applied",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-blocked": {
+      "name": "resume-blocked",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-input-echo": {
+      "name": "resume-input-echo",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-input-ready": {
+      "name": "resume-input-ready",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-input-receipt": {
+      "name": "resume-input-receipt",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-prompt-result": {
+      "name": "resume-prompt-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-prompt-select": {
+      "name": "resume-prompt-select",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-retry": {
+      "name": "resume-retry",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-retry-noop": {
+      "name": "resume-retry-noop",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "resume-state": {
+      "name": "resume-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "revalidate-recovered-prompt": {
+      "name": "revalidate-recovered-prompt",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "review-projects-updated": {
+      "name": "review-projects-updated",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "screen-probe-request": {
+      "name": "screen-probe-request",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "screenshot-captured": {
+      "name": "screenshot-captured",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "screenshot-failed": {
+      "name": "screenshot-failed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "secondary-snapshot-retry": {
+      "name": "secondary-snapshot-retry",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "serialize": {
+      "name": "serialize",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "server-ready": {
+      "name": "server-ready",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "server-restarting": {
+      "name": "server-restarting",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-activity": {
+      "name": "session-activity",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-badge": {
+      "name": "session-badge",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-image-refs-updated": {
+      "name": "session-image-refs-updated",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-interrupt-result": {
+      "name": "session-interrupt-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-inventory": {
+      "name": "session-inventory",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-lifecycle-result": {
+      "name": "session-lifecycle-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-parked": {
+      "name": "session-parked",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-parking": {
+      "name": "session-parking",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-restore-deferred": {
+      "name": "session-restore-deferred",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-restore-failed": {
+      "name": "session-restore-failed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-restore-started": {
+      "name": "session-restore-started",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-resumed": {
+      "name": "session-resumed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-status": {
+      "name": "session-status",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-surface-preference": {
+      "name": "session-surface-preference",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-wake-blocked": {
+      "name": "session-wake-blocked",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-wake-ready": {
+      "name": "session-wake-ready",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session-waking": {
+      "name": "session-waking",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session.needsSetup": {
+      "name": "session.needsSetup",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session.sessionToken": {
+      "name": "session.sessionToken",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "session.status": {
+      "name": "session.status",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "sessions": {
+      "name": "sessions",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "sessions-changed": {
+      "name": "sessions-changed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "sessions-delta": {
+      "name": "sessions-delta",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "snapshot": {
+      "name": "snapshot",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "state-sync-client-fault": {
+      "name": "state-sync-client-fault",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "state-sync-client-rejected": {
+      "name": "state-sync-client-rejected",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "stream-error": {
+      "name": "stream-error",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "stream-event": {
+      "name": "stream-event",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "stream-init": {
+      "name": "stream-init",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "stream-resync": {
+      "name": "stream-resync",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "stream-status": {
+      "name": "stream-status",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "submit-prompt": {
+      "name": "submit-prompt",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "submit-prompt-status": {
+      "name": "submit-prompt-status",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "subscribe-stream": {
+      "name": "subscribe-stream",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "subscribe-terminal-tail": {
+      "name": "subscribe-terminal-tail",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "summary": {
+      "name": "summary",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "surface-digest-probe": {
+      "name": "surface-digest-probe",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap": {
+      "name": "terminal-bootstrap",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap-ack": {
+      "name": "terminal-bootstrap-ack",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap-failed": {
+      "name": "terminal-bootstrap-failed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap-flush-complete": {
+      "name": "terminal-bootstrap-flush-complete",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap-ready": {
+      "name": "terminal-bootstrap-ready",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-bootstrap-result": {
+      "name": "terminal-bootstrap-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-dirty": {
+      "name": "terminal-dirty",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-frame-delivery-degraded": {
+      "name": "terminal-frame-delivery-degraded",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-geometry-claim-ack-v2": {
+      "name": "terminal-geometry-claim-ack-v2",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "geometry",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-geometry-claim-v2": {
+      "name": "terminal-geometry-claim-v2",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "geometry",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-geometry-fenced": {
+      "name": "terminal-geometry-fenced",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "geometry",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-geometry-owner-revoked": {
+      "name": "terminal-geometry-owner-revoked",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "geometry",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-image-attach-result": {
+      "name": "terminal-image-attach-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-image-draft-state": {
+      "name": "terminal-image-draft-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "draft",
+      "envelope": "required",
+      "requiredFields": [
+        "type",
+        "id",
+        "attachmentId",
+        "sessionId",
+        "ownerHostId",
+        "clientRequestId",
+        "deliveryAttemptId",
+        "submittedInputId",
+        "stateVersion",
+        "revision",
+        "etag",
+        "state",
+        "provider",
+        "mode",
+        "ordinal",
+        "providerOrdinal",
+        "providerLabel",
+        "deliveryConfirmed",
+        "deliveryConfirmedAt",
+        "stateReason",
+        "mimeType",
+        "previewUrl",
+        "editable",
+        "createdAt",
+        "updatedAt"
+      ],
+      "familyContract": {
+        "kind": "draft-snapshot",
+        "direction": "s2c",
+        "fields": [
+          {
+            "name": "id",
+            "kind": "identity",
+            "nonempty": true
+          },
+          {
+            "name": "attachmentId",
+            "kind": "identity",
+            "nonempty": true
+          },
+          {
+            "name": "sessionId",
+            "kind": "identity",
+            "nonempty": true
+          },
+          {
+            "name": "ownerHostId",
+            "kind": "identity",
+            "nonempty": true
+          },
+          {
+            "name": "clientRequestId",
+            "kind": "identity"
+          },
+          {
+            "name": "deliveryAttemptId",
+            "kind": "identity"
+          },
+          {
+            "name": "submittedInputId",
+            "kind": "identity"
+          },
+          {
+            "name": "stateVersion",
+            "kind": "integer",
+            "min": 0,
+            "absentMeansLegacyZero": true
+          },
+          {
+            "name": "revision",
+            "kind": "integer",
+            "min": 1
+          },
+          {
+            "name": "etag",
+            "kind": "string",
+            "nonempty": true
+          },
+          {
+            "name": "state",
+            "kind": "enum",
+            "values": [
+              "ready",
+              "delivery_pending",
+              "attached",
+              "unconfirmed",
+              "failed",
+              "frozen",
+              "submitted",
+              "orphaned"
+            ]
+          },
+          {
+            "name": "provider",
+            "kind": "string"
+          },
+          {
+            "name": "mode",
+            "kind": "enum",
+            "values": [
+              "path",
+              "token"
+            ]
+          },
+          {
+            "name": "ordinal",
+            "kind": "integer",
+            "min": 0
+          },
+          {
+            "name": "providerOrdinal",
+            "kind": "nullableInteger",
+            "min": 1,
+            "max": 1000000
+          },
+          {
+            "name": "providerLabel",
+            "kind": "string",
+            "maxLength": 64
+          },
+          {
+            "name": "deliveryConfirmed",
+            "kind": "boolean"
+          },
+          {
+            "name": "deliveryConfirmedAt",
+            "kind": "string"
+          },
+          {
+            "name": "stateReason",
+            "kind": "string"
+          },
+          {
+            "name": "mimeType",
+            "kind": "string",
+            "nonempty": true
+          },
+          {
+            "name": "previewUrl",
+            "kind": "string",
+            "nonempty": true
+          },
+          {
+            "name": "editable",
+            "kind": "boolean"
+          },
+          {
+            "name": "createdAt",
+            "kind": "string",
+            "nonempty": true
+          },
+          {
+            "name": "updatedAt",
+            "kind": "string",
+            "nonempty": true
+          }
+        ],
+        "crossFields": [
+          {
+            "rule": "id-equals-sessionId"
+          }
+        ],
+        "hint": {
+          "name": "hint",
+          "optional": true,
+          "fields": [
+            {
+              "name": "stateVersion",
+              "kind": "integer",
+              "min": 0
+            },
+            {
+              "name": "deliveryAttemptId",
+              "kind": "identity"
+            },
+            {
+              "name": "hintSequence",
+              "kind": "integer",
+              "min": 1
+            },
+            {
+              "name": "waitReason",
+              "kind": "enum",
+              "values": [
+                "none",
+                "provider_busy",
+                "approval_open",
+                "choice_open",
+                "restoring",
+                "resuming",
+                "ack_blind"
+              ]
+            },
+            {
+              "name": "providerWriteObserved",
+              "kind": "literalTrue",
+              "optional": true
+            }
+          ],
+          "mirrors": [
+            {
+              "field": "stateVersion",
+              "parent": "stateVersion",
+              "legacyAbsent": 0
+            },
+            {
+              "field": "deliveryAttemptId",
+              "parent": "deliveryAttemptId"
+            }
+          ],
+          "proof": {
+            "field": "providerWriteObserved",
+            "attemptField": "deliveryAttemptId",
+            "eligibleStates": [
+              "delivery_pending",
+              "unconfirmed"
+            ]
+          }
+        }
+      }
+    },
+    "terminal-protocol-incompatible": {
+      "name": "terminal-protocol-incompatible",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-route-rebootstrap": {
+      "name": "terminal-route-rebootstrap",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "frame",
+      "envelope": "exempt",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal-tail": {
+      "name": "terminal-tail",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "terminal.capture": {
+      "name": "terminal.capture",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "toast": {
+      "name": "toast",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "tool_result": {
+      "name": "tool_result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "transport-origin-rotated": {
+      "name": "transport-origin-rotated",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "tui-mode": {
+      "name": "tui-mode",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "ui-prefs-changed": {
+      "name": "ui-prefs-changed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "unsubscribe-stream": {
+      "name": "unsubscribe-stream",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "unsubscribe-terminal-tail": {
+      "name": "unsubscribe-terminal-tail",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "update-available": {
+      "name": "update-available",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "update-session-cwd": {
+      "name": "update-session-cwd",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "user": {
+      "name": "user",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "view": {
+      "name": "view",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "viewer-role": {
+      "name": "viewer-role",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "waiting-for-input": {
+      "name": "waiting-for-input",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "wake": {
+      "name": "wake",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "wake-manifest": {
+      "name": "wake-manifest",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "wake-resync": {
+      "name": "wake-resync",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "wake-tui-painted": {
+      "name": "wake-tui-painted",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-cancel": {
+      "name": "memda-cancel",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-cancel-ack": {
+      "name": "memda-cancel-ack",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-error": {
+      "name": "memda-error",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-history": {
+      "name": "memda-history",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-history-repair-metrics": {
+      "name": "memda-history-repair-metrics",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-history-reproject": {
+      "name": "memda-history-reproject",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-history-reproject-result": {
+      "name": "memda-history-reproject-result",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-history-request": {
+      "name": "memda-history-request",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-message": {
+      "name": "memda-message",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-model": {
+      "name": "memda-model",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-permission-ack": {
+      "name": "memda-permission-ack",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-permission-response": {
+      "name": "memda-permission-response",
+      "direction": "c2s",
+      "owner": "ctm-server",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-progress": {
+      "name": "memda-progress",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-repair-cleared": {
+      "name": "memda-repair-cleared",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-repair-needed": {
+      "name": "memda-repair-needed",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-response": {
+      "name": "memda-response",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-resume-context-downgraded": {
+      "name": "memda-resume-context-downgraded",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-transcript-append": {
+      "name": "memda-transcript-append",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-turn-terminal": {
+      "name": "memda-turn-terminal",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "memda-user": {
+      "name": "memda-user",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "warning": {
+      "name": "warning",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "work-state": {
+      "name": "work-state",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "worker-error": {
+      "name": "worker-error",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "worktree-active-sync": {
+      "name": "worktree-active-sync",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "worktree-finish-gate": {
+      "name": "worktree-finish-gate",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "worktree-unmerged-warning": {
+      "name": "worktree-unmerged-warning",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    },
+    "write-stall": {
+      "name": "write-stall",
+      "direction": "s2c",
+      "owner": "ctm-client",
+      "family": "general",
+      "envelope": "required",
+      "requiredFields": [
+        "type"
+      ]
+    }
+  }
+}

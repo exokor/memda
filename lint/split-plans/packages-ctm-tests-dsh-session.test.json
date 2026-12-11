@@ -1,0 +1,288 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/dsh-session.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          78,
+          81
+        ],
+        [
+          84,
+          89
+        ],
+        [
+          108,
+          110
+        ],
+        [
+          217,
+          219
+        ],
+        [
+          219,
+          388
+        ],
+        [
+          388,
+          430
+        ],
+        [
+          430,
+          514
+        ],
+        [
+          514,
+          586
+        ],
+        [
+          586,
+          911
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          911,
+          1139
+        ],
+        [
+          1139,
+          1194
+        ],
+        [
+          1194,
+          1467
+        ],
+        [
+          1467,
+          1600
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/dsh-session.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "prouteRow",
+      "id": "01-route-row",
+      "names": [
+        "routeRow",
+        "fakeRouteDeps",
+        "tick",
+        "settle",
+        "safeJson",
+        "goldenResults",
+        "fakeChild",
+        "fakeTimers",
+        "harness"
+      ],
+      "ranges": [
+        [
+          36,
+          53
+        ],
+        [
+          53,
+          75
+        ],
+        [
+          81,
+          83
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          89,
+          98
+        ],
+        [
+          98,
+          108
+        ],
+        [
+          110,
+          144
+        ],
+        [
+          144,
+          167
+        ],
+        [
+          167,
+          217
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "946cd732afc627ce68a1f9a6519fb93d745efeed49a1e0192d4bfcb3379cecf8",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "EventEmitter",
+      "Writable",
+      "createDshSessionRuntime",
+      "DSH_STOP_GRACE_MS",
+      "DSH_KILL_GRACE_MS",
+      "DSH_ROUTE_ENV_KEYS",
+      "dshSession",
+      "structuredSession",
+      "createStructuredSessionBootSweep",
+      "dshRoutePatch",
+      "FIXTURE_PATH",
+      "ROUTE_TOKEN",
+      "ROUTE_FACTS",
+      "_harnessDirs",
+      "GOLDEN",
+      "lineCount"
+    ],
+    "kinds": {
+      "DSH_KILL_GRACE_MS": "const",
+      "DSH_ROUTE_ENV_KEYS": "const",
+      "DSH_STOP_GRACE_MS": "const",
+      "EventEmitter": "const",
+      "FAKE_DSH_BIN": "const",
+      "FIXTURE_PATH": "const",
+      "GOLDEN": "const",
+      "MCP_FAKE_TOKEN": "const",
+      "PINNED_NODE": "const",
+      "ROUTE_ALIAS": "const",
+      "ROUTE_FACTS": "const",
+      "ROUTE_PORT": "const",
+      "ROUTE_TOKEN": "const",
+      "Writable": "const",
+      "_harnessDirs": "const",
+      "assert": "const",
+      "createDshSessionRuntime": "const",
+      "createStructuredSessionBootSweep": "const",
+      "describe": "const",
+      "dshRoutePatch": "const",
+      "dshSession": "const",
+      "fs": "const",
+      "lineCount": "const",
+      "os": "const",
+      "path": "const",
+      "structuredSession": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "FAKE_DSH_BIN",
+      "PINNED_NODE",
+      "ROUTE_ALIAS",
+      "ROUTE_PORT",
+      "MCP_FAKE_TOKEN"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

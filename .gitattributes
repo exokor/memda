@@ -1,0 +1,138 @@
+# Preserve the upstream README's seven-character Setext heading verbatim.
+
+# The measuring
+# ledgers of two branches COMPOSE (counters add, ceilings take the tighter value, exemption sets
+# union), so a textual "both modified" conflict here is noise the queue would have to resolve by
+# hand on every landing. The drivers live in tools/ledger-merge.js; git only reads `merge.<name>.driver`
+# from the repository's git config, which tools/install-hooks.sh registers (git never reads a driver
+# command out of the tree).
+packages/ctm/lint/test-file-count-baseline.json merge=ledger-count
+packages/agent/lint/test-file-count-baseline.json merge=ledger-count
+packages/agent/lint/memory-retrieval-floors-baseline.json merge=ledger-json
+lint/machine-label-baseline.json merge=ledger-ceiling
+lint/design-tag-baseline.json merge=ledger-ceiling
+lint/design-ref-baseline.json merge=ledger-ceiling
+packages/ctm/lint/file-size-baseline.json merge=ledger-ceiling
+packages/agent/lint/file-size-baseline.json merge=ledger-ceiling
+# The style-vocabulary ratchet: style-literals-baseline.json
+# holds one entry COUNT per hand-written style list, and tools/style-literals-lint.js fails only when a
+# measured count EXCEEDS its row (`count > baseline`), so the numbers are ceilings, not counters —
+# each side of a merge is at or below the base value the compose starts from, two independent lowerings
+# take the tighter value, and a one-sided lowering or a deliberate one-sided raise in its own isolated commit
+# composes as that side (tools/ledger-merge.js:38-46, 222-241). A composed value the next run's
+# `--update-baseline` lowers is the ceiling driver's documented residual, never a raised ratchet.
+packages/agent/lint/style-literals-baseline.json merge=ledger-ceiling
+packages/ctm/lib/main-thread-lint-exemptions.json merge=ledger-union
+# The no-file-shipping ratchet holds a per-file CEILING of transcript-shipping
+# sites (baseline 0); two sides compose to the tighter value.
+packages/ctm/lint/no-file-shipping-baseline.json merge=ledger-ceiling
+# The timing baselines are flat `{ "TM-1": 9, ... }` objects of
+# COUNTERS, so two branches that each added a timing site sum their additions exactly like a
+# test-file-count baseline — the ledger-count driver, not a textual "both modified".
+packages/ctm/lint/test-timing-baseline.json merge=ledger-count
+packages/ctm/lint/browser-test-timing-baseline.json merge=ledger-count
+# The file-size freeze
+# ledgers hold a ceiling per frozen file and the lint REFUSES growth, so both sides of a merge are
+# always at or below the base value — the driver's tighter-value branch applies, and a textual
+# "both modified" here would only be noise (the same reasoning as the file-size baselines above).
+packages/ctm/lint/file-size-freeze.json merge=ledger-ceiling
+packages/agent/lint/file-size-freeze.json merge=ledger-ceiling
+lint/file-size-freeze.json merge=ledger-ceiling
+# The last two ledgers a landing
+# train still resolved by hand. lint/test-reach-baseline.json is a FLAT object of counters — the
+# driver's "counters all the way down" case (tools/ledger-merge.js:36-37), where every top-level leaf
+# sums — and tools/test-reach-lint.js fails only when a measured value EXCEEDS its ceiling
+# (tools/test-reach-lint.js:340-349), so a composed ours + theirs - base ceiling is a safe upper bound
+# that the next run tightens. lint/oss-isolation-baseline.json is two maps (`term`, `crossRequire`)
+# beside plain scalars, which `union` composes as a set union while `schema`/`generatedFrom` keep the
+# ordinary 3-way scalar rule. Without this row, a landed test-reach ceiling job and a queued job
+# conflict on lint/test-reach-baseline.json. tools/ledger-driver-lint.js fails a
+# ledger under lint/ that has no row here.
+lint/test-reach-baseline.json merge=ledger-count
+# The repository manifest: two branches that each append a DIFFERENT top-level key (a script, a
+# dependency, an override, an engine) compose key by key with the `json` driver, where git's textual
+# merge reports "both modified". Only the same key changed differently on both sides conflicts.
+package.json merge=ledger-json
+
+# A file listed in `.ctm.json#landing.refresh[].paths` is REGENERATED from the merged tree on every
+# train, so a textual "both modified" on one of them is noise the queue would resolve by hand and the
+# refresh pass would overwrite a moment later — and the two sides of a sync merge disagree on derived
+# content by construction. The driver (tools/derived-merge.js) exits 0 leaving OURS and records the path
+# in `<git-common-dir>/landing/derived-pending.txt`; the refresh pass clears that file once it has
+# regenerated the paths. git reads `merge.derived.driver` only from the repository's git config, which
+# tools/install-hooks.sh registers (git never reads a driver command out of the tree). A path with no
+# regenerator in `landing.refresh` must NOT get this row — nothing would rewrite it — and
+# tests/landing-derived-merge.test.js fails the build when one does.
+tools/test-broker-protocol.manifest.json merge=derived
+packages/ctm/lint/route-golden.json merge=derived
+
+# The same class as the ledgers above, for the capability censuses: release/capabilities.json
+# and tests/fixtures/capability-entrypoints.json are one census split in two, and a branch that adds
+# an end point appends an id that main's copy knows nothing about — a textual "both modified" on
+# every main move, resolved by hand each time. The drivers live in tools/capability-merge.js;
+# git only reads `merge.<name>.driver` from the repository's git config, which tools/install-hooks.sh
+# registers (git never reads a driver command out of the tree).
+tests/fixtures/capability-entrypoints.json merge=capability-entrypoints
+
+# The last driverless ratchet ledgers. The
+# rule is one row per ratchet file, chosen by the file's SHAPE and by how its lint reads it: an object of
+# numbers the lint compares as "<= value" is `ledger-ceiling`, and a list of ENTRIES is `ledger-union`.
+# Three things are deliberately NOT here, and tools/ledger-driver-lint.js is what keeps the set complete:
+#   * the shrink-only count/per-file ratchets whose owning lint rewrites them whole from a fresh scan
+#     (`tools/*-lint.js --write-baseline|--ratchet`). A row on one of those would be WRONG, not missing —
+#     composing two sides' violation sets is not a re-scan — so the lint carries a reasoned EXEMPT
+#     entry per file instead (this commit adds none; every such file already carries its exempt entry);
+#   * the three packages/ctm/lint/*-golden.json snapshots are a GOLDEN, which the ratchet rules prescribe
+#     as `derived` (regenerated). `derived` is unavailable to them: tools/derived-merge.js routes a path to
+#     that driver only when `.ctm.json#landing.refresh[].paths` lists it, because the driver keeps OURS
+#     and relies on the landing refresh pass to rewrite the file a moment later — and
+#     packages/ctm/tests-integration/landing-derived-merge.test.js fails the build on a
+#     `merge=derived` row with no refresh entry. None of the three is listed, so a `derived` row here
+#     would silently DISCARD one side's bytes with nothing to rewrite them. Their content is a list of
+#     protocol-type ENTRIES (the `switch`/`registry`/`module`/`union` arrays), which is the union
+#     kind's shape, and the CTM snapshot's `union` array is compared byte-for-byte against a fresh
+#     in-memory scan by packages/ctm/tests/ws-router-parity.test.js — so a wrong composition
+#     fails a gate instead of landing. Moving them to `derived` needs a `.ctm.json` refresh entry, not
+#     a row here;
+#   * every `tests/quarantine.json` and `*lint/source-pins.json` is a file of ENTRIES keyed
+#     by `{file, test}` / `id`. `union`'s array identity is an entry's `key` field or, with none, the
+#     whole entry (tools/ledger-merge.js unionArrays) — so it does NOT key these two by their natural key
+#     and two branches that edit the SAME entry compose as two rows rather than as one merged row. The
+#     additions and one-sided edits (the overwhelming majority, and the case that used to be a hand
+#     resolution on every main move) compose exactly, the quarantine validator is last-wins over
+#     `{file, test}` and never fails on the duplicate, and a pin's duplicate row is evaluated as a
+#     conjunction of both contracts. That residual is documented, not hidden.
+# The drivers are registered in the repository's git config by tools/install-hooks.sh (git reads
+# `merge.<name>.driver` only from config, never from the tree); no new driver kind is introduced here.
+packages/ctm/lint/main-thread-native-launch-ceiling.json merge=ledger-ceiling
+packages/ctm/lint/source-pins.json merge=ledger-union
+packages/agent/lint/source-pins.json merge=ledger-union
+packages/ctm/lint/ws-golden.json merge=ledger-union
+packages/ctm/lint/ws-client-live-golden.json merge=ledger-union
+packages/ctm/lint/ws-client-wake-golden.json merge=ledger-union
+tests/quarantine.json merge=ledger-union
+packages/ctm/tests/quarantine.json merge=ledger-union
+packages/agent/tests/quarantine.json merge=ledger-union
+packages/installer/tests/quarantine.json merge=ledger-union
+packages/installer/tests/quarantine.json merge=ledger-union
+# Every OTHER project's quarantine ledger, present or future: the queue's auto-quarantine writer creates
+# `<project>/tests/quarantine.json` the first time it quarantines a case there,
+# and that commit touches only the ledger. A glob row gives the new file its driver at creation, so the
+# writer never has to edit this file (which would break the isolated-ledger commit it relies on).
+**/tests/quarantine.json merge=ledger-union
+# The tools-side
+# per-destination quarantine ledgers compose the same way, so two tools branches merge instead of colliding.
+tools/export/quarantine/*/quarantine.json merge=ledger-union
+lint/plan-unowned-ratchet-baseline.json merge=ledger-ceiling
+lint/egress-proxy-baseline.json merge=ledger-union
+
+# The managed-skill released-hash manifests are APPEND-ONLY — every released template text's sha256 ->
+# the VERSION it shipped under — so a hash must never be dropped. The export re-pins the brand-renamed
+# text at the exported VERSION, and the destination keeps the hashes of the earlier branded texts it
+# released, so a 3-way text merge (or the `union` kind, which composes a key the base carried that one
+# side deleted) loses them. The driver union of the three documents is the `released` kind of
+# tools/ledger-merge.js; git only reads `merge.<name>.driver` from the repository's git config, which
+# tools/install-hooks.sh registers (git never reads a driver command out of the tree). The export
+# rewrites this pattern's leading directory exactly like every other row here (the row below exports
+# as it reads, under the destination's own spelling of the agent directory).
+packages/agent/skills/_templates/*/released-sha256.json merge=ledger-released

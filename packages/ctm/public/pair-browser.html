@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Pair this browser</title>
+  <!-- The one-time pairing page.
+       The `?v=__CTM_ASSET_EPOCH__` pair below mirrors owner-login.html's, but is NOT yet substituted:
+       lib/api/static.js's isDesktopHtmlPath must add `|| pathname === '/pair-browser.html'` for this
+       page to be substituted like the other desktop pages. Until then the literal token is served and
+       the page still loads and pairs. -->
+  <link rel="stylesheet" href="/css/pair-browser.css?v=__CTM_ASSET_EPOCH__">
+  <script src="/js/pair-browser.js?v=__CTM_ASSET_EPOCH__" defer></script>
+</head>
+<body>
+  <main class="pair-card" aria-labelledby="page-title">
+    <a class="brand" href="/" aria-label="CTM home"><span class="brand-mark" aria-hidden="true">C</span><span>CTM</span></a>
+    <p class="eyebrow">Private desktop access</p>
+    <h1 id="page-title">Pair this browser</h1>
+
+    <!-- One plain line of status: the code, "This browser is paired.", or the plain retry words. -->
+    <div id="pair-status" class="status" role="status" aria-live="polite">Getting a code…</div>
+    <p id="pair-code" class="pair-code" aria-label="Pairing code" hidden></p>
+    <p id="pair-hint" class="pair-hint" hidden></p>
+
+    <a id="pair-continue" class="primary-link" href="/" hidden>Continue to CTM</a>
+    <!-- Shown only when the approving machine has no live phone — the phone-pairing step,
+         which opens Settings → Access where a new phone QR is created. -->
+    <a id="pair-phone-link" class="primary-link" href="/#setup&amp;tab=access" hidden>Pair a phone</a>
+    <button id="pair-new-code" class="secondary-button" type="button" hidden>Get a new code</button>
+
+    <p class="privacy-note">CTM keeps the browser session in a secure, HTTP-only cookie. Nothing else is stored on this page.</p>
+  </main>
+</body>
+</html>

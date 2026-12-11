@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "entry": "packages/agent/tests-integration/brain.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "34b7dcf2049ea005f9daa54e5de89a96672f8efe722523655bd799b4c282b1ea",
+  "state": "packages/agent/tests-integration/brain.test/state.js",
+  "files": [
+    "packages/agent/tests-integration/brain.test.js",
+    "packages/agent/tests-integration/brain.test/state.js",
+    "packages/agent/tests-integration/brain.test/parts/01-setup-test.js",
+    "packages/agent/tests-integration/brain.test/init/01.js",
+    "packages/agent/tests-integration/brain.test/init/02.js"
+  ],
+  "names": {
+    "setupTestDb": "packages/agent/tests-integration/brain.test/parts/01-setup-test.js",
+    "teardownTestDb": "packages/agent/tests-integration/brain.test/parts/01-setup-test.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/tests-integration/brain.test/parts/01-setup-test.js",
+      "name": "setupTestDb",
+      "originalLine": 11
+    },
+    {
+      "file": "packages/agent/tests-integration/brain.test/parts/01-setup-test.js",
+      "name": "teardownTestDb",
+      "originalLine": 17
+    }
+  ],
+  "oversize": []
+}

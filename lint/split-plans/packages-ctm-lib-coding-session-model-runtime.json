@@ -1,0 +1,262 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/lib/coding-session-model-runtime.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          37,
+          40
+        ],
+        [
+          100,
+          106
+        ],
+        [
+          106,
+          115
+        ],
+        [
+          1515,
+          1517
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/coding-session-model-runtime",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 31 alone holds 1305 lines, more than the part budget 850"
+  ],
+  "parts": [
+    {
+      "alias": "psafeGeneration",
+      "id": "01-safe-generation",
+      "names": [
+        "modelProviderEnv",
+        "safeGenerationValue",
+        "safeGeneration",
+        "projectModelState",
+        "snapshot",
+        "sameOwner",
+        "ownerTuple",
+        "validAdoptionRecipe",
+        "sameRecipe",
+        "cleanError"
+      ],
+      "ranges": [
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          49
+        ],
+        [
+          49,
+          59
+        ],
+        [
+          59,
+          61
+        ],
+        [
+          61,
+          75
+        ],
+        [
+          75,
+          80
+        ],
+        [
+          80,
+          87
+        ],
+        [
+          87,
+          94
+        ],
+        [
+          94,
+          98
+        ],
+        [
+          98,
+          100
+        ]
+      ]
+    },
+    {
+      "alias": "createCoding",
+      "id": "02-create-coding",
+      "names": [
+        "createCodingSessionModelRuntime"
+      ],
+      "ranges": [
+        [
+          115,
+          1419
+        ]
+      ]
+    },
+    {
+      "alias": "createDurable",
+      "id": "03-create-durable",
+      "names": [
+        "createDurableModelResultApplier"
+      ],
+      "ranges": [
+        [
+          1419,
+          1515
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "6e671e12cc065c47b76a98054bdb10a68d77ca5512900d91717cae45561ed678",
+  "state": {
+    "bound": [
+      "requestOnActiveDbOwner",
+      "detectAgentType",
+      "claudeHookModelObservations",
+      "normalizeModelScanCheckpoint",
+      "compatibilityModelFact",
+      "validateModelState",
+      "buildOwner",
+      "modelExecutionRecipeMetadata",
+      "publicModelFields",
+      "publicModelSignature",
+      "HOOK_POST_MODEL_SWITCH",
+      "getModelSwitchReceipt",
+      "buildModelSwitchEvent",
+      "readCanonicalSwitchReceipt",
+      "createLaunchModelPinRecorder",
+      "NATIVE_SELECTION_SOURCES",
+      "MODEL_PROVIDER_ENV_KEYS",
+      "NATIVE_AGENT_TYPES",
+      "ADOPTION_HARNESSES"
+    ],
+    "kinds": {
+      "ADOPTION_HARNESSES": "const",
+      "DIAGNOSTIC_LIMIT": "const",
+      "HOOK_POST_MODEL_SWITCH": "const",
+      "MAX_PENDING_PER_SESSION": "const",
+      "MODEL_PROVIDER_ENV_KEYS": "const",
+      "MODEL_SWITCH_EVENT_KEY": "const",
+      "NATIVE_AGENT_TYPES": "const",
+      "NATIVE_SELECTION_SOURCES": "const",
+      "POST_MODEL_SWITCH_SOURCE": "const",
+      "TERMINAL_GENERATION_INVALID_CODE": "const",
+      "buildModelSwitchEvent": "const",
+      "buildOwner": "const",
+      "claudeHookModelObservations": "const",
+      "compatibilityModelFact": "const",
+      "createLaunchModelPinRecorder": "const",
+      "detectAgentType": "const",
+      "getModelSwitchReceipt": "const",
+      "modelExecutionRecipeMetadata": "const",
+      "normalizeModelScanCheckpoint": "const",
+      "publicModelFields": "const",
+      "publicModelSignature": "const",
+      "readCanonicalSwitchReceipt": "const",
+      "requestOnActiveDbOwner": "const",
+      "validateModelState": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "DIAGNOSTIC_LIMIT",
+      "MAX_PENDING_PER_SESSION",
+      "POST_MODEL_SWITCH_SOURCE",
+      "MODEL_SWITCH_EVENT_KEY",
+      "TERMINAL_GENERATION_INVALID_CODE"
+    ]
+  },
+  "target": 900,
+  "version": 1
+}

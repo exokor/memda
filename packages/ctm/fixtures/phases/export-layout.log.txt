@@ -1,0 +1,9 @@
+[test-gate] failing: phase=export-layout rc=1 at=2026-11-17T00:00:00Z
+[test-gate] >>> export-layout
+export-layout: packages/ctm/tests-integration/permission-intent-schema.test.js fails in the export layout as packages/ctm/tests-integration/permission-intent-schema.test.js (pass 7, fail 3; counts from footer; exit 1; tap tap-unattributed)
+export-layout:   not ok 4 - normalizeExpectedIntent applies legacy aliases onto canonical keys
+export-layout:   not ok 5 - normalizeExpectedIntent prefers an already-canonical key over its alias
+export-layout:   not ok 7 - normalizeExpectedIntent does not apply aliases when CTM_PERMISSION_INTENT_ALIASES=0
+export-layout:   not ok 4 - normalizeExpectedIntent applies legacy aliases onto canonical keys
+export-layout: INCONCLUSIVE (runner rc 3): packages/ctm/tests-integration/export-evidence-shape.test.js in the export layout as packages/ctm/tests-integration/export-evidence-shape.test.js was not judged
+[test-gate] FAIL  export-layout (exit 1, 775s wall, 634.0 cpu-s, 0.82 cores, idle@start 6.7, foreign-test-procs 18)

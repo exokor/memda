@@ -1,0 +1,442 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/landing-fix-sessions.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          73,
+          76
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          80,
+          84
+        ],
+        [
+          84,
+          86
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          87,
+          88
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          90,
+          96
+        ],
+        [
+          96,
+          98
+        ],
+        [
+          98,
+          100
+        ],
+        [
+          100,
+          103
+        ],
+        [
+          103,
+          105
+        ],
+        [
+          105,
+          109
+        ],
+        [
+          109,
+          114
+        ],
+        [
+          114,
+          125
+        ],
+        [
+          313,
+          319
+        ],
+        [
+          319,
+          320
+        ],
+        [
+          320,
+          321
+        ],
+        [
+          336,
+          340
+        ],
+        [
+          633,
+          644
+        ],
+        [
+          644,
+          645
+        ],
+        [
+          645,
+          646
+        ],
+        [
+          1458,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/landing-fix-sessions",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "codeRed",
+      "id": "01-code-red",
+      "names": [
+        "projectDirs",
+        "redFixerEnabled",
+        "maxCallsPerAttempt",
+        "maxSpawnsPerDay",
+        "codeRedNotifyEnabled",
+        "stringOf",
+        "messageOf",
+        "codeRedReason",
+        "codeRedSummary",
+        "codeRedNotifyIds",
+        "awaitingVerdict",
+        "createdAtMs",
+        "planFixer",
+        "spawnFailureOf",
+        "unitLines",
+        "evidenceLine",
+        "clusterBriefFor",
+        "fixerTitleFor",
+        "fixerWorkLabel",
+        "attemptNameFor",
+        "escalatingSummary",
+        "conflictEscalationSummary",
+        "createCodeRedNotifier"
+      ],
+      "ranges": [
+        [
+          48,
+          65
+        ],
+        [
+          125,
+          133
+        ],
+        [
+          133,
+          142
+        ],
+        [
+          142,
+          151
+        ],
+        [
+          151,
+          156
+        ],
+        [
+          156,
+          160
+        ],
+        [
+          160,
+          164
+        ],
+        [
+          164,
+          175
+        ],
+        [
+          175,
+          181
+        ],
+        [
+          181,
+          193
+        ],
+        [
+          193,
+          204
+        ],
+        [
+          204,
+          211
+        ],
+        [
+          211,
+          302
+        ],
+        [
+          302,
+          313
+        ],
+        [
+          321,
+          336
+        ],
+        [
+          340,
+          355
+        ],
+        [
+          355,
+          412
+        ],
+        [
+          412,
+          417
+        ],
+        [
+          417,
+          429
+        ],
+        [
+          429,
+          440
+        ],
+        [
+          440,
+          448
+        ],
+        [
+          448,
+          459
+        ],
+        [
+          459,
+          542
+        ]
+      ]
+    },
+    {
+      "alias": "pisAncestor",
+      "id": "02-is-ancestor",
+      "names": [
+        "readValidatedTip",
+        "nodeModulesLinks",
+        "isDirectory",
+        "linkNodeModules",
+        "isAncestor",
+        "isAncestorMemo",
+        "_resetAncestryMemoForTests",
+        "_ancestryMemoSizeForTests",
+        "utcDayOf",
+        "spawnsTodayOf",
+        "attemptForCluster",
+        "applyAttemptLocally",
+        "fixTickArmable",
+        "closeMirrorRequests",
+        "createFixSessionTick"
+      ],
+      "ranges": [
+        [
+          542,
+          561
+        ],
+        [
+          561,
+          578
+        ],
+        [
+          578,
+          589
+        ],
+        [
+          589,
+          619
+        ],
+        [
+          619,
+          633
+        ],
+        [
+          646,
+          675
+        ],
+        [
+          675,
+          681
+        ],
+        [
+          681,
+          685
+        ],
+        [
+          685,
+          692
+        ],
+        [
+          692,
+          721
+        ],
+        [
+          721,
+          750
+        ],
+        [
+          750,
+          759
+        ],
+        [
+          759,
+          803
+        ],
+        [
+          803,
+          867
+        ],
+        [
+          867,
+          1458
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "cdcf1e84bd1ab0f4b642325bf7424118b3f726682093896c3c4fb0428e1b6ed8",
+  "state": {
+    "bound": [
+      "boolFlag",
+      "intFlag",
+      "strFlag",
+      "isDevInstanceTag",
+      "fixRequest",
+      "TERMINAL_STATES",
+      "resolveCommonDir",
+      "runGitAsync",
+      "spawnOneOff",
+      "priorAttemptNoteOf",
+      "freeAttemptNames",
+      "removeWorktreeAndBranch",
+      "RED_FIXER_PROTOCOL",
+      "BRIEF_DETAIL_BUDGET",
+      "_ancestryMemo"
+    ],
+    "kinds": {
+      "ANCESTRY_MEMO_MAX": "const",
+      "AUTO_CLOSE_MAX": "const",
+      "BASE_REF": "const",
+      "BRANCH_PREFIX": "const",
+      "BRIEF_DETAIL_BUDGET": "const",
+      "CLUSTER_DETAIL_MAX": "const",
+      "DEFAULT_AGENT": "const",
+      "DEFAULT_INTERVAL_MS": "const",
+      "EVIDENCE_MAX": "const",
+      "FIXER_IDLE_PASSES": "const",
+      "FIXER_MAX_FAILED_ATTEMPTS": "const",
+      "FIXER_MAX_SPAWN_FAILURES": "const",
+      "FULL_SHA_RE": "const",
+      "JOB_FILE_SUFFIX": "const",
+      "JOB_ID_RE": "const",
+      "NODE_MODULES_RULE": "const",
+      "RED_FIXER_PROTOCOL": "const",
+      "TERMINAL_STATES": "const",
+      "UNIT_CASES_MAX": "const",
+      "WORKTREE_PREFIX": "const",
+      "_ancestryMemo": "const",
+      "boolFlag": "const",
+      "fixRequest": "const",
+      "freeAttemptNames": "const",
+      "fsp": "const",
+      "intFlag": "const",
+      "isDevInstanceTag": "const",
+      "path": "const",
+      "priorAttemptNoteOf": "const",
+      "removeWorktreeAndBranch": "const",
+      "resolveCommonDir": "const",
+      "runGitAsync": "const",
+      "spawnOneOff": "const",
+      "strFlag": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fsp",
+      "path",
+      "DEFAULT_AGENT",
+      "BASE_REF",
+      "BRANCH_PREFIX",
+      "WORKTREE_PREFIX",
+      "FIXER_MAX_FAILED_ATTEMPTS",
+      "FIXER_MAX_SPAWN_FAILURES",
+      "FIXER_IDLE_PASSES",
+      "DEFAULT_INTERVAL_MS",
+      "JOB_ID_RE",
+      "JOB_FILE_SUFFIX",
+      "AUTO_CLOSE_MAX",
+      "NODE_MODULES_RULE",
+      "CLUSTER_DETAIL_MAX",
+      "UNIT_CASES_MAX",
+      "EVIDENCE_MAX",
+      "FULL_SHA_RE",
+      "ANCESTRY_MEMO_MAX"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

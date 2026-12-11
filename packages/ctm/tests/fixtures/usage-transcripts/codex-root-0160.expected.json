@@ -1,0 +1,18 @@
+{
+  "fixture": "codex-root-0160.jsonl",
+  "provider": "codex",
+  "cli_version": "0.160.0",
+  "thread_id": "0190aaaa-0000-7000-8000-000000000001",
+  "line_count": 18,
+  "token_usage_record_lines": 3,
+  "token_count_lines_ignored": 6,
+  "expected_attempts": 3,
+  "attempt_ids": ["codex:resp_FixtureRoot0001", "codex:resp_FixtureRoot0002", "codex:resp_FixtureRoot0003"],
+  "by_model": {
+    "gpt-6-sol": { "attempts": 2, "input_tokens": 3000, "cached_input_tokens": 2700, "cache_write_input_tokens": 0, "output_tokens": 150, "reasoning_output_tokens": 20, "total_tokens": 3150 },
+    "gpt-6.1-sol": { "attempts": 1, "input_tokens": 5000, "cached_input_tokens": 4000, "cache_write_input_tokens": 0, "output_tokens": 300, "reasoning_output_tokens": 100, "total_tokens": 5300 }
+  },
+  "diagnostics": { "foreign_thread_skipped": 0, "model_join_miss": 0 },
+  "last_total_token_usage": { "input_tokens": 8000, "cached_input_tokens": 6700, "cache_write_input_tokens": 0, "output_tokens": 450, "reasoning_output_tokens": 120, "total_tokens": 8450 },
+  "counter_vs_records_residual_tokens": 0
+}

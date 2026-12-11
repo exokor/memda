@@ -1,0 +1,551 @@
+[
+  {
+    "id": 1,
+    "model_id": "codegeex4",
+    "provider_type": "ollama",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"zai\",\"family\":\"codegeex4\",\"version\":\"4\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"zai\",\"family\":\"codegeex\",\"version\":\"4\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": "zai",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 2,
+    "model_id": "internlm2_5-20b-chat",
+    "provider_type": "ollama",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"shanghai-ai-lab\",\"family\":\"internlm\",\"version\":\"2.5\",\"tier\":null,\"variant\":\"chat\",\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/2/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"whereisai\",\"family\":\"internlm\",\"version\":\"2.5\",\"tier\":\"chat\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/2/2\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 3,
+    "model_id": "orca-mini",
+    "provider_type": "ollama",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"microsoft\",\"family\":\"orca\",\"version\":null,\"tier\":\"mini\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"microsoft\",\"family\":\"orca\",\"version\":null,\"tier\":\"mini\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "example-author-one",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 4,
+    "model_id": "accounts/fireworks/models/bleat-adapter",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":null,\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"bleat-adapter\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 5,
+    "model_id": "accounts/fireworks/models/chinese-llama-2-lora-7b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"chinese-llama-alpaca\",\"family\":\"llama-2\",\"version\":null,\"tier\":\"7b\",\"variant\":\"lora\",\"revision\":null},\"same_as\":null,\"confidence\":0.75,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/5/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llama-2\",\"version\":\"7b\",\"tier\":null,\"variant\":\"chinese\",\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/5/2\"}]}",
+    "label_maker": "hfl",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 6,
+    "model_id": "accounts/fireworks/models/llava-yi-34b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llava\",\"version\":\"yi-34b\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"unknown/llava-yi-34b\",\"confidence\":0.82,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llava\",\"version\":\"yi-34b\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.75,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 7,
+    "model_id": "accounts/fireworks/models/mythomax-l2-13b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"example-author-two\",\"family\":\"mythomax\",\"version\":\"l2\",\"tier\":\"13b\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/7/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"example-author-two\",\"family\":\"mythomax\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.75,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/7/2\"}]}",
+    "label_maker": "example-author-two",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 8,
+    "model_id": "accounts/fireworks/models/traditional-chinese-qlora-llama2",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llama-2\",\"version\":\"2\",\"tier\":null,\"variant\":\"traditional-chinese-qlora\",\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llama\",\"version\":\"2\",\"tier\":null,\"variant\":\"qlora-traditional-chinese\",\"revision\":null},\"same_as\":null,\"confidence\":0.75,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/8/2\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 9,
+    "model_id": "WhereIsAI/UAE-Large-V1",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"whereisai\",\"family\":\"uae\",\"version\":\"1\",\"tier\":\"large\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"whereisai\",\"family\":\"uae\",\"version\":null,\"tier\":\"large\",\"variant\":null,\"revision\":\"1\"},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "whereisai",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 10,
+    "model_id": "accounts/fireworks/models/SSD-1B",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"stability\",\"family\":\"ssd\",\"version\":\"1b\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/10/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"stability\",\"family\":\"ssd\",\"version\":\"1b\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "segmind",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 11,
+    "model_id": "accounts/fireworks/models/bleat-adapter",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"bleat-adapter\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"bleat\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.8,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 12,
+    "model_id": "accounts/fireworks/models/chinese-llama-2-lora-7b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"linksoul\",\"family\":\"llama-2\",\"version\":\"7b\",\"tier\":null,\"variant\":\"chinese-lora\",\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llama-2\",\"version\":null,\"tier\":\"7b\",\"variant\":\"chinese-lora\",\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/12/2\"}]}",
+    "label_maker": "hfl",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 13,
+    "model_id": "accounts/fireworks/models/llava-yi-34b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llava\",\"version\":\"34b\",\"tier\":null,\"variant\":\"yi\",\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"01-ai\",\"family\":\"yi\",\"version\":\"34b\",\"tier\":null,\"variant\":\"llava\",\"revision\":null},\"same_as\":null,\"confidence\":0.75,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 14,
+    "model_id": "accounts/fireworks/models/mythomax-l2-13b",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"nous\",\"family\":\"mythomax\",\"version\":\"l2\",\"tier\":\"13b\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/14/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"nous\",\"family\":\"mythomax\",\"version\":\"l2-13b\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": "example-author-two",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 15,
+    "model_id": "accounts/fireworks/models/rolm-ocr",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"rolm-ocr\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.4,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"sberdevices\",\"family\":\"rolm\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.7,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "reducto",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 16,
+    "model_id": "accounts/fireworks/models/traditional-chinese-qlora-llama2",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"unknown\",\"family\":\"llama2\",\"version\":null,\"tier\":null,\"variant\":\"traditional-chinese-qlora\",\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"fireworks\",\"family\":\"llama\",\"version\":\"2\",\"tier\":null,\"variant\":\"qlora-traditional-chinese\",\"revision\":null},\"same_as\":null,\"confidence\":0.6,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": null,
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 17,
+    "model_id": "nomic-ai/nomic-embed-text-v1",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"nomic\",\"family\":\"nomic-embed-text\",\"version\":\"v1\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"nomic\",\"family\":\"nomic-embed-text\",\"version\":\"v1\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "nomic",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 18,
+    "model_id": "nomic-ai/nomic-embed-text-v1.5",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"nomic\",\"family\":\"nomic-embed-text\",\"version\":\"1.5\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"nomic\",\"family\":\"nomic-embed-text\",\"version\":\"1.5\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.8,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "nomic",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 19,
+    "model_id": "thenlper/gte-base",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"alibaba\",\"family\":\"gte\",\"version\":\"base\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/19/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"alibaba\",\"family\":\"gte\",\"version\":null,\"tier\":\"base\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/19/2\"}]}",
+    "label_maker": "alibaba",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 20,
+    "model_id": "thenlper/gte-large",
+    "provider_type": "fireworks-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"alibaba\",\"family\":\"gte\",\"version\":\"large\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"alibaba\",\"family\":\"gte\",\"version\":null,\"tier\":null,\"variant\":\"large\",\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/20/2\"}]}",
+    "label_maker": "alibaba",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 21,
+    "model_id": "imagegeneration@002",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"002\"},\"same_as\":\"unknown/imagegeneration\",\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"002\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"unknown/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/21/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 22,
+    "model_id": "imagegeneration@005",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"005\"},\"same_as\":\"google/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/22/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/22/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 23,
+    "model_id": "imagegeneration@006",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"006\"},\"same_as\":\"google/imagegeneration\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/23/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"006\"},\"same_as\":\"google/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/23/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 24,
+    "model_id": "semantic-ranker-default",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":\"default\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":null,\"tier\":\"default\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/24/1\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 25,
+    "model_id": "semantic-ranker-default-002",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":null,\"tier\":\"default\",\"variant\":null,\"revision\":\"002\"},\"same_as\":\"google/semantic-ranker-default\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/25/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":\"default\",\"tier\":null,\"variant\":null,\"revision\":\"002\"},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 26,
+    "model_id": "semantic-ranker-default-003",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":\"default\",\"tier\":null,\"variant\":null,\"revision\":\"003\"},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/26/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":null,\"tier\":\"default\",\"variant\":null,\"revision\":\"003\"},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/26/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 27,
+    "model_id": "semantic-ranker-default-004",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker-default\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"004\"},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":\"004\",\"tier\":\"default\",\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 28,
+    "model_id": "semantic-ranker-fast-004",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":null,\"tier\":\"fast\",\"variant\":null,\"revision\":\"004\"},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/28/1\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"semantic-ranker\",\"version\":\"004\",\"tier\":null,\"variant\":\"fast\",\"revision\":null},\"same_as\":null,\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 29,
+    "model_id": "text-embedding-004",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"004\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/29/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"004\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/29/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 30,
+    "model_id": "text-embedding-005",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/30/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"005\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 31,
+    "model_id": "text-embedding-large-exp-03-07",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":null,\"tier\":\"large\",\"variant\":\"exp\",\"revision\":\"03-07\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/31/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding-large-exp\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"03-07\"},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/31/1\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 32,
+    "model_id": "text-embedding-preview-0815",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":null,\"tier\":null,\"variant\":\"preview\",\"revision\":\"0815\"},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/32/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"preview\",\"tier\":null,\"variant\":null,\"revision\":\"0815\"},\"same_as\":\"unknown/text-embedding-preview-0815\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 33,
+    "model_id": "text-multilingual-embedding-002",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-multilingual-embedding\",\"version\":\"002\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-multilingual-embedding\",\"version\":\"002\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/33/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 34,
+    "model_id": "textembedding-gecko-multilingual@001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding\",\"version\":null,\"tier\":\"gecko\",\"variant\":\"multilingual\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":\"multilingual\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 35,
+    "model_id": "textembedding-gecko@001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":\"001\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/35/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":\"001\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/35/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 36,
+    "model_id": "textembedding-gecko@003",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/36/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"003\"},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/36/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 37,
+    "model_id": "veo-2.0-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/37/1\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 38,
+    "model_id": "veo-2.0-generate-exp",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"exp\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"exp\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 39,
+    "model_id": "veo-2.0-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/39/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":\"generate\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/39/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 40,
+    "model_id": "veo-3.0-fast-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/40/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":null,\"revision\":\"generate-001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/40/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 41,
+    "model_id": "veo-3.0-fast-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":\"generate-preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/41/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"preview\"},\"same_as\":\"google/veo-3.0-fast-generate-001\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 42,
+    "model_id": "veo-3.0-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/42/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"generate\",\"variant\":null,\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/42/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 43,
+    "model_id": "veo-3.0-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"generate\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"generate\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 44,
+    "model_id": "veo-3.1-fast-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.92,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 45,
+    "model_id": "veo-3.1-fast-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":\"fast\",\"variant\":\"generate-preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/45/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":\"fast\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 46,
+    "model_id": "veo-3.1-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/46/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.99,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 47,
+    "model_id": "veo-3.1-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":null,\"variant\":\"generate-preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/47/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.1\",\"tier\":\"preview\",\"variant\":\"generate\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/47/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 48,
+    "model_id": "imagegeneration@002",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"002\"},\"same_as\":\"google/imagegeneration\",\"confidence\":0.97,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/48/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"2\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/48/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 49,
+    "model_id": "imagegeneration@005",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"@005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/49/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/imagegeneration\",\"confidence\":0.85,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/49/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 50,
+    "model_id": "imagegeneration@006",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/imagegeneration\",\"confidence\":0.9,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/50/1\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"imagegeneration\",\"version\":\"006\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/imagegeneration\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/50/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 51,
+    "model_id": "text-embedding-004",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"004\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-004\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"004\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-004\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/51/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 52,
+    "model_id": "text-embedding-005",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-005\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/52/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"005\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-005\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/52/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 53,
+    "model_id": "text-embedding-preview-0815",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"0815\",\"tier\":\"preview\",\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-preview-0815\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/53/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-embedding\",\"version\":\"0815\",\"tier\":\"preview\",\"variant\":null,\"revision\":null},\"same_as\":\"google/text-embedding-preview-0815\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/53/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 54,
+    "model_id": "text-multilingual-embedding-002",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-multilingual-embedding\",\"version\":\"002\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-multilingual-embedding-002\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/54/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"text-multilingual-embedding\",\"version\":\"002\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/text-multilingual-embedding-002\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 55,
+    "model_id": "textembedding-gecko-multilingual@001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":\"multilingual\",\"revision\":\"001\"},\"same_as\":\"google/textembedding-gecko-multilingual\",\"confidence\":0.98,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/55/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":\"multilingual\",\"revision\":\"001\"},\"same_as\":\"google/textembedding-gecko-multilingual\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/55/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 56,
+    "model_id": "textembedding-gecko@001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"001\"},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.97,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/56/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":null,\"revision\":\"001\"},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/56/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 57,
+    "model_id": "textembedding-gecko@003",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":null,\"tier\":null,\"variant\":\"003\",\"revision\":null},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/57/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"textembedding-gecko\",\"version\":\"003\",\"tier\":null,\"variant\":null,\"revision\":null},\"same_as\":\"google/textembedding-gecko\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/57/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 58,
+    "model_id": "veo-2.0-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the size token maps to the example tier.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 59,
+    "model_id": "veo-2.0-generate-exp",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"exp\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":null,\"variant\":\"exp\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the vendor suffix maps to the example variant.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/59/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 60,
+    "model_id": "veo-2.0-generate-preview",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":\"generate\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/60/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"2.0\",\"tier\":\"generate\",\"variant\":\"preview\",\"revision\":null},\"same_as\":null,\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the name prefix maps to the example maker.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/60/2\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  },
+  {
+    "id": 61,
+    "model_id": "veo-3.0-fast-generate-001",
+    "provider_type": "vertex-ai",
+    "verdict_a_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":\"google/veo-3.0-fast-generate-001\",\"confidence\":0.95,\"evidence\":[{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the trailing digits are read as the example version.\"},{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/61/2\"}]}",
+    "verdict_b_text": "{\"proposed\":{\"maker\":\"google\",\"family\":\"veo\",\"version\":\"3.0\",\"tier\":\"fast\",\"variant\":\"generate\",\"revision\":\"001\"},\"same_as\":\"google/veo-3.0-fast-generate-001\",\"confidence\":0.99,\"evidence\":[{\"kind\":\"url\",\"ref\":\"https://example.test/synthetic/model-identity/61/1\"},{\"kind\":\"grammar_rule\",\"ref\":\"Synthetic rationale: the provider prefix names the example host, not the maker.\"}]}",
+    "label_maker": "google",
+    "label_source": "recorded-set"
+  }
+]

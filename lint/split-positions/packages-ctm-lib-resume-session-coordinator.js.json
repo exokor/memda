@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/resume-session-coordinator.js",
+  "planSha256": "3740cdfd73b7731dd516bb34a57892a76515e2a93253e62713c28fe925120a3f",
+  "files": {
+    "packages/ctm/lib/resume-session-coordinator/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:RESUME_EVENT,RESUME_PHASE,createResumeAttempt,normalizeGeneration,reduceResumeAttempt,serializeResumeAttempt,shouldVacatePrompt",
+          "lines": 2
+        },
+        {
+          "key": "const:classifyResumeViewport,viewportFingerprint",
+          "lines": 1
+        },
+        {
+          "key": "const:predictResumeInterstitial",
+          "lines": 1
+        },
+        {
+          "key": "const:PROBE_RESPONSE_WINDOW_MS,evidenceProbeDecision,resumeEvidenceProbeEnabled,resumeProbeEscalationEnabled,resumeProbeTelemetryEnabled",
+          "lines": 1
+        },
+        {
+          "key": "const:detectCodexStartupDialog,inputReadinessDecision",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 15
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 2,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 3,
+          "surplus": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        }
+      ]
+    },
+    "packages/ctm/lib/resume-session-coordinator/parts/01-record-classify.js": {
+      "blocks": [
+        {
+          "key": "fn:recordClassifyMiss",
+          "lines": 37
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/lib/resume-session-coordinator/parts/02-create-resume.js": {
+      "blocks": [
+        {
+          "key": "fn:createResumeSessionCoordinator",
+          "lines": 1268
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "recorded": true,
+    "sanitized": true,
+    "recordedAt": "2026-07-14",
+    "cliVersion": "opencode 1.x",
+    "sourceFormat": "opencode run --format json + CTM runtime controls",
+    "note": "Read/shell/text shapes come from a recorded OpenCode run. Patch and approval use explicit CTM runtime fallback because the recorded CLI did not emit those native capabilities."
+  },
+  "provider": "opencode",
+  "records": [
+    { "id": "o-restore", "type": "session.restoring", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reload" } },
+    { "type": "step_start", "timestamp": 1784050000000, "sessionID": "recorded-opencode-session", "part": { "id": "o-step-start", "sessionID": "recorded-opencode-session", "messageID": "o-turn", "type": "step-start", "snapshot": "recorded" } },
+    { "id": "o-prompt", "type": "message.completed", "source": "ctm-control", "fidelity": "runtime", "role": "user", "text": "Inspect the fixture and implement the requested change.", "data": { "attachments": [{ "kind": "file", "name": "spec.md", "ref": "attachment:spec" }] } },
+    { "type": "tool_use", "timestamp": 1784050000100, "sessionID": "recorded-opencode-session", "part": { "id": "o-read-part", "sessionID": "recorded-opencode-session", "messageID": "o-turn", "type": "tool", "callID": "o-read-call", "tool": "read", "state": { "status": "completed", "input": { "filePath": "package.json" }, "output": "package metadata read" } } },
+    { "type": "tool_use", "timestamp": 1784050000200, "sessionID": "recorded-opencode-session", "part": { "id": "o-shell-part", "sessionID": "recorded-opencode-session", "messageID": "o-turn", "type": "tool", "callID": "o-shell-call", "tool": "bash", "state": { "status": "completed", "input": { "command": "npm test" }, "output": "tests passed" } } },
+    { "id": "o-patch", "type": "tool.completed", "source": "ctm-control", "fidelity": "pty", "toolCallId": "o-patch-call", "toolName": "Patch", "data": { "name": "Patch", "status": "completed", "path": "fixture.js", "explanation": "Native OpenCode structured patch event unavailable; projected from the runtime transcript." } },
+    { "id": "o-artifact", "type": "artifact.updated", "source": "ctm-control", "fidelity": "runtime", "artifactId": "o-diff", "data": { "id": "o-diff", "kind": "diff", "title": "fixture.js" } },
+    { "id": "o-approval", "type": "approval.requested", "source": "ctm-control", "fidelity": "pty", "approvalId": "o-approval-1", "data": { "approvalId": "o-approval-1", "risk": "unknown", "scope": "terminal", "authoritative": false, "explanation": "Native approval correlation unavailable." } },
+    { "id": "o-queue", "type": "queue.updated", "source": "ctm-control", "fidelity": "runtime", "data": { "mode": "manual", "status": "running", "items": [{ "id": "o-q1", "text": "Run the focused tests", "status": "pending" }] } },
+    { "id": "o-cancel", "type": "turn.cancelled", "source": "ctm-control", "fidelity": "pty", "turnId": "o-cancelled-turn", "data": { "reason": "user" } },
+    { "type": "text", "timestamp": 1784050000300, "sessionID": "recorded-opencode-session", "part": { "id": "o-final-message", "sessionID": "recorded-opencode-session", "messageID": "o-turn", "type": "text", "text": "Implemented and verified the change.", "final": true } },
+    { "type": "step_finish", "timestamp": 1784050000400, "sessionID": "recorded-opencode-session", "part": { "id": "o-step-finish", "sessionID": "recorded-opencode-session", "messageID": "o-turn", "type": "step-finish", "reason": "stop", "cost": 0, "tokens": { "input": 100, "output": 30 } } },
+    { "id": "o-ready", "type": "session.ready", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reconnected" } }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "model": "claude-opus-4-8",
+  "provider": "anthropic",
+  "rates": {
+    "cost_per_1m_input": 5,
+    "cost_per_1m_output": 25,
+    "cost_per_1m_cache_read": 0.5,
+    "cost_per_1m_cache_write": 6.25,
+    "source": "model_registry"
+  },
+  "usage": {
+    "inputTokens": 1000,
+    "cachedInputTokens": 200,
+    "cacheWriteInputTokens": 100,
+    "outputTokens": 500,
+    "reasoningOutputTokens": 50
+  },
+  "expectedCostUsd": 0.019475,
+  "codexSubsetUsage": {
+    "model": "gpt-codex-subset-fixture",
+    "provider": "openai",
+    "rates": {
+      "cost_per_1m_input": 5,
+      "cost_per_1m_output": 30,
+      "cost_per_1m_cache_read": 0.5,
+      "cost_per_1m_cache_write": 6.25,
+      "source": "model_registry"
+    },
+    "raw": {
+      "inputTokens": 60,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 100,
+      "reasoningOutputTokens": 40
+    },
+    "normalized": {
+      "inputTokens": 60,
+      "cachedInputTokens": 0,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 60,
+      "reasoningOutputTokens": 40
+    },
+    "expectedCountedTotal": 160,
+    "expectedCostUsd": 0.0033
+  }
+}

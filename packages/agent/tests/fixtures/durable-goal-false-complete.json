@@ -1,0 +1,164 @@
+{
+  "objective": {
+    "contractVersion": 1,
+    "objectiveText": "Run the full npm test suite in example-project-one and fix all failures.",
+    "mode": "mutation",
+    "requirements": [
+      {
+        "requirementId": "req_fix_all_failures",
+        "text": "fix all failures",
+        "source": "user",
+        "sourceSpan": { "start": 55, "end": 71 },
+        "kind": "coverage",
+        "proofPolicy": "runtime_check",
+        "status": "current",
+        "supersededBy": null
+      },
+      {
+        "requirementId": "req_full_npm_test",
+        "text": "Run the full npm test suite in example-project-one",
+        "source": "user",
+        "sourceSpan": { "start": 0, "end": 50 },
+        "kind": "verification",
+        "proofPolicy": "runtime_check",
+        "status": "current",
+        "supersededBy": null
+      }
+    ],
+    "residualText": [],
+    "explicitVerificationCommands": [
+      {
+        "command": "npm test",
+        "cwdHint": "example-project-one",
+        "requirementId": "req_full_npm_test"
+      }
+    ],
+    "createdFrom": {
+      "sessionId": "fixture-session",
+      "runtimeTurnId": "fixture-turn",
+      "inputId": "fixture-input"
+    }
+  },
+  "workspaceRevision": 17,
+  "changedFiles": [
+    "packages/ctm/lib/example.js"
+  ],
+  "candidateAnswer": "Requirement NOT fully met. The full suite still has 64 failures.",
+  "legacyRunResult": {
+    "success": true,
+    "exitCode": 0,
+    "finalAnswerDelivered": true,
+    "output": "Requirement NOT fully met. The full suite still has 64 failures.",
+    "changedFiles": [
+      "packages/ctm/lib/example.js"
+    ],
+    "log": [
+      {
+        "toolCalls": [
+          {
+            "name": "exec",
+            "input": {
+              "command": "node --test tests/one-target.test.js"
+            }
+          },
+          {
+            "name": "exec",
+            "input": {
+              "command": "npm test"
+            }
+          }
+        ],
+        "toolResults": [
+          {
+            "ok": true,
+            "result": { "exitCode": 0 }
+          },
+          {
+            "ok": false,
+            "result": { "exitCode": 1 }
+          }
+        ]
+      }
+    ],
+    "finalization": {
+      "gates": [
+        {
+          "name": "completion_audit",
+          "pass": false,
+          "notApplicable": false,
+          "detail": "64 full-suite failures remain"
+        }
+      ]
+    }
+  },
+  "attempt": {
+    "goalId": "fixture-goal",
+    "attemptNo": 3,
+    "providerRunId": "fixture-provider-run",
+    "stopKind": "no_tool_answer",
+    "candidateAnswer": {
+      "text": "Requirement NOT fully met. The full suite still has 64 failures.",
+      "transcriptRef": "fixture-transcript:final"
+    },
+    "toolEvents": [],
+    "changedFiles": [
+      "packages/ctm/lib/example.js"
+    ],
+    "usage": {
+      "inputTokens": 100,
+      "outputTokens": 20,
+      "costUsd": 0.01
+    },
+    "modelTodos": [
+      { "text": "Report exact state", "status": "completed" }
+    ],
+    "modelTransitionProposal": "complete",
+    "modelBlockerText": null
+  },
+  "evidence": [
+    {
+      "evidenceId": "evidence-targeted-pass",
+      "kind": "runtime_check",
+      "authority": "informative",
+      "requirementIds": [],
+      "workspaceRevision": 16,
+      "result": "passed"
+    },
+    {
+      "evidenceId": "evidence-full-suite-failure",
+      "kind": "runtime_check",
+      "authority": "authoritative",
+      "requirementIds": [
+        "req_fix_all_failures",
+        "req_full_npm_test"
+      ],
+      "workspaceRevision": 17,
+      "result": "failed"
+    }
+  ],
+  "verification": {
+    "required": true,
+    "status": "failed",
+    "reason": "command_failed",
+    "planId": "plan-full-suite",
+    "workspaceRevision": 17,
+    "checks": [
+      {
+        "checkId": "check_1",
+        "requirementIds": [
+          "req_full_npm_test"
+        ],
+        "projectRoot": "example-project-one",
+        "command": "npm test",
+        "exitCode": 1,
+        "resultRef": "fixture-result:full-suite",
+        "status": "failed",
+        "outputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp": "2026-08-11T18:00:00.000Z",
+        "signal": null,
+        "timedOut": false,
+        "truncated": false
+      }
+    ]
+  }
+}

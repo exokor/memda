@@ -1,0 +1,1625 @@
+{
+  "version": 1,
+  "note": "platform-seam-lint ceilings. Per pattern and area: the measured matching lines outside packages/shared/platform/ and the per-file breakdown. A path that carries a policy term is stored under that term's neutral id (tools/privacy/scan.js redactLocation), never the value, so this OSS-routed file spells no private term. Shrink only: --write-baseline refuses to raise a ceiling (a lowering lands as an isolated commit of this file alone).",
+  "patterns": {
+    "1": {
+      "name": "Group kill by negative pid",
+      "areas": {
+        "ctm": {
+          "ceiling": 11,
+          "files": {
+            "packages/ctm/bin/core-db-shrink-devpool-proof.js": 1,
+            "packages/ctm/bin/delegate-external-proof.js": 1,
+            "packages/ctm/bin/gmail-live-proof.js": 1,
+            "packages/ctm/bin/hub-bridge-job-runner.js": 2,
+            "packages/ctm/bin/pool-sandbox-proof.js": 1,
+            "packages/ctm/lib/background-stop.js": 1,
+            "packages/ctm/lib/disk-reaper/job.js": 1,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js": 1,
+            "packages/ctm/lib/process-launch.js": 1,
+            "packages/ctm/server/parts/26-record-lifecycle.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 17,
+          "files": {
+            "packages/installer/bin/create-memda.js": 1,
+            "packages/installer/lib/service.js": 1,
+            "parity/sandbox/cli.js": 1,
+            "parity/sandbox/index.js": 3,
+            "tools/bounded.js": 2,
+            "tools/durable-job.js": 2,
+            "tools/fast-precommit.js": 1,
+            "tools/lint-changed.js": 1,
+            "tools/lint-parallel.js": 1,
+            "tools/sandbox-cli.js": 1,
+            "tools/test-process-launcher.js": 1,
+            "tools/test-process-registry.js": 2
+          }
+        }
+      }
+    },
+    "2": {
+      "name": "/tmp literal",
+      "areas": {
+        "ctm": {
+          "ceiling": 55,
+          "files": {
+            "packages/ctm/api-reviews.js": 1,
+            "packages/ctm/bin/capture-codex-rollout-records.js": 2,
+            "packages/ctm/bin/ctm-pool.js": 1,
+            "packages/ctm/bin/dev-seed-conversation.js": 1,
+            "packages/ctm/bin/flip-read-census-preload.js": 1,
+            "packages/ctm/bin/qualify-memda-coding-agent.js": 1,
+            "packages/ctm/bin/verify-restart-resume-ux.js": 1,
+            "packages/ctm/bin/verify-teardown-convergence.js": 1,
+            "packages/ctm/bin/worker-context-ab.js": 1,
+            "packages/ctm/lib/approval-scope.js": 5,
+            "packages/ctm/lib/approval-temp-root.js": 4,
+            "packages/ctm/lib/command-targets.js": 1,
+            "packages/ctm/lib/env-file-path.js": 1,
+            "packages/ctm/lib/hermetic-agent-launch-guard.js": 3,
+            "packages/ctm/lib/host-registry.js": 1,
+            "packages/ctm/lib/hub-bridge-put.js": 2,
+            "packages/ctm/lib/landing/module-load-smoke.js": 2,
+            "packages/ctm/lib/permission-bridge-doctor.js": 3,
+            "packages/ctm/lib/permission-match.js": 1,
+            "packages/ctm/lib/review-repo-admission.js": 3,
+            "packages/ctm/lib/session-history/part-01.js": 4,
+            "packages/ctm/lib/session-status-runtime.js": 1,
+            "packages/ctm/lib/worker-tmp-root.js": 11,
+            "packages/ctm/server/api-prompts/part-02.js": 1,
+            "packages/ctm/server/api-prompts/part-06.js": 1,
+            "packages/ctm/server/api-prompts/part-07.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 9,
+          "files": {
+            "packages/agent/coding/shell-sandbox.js": 1,
+            "packages/agent/eval/memory-replay/freeze.js": 1,
+            "packages/agent/lib/client-config-lock/parts/02-errno.js": 3,
+            "packages/agent/lib/mcp-auto-config-policy.js": 1,
+            "packages/agent/lib/mcp-integration/parts/02-functions.js": 1,
+            "packages/agent/runtime/evaluation/cc-replay.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 1,
+          "files": {
+            "packages/shared/sqlite-tmpdir.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 48,
+          "files": {
+            "packages/installer/lib/migrate/backup.js": 1,
+            "packages/installer/lib/migrate/sqlite-tmpdir.js": 1,
+            "parity/sandbox/sandbox.js": 4,
+            "tools/a4-browser-smoke.js": 1,
+            "tools/ctm-dev-cleanup.js": 1,
+            "tools/deflake-log-sanitize.js": 22,
+            "tools/disk-reaper/lib/classify.js": 1,
+            "tools/flaky-report.js": 1,
+            "tools/fs-event-census.js": 1,
+            "tools/lib-test-env.js": 14,
+            "tools/test-slot-broker/parts/01-project-observed.js": 1
+          }
+        }
+      }
+    },
+    "3": {
+      "name": "HOME read",
+      "areas": {
+        "ctm": {
+          "ceiling": 46,
+          "files": {
+            "packages/ctm/bin/agent-hooks-dry-run.js": 1,
+            "packages/ctm/bin/delegate-external-proof.js": 1,
+            "packages/ctm/bin/gmail-live-proof.js": 1,
+            "packages/ctm/lib/agent-hooks-shim.js": 1,
+            "packages/ctm/lib/agent-presets.js": 1,
+            "packages/ctm/lib/api/session-attach.js": 1,
+            "packages/ctm/lib/api/setup-plugins.js": 1,
+            "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js": 2,
+            "packages/ctm/lib/coding-agent-auth.js": 1,
+            "packages/ctm/lib/coding-session-model-sync-state.js": 1,
+            "packages/ctm/lib/ctm-boot-lifecycle.js": 5,
+            "packages/ctm/lib/data-dir.js": 1,
+            "packages/ctm/lib/disk-reaper/job.js": 1,
+            "packages/ctm/lib/fs-watcher/init/01.js": 1,
+            "packages/ctm/lib/launch-plan-worker.js": 2,
+            "packages/ctm/lib/launchd-recovery.js": 1,
+            "packages/ctm/lib/memda-mcp-auto-config.js": 2,
+            "packages/ctm/lib/memda-transcript.js": 1,
+            "packages/ctm/lib/model-overview-brain-fallback.js": 1,
+            "packages/ctm/lib/opencode-conversation-store.js": 1,
+            "packages/ctm/lib/park-journal.js": 1,
+            "packages/ctm/lib/platform-service.js": 1,
+            "packages/ctm/lib/provider-login-broker.js": 3,
+            "packages/ctm/lib/restart-ledger.js": 1,
+            "packages/ctm/lib/resume-cwd.js": 2,
+            "packages/ctm/lib/server-config.js": 1,
+            "packages/ctm/lib/session-analysis-memory.js": 1,
+            "packages/ctm/lib/session-create/codex-native-provider-gate.js": 2,
+            "packages/ctm/lib/session-create/dsh-session.js": 1,
+            "packages/ctm/lib/session-create/provider-process/parts/01-read-codex.js": 1,
+            "packages/ctm/lib/session-workspace-binding.js": 1,
+            "packages/ctm/lib/worktree-cwd.js": 1,
+            "packages/ctm/server/approvals-observation.js": 1,
+            "packages/ctm/workers/read-pool-model-collector.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 12,
+          "files": {
+            "packages/agent/bin/mcp-plugin-probe.js": 1,
+            "packages/agent/brain.js": 1,
+            "packages/agent/brain/brain-join.js": 1,
+            "packages/agent/github/native.js": 1,
+            "packages/agent/http/pool-credentials-api.js": 1,
+            "packages/agent/lib/brain-owner-env.js": 1,
+            "packages/agent/lib/ctm-data-dir.js": 1,
+            "packages/agent/llm/cli-binary.js": 1,
+            "packages/agent/llm/zai.js": 1,
+            "packages/agent/memory/ctm-session-context.js": 2,
+            "packages/agent/memory/session-context-page.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 12,
+          "files": {
+            "packages/shared/github-paths.js": 1,
+            "packages/shared/gws-paths.js": 1,
+            "packages/shared/live-data-guard.js": 1,
+            "packages/shared/overlays.js": 2,
+            "packages/shared/plugin-host/index/parts/01-plugin-error.js": 1,
+            "packages/shared/plugin-host/index/parts/02-run-credential.js": 2,
+            "packages/shared/product-home-dir.js": 2,
+            "packages/shared/provider-key-at-rest.js": 1,
+            "packages/shared/sandbox-cli-env.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 16,
+          "files": {
+            "packages/installer/bin/migrate-unique-keys.js": 1,
+            "parity/sandbox/sandbox.js": 2,
+            "parity/sandbox/seed.js": 1,
+            "tools/ensure-stable-node.js": 1,
+            "tools/fleet-apply.js": 1,
+            "tools/gate-run-record.js": 1,
+            "tools/generate-model-identity-golden.js": 1,
+            "tools/lib-test-env.js": 1,
+            "tools/migrate-column-classes.js": 1,
+            "tools/nightly-receipt.js": 1,
+            "tools/npm-offline-cache.js": 1,
+            "tools/privacy/scan/parts/01-gitleaks-binary.js": 1,
+            "tools/remote-shard/hub-transport.js": 1,
+            "tools/test-cache-retention.js": 1,
+            "tools/test-fixture.js": 1
+          }
+        }
+      }
+    },
+    "4": {
+      "name": "User id",
+      "areas": {
+        "ctm": {
+          "ceiling": 45,
+          "files": {
+            "packages/ctm/api-reviews.js": 1,
+            "packages/ctm/bin/box-forward.js": 2,
+            "packages/ctm/bin/ctm-pool.js": 2,
+            "packages/ctm/bin/storage-migration-supervisor.js": 1,
+            "packages/ctm/lib/cloudflare-setup/local.js": 2,
+            "packages/ctm/lib/codex-paths.js": 1,
+            "packages/ctm/lib/fs-watcher/parts/01-functions.js": 2,
+            "packages/ctm/lib/host-registry.js": 1,
+            "packages/ctm/lib/lan-tls.js": 1,
+            "packages/ctm/lib/managed-tunnel-lease.js": 2,
+            "packages/ctm/lib/microsoft-owner-config.js": 1,
+            "packages/ctm/lib/native-lead-settings-client.js": 6,
+            "packages/ctm/lib/native-lead-settings.js": 2,
+            "packages/ctm/lib/native-lead-tls.js": 4,
+            "packages/ctm/lib/plugin-ingress.js": 1,
+            "packages/ctm/lib/recovery-evidence.js": 1,
+            "packages/ctm/lib/recovery-host-channel.js": 2,
+            "packages/ctm/lib/recovery-private-file.js": 2,
+            "packages/ctm/lib/recovery-production-adapters.js": 1,
+            "packages/ctm/lib/restart-ledger.js": 1,
+            "packages/ctm/lib/surviving-owner-recovery.js": 2,
+            "packages/ctm/lib/worker-tmp-root.js": 2,
+            "packages/ctm/server/api-prompts/part-06.js": 3,
+            "packages/ctm/server/init/07.js": 1,
+            "packages/ctm/server/parts/12-golive-preflight.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 7,
+          "files": {
+            "packages/agent/lib/client-config-lock/parts/02-errno.js": 2,
+            "packages/agent/lib/mcp-integration/parts/01-functions.js": 2,
+            "packages/agent/lib/mcp-integration/parts/02-functions.js": 2,
+            "packages/agent/llm/worker-mcp-routing.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 5,
+          "files": {
+            "packages/shared/owner-write-safety.js": 4,
+            "packages/shared/public-runtime.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 20,
+          "files": {
+            "packages/installer/bin/create-memda.js": 1,
+            "packages/installer/lib/lifecycle.js": 1,
+            "packages/installer/lib/migrate/index/parts/02-merge-step.js": 1,
+            "tools/binary-arch.js": 1,
+            "tools/browser-phase-receipt.js": 1,
+            "tools/deflake-campaign-history.js": 2,
+            "tools/deflake-source-snapshot.js": 4,
+            "tools/fleet-apply.js": 1,
+            "tools/test-browser-release.js": 1,
+            "tools/test-gate-coverage.js": 1,
+            "tools/test-gate-final-receipt.js": 1,
+            "tools/test-impact-graph-cache.js": 1,
+            "tools/test-process-launcher/child-registry.js": 2,
+            "tools/test-slot-broker/parts/01-project-observed.js": 2
+          }
+        }
+      }
+    },
+    "5": {
+      "name": "chmod call",
+      "areas": {
+        "ctm": {
+          "ceiling": 83,
+          "files": {
+            "packages/ctm/bin/capture-pty.js": 2,
+            "packages/ctm/bin/conversation-storage-auto-migration-lib.js": 1,
+            "packages/ctm/bin/lib/fair-compare/dev-instance.js": 1,
+            "packages/ctm/lib/acp/dsh-route-patch.js": 1,
+            "packages/ctm/lib/acp/dsh-usage-log.js": 2,
+            "packages/ctm/lib/agent-auto-update.js": 1,
+            "packages/ctm/lib/agent-bundle/codex-install.js": 2,
+            "packages/ctm/lib/agent-bundle/skill-transfer.js": 5,
+            "packages/ctm/lib/agent-bundle/store.js": 1,
+            "packages/ctm/lib/agent-cli-cache.js": 1,
+            "packages/ctm/lib/agent-hooks-shim.js": 1,
+            "packages/ctm/lib/agent-version-service.js": 1,
+            "packages/ctm/lib/browser-session-registry.js": 1,
+            "packages/ctm/lib/chrome-door/tokens.js": 2,
+            "packages/ctm/lib/cloudflare-setup.js": 6,
+            "packages/ctm/lib/cloudflare-setup/local.js": 2,
+            "packages/ctm/lib/codex-app-server-proxy.js": 1,
+            "packages/ctm/lib/host-registry.js": 2,
+            "packages/ctm/lib/hub-bridge-audit-store.js": 4,
+            "packages/ctm/lib/hub-bridge-put-op.js": 2,
+            "packages/ctm/lib/landing/eventual-hooks-install.js": 2,
+            "packages/ctm/lib/landing/guard-install.js": 2,
+            "packages/ctm/lib/live-data-boot.js": 1,
+            "packages/ctm/lib/managed-browser-profile-migration.js": 1,
+            "packages/ctm/lib/managed-tunnel-lease.js": 1,
+            "packages/ctm/lib/media-journal.js": 2,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js": 3,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-02.js": 2,
+            "packages/ctm/lib/mobile-notification-dispatcher.js": 2,
+            "packages/ctm/lib/painted-row-store.js": 1,
+            "packages/ctm/lib/peer-sign.js": 1,
+            "packages/ctm/lib/platform-service.js": 1,
+            "packages/ctm/lib/plugin-ingress.js": 2,
+            "packages/ctm/lib/plugin-network.js": 1,
+            "packages/ctm/lib/presence-helper.js": 1,
+            "packages/ctm/lib/provider-login-broker.js": 1,
+            "packages/ctm/lib/review-file-write-api.js": 1,
+            "packages/ctm/lib/scrollback-archive-store.js": 5,
+            "packages/ctm/lib/server-config.js": 3,
+            "packages/ctm/lib/tailscale-cert-lifecycle.js": 2,
+            "packages/ctm/lib/tailscale-setup.js": 2,
+            "packages/ctm/lib/worker-tmp-root.js": 2,
+            "packages/ctm/server/api-prompts/part-06.js": 2,
+            "packages/ctm/workers/history/codex-typed-transport-spool.js": 1,
+            "packages/ctm/workers/secure-control-listener.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 23,
+          "files": {
+            "packages/agent/coding/action-memory-store.js": 1,
+            "packages/agent/coding/cli-fallback-mcp-config.js": 1,
+            "packages/agent/coding/turn-result-store.js": 3,
+            "packages/agent/github/accounts.js": 2,
+            "packages/agent/github/install.js": 1,
+            "packages/agent/lib/client-config-lock/parts/02-errno.js": 1,
+            "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js": 1,
+            "packages/agent/lib/mcp-endpoint-file.js": 1,
+            "packages/agent/lib/oauth-token-file.js": 2,
+            "packages/agent/lib/run-artifacts.js": 2,
+            "packages/agent/skills/_bundled/gws-workspace/setup.js": 3,
+            "packages/agent/skills/_bundled/gws-workspace/setup/1-is-gws-installed.js": 3,
+            "packages/agent/tools/lsp-servers.js": 1,
+            "packages/agent/workers/mcp-gateway-process.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 9,
+          "files": {
+            "packages/shared/macos-permissions-ledger.js": 1,
+            "packages/shared/plugin-host/settings.js": 2,
+            "packages/shared/product-home-dir.js": 1,
+            "packages/shared/provider-key-at-rest.js": 2,
+            "packages/shared/public-runtime.js": 1,
+            "packages/shared/sqlite-tmpdir.js": 1,
+            "packages/shared/trajectory-artifact-writer.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 79,
+          "files": {
+            "packages/installer/lib/cutover/agent-repoint.js": 1,
+            "packages/installer/lib/cutover/aux-units.js": 3,
+            "packages/installer/lib/cutover/fake-machine.js": 2,
+            "packages/installer/lib/cutover/fake-service-manager.js": 1,
+            "packages/installer/lib/cutover/rollback-keep.js": 2,
+            "packages/installer/lib/cutover/switch.js": 2,
+            "packages/installer/lib/launchd-job-control.js": 1,
+            "packages/installer/lib/lifecycle.js": 1,
+            "packages/installer/lib/memda-app.js": 2,
+            "packages/installer/lib/migrate/backup.js": 3,
+            "packages/installer/lib/migrate/census.js": 3,
+            "packages/installer/lib/migrate/collision-archive.js": 3,
+            "packages/installer/lib/migrate/engine.js": 1,
+            "packages/installer/lib/migrate/env-adoption.js": 1,
+            "packages/installer/lib/migrate/files/parts/02-is-inside.js": 3,
+            "packages/installer/lib/migrate/fs-writable.js": 2,
+            "packages/installer/lib/migrate/index/parts/02-merge-step.js": 1,
+            "packages/installer/lib/migrate/integrations.js": 2,
+            "packages/installer/lib/migrate/nested-sqlite.js": 3,
+            "packages/installer/lib/migrate/provider-keys.js": 2,
+            "packages/installer/lib/migrate/run-staging.js": 3,
+            "packages/installer/lib/migrate/sessions-consolidate.js": 1,
+            "packages/installer/lib/migrate/sqlite-tmpdir.js": 1,
+            "packages/installer/lib/migrate/sync/files-delta.js": 1,
+            "packages/installer/lib/service-unit.js": 3,
+            "packages/installer/lib/tar-members.js": 1,
+            "parity/sandbox/seed.js": 3,
+            "tools/conversation-storage-v2-migration/part-01.js": 1,
+            "tools/conversation-storage-v2-migration/part-02.js": 1,
+            "tools/deflake-campaign-history.js": 2,
+            "tools/deflake-source-snapshot.js": 2,
+            "tools/dev-refresh-copy.js": 1,
+            "tools/fetch-gitleaks.js": 2,
+            "tools/flaky-ledger-lib.js": 1,
+            "tools/function-size-relocation.js": 1,
+            "tools/gate-run-record.js": 2,
+            "tools/lib-test-env.js": 3,
+            "tools/nightly-schedule.js": 1,
+            "tools/privacy/gitleaks-config.js": 1,
+            "tools/split-file/browser-record.js": 1,
+            "tools/split-file/classic-operations.js": 1,
+            "tools/split-file/emit-browser-iife.js": 1,
+            "tools/test-browser-selection.js": 3,
+            "tools/test-result-cache.js": 2,
+            "tools/test-template-cache.js": 1
+          }
+        }
+      }
+    },
+    "6": {
+      "name": "Owner-only mode literal",
+      "areas": {
+        "ctm": {
+          "ceiling": 260,
+          "files": {
+            "packages/ctm/bin/capture-pty.js": 3,
+            "packages/ctm/bin/claude-launch-canary.js": 1,
+            "packages/ctm/bin/client-health-cdp.js": 1,
+            "packages/ctm/bin/conversation-storage-auto-migration-lib.js": 4,
+            "packages/ctm/bin/install-model-tokenizer.js": 2,
+            "packages/ctm/bin/repair-session-image-refs.js": 1,
+            "packages/ctm/bin/storage-migration-supervisor.js": 2,
+            "packages/ctm/bin/worker-context-ab.js": 2,
+            "packages/ctm/db/parts/02-quick-check.js": 5,
+            "packages/ctm/db/parts/10-classify-domain.js": 2,
+            "packages/ctm/lib/acp/dsh-route-patch.js": 2,
+            "packages/ctm/lib/acp/dsh-usage-log.js": 2,
+            "packages/ctm/lib/agent-auto-update-runtime.js": 1,
+            "packages/ctm/lib/agent-auto-update.js": 2,
+            "packages/ctm/lib/agent-bundle/store.js": 2,
+            "packages/ctm/lib/agent-cli-cache.js": 1,
+            "packages/ctm/lib/agent-version-service.js": 1,
+            "packages/ctm/lib/api/memory-sync-routes.js": 3,
+            "packages/ctm/lib/api/setup-wizard-handlers.js": 2,
+            "packages/ctm/lib/api/setup.js": 1,
+            "packages/ctm/lib/best-of-attempts.js": 2,
+            "packages/ctm/lib/browser-session-registry.js": 5,
+            "packages/ctm/lib/browser-use-adapter/init/01.js": 1,
+            "packages/ctm/lib/chrome-door/tokens.js": 2,
+            "packages/ctm/lib/claude-launch-canary.js": 1,
+            "packages/ctm/lib/cloudflare-setup.js": 12,
+            "packages/ctm/lib/cloudflare-setup/local.js": 5,
+            "packages/ctm/lib/codex-app-server-proxy.js": 2,
+            "packages/ctm/lib/codex-approval-proxy-runtime.js": 1,
+            "packages/ctm/lib/codex-worker-model-catalog.js": 1,
+            "packages/ctm/lib/connection-alerts.js": 1,
+            "packages/ctm/lib/domain-split-health.js": 1,
+            "packages/ctm/lib/fatal-crash-report.js": 1,
+            "packages/ctm/lib/fleet-fsevents-watch.js": 1,
+            "packages/ctm/lib/fleet-hub.js": 2,
+            "packages/ctm/lib/fleet-update.js": 12,
+            "packages/ctm/lib/golive-plan/parts/01-functions.js": 3,
+            "packages/ctm/lib/harness-model-profile.js": 3,
+            "packages/ctm/lib/host-fsevents-monitor.js": 1,
+            "packages/ctm/lib/host-fseventsd-sampler.js": 2,
+            "packages/ctm/lib/host-handoff.js": 1,
+            "packages/ctm/lib/host-registry.js": 6,
+            "packages/ctm/lib/hub-bridge-access.js": 1,
+            "packages/ctm/lib/hub-bridge-put-op.js": 7,
+            "packages/ctm/lib/jsonl-structured-omission.js": 1,
+            "packages/ctm/lib/lan-tls.js": 1,
+            "packages/ctm/lib/landing/candidate-store.js": 1,
+            "packages/ctm/lib/landing/data-home-pin.js": 1,
+            "packages/ctm/lib/landing/eventual-state.js": 1,
+            "packages/ctm/lib/landing/journal.js": 1,
+            "packages/ctm/lib/landing/publication-admission.js": 1,
+            "packages/ctm/lib/landing/publication-store.js": 3,
+            "packages/ctm/lib/landing/rewake-watch.js": 1,
+            "packages/ctm/lib/machine-pool.js": 1,
+            "packages/ctm/lib/main-db-census.js": 2,
+            "packages/ctm/lib/managed-browser-profile-migration.js": 7,
+            "packages/ctm/lib/managed-tunnel-lease.js": 4,
+            "packages/ctm/lib/media-journal.js": 5,
+            "packages/ctm/lib/media-store.js": 4,
+            "packages/ctm/lib/memda-history-migration-lock.js": 1,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js": 9,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-02.js": 6,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-03.js": 2,
+            "packages/ctm/lib/microsoft-owner-config.js": 1,
+            "packages/ctm/lib/mobile-notification-dispatcher.js": 3,
+            "packages/ctm/lib/model-proxy/proxy-instance-record.js": 2,
+            "packages/ctm/lib/model-proxy/request-budget-store.js": 2,
+            "packages/ctm/lib/model-proxy/stream-accounting.js": 2,
+            "packages/ctm/lib/native-lead-settings-client.js": 4,
+            "packages/ctm/lib/native-lead-tls.js": 2,
+            "packages/ctm/lib/painted-row-store.js": 4,
+            "packages/ctm/lib/peer-sign.js": 3,
+            "packages/ctm/lib/platform-service.js": 1,
+            "packages/ctm/lib/plugin-ingress.js": 3,
+            "packages/ctm/lib/plugin-network.js": 3,
+            "packages/ctm/lib/pool-routes.js": 1,
+            "packages/ctm/lib/program/lane-launch.js": 2,
+            "packages/ctm/lib/program/lane-review.js": 1,
+            "packages/ctm/lib/program/lane-workspace.js": 1,
+            "packages/ctm/lib/provider-login-broker.js": 1,
+            "packages/ctm/lib/reach-grants.js": 2,
+            "packages/ctm/lib/reach-links.js": 2,
+            "packages/ctm/lib/resume-transcript-writers.js": 2,
+            "packages/ctm/lib/safe-upload-stage.js": 2,
+            "packages/ctm/lib/scrollback-archive-quarantine.js": 3,
+            "packages/ctm/lib/scrollback-archive-store.js": 8,
+            "packages/ctm/lib/scrollback-block-store.js": 4,
+            "packages/ctm/lib/server-config.js": 3,
+            "packages/ctm/lib/session-analysis-inventory.js": 1,
+            "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js": 1,
+            "packages/ctm/lib/session-create/worker-ledger.js": 1,
+            "packages/ctm/lib/session-create/worker-watch.js": 1,
+            "packages/ctm/lib/session-host-helpers.js": 1,
+            "packages/ctm/lib/session-inbox-watch.js": 3,
+            "packages/ctm/lib/setup-network-config.js": 1,
+            "packages/ctm/lib/storage-migration.js": 1,
+            "packages/ctm/lib/surviving-owner-recovery.js": 3,
+            "packages/ctm/lib/tailscale-cert-lifecycle.js": 7,
+            "packages/ctm/lib/tailscale-setup.js": 3,
+            "packages/ctm/lib/tunnel-egress-ledger.js": 1,
+            "packages/ctm/lib/worker-tmp-root.js": 2,
+            "packages/ctm/workers/claude-desktop-index-process.js": 1,
+            "packages/ctm/workers/history/codex-typed-transport-spool.js": 2,
+            "packages/ctm/workers/secure-control-listener.js": 3
+          }
+        },
+        "memda": {
+          "ceiling": 94,
+          "files": {
+            "packages/agent/bin/agent-memory-audit.js": 3,
+            "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js": 2,
+            "packages/agent/brain/core/4-complete-runtime-work-item.js": 1,
+            "packages/agent/chat/attachment-storage.js": 1,
+            "packages/agent/coding/action-memory-store.js": 6,
+            "packages/agent/coding/agent-shell-env.js": 1,
+            "packages/agent/coding/cli-fallback-mcp-config.js": 2,
+            "packages/agent/coding/session-journal.js": 2,
+            "packages/agent/coding/turn-result-store.js": 5,
+            "packages/agent/coding/workspace-replay.js": 2,
+            "packages/agent/conversation/training-purge-adapter.js": 1,
+            "packages/agent/db/write-audit.js": 2,
+            "packages/agent/embeddings.js": 1,
+            "packages/agent/eval/memory-replay/freeze.js": 2,
+            "packages/agent/github/accounts.js": 2,
+            "packages/agent/github/install.js": 2,
+            "packages/agent/http/admin-api.js": 1,
+            "packages/agent/http/model-admin.js": 1,
+            "packages/agent/http/shadow-api.js": 1,
+            "packages/agent/lib/agent-config.js": 2,
+            "packages/agent/lib/boot-preflight.js": 1,
+            "packages/agent/lib/client-config-lock/parts/02-errno.js": 7,
+            "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js": 2,
+            "packages/agent/lib/config-backup.js": 2,
+            "packages/agent/lib/incident-log.js": 1,
+            "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js": 3,
+            "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js": 3,
+            "packages/agent/lib/mcp-integration/parts/02-functions.js": 4,
+            "packages/agent/lib/oauth-token-file.js": 4,
+            "packages/agent/lib/rotating-cpu-profiler.js": 1,
+            "packages/agent/lib/run-artifacts.js": 4,
+            "packages/agent/llm/ollama-setup.js": 1,
+            "packages/agent/llm/usage-delivery.js": 1,
+            "packages/agent/runtime/evaluation/catalog-store.js": 2,
+            "packages/agent/scripts/reconcile-phantom-brain.js": 3,
+            "packages/agent/skills/_bundled/gws-workspace/setup.js": 6,
+            "packages/agent/skills/_bundled/gws-workspace/setup/1-is-gws-installed.js": 3,
+            "packages/agent/telemetry.js": 2,
+            "packages/agent/tools/local-tools.js": 1,
+            "packages/agent/tools/slack-owner.js": 1,
+            "packages/agent/workers/mcp-gateway-process.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 31,
+          "files": {
+            "packages/shared/host-identity.js": 1,
+            "packages/shared/macos-permissions-ledger.js": 2,
+            "packages/shared/plugin-host/index/parts/01-plugin-error.js": 4,
+            "packages/shared/plugin-host/settings.js": 4,
+            "packages/shared/product-home-dir.js": 4,
+            "packages/shared/provider-key-at-rest.js": 4,
+            "packages/shared/public-runtime.js": 1,
+            "packages/shared/release-filesystem/part-01.js": 1,
+            "packages/shared/release-filesystem/part-02.js": 1,
+            "packages/shared/release-filesystem/part-03.js": 1,
+            "packages/shared/sqlite-tmpdir.js": 2,
+            "packages/shared/sqlite-write-lock.js": 2,
+            "packages/shared/trajectory-artifact-writer.js": 4
+          }
+        },
+        "infra": {
+          "ceiling": 211,
+          "files": {
+            "packages/installer/bin/migrate-unique-keys.js": 1,
+            "packages/installer/lib/cutover/agent-repoint.js": 5,
+            "packages/installer/lib/cutover/aux-units.js": 2,
+            "packages/installer/lib/cutover/env-step.js": 2,
+            "packages/installer/lib/cutover/fake-machine.js": 1,
+            "packages/installer/lib/cutover/journal-store.js": 2,
+            "packages/installer/lib/cutover/rollback-keep.js": 5,
+            "packages/installer/lib/cutover/switch.js": 4,
+            "packages/installer/lib/launchd-job-control.js": 3,
+            "packages/installer/lib/memda-app.js": 4,
+            "packages/installer/lib/migrate/agent-config.js": 2,
+            "packages/installer/lib/migrate/backup.js": 9,
+            "packages/installer/lib/migrate/boot-marker.js": 3,
+            "packages/installer/lib/migrate/census.js": 4,
+            "packages/installer/lib/migrate/collision-archive.js": 2,
+            "packages/installer/lib/migrate/engine.js": 2,
+            "packages/installer/lib/migrate/env-adoption.js": 2,
+            "packages/installer/lib/migrate/files-manifest.js": 3,
+            "packages/installer/lib/migrate/fs-writable.js": 1,
+            "packages/installer/lib/migrate/identity-carry.js": 1,
+            "packages/installer/lib/migrate/index/parts/02-merge-step.js": 3,
+            "packages/installer/lib/migrate/integrations.js": 5,
+            "packages/installer/lib/migrate/journal.js": 4,
+            "packages/installer/lib/migrate/nested-sqlite.js": 3,
+            "packages/installer/lib/migrate/pinned-defaults.js": 1,
+            "packages/installer/lib/migrate/provider-keys.js": 2,
+            "packages/installer/lib/migrate/receipt.js": 1,
+            "packages/installer/lib/migrate/rehearse.js": 2,
+            "packages/installer/lib/migrate/run-staging.js": 4,
+            "packages/installer/lib/migrate/sessions-consolidate.js": 2,
+            "packages/installer/lib/migrate/sqlite-tmpdir.js": 2,
+            "packages/installer/lib/migrate/sync/db-delta.js": 2,
+            "packages/installer/lib/migrate/sync/files-delta.js": 1,
+            "packages/installer/lib/migrate/sync/state.js": 1,
+            "packages/installer/lib/service-unit.js": 7,
+            "parity/sandbox/denylist.js": 1,
+            "parity/sandbox/index.js": 1,
+            "tools/browser-duration-history.js": 1,
+            "tools/browser-phase-receipt.js": 6,
+            "tools/conversation-storage-v2-migration/part-01.js": 2,
+            "tools/conversation-storage-v2-migration/part-02.js": 2,
+            "tools/deflake-campaign-history.js": 10,
+            "tools/deflake-log-sanitize.js": 1,
+            "tools/deflake-source-snapshot.js": 8,
+            "tools/dev-refresh-copy.js": 3,
+            "tools/fetch-gitleaks.js": 3,
+            "tools/flaky-ledger-lib.js": 3,
+            "tools/fleet-apply.js": 2,
+            "tools/function-size-relocation.js": 1,
+            "tools/gate-base-red.js": 1,
+            "tools/gate-run-record.js": 7,
+            "tools/lib-test-env.js": 4,
+            "tools/migrate-column-classes.js": 1,
+            "tools/nightly-receipt.js": 14,
+            "tools/nightly-schedule.js": 5,
+            "tools/privacy/gitleaks-config.js": 2,
+            "tools/qualify-codex.js": 2,
+            "tools/render-edited-select.js": 1,
+            "tools/setup.js": 2,
+            "tools/test-browser-release.js": 1,
+            "tools/test-browser-selection.js": 9,
+            "tools/test-gate-coverage.js": 7,
+            "tools/test-gate-final-receipt.js": 1,
+            "tools/test-impact-graph-cache.js": 1,
+            "tools/test-impact-graph.js": 1,
+            "tools/test-plan.js": 1,
+            "tools/test-render-lane.js": 2,
+            "tools/test-result-cache.js": 4,
+            "tools/test-slot-broker/init/02.js": 1,
+            "tools/test-slot-broker/parts/01-project-observed.js": 1,
+            "tools/with-test-slots.js": 1
+          }
+        }
+      }
+    },
+    "7": {
+      "name": "Symlink creation",
+      "areas": {
+        "ctm": {
+          "ceiling": 4,
+          "files": {
+            "packages/ctm/bin/compare-published-composer.js": 1,
+            "packages/ctm/db/parts/10-classify-domain.js": 1,
+            "packages/ctm/lib/landing/module-load-smoke.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 14,
+          "files": {
+            "packages/installer/lib/migrate/backup.js": 4,
+            "packages/installer/lib/migrate/files/parts/02-is-inside.js": 1,
+            "packages/installer/lib/tar-members.js": 1,
+            "parity/sandbox/sandbox.js": 2,
+            "parity/sandbox/seed.js": 1,
+            "tools/deflake-source-snapshot.js": 1,
+            "tools/deps-doctor.js": 1,
+            "tools/gate-base-red.js": 1,
+            "tools/lib-test-env.js": 1,
+            "tools/split-file/verify.js": 1
+          }
+        }
+      }
+    },
+    "8": {
+      "name": "Hard-link creation",
+      "areas": {
+        "ctm": {
+          "ceiling": 24,
+          "files": {
+            "packages/ctm/bin/install-model-tokenizer.js": 1,
+            "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js": 1,
+            "packages/ctm/lib/fleet-update.js": 2,
+            "packages/ctm/lib/harness-model-profile.js": 1,
+            "packages/ctm/lib/landing/eventual-hooks-install.js": 2,
+            "packages/ctm/lib/landing/rewake-watch.js": 2,
+            "packages/ctm/lib/managed-tunnel-lease.js": 1,
+            "packages/ctm/lib/native-lead-tls.js": 2,
+            "packages/ctm/lib/reach-links.js": 2,
+            "packages/ctm/lib/resume-transcript-writers.js": 3,
+            "packages/ctm/lib/safe-upload-stage.js": 1,
+            "packages/ctm/lib/session-inbox-watch.js": 2,
+            "packages/ctm/lib/surviving-owner-recovery.js": 1,
+            "packages/ctm/lib/transcript-archiver.js": 3
+          }
+        },
+        "memda": {
+          "ceiling": 1,
+          "files": {
+            "packages/agent/bin/brain-purge-legacy-ctm.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 3,
+          "files": {
+            "packages/shared/provider-key-at-rest.js": 1,
+            "packages/shared/release-filesystem/part-03.js": 2
+          }
+        },
+        "infra": {
+          "ceiling": 6,
+          "files": {
+            "packages/installer/lib/tar-members.js": 1,
+            "tools/a4-css-equivalence.js": 1,
+            "tools/deflake-campaign-history.js": 1,
+            "tools/deps-doctor.js": 1,
+            "tools/gate-run-record.js": 1,
+            "tools/test-gate-coverage.js": 1
+          }
+        }
+      }
+    },
+    "9": {
+      "name": "ps/lsof/pgrep/pkill as a program name",
+      "areas": {
+        "ctm": {
+          "ceiling": 39,
+          "files": {
+            "packages/ctm/bin/conversation-storage-memda-owner.js": 2,
+            "packages/ctm/bin/mcp-census.js": 1,
+            "packages/ctm/bin/measure-sweep-stall.js": 1,
+            "packages/ctm/bin/memory-census.js": 2,
+            "packages/ctm/lib/approval-clause-policy.js": 1,
+            "packages/ctm/lib/background-stop.js": 1,
+            "packages/ctm/lib/chrome-door/status.js": 1,
+            "packages/ctm/lib/cloudflare-setup/local.js": 1,
+            "packages/ctm/lib/ctm-plugin-session-reload.js": 1,
+            "packages/ctm/lib/devtunnel-singleton.js": 3,
+            "packages/ctm/lib/host-fseventsd-sampler.js": 1,
+            "packages/ctm/lib/host-registry.js": 1,
+            "packages/ctm/lib/host-stats.js": 2,
+            "packages/ctm/lib/landing/lease.js": 1,
+            "packages/ctm/lib/memda-supervisor.js": 5,
+            "packages/ctm/lib/model-proxy/proxy-instance-record.js": 2,
+            "packages/ctm/lib/oneoff/queue-session-policy.js": 1,
+            "packages/ctm/lib/recovery-evidence.js": 1,
+            "packages/ctm/lib/server-memory-sampler.js": 1,
+            "packages/ctm/lib/session-cpu-time.js": 1,
+            "packages/ctm/lib/session-resource-sampler.js": 3,
+            "packages/ctm/lib/session-verify.js": 1,
+            "packages/ctm/scripts/opencode-v2-contract-probe.js": 2,
+            "packages/ctm/server/parts/27-state-sync.js": 2,
+            "packages/ctm/server/parts/57-pid-command.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 7,
+          "files": {
+            "packages/agent/bin/mcp-plugin-probe.js": 1,
+            "packages/agent/lib/mcp-gateway-downstream/parts/02-create-downstream.js": 1,
+            "packages/agent/lib/memory-inventory.js": 1,
+            "packages/agent/lib/runtime-process-inventory.js": 1,
+            "packages/agent/tools/port-detector.js": 1,
+            "packages/agent/tools/shell-policy.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 30,
+          "files": {
+            "packages/installer/lib/cutover/checkout-helpers.js": 2,
+            "packages/installer/lib/cutover/fake-machine.js": 1,
+            "packages/installer/lib/cutover/fake-service-manager.js": 1,
+            "packages/installer/lib/service.js": 1,
+            "parity/sandbox/canary-check.js": 2,
+            "parity/sandbox/egress-guard.js": 1,
+            "parity/sandbox/index.js": 2,
+            "parity/sandbox/sandbox.js": 2,
+            "tools/bg-task-census.js": 1,
+            "tools/ctm-dev-cleanup.js": 3,
+            "tools/deflake-source-snapshot.js": 1,
+            "tools/disk-reaper/lib/holders.js": 1,
+            "tools/lint-changed.js": 1,
+            "tools/precommit-staged-sweep.js": 1,
+            "tools/remote-bench.js": 1,
+            "tools/test-broker-context.js": 3,
+            "tools/test-browser-selection.js": 1,
+            "tools/test-host-sample.js": 3,
+            "tools/test-process-launcher/suite-helpers.js": 1,
+            "tools/test-slot-delegation/parts/01-validate-descriptor.js": 1
+          }
+        }
+      }
+    },
+    "10": {
+      "name": "which as a program name",
+      "areas": {
+        "ctm": {
+          "ceiling": 4,
+          "files": {
+            "packages/ctm/bin/pool-sandbox-proof.js": 1,
+            "packages/ctm/lib/approval-clause-policy.js": 1,
+            "packages/ctm/lib/lane-review/reasoning-doubts.js": 1,
+            "packages/ctm/server/init/07.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 9,
+          "files": {
+            "packages/agent/context/context-builder.js": 1,
+            "packages/agent/extraction/entity-normalizer.js": 1,
+            "packages/agent/lib/chat-read-operations.js": 1,
+            "packages/agent/llm/default-fallback/parts/01-classify.js": 1,
+            "packages/agent/llm/ollama-setup.js": 1,
+            "packages/agent/scripts/eval-embeddings.js": 1,
+            "packages/agent/tools/formatter.js": 1,
+            "packages/agent/tools/lsp-servers.js": 1,
+            "packages/agent/tools/shell-policy.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 2,
+          "files": {
+            "packages/installer/lib/service-unit.js": 1,
+            "tools/lib-test-home.js": 1
+          }
+        }
+      }
+    },
+    "11": {
+      "name": "POSIX shell literal",
+      "areas": {
+        "ctm": {
+          "ceiling": 62,
+          "files": {
+            "packages/ctm/api-reviews.js": 1,
+            "packages/ctm/bin/claude-hook.js": 1,
+            "packages/ctm/bin/codex-lead-work-hook.js": 2,
+            "packages/ctm/bin/composer-typing-latency.js": 1,
+            "packages/ctm/bin/delegate-predictor-bakeoff.js": 2,
+            "packages/ctm/bin/lead-wait-census.js": 1,
+            "packages/ctm/bin/worker-context-ab.js": 2,
+            "packages/ctm/lib/api/ingress.js": 1,
+            "packages/ctm/lib/approval-blocklist-policy.js": 3,
+            "packages/ctm/lib/approval-rule-validity.js": 1,
+            "packages/ctm/lib/approval-scope.js": 3,
+            "packages/ctm/lib/approval-shell-dialect.js": 2,
+            "packages/ctm/lib/claude-transcript-terminal-renderer.js": 2,
+            "packages/ctm/lib/cloud-add.js": 1,
+            "packages/ctm/lib/codex-approval-bridge.js": 3,
+            "packages/ctm/lib/codex-approval-proxy-runtime.js": 1,
+            "packages/ctm/lib/codex-owned-cells.js": 1,
+            "packages/ctm/lib/create/resolve-launch-params.js": 1,
+            "packages/ctm/lib/hermetic-agent-launch-guard.js": 1,
+            "packages/ctm/lib/hub-bridge-ops.js": 1,
+            "packages/ctm/lib/landing/fleet-bootstrap.js": 2,
+            "packages/ctm/lib/landing/owner-merge.js": 1,
+            "packages/ctm/lib/landing/rewake-watch.js": 3,
+            "packages/ctm/lib/landing/train.js": 1,
+            "packages/ctm/lib/lead-work-policy.js": 1,
+            "packages/ctm/lib/memda-action-plan-policy.js": 1,
+            "packages/ctm/lib/memda-permission-policy.js": 1,
+            "packages/ctm/lib/oneoff/queue-session-policy.js": 1,
+            "packages/ctm/lib/permission-match.js": 1,
+            "packages/ctm/lib/platform-service.js": 1,
+            "packages/ctm/lib/predictor/features.js": 1,
+            "packages/ctm/lib/program/batch-integrate.js": 1,
+            "packages/ctm/lib/provider-login-tab.js": 1,
+            "packages/ctm/lib/session-create/prepared.js": 2,
+            "packages/ctm/lib/session-create/worker-brief.js": 1,
+            "packages/ctm/lib/tool-kind.js": 1,
+            "packages/ctm/lib/worker-display/classify-command.js": 1,
+            "packages/ctm/lib/worker-parity-report.js": 1,
+            "packages/ctm/scripts/perf-smoke-dev.js": 2,
+            "packages/ctm/server/api-prompts/part-08.js": 1,
+            "packages/ctm/server/git-utils/part-01.js": 1,
+            "packages/ctm/server/init/06.js": 1,
+            "packages/ctm/server/parts/03-complete-restore.js": 3,
+            "packages/ctm/server/parts/12-golive-preflight.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 126,
+          "files": {
+            "packages/agent/coding/agents-md-bootstrap.js": 1,
+            "packages/agent/coding/capability-broker.js": 1,
+            "packages/agent/coding/goal/evidence-ledger.js": 1,
+            "packages/agent/coding/hooks/registry.js": 1,
+            "packages/agent/coding/instruction-service.js": 1,
+            "packages/agent/coding/permission-rules-store.js": 4,
+            "packages/agent/coding/permission-service.js": 5,
+            "packages/agent/coding/project-verification.js": 1,
+            "packages/agent/coding/shell-sandbox.js": 3,
+            "packages/agent/coding/stream-processor.js": 1,
+            "packages/agent/coding/user-hooks.js": 1,
+            "packages/agent/external-action-gateway.js": 1,
+            "packages/agent/http/model-admin.js": 3,
+            "packages/agent/jobs/skill-executor.js": 1,
+            "packages/agent/llm/text-tool-calls.js": 1,
+            "packages/agent/runtime/evaluation/swebench-docker.js": 2,
+            "packages/agent/security/audit.js": 2,
+            "packages/agent/tools/local-tools.js": 1,
+            "packages/agent/tools/lsp-servers.js": 1,
+            "packages/agent/tools/permission-checker.js": 3,
+            "packages/agent/tools/permission-rules.js": 82,
+            "packages/agent/tools/shell-analyzer.js": 3,
+            "packages/agent/tools/shell-invocation.js": 1,
+            "packages/agent/tools/shell-policy.js": 5
+          }
+        },
+        "packages/shared": {
+          "ceiling": 8,
+          "files": {
+            "packages/shared/owner-sinks.js": 1,
+            "packages/shared/permission-kernel.js": 1,
+            "packages/shared/shell-action-plan.js": 1,
+            "packages/shared/shell-semantic-core.js": 4,
+            "packages/shared/shell-semantic-runner.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 12,
+          "files": {
+            "packages/installer/lib/service-unit.js": 1,
+            "parity/sandbox/egress-guard.js": 1,
+            "parity/sandbox/index.js": 4,
+            "tools/check-node-abi.js": 1,
+            "tools/landing-derived-paths.js": 1,
+            "tools/nightly-schedule.js": 2,
+            "tools/person-name-lint.js": 1,
+            "tools/split-file/ledgers.js": 1
+          }
+        }
+      }
+    },
+    "12": {
+      "name": "Service-manager program",
+      "areas": {
+        "ctm": {
+          "ceiling": 23,
+          "files": {
+            "packages/ctm/bin/box-forward.js": 2,
+            "packages/ctm/bin/ctm-pool.js": 1,
+            "packages/ctm/bin/storage-migration-supervisor.js": 1,
+            "packages/ctm/lib/access-methods-forwards.js": 2,
+            "packages/ctm/lib/access-methods/launch-agents.js": 1,
+            "packages/ctm/lib/approval-scope.js": 2,
+            "packages/ctm/lib/cloudflare-setup.js": 2,
+            "packages/ctm/lib/cloudflare-setup/local.js": 2,
+            "packages/ctm/lib/fleet-update.js": 2,
+            "packages/ctm/lib/landing/runner-launch.js": 1,
+            "packages/ctm/lib/oneoff/queue-session-policy.js": 1,
+            "packages/ctm/lib/platform-service.js": 4,
+            "packages/ctm/lib/restart-ledger.js": 1,
+            "packages/ctm/lib/systemd-scope.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 45,
+          "files": {
+            "packages/installer/bin/create-memda.js": 2,
+            "packages/installer/lib/cutover/aux-units.js": 12,
+            "packages/installer/lib/cutover/fake-machine.js": 3,
+            "packages/installer/lib/cutover/fake-service-manager.js": 2,
+            "packages/installer/lib/cutover/switch.js": 1,
+            "packages/installer/lib/launchd-job-control.js": 1,
+            "packages/installer/lib/lifecycle.js": 1,
+            "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js": 4,
+            "packages/installer/lib/migrate/rehearse.js": 2,
+            "packages/installer/lib/service-exec.js": 1,
+            "packages/installer/lib/service-unit.js": 8,
+            "parity/sandbox/egress-guard.js": 1,
+            "tools/durable-job.js": 5,
+            "tools/fleet-apply.js": 2
+          }
+        }
+      }
+    },
+    "13": {
+      "name": "Socket file path",
+      "areas": {
+        "ctm": {
+          "ceiling": 12,
+          "files": {
+            "packages/ctm/lib/codex-approval-proxy-runtime.js": 2,
+            "packages/ctm/lib/host-handoff-orchestrator.js": 1,
+            "packages/ctm/lib/host-registry.js": 2,
+            "packages/ctm/lib/instance-lock.js": 2,
+            "packages/ctm/lib/plugin-ingress.js": 1,
+            "packages/ctm/lib/recovery-host-upgrade.js": 1,
+            "packages/ctm/lib/session-host-adapters.js": 1,
+            "packages/ctm/lib/session-host-manager/part-02.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 3,
+          "files": {
+            "packages/installer/lib/migrate/backup.js": 2,
+            "packages/installer/lib/migrate/live-writes.js": 1
+          }
+        }
+      }
+    },
+    "14": {
+      "name": "Signal listener",
+      "areas": {
+        "ctm": {
+          "ceiling": 7,
+          "files": {
+            "packages/ctm/bin/flip-read-census-preload.js": 1,
+            "packages/ctm/bin/land-warm-sweep.js": 1,
+            "packages/ctm/bin/lib/changed-shards.js": 2,
+            "packages/ctm/lib/model-proxy/proxy-cli.js": 1,
+            "packages/ctm/lib/oauth-proxy-supervisor.js": 1,
+            "packages/ctm/server/init/05.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 2,
+          "files": {
+            "packages/agent/bin/memda-mcp-stdio/init/01.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 4,
+          "files": {
+            "packages/installer/lib/cutover/fake-machine.js": 2,
+            "tools/test-gate-progress.js": 2
+          }
+        }
+      }
+    },
+    "15": {
+      "name": "/proc/ literal",
+      "areas": {
+        "ctm": {
+          "ceiling": 17,
+          "files": {
+            "packages/ctm/lib/chrome-door/status.js": 2,
+            "packages/ctm/lib/host-stats.js": 1,
+            "packages/ctm/lib/landing/data-home-pin.js": 2,
+            "packages/ctm/lib/landing/port-census.js": 6,
+            "packages/ctm/lib/landing/rewake-watch.js": 2,
+            "packages/ctm/lib/lead-session-policy.js": 1,
+            "packages/ctm/lib/restart-ledger.js": 1,
+            "packages/ctm/server/parts/27-state-sync.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 2,
+          "files": {
+            "packages/agent/lib/mcp-stdio-replies.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 2,
+          "files": {
+            "packages/shared/orphan-parents.js": 2
+          }
+        },
+        "infra": {
+          "ceiling": 20,
+          "files": {
+            "packages/installer/lib/cutover/checkout-helpers.js": 4,
+            "packages/installer/lib/cutover/fake-machine.js": 2,
+            "packages/installer/lib/cutover/fake-service-manager.js": 3,
+            "parity/sandbox/canary-check.js": 1,
+            "parity/sandbox/index.js": 2,
+            "tools/lib-test-parent-watchdog.js": 1,
+            "tools/lint-changed.js": 1,
+            "tools/precommit-staged-sweep.js": 3,
+            "tools/test-broker-context.js": 2,
+            "tools/test-browser-release.js": 1
+          }
+        }
+      }
+    },
+    "16": {
+      "name": "Desktop program",
+      "areas": {
+        "ctm": {
+          "ceiling": 190,
+          "files": {
+            "packages/ctm/api-reviews.js": 4,
+            "packages/ctm/bin/approval-delivery-truth-lint.js": 1,
+            "packages/ctm/bin/delegate-predictor-bakeoff.js": 2,
+            "packages/ctm/bin/gen-auth-matrix.js": 1,
+            "packages/ctm/bin/landing-state-vocab-lint.js": 1,
+            "packages/ctm/bin/oneoff-census.js": 3,
+            "packages/ctm/bin/owner-question-census.js": 1,
+            "packages/ctm/bin/program-oversight-census.js": 3,
+            "packages/ctm/bin/qualify-memda-coding-agent.js": 1,
+            "packages/ctm/db/init/02.js": 1,
+            "packages/ctm/db/parts/01-sync-outbox.js": 2,
+            "packages/ctm/db/parts/03-write-lock.js": 1,
+            "packages/ctm/db/parts/04-runtime-kernel.js": 1,
+            "packages/ctm/db/parts/06-current-hosted.js": 3,
+            "packages/ctm/db/parts/07-apply-sync.js": 2,
+            "packages/ctm/db/parts/09-parse-runtime.js": 1,
+            "packages/ctm/db/parts/12-run-migrations.js": 3,
+            "packages/ctm/db/parts/19-normalize-review.js": 6,
+            "packages/ctm/db/parts/20-update-startup.js": 2,
+            "packages/ctm/db/parts/27-set-session.js": 1,
+            "packages/ctm/lib/access-methods-apply.js": 1,
+            "packages/ctm/lib/api/fleet.js": 1,
+            "packages/ctm/lib/api/permissions.js": 1,
+            "packages/ctm/lib/approval-ai-refinement.js": 1,
+            "packages/ctm/lib/approval-breaker.js": 5,
+            "packages/ctm/lib/bulk-read-service-client.js": 2,
+            "packages/ctm/lib/claude-desktop-index-client.js": 1,
+            "packages/ctm/lib/codesign-identity.js": 17,
+            "packages/ctm/lib/codex-app-server-proxy.js": 1,
+            "packages/ctm/lib/desktop-notify.js": 1,
+            "packages/ctm/lib/golive-acceptance/parts/01-functions.js": 1,
+            "packages/ctm/lib/golive-evidence.js": 2,
+            "packages/ctm/lib/golive-plan/parts/01-functions.js": 1,
+            "packages/ctm/lib/headless-term-service/parts/01-functions.js": 1,
+            "packages/ctm/lib/headless-term-service/parts/03-functions.js": 1,
+            "packages/ctm/lib/host-cpu-categories.js": 2,
+            "packages/ctm/lib/hub-bridge-browser-access.js": 2,
+            "packages/ctm/lib/landing/eventual-enrollment.js": 2,
+            "packages/ctm/lib/landing/eventual-state.js": 2,
+            "packages/ctm/lib/landing/fix-request-cli.js": 1,
+            "packages/ctm/lib/landing/fix-request.js": 1,
+            "packages/ctm/lib/landing/never-block-status.js": 1,
+            "packages/ctm/lib/landing/publication-admission.js": 2,
+            "packages/ctm/lib/landing/publication-policy.js": 4,
+            "packages/ctm/lib/landing/publication-store.js": 1,
+            "packages/ctm/lib/landing/stats.js": 3,
+            "packages/ctm/lib/memda-goal-projection.js": 2,
+            "packages/ctm/lib/memda/turn/parts/02-handle-memda.js": 2,
+            "packages/ctm/lib/migrations/v64-program-store.js": 1,
+            "packages/ctm/lib/migrations/v68-program-questions.js": 2,
+            "packages/ctm/lib/migrations/v70-owner-questions.js": 1,
+            "packages/ctm/lib/model-proxy/oauth-token-source.js": 1,
+            "packages/ctm/lib/oneoff/queue-session-policy.js": 1,
+            "packages/ctm/lib/oneoff/reaper.js": 1,
+            "packages/ctm/lib/owner-asks-hub.js": 3,
+            "packages/ctm/lib/owner-asks-permission.js": 2,
+            "packages/ctm/lib/owner-asks.js": 5,
+            "packages/ctm/lib/platform-service.js": 1,
+            "packages/ctm/lib/pool-uplink-boot.js": 1,
+            "packages/ctm/lib/privacy-safe-lifecycle-telemetry.js": 1,
+            "packages/ctm/lib/program/followups.js": 1,
+            "packages/ctm/lib/program/lane-decision-doors.js": 2,
+            "packages/ctm/lib/program/lane-denial-door.js": 1,
+            "packages/ctm/lib/program/owner-question-reminders.js": 1,
+            "packages/ctm/lib/program/payload-program.js": 4,
+            "packages/ctm/lib/program/session-asks.js": 3,
+            "packages/ctm/lib/program/store-read.js": 2,
+            "packages/ctm/lib/reach-dialer.js": 4,
+            "packages/ctm/lib/reach-ingress.js": 2,
+            "packages/ctm/lib/real-node.js": 1,
+            "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js": 2,
+            "packages/ctm/lib/review-documents-api.js": 2,
+            "packages/ctm/lib/runtime-context-truth.js": 2,
+            "packages/ctm/lib/runtime-contract.js": 3,
+            "packages/ctm/lib/runtime-history-builder.js": 2,
+            "packages/ctm/lib/runtime-turn-completion.js": 4,
+            "packages/ctm/lib/schema-indexes.js": 2,
+            "packages/ctm/lib/session-status-ledger.js": 1,
+            "packages/ctm/lib/session-status-runtime.js": 1,
+            "packages/ctm/lib/setup-credential-detect.js": 1,
+            "packages/ctm/lib/storage/program-followup-store.js": 2,
+            "packages/ctm/lib/storage/program-owner-question-store.js": 7,
+            "packages/ctm/lib/storage/program-store.js": 12,
+            "packages/ctm/lib/sync-transcript-file.js": 3,
+            "packages/ctm/lib/transcript-archive-codec.js": 1,
+            "packages/ctm/lib/wan-scan.js": 1,
+            "packages/ctm/server/parts/50-api-capabilities.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 72,
+          "files": {
+            "packages/agent/bin/browser-open-lint.js": 1,
+            "packages/agent/channels/imessage-channel.js": 2,
+            "packages/agent/coding/completion-audit.js": 4,
+            "packages/agent/coding/user-hooks.js": 1,
+            "packages/agent/context/mcp-memory-context.js": 1,
+            "packages/agent/evaluation/coding-quorum.js": 2,
+            "packages/agent/evaluation/complexity.js": 1,
+            "packages/agent/extraction/indexer.js": 1,
+            "packages/agent/http/model-identity-routes.js": 3,
+            "packages/agent/http/model-route-health.js": 1,
+            "packages/agent/lib/helper-rules/evaluate.js": 5,
+            "packages/agent/lib/helper-rules/lead-call-hook.js": 2,
+            "packages/agent/lib/helper-rules/store.js": 8,
+            "packages/agent/lib/job-breaker.js": 5,
+            "packages/agent/lib/mcp-daemon-breaker.js": 3,
+            "packages/agent/lib/mcp-runtime-diagnostics.js": 1,
+            "packages/agent/lib/model-registry-public-row.js": 1,
+            "packages/agent/lib/real-node.js": 1,
+            "packages/agent/llm/provider-health-state/parts/01-public-model.js": 7,
+            "packages/agent/llm/routing-policy/parts/01-functions.js": 2,
+            "packages/agent/loops/backfill-phases.js": 1,
+            "packages/agent/mcp-server/parts/02-build-degraded.js": 2,
+            "packages/agent/mcp-worker-schemas.js": 2,
+            "packages/agent/memory/fact-subjects.js": 2,
+            "packages/agent/skills/_bundled/gws-workspace/setup.js": 2,
+            "packages/agent/skills/_bundled/gws-workspace/setup/1-is-gws-installed.js": 1,
+            "packages/agent/skills/mcp-client.js": 1,
+            "packages/agent/tools/local-tools/2-has-shell-control-arg.js": 2,
+            "packages/agent/tools/local-tools/3-browser-screenshot.js": 3,
+            "packages/agent/tools/local-tools/4-try-gws-calendar-list.js": 1,
+            "packages/agent/tools/shell-policy.js": 2,
+            "packages/agent/tools/slack-mcp.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 2,
+          "files": {
+            "packages/shared/sandbox-cli-env.js": 1,
+            "packages/shared/storage/pg-backend/handlers-b.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 18,
+          "files": {
+            "packages/installer/lib/memda-app.js": 6,
+            "parity/sandbox/egress-guard.js": 3,
+            "parity/sandbox/seed.js": 1,
+            "parity/sandbox/sweep.js": 1,
+            "tools/dangling-global-lint/init/01.js": 1,
+            "tools/lint-input-trace.js": 1,
+            "tools/nightly-schedule.js": 2,
+            "tools/platform-seam-lint.js": 1,
+            "tools/release-manifest-lint.js": 1,
+            "tools/remote-bench.js": 1
+          }
+        }
+      }
+    },
+    "17": {
+      "name": "detached: true",
+      "areas": {
+        "ctm": {
+          "ceiling": 38,
+          "files": {
+            "packages/ctm/bin/core-db-shrink-devpool-proof.js": 1,
+            "packages/ctm/bin/delegate-external-proof.js": 1,
+            "packages/ctm/bin/gmail-live-proof.js": 1,
+            "packages/ctm/bin/hub-bridge-job-runner.js": 3,
+            "packages/ctm/bin/pool-sandbox-proof.js": 1,
+            "packages/ctm/bin/probe-refusal-scope.js": 1,
+            "packages/ctm/bin/storage-migration-supervisor.js": 1,
+            "packages/ctm/lib/api/landing.js": 1,
+            "packages/ctm/lib/api/worktrees.js": 1,
+            "packages/ctm/lib/cloudflare-setup.js": 1,
+            "packages/ctm/lib/fleet-update.js": 5,
+            "packages/ctm/lib/host-handoff.js": 1,
+            "packages/ctm/lib/hub-bridge-job-op.js": 1,
+            "packages/ctm/lib/hub-bridge-ops.js": 2,
+            "packages/ctm/lib/landing/runner-launch.js": 3,
+            "packages/ctm/lib/landing/train.js": 1,
+            "packages/ctm/lib/landing/warm-child.js": 1,
+            "packages/ctm/lib/lane-probe/door.js": 1,
+            "packages/ctm/lib/local-browser/cdp.js": 2,
+            "packages/ctm/lib/memda-supervisor.js": 1,
+            "packages/ctm/lib/microsoft-dev-tunnel-setup/part-01.js": 1,
+            "packages/ctm/lib/model-proxy/handoff.js": 1,
+            "packages/ctm/lib/oauth-proxy-supervisor.js": 1,
+            "packages/ctm/lib/session-host-adapters.js": 1,
+            "packages/ctm/lib/session-host-manager/part-02.js": 1,
+            "packages/ctm/lib/storage-migration.js": 1,
+            "packages/ctm/lib/systemd-scope.js": 1,
+            "packages/ctm/server/parts/12-golive-preflight.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 9,
+          "files": {
+            "packages/installer/bin/create-memda.js": 1,
+            "packages/installer/lib/cutover/fake-service-manager.js": 1,
+            "packages/installer/lib/service.js": 1,
+            "parity/sandbox/index.js": 1,
+            "tools/durable-job.js": 2,
+            "tools/fast-precommit.js": 1,
+            "tools/receipt-producer.js": 1,
+            "tools/sandbox-cli.js": 1
+          }
+        }
+      }
+    },
+    "18": {
+      "name": "shell: true",
+      "areas": {
+        "ctm": {
+          "ceiling": 2,
+          "files": {
+            "packages/ctm/bin/session-runtime-control.js": 1,
+            "packages/ctm/lib/process-launch.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 2,
+          "files": {
+            "packages/agent/runtime/memda-runtime.js": 2
+          }
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 1,
+          "files": {
+            "parity/sandbox/egress-guard.js": 1
+          }
+        }
+      }
+    },
+    "19": {
+      "name": "Rename",
+      "areas": {
+        "ctm": {
+          "ceiling": 130,
+          "files": {
+            "packages/ctm/atomic-write.js": 2,
+            "packages/ctm/bin/box-forward.js": 2,
+            "packages/ctm/bin/codex-rollout-ordinal-repair.js": 1,
+            "packages/ctm/bin/conversation-storage-generation-evidence.js": 1,
+            "packages/ctm/bin/repair-session-image-refs.js": 1,
+            "packages/ctm/bin/run-test-suite.js": 1,
+            "packages/ctm/bin/storage-migration-supervisor.js": 2,
+            "packages/ctm/db/parts/01-sync-outbox.js": 1,
+            "packages/ctm/db/parts/02-quick-check.js": 3,
+            "packages/ctm/db/parts/10-classify-domain.js": 2,
+            "packages/ctm/db/parts/16-create-backup.js": 1,
+            "packages/ctm/db/parts/21-list-session.js": 3,
+            "packages/ctm/lib/agent-bundle/codex-install.js": 4,
+            "packages/ctm/lib/agent-bundle/skill-transfer.js": 4,
+            "packages/ctm/lib/agent-bundle/store.js": 4,
+            "packages/ctm/lib/agent-hooks-prune.js": 1,
+            "packages/ctm/lib/agent-hooks-shim.js": 1,
+            "packages/ctm/lib/api/memory-sync-routes.js": 2,
+            "packages/ctm/lib/api/owner-asks.js": 1,
+            "packages/ctm/lib/best-of-attempts.js": 1,
+            "packages/ctm/lib/box-replica-receiver.js": 5,
+            "packages/ctm/lib/brand-window-stage1-proof.js": 1,
+            "packages/ctm/lib/browser-session-registry.js": 1,
+            "packages/ctm/lib/chrome-door/tokens.js": 1,
+            "packages/ctm/lib/coding-cli-skill-installer.js": 1,
+            "packages/ctm/lib/connection-alerts.js": 1,
+            "packages/ctm/lib/ctm-plugin-session-reload.js": 1,
+            "packages/ctm/lib/ctm-plugin.js": 1,
+            "packages/ctm/lib/fleet-hub.js": 1,
+            "packages/ctm/lib/fleet-resolver.js": 1,
+            "packages/ctm/lib/fleet-update.js": 1,
+            "packages/ctm/lib/host-fseventsd-sampler.js": 1,
+            "packages/ctm/lib/host-handoff.js": 1,
+            "packages/ctm/lib/host-registry.js": 2,
+            "packages/ctm/lib/hub-bridge-access.js": 1,
+            "packages/ctm/lib/hub-bridge-audit-store.js": 2,
+            "packages/ctm/lib/hub-bridge-link-events.js": 1,
+            "packages/ctm/lib/hub-bridge-put-op.js": 1,
+            "packages/ctm/lib/jsonl-structured-omission.js": 1,
+            "packages/ctm/lib/lan-tls.js": 2,
+            "packages/ctm/lib/landing/eventual-hooks-install.js": 1,
+            "packages/ctm/lib/landing/fix-request.js": 1,
+            "packages/ctm/lib/landing/forward.js": 1,
+            "packages/ctm/lib/landing/guard-install.js": 2,
+            "packages/ctm/lib/landing/lease.js": 2,
+            "packages/ctm/lib/landing/publication-store.js": 1,
+            "packages/ctm/lib/landing/rewake-watch.js": 1,
+            "packages/ctm/lib/landing/state.js": 4,
+            "packages/ctm/lib/lifecycle-journal.js": 1,
+            "packages/ctm/lib/live-data-boot.js": 1,
+            "packages/ctm/lib/machine-pool.js": 1,
+            "packages/ctm/lib/main-db-census.js": 1,
+            "packages/ctm/lib/managed-browser-profile-migration.js": 2,
+            "packages/ctm/lib/media-journal.js": 1,
+            "packages/ctm/lib/media-store.js": 2,
+            "packages/ctm/lib/memda-log-rotation.js": 1,
+            "packages/ctm/lib/model-overview-cache.js": 1,
+            "packages/ctm/lib/model-proxy/proxy-instance-record.js": 2,
+            "packages/ctm/lib/model-proxy/stream-accounting.js": 1,
+            "packages/ctm/lib/native-lead-settings.js": 1,
+            "packages/ctm/lib/painted-row-store.js": 1,
+            "packages/ctm/lib/peer-identity.js": 1,
+            "packages/ctm/lib/plugin-network.js": 1,
+            "packages/ctm/lib/pool-routes.js": 1,
+            "packages/ctm/lib/program/lane-launch.js": 1,
+            "packages/ctm/lib/program/lane-marker.js": 1,
+            "packages/ctm/lib/resume-preflight.js": 1,
+            "packages/ctm/lib/resume-transcript-writers.js": 1,
+            "packages/ctm/lib/review-file-write-api.js": 1,
+            "packages/ctm/lib/scrollback-archive-quarantine.js": 2,
+            "packages/ctm/lib/scrollback-archive-store.js": 2,
+            "packages/ctm/lib/scrollback-block-store.js": 1,
+            "packages/ctm/lib/scrollback-snapshot-store.js": 2,
+            "packages/ctm/lib/session-analysis-inventory.js": 1,
+            "packages/ctm/lib/session-create/provider-process/parts/01-read-codex.js": 1,
+            "packages/ctm/lib/session-create/worker-continuation.js": 2,
+            "packages/ctm/lib/session-create/worker-ledger.js": 1,
+            "packages/ctm/lib/session-create/worker-watch.js": 1,
+            "packages/ctm/lib/session-transcript-trash.js": 1,
+            "packages/ctm/lib/status-background-store.js": 1,
+            "packages/ctm/lib/storage/session-group-store.js": 2,
+            "packages/ctm/lib/surviving-owner-recovery.js": 1,
+            "packages/ctm/lib/transcript-archive-cache.js": 1,
+            "packages/ctm/lib/transcript-archiver.js": 1,
+            "packages/ctm/lib/transcript-frame-cache.js": 1,
+            "packages/ctm/lib/tunnel-egress-ledger.js": 3,
+            "packages/ctm/scripts/repair-claude-session-images.js": 1,
+            "packages/ctm/server/parts/25-broadcast-analysis.js": 1,
+            "packages/ctm/workers/claude-desktop-index-process.js": 1,
+            "packages/ctm/workers/watchdog-worker.js": 1
+          }
+        },
+        "memda": {
+          "ceiling": 33,
+          "files": {
+            "packages/agent/agent-runtime/session-store.js": 1,
+            "packages/agent/bin/brain-purge-legacy-ctm.js": 1,
+            "packages/agent/bin/memory-index-hygiene.js": 1,
+            "packages/agent/brain/core/1-move-file-across-devices.js": 1,
+            "packages/agent/brain/core/2-memories-module.js": 2,
+            "packages/agent/brain/core/4-complete-runtime-work-item.js": 1,
+            "packages/agent/coding/session-journal.js": 2,
+            "packages/agent/coding/workspace-replay.js": 1,
+            "packages/agent/conversation/training-purge-adapter.js": 1,
+            "packages/agent/db/write-audit.js": 1,
+            "packages/agent/eval/memory-replay/freeze.js": 1,
+            "packages/agent/github/accounts.js": 1,
+            "packages/agent/github/install.js": 1,
+            "packages/agent/lib/boot-preflight.js": 1,
+            "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js": 1,
+            "packages/agent/lib/config-backup.js": 1,
+            "packages/agent/lib/incident-log.js": 1,
+            "packages/agent/lib/mcp-endpoint-file.js": 1,
+            "packages/agent/lib/oauth-token-file.js": 1,
+            "packages/agent/lib/recovery-logger.js": 1,
+            "packages/agent/lib/run-artifacts.js": 1,
+            "packages/agent/runtime/evaluation/fixture-assets.js": 1,
+            "packages/agent/scripts/reconcile-phantom-brain.js": 3,
+            "packages/agent/skills/_bundled/gws-workspace/setup.js": 1,
+            "packages/agent/skills/_bundled/gws-workspace/setup/1-is-gws-installed.js": 1,
+            "packages/agent/telemetry.js": 1,
+            "packages/agent/tools/local-tools.js": 1,
+            "packages/agent/tools/slack-owner.js": 1,
+            "packages/agent/workers/event-loop-watchdog.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 10,
+          "files": {
+            "packages/shared/db-identity.js": 1,
+            "packages/shared/host-identity.js": 1,
+            "packages/shared/live-data-guard.js": 1,
+            "packages/shared/macos-permissions-ledger.js": 1,
+            "packages/shared/plugin-host/settings.js": 1,
+            "packages/shared/plugin-install/index.js": 2,
+            "packages/shared/provider-key-at-rest.js": 1,
+            "packages/shared/release-filesystem/part-02.js": 1,
+            "packages/shared/release-filesystem/part-03.js": 1
+          }
+        },
+        "infra": {
+          "ceiling": 99,
+          "files": {
+            "packages/installer/bin/bake-release-identity.js": 1,
+            "packages/installer/bin/create-memda.js": 1,
+            "packages/installer/lib/args.js": 1,
+            "packages/installer/lib/cutover/agent-repoint.js": 2,
+            "packages/installer/lib/cutover/aux-units.js": 1,
+            "packages/installer/lib/cutover/fake-machine.js": 7,
+            "packages/installer/lib/cutover/journal-store.js": 1,
+            "packages/installer/lib/cutover/rollback-keep.js": 4,
+            "packages/installer/lib/cutover/switch.js": 2,
+            "packages/installer/lib/layout.js": 1,
+            "packages/installer/lib/lifecycle.js": 5,
+            "packages/installer/lib/memda-app.js": 3,
+            "packages/installer/lib/migrate/engine.js": 1,
+            "packages/installer/lib/migrate/files-manifest.js": 1,
+            "packages/installer/lib/migrate/journal.js": 1,
+            "packages/installer/lib/migrate/readopt.js": 3,
+            "packages/installer/lib/migrate/receipt.js": 1,
+            "packages/installer/lib/migrate/rollback.js": 2,
+            "packages/installer/lib/migrate/set-aside.js": 4,
+            "packages/installer/lib/migrate/sync/state.js": 1,
+            "packages/installer/lib/source.js": 1,
+            "tools/browser-duration-history.js": 1,
+            "tools/conversation-storage-v2-migration/part-02.js": 5,
+            "tools/deflake-log-sanitize.js": 1,
+            "tools/deflake-source-snapshot.js": 1,
+            "tools/doc-commit-provenance.js": 1,
+            "tools/durable-job.js": 1,
+            "tools/fetch-gitleaks.js": 1,
+            "tools/flaky-ledger-lib.js": 2,
+            "tools/fleet-apply.js": 1,
+            "tools/function-size-relocation.js": 1,
+            "tools/gate-dedupe.js": 1,
+            "tools/lib/a4-virtual.js": 1,
+            "tools/lint-input-trace.js": 1,
+            "tools/lint-parallel.js": 1,
+            "tools/lint-result-store.js": 2,
+            "tools/nightly-receipt.js": 1,
+            "tools/nightly-schedule.js": 1,
+            "tools/program-gate-slot.js": 1,
+            "tools/program-precheck-mode.js": 1,
+            "tools/quarantine-lib.js": 1,
+            "tools/split-file/relocate-test-family.js": 1,
+            "tools/sqlite-snapshot.js": 2,
+            "tools/test-admission-queue.js": 1,
+            "tools/test-broker-context.js": 2,
+            "tools/test-browser-release.js": 1,
+            "tools/test-cache-retention.js": 1,
+            "tools/test-impact-graph.js": 1,
+            "tools/test-plan.js": 1,
+            "tools/test-process-launcher.js": 1,
+            "tools/test-process-launcher/child-registry.js": 1,
+            "tools/test-result-cache.js": 2,
+            "tools/test-result-schema.js": 1,
+            "tools/test-runner-adapter/parts/01-load-cache.js": 1,
+            "tools/test-slot-broker/init/02.js": 6,
+            "tools/test-slot-delegation/parts/02-release-loan.js": 1,
+            "tools/test-template-cache.js": 6
+          }
+        }
+      }
+    },
+    "20": {
+      "name": "fs.watch / fs.watchFile",
+      "areas": {
+        "ctm": {
+          "ceiling": 4,
+          "files": {
+            "packages/ctm/lib/review-repo-registry.js": 1,
+            "packages/ctm/workers/claude-desktop-index-process.js": 1,
+            "packages/ctm/workers/watch-worker.js": 2
+          }
+        },
+        "memda": {
+          "ceiling": 2,
+          "files": {
+            "packages/agent/lib/config-watcher.js": 1,
+            "packages/agent/workers/mcp-gateway-process.js": 1
+          }
+        },
+        "packages/shared": {
+          "ceiling": 0,
+          "files": {}
+        },
+        "infra": {
+          "ceiling": 4,
+          "files": {
+            "tools/fs-event-census.js": 2,
+            "tools/fsevents-probe.js": 1,
+            "tools/test-path-budget.js": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "version": 1,
+  "catalogs": [
+    {
+      "path": "benchmarks/chat-eval.json",
+      "sha256": "fb2eb253443049bb789c5d62a2247d8216b09936c1a66fc9391dedf1a52ce2e4",
+      "caseIds": [
+        "ce-A1",
+        "ce-A2",
+        "ce-A3",
+        "ce-B1",
+        "ce-B2",
+        "ce-B3",
+        "ce-B3-session-recall",
+        "ce-B4",
+        "ce-C1",
+        "ce-C2",
+        "ce-C3",
+        "ce-D1",
+        "ce-D2",
+        "ce-E1",
+        "ce-F1",
+        "ce-F2",
+        "ce-F3",
+        "ce-G1",
+        "ce-H1",
+        "ce-H2",
+        "ce-I1",
+        "ce-I2",
+        "ce-I3",
+        "ce-I4",
+        "ce-I5",
+        "ce-I6",
+        "ce-J1",
+        "ce-J10",
+        "ce-J11",
+        "ce-J2",
+        "ce-J3",
+        "ce-J4",
+        "ce-J5",
+        "ce-J6",
+        "ce-J7",
+        "ce-J8",
+        "ce-J9",
+        "ce-K1",
+        "ce-K2",
+        "ce-K3",
+        "ce-L1",
+        "ce-L2",
+        "ce-M1",
+        "ce-M2",
+        "ce-M3",
+        "ce-N1",
+        "ce-O1",
+        "ce-O2",
+        "ce-P1",
+        "ce-P2",
+        "ce-Q1",
+        "ce-R1",
+        "ce-R2",
+        "ce-S1",
+        "ce-S2",
+        "ce-T1",
+        "ce-T2",
+        "ce-T3",
+        "ce-U1",
+        "ce-U2",
+        "ce-V1",
+        "ce-V2",
+        "ce-W1"
+      ]
+    },
+    {
+      "path": "benchmarks/chat.json",
+      "sha256": "a3bbfdaf79f4d1bd94d4a3164ee4ac2377e064094e551d0096e5aa532591241d",
+      "caseIds": [
+        "chat-001",
+        "chat-002",
+        "chat-003",
+        "chat-004",
+        "chat-005",
+        "chat-006",
+        "chat-007",
+        "chat-008",
+        "chat-009",
+        "chat-010"
+      ]
+    },
+    {
+      "path": "benchmarks/coding-agent.json",
+      "sha256": "ba71e10cec62b58268e05a9c38882d758d930f0f1ae2eccbafda9cbb037d5186",
+      "caseIds": [
+        "agent-001",
+        "agent-002",
+        "agent-003",
+        "agent-004",
+        "agent-005",
+        "agent-006",
+        "agent-007",
+        "agent-008",
+        "agent-009",
+        "agent-010",
+        "agent-011",
+        "agent-012",
+        "agent-013",
+        "agent-014",
+        "agent-015",
+        "agent-016",
+        "agent-017",
+        "agent-018",
+        "agent-019",
+        "agent-020",
+        "agent-ambig-001",
+        "agent-ambig-002",
+        "agent-ambig-003",
+        "agent-ambig-004",
+        "agent-ambig-005",
+        "agent-ambig-006",
+        "agent-ambig-007",
+        "agent-ambig-008",
+        "agent-ambig-009",
+        "agent-fs-001",
+        "agent-fs-002",
+        "agent-lsp-001",
+        "agent-lsp-002",
+        "agent-lsp-003",
+        "agent-mf-001",
+        "agent-mf-002",
+        "agent-mf-003",
+        "agent-mf-004",
+        "agent-mono-001",
+        "agent-mono-002",
+        "agent-mt-001",
+        "agent-mt-002",
+        "agent-mt-003",
+        "agent-mt-004",
+        "agent-mt-005",
+        "agent-py-001",
+        "agent-py-002",
+        "agent-py-003",
+        "agent-py-004",
+        "agent-py-005",
+        "agent-sec-001",
+        "agent-sec-002",
+        "agent-sec-003",
+        "agent-sec-004",
+        "agent-wes-001"
+      ]
+    },
+    {
+      "path": "benchmarks/coding.json",
+      "sha256": "0bfd5eb8f6dcc89b64a1c5397dc00741d3a7db661a4c5f0bf6ee6171ecd86e1e",
+      "caseIds": [
+        "coding-001",
+        "coding-002",
+        "coding-003",
+        "coding-004",
+        "coding-005",
+        "coding-006",
+        "coding-007",
+        "coding-008",
+        "coding-009",
+        "coding-010",
+        "coding-011",
+        "coding-012",
+        "coding-013",
+        "coding-014",
+        "coding-015"
+      ]
+    },
+    {
+      "path": "benchmarks/memory-retrieval.json",
+      "sha256": "d0d40772f81c08cd4e472643d42c6528b711c0a590dee80f41f21b868074144f",
+      "caseIds": [
+        "person-recall-001",
+        "profile-recall-001",
+        "session-recall-001",
+        "session-recall-002",
+        "session-recall-003",
+        "session-recall-004",
+        "session-recall-005",
+        "session-recall-006"
+      ]
+    },
+    {
+      "path": "benchmarks/reasoning.json",
+      "sha256": "97057c6511a34193c9f857969d2d584be7baaa41fbc9a7e88d70e67d767a0ef6",
+      "caseIds": [
+        "reasoning-001",
+        "reasoning-002",
+        "reasoning-003",
+        "reasoning-004",
+        "reasoning-005",
+        "reasoning-006",
+        "reasoning-007",
+        "reasoning-008",
+        "reasoning-009",
+        "reasoning-010"
+      ]
+    }
+  ],
+  "fixtureFiles": [
+    {
+      "path": "fixtures/express-basic-agent-001/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-001/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-001/test.js",
+      "sha256": "d31e351e0a9836ce43f99577dc0665da7e028756ff70e3f7a48c7c2a0750bd40"
+    },
+    {
+      "path": "fixtures/express-basic-agent-002/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-002/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-002/test.js",
+      "sha256": "ccf60d350e2de70bc412aae6449058cc5b6b305e4adcd2414550253a0e1caecb"
+    },
+    {
+      "path": "fixtures/express-basic-agent-004/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-004/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-004/test.js",
+      "sha256": "dcf13bd48326701818af55d4491c8fd2f0c1b6b701a0890052a43fbe389cbb12"
+    },
+    {
+      "path": "fixtures/express-basic-agent-005/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-005/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-005/test.js",
+      "sha256": "ea7efbd3cae8ac0d8353f091dee2cac5e58fb574b4e463b42f51634a1cb5a549"
+    },
+    {
+      "path": "fixtures/express-basic-agent-006/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-006/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic-agent-006/test.js",
+      "sha256": "5145d7cfcff3cc093f3e3ed911241fa9d2d846c3d18c17a5cf40accfeb275f04"
+    },
+    {
+      "path": "fixtures/express-basic/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-basic/server.js",
+      "sha256": "58632dc629b0701ee3405bc41ac3494462667e2309ff44270fb591250c0f50e3"
+    },
+    {
+      "path": "fixtures/express-basic/test.js",
+      "sha256": "d4eca9815203583a750368f21b6dd0c3bd4d459c58fa297e417a2ae45f995967"
+    },
+    {
+      "path": "fixtures/express-buggy-items/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-buggy-items/server.js",
+      "sha256": "3037bb0a8b667aa480323a6ada365b55451117412d4537d0d319dc05747f2a18"
+    },
+    {
+      "path": "fixtures/express-buggy-items/test.js",
+      "sha256": "c0a640081699a365804f9e31f454f1a5c75d51977dd43be09328e8c604e48e71"
+    },
+    {
+      "path": "fixtures/express-buggy-search/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-buggy-search/server.js",
+      "sha256": "a346b0ca6824b54480a9a53770fbd2e820fb63134dceb01dc8859c23375b2171"
+    },
+    {
+      "path": "fixtures/express-buggy-search/test.js",
+      "sha256": "930068cf6b8d746bd20d4de6c28503bd9b3152234ed76dd6add62f2ffdd0aaaf"
+    },
+    {
+      "path": "fixtures/express-buggy/package.json",
+      "sha256": "d981dce0825132c3bf103e577a072f916e0d60e0fc7f7431d553c67cce456db3"
+    },
+    {
+      "path": "fixtures/express-buggy/server.js",
+      "sha256": "0a68ef0ead3bef917f6f8a17f73ac319d22babab942a44036d99fabf0397ed2c"
+    },
+    {
+      "path": "fixtures/express-buggy/test.js",
+      "sha256": "930068cf6b8d746bd20d4de6c28503bd9b3152234ed76dd6add62f2ffdd0aaaf"
+    },
+    {
+      "path": "fixtures/express-rename-data/data.js",
+      "sha256": "aec1d0acd16de57c1f9d1f82610e7d2e97464f404afb7fb0f8d240247527fc51"
+    },
+    {
+      "path": "fixtures/express-rename-data/package.json",
+      "sha256": "d2b40809b8f2678c0ef1b3deb6e28e7acb98129fbfa99c4e85fe8a97eef6c9eb"
+    },
+    {
+      "path": "fixtures/express-rename-data/server.js",
+      "sha256": "11b16924e8a978a48f1f1adb8628c15a9b811cea7cf9f1e1acd23f9cd3ef5165"
+    },
+    {
+      "path": "fixtures/express-rename-data/test.js",
+      "sha256": "051a8d919434aa4bb1cd3d6006586ea8e37bc85d956c22c0812ada0e80087b34"
+    },
+    {
+      "path": "fixtures/express-xss/package.json",
+      "sha256": "3eb77c6e4b1bffda8aed1bb1bb1616104345b79b7d32d6b5378df0a6aa8a98b7"
+    },
+    {
+      "path": "fixtures/express-xss/server.js",
+      "sha256": "64d59e03c45adb32206438b5ea159b3d8dd34356ea14d6d461e428674071f7b5"
+    },
+    {
+      "path": "fixtures/express-xss/test.js",
+      "sha256": "0b14777a3231615c24a5a020a740acb30afb95b90a28ada228efd54dc195e6f7"
+    },
+    {
+      "path": "fixtures/express-xss/views/profile.ejs",
+      "sha256": "60feac5e7b508901d26eb0850a837a48ff00c36dcee6d2c7c59d28969012aced"
+    },
+    {
+      "path": "fixtures/fullstack-app/config/default.js",
+      "sha256": "5515f554111b7e8397f8ae16c08c303ff40419b9eb939806f6ce633c2d242594"
+    },
+    {
+      "path": "fixtures/fullstack-app/config/test.js",
+      "sha256": "157fe699c394c0fcf3b52158d00c7ce7449bc3f419c9fe17b3f6e2fbf061a80e"
+    },
+    {
+      "path": "fixtures/fullstack-app/gitignore",
+      "sha256": "5f17341fa850a6651232f1cb4a1de1cc7200ebe4419b4a7b3995d6dd15d9f8fe",
+      "materializeAs": ".gitignore"
+    },
+    {
+      "path": "fixtures/fullstack-app/package.json",
+      "sha256": "f56046045e22b9ba3b3bbff708f798664de3c25a767d8582773309f4c3e6205a"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/css/style.css",
+      "sha256": "2824b37295fa5bd214e33f2d1e3b409a70aced16c7495c221528187a9d01ae2d"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/index.html",
+      "sha256": "7730fd64df490941c4bbf339ef8a6825b21e2438aff170057658aee8023000f2"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/js/app.js",
+      "sha256": "3c984e3a00ca74b7455e57f0d564c54b71b26ea7b47dc3c9119128eecd42638a"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/js/auth.js",
+      "sha256": "ef2ab9f2701d25ffb22f58190bbfd3eec77477204bbcda9107cbd614de163496"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/js/items.js",
+      "sha256": "85ef1ceaec6a3f18845187652a210cf79f4777bd08fe297b40593670069e62ba"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/js/users.js",
+      "sha256": "6722280105653787b6be8fe9d39285b18fa6bc4bdb0c04fbc85cabfaafbd183d"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/login.html",
+      "sha256": "edbf0e772c104ff7c728ba09f3f145b57820af8fb2afaae5f0f2aadb2acd059e"
+    },
+    {
+      "path": "fixtures/fullstack-app/public/register.html",
+      "sha256": "d26de9664075ee33537469908c7d0f6cac316651328214dabdbb10e6e095edcb"
+    },
+    {
+      "path": "fixtures/fullstack-app/scripts/migrate.js",
+      "sha256": "ac4799b338b93504e99d879ccbe181f1355283ba51f6e93655f206225ac8d848"
+    },
+    {
+      "path": "fixtures/fullstack-app/scripts/seed.js",
+      "sha256": "5e8333c5d5d4812fafb0bdc2b41d9cc05a43525078f86a2eca893c5a39db8d88"
+    },
+    {
+      "path": "fixtures/fullstack-app/server.js",
+      "sha256": "8f14ef574c5b28dffd46b46e143b473dfee50b3822a69dc4ffe9a931bdda2965"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/db.js",
+      "sha256": "422a8e4804c096b4e896896d3db0eb49587de57ec7f1c9eb96c462fbed74ed0e"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/index.js",
+      "sha256": "e31f0752b6f0a72316adb5172f8462c73c2122caf31217ec03c4521a615d3e46"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/middleware/auth.js",
+      "sha256": "063f06b9c3e8981d99410df0c665af5c0508297f12f92cc178f8320e7ec5ffa0"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/middleware/logger.js",
+      "sha256": "d5226c4cd73ee88085dcc4fba0237ed97acf5f28a7a7640b8b9f27eaaad22aac"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/router.js",
+      "sha256": "59f0c57aa2869aed4a03d193001c76708545cded6c954bc968d004dcc4c8279e"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/routes/auth.js",
+      "sha256": "cbb4c381b5bf8bd6b6b5aab11e467e3317e1e75f816adc3dcf2153a6d95cf29f"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/routes/health.js",
+      "sha256": "854252a9d36b4596aa451821baf65d10b7e68eb57476c92574ba152c7189a05a"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/routes/items.js",
+      "sha256": "bfdc8f16b366c651d6c4ce90d1c6e648aa644d656738fa5444f2660f1103a924"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/routes/users.js",
+      "sha256": "478c29df341e6928658182c8efc8c0d9c4e1d405fd38628eb0997c08e94fc164"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/test.js",
+      "sha256": "4ed5b2d67fab6e59f598e7904426d6b83e780bc2fe62480267a890c54b13acb9"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/utils/response.js",
+      "sha256": "35b2ee66f6dfeefda4a41a7a7d9883e786dd5b7ece2b23fa0eda88eccd05e8be"
+    },
+    {
+      "path": "fixtures/fullstack-app/server/utils/validate.js",
+      "sha256": "df466b8b66a62b431400678c62fd2569b858d68cc374a980d3756c15a64dab3f"
+    },
+    {
+      "path": "fixtures/fullstack-app/test.js",
+      "sha256": "b174d5798fcb2cbf679206b07ee1f1de311471c7cb6411010ae85ed4406ee905"
+    },
+    {
+      "path": "fixtures/memda-subset/brain.js",
+      "sha256": "e0778cff140439ca7e07c089e10da56f27e0a41996413017924f91ffaf4c0076"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/aggregator.js",
+      "sha256": "92fc8d359e203caf7773dc3e9939e24518c6c0e5418fed5a0ee9a51875ee7e4f"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/benchmarks.js",
+      "sha256": "2ecdfc4626c5a3eee7e796c63700af4a4da3e52678cfb07fc7ebf2edeaa78897"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/benchmarks/chat.json",
+      "sha256": "5b8fdfa6fd11087a344f013ad0500a5e683a29817c648932b16455e42cc04277"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/benchmarks/coding.json",
+      "sha256": "167b7e398309a0995967f4f46e51dfbabecf6a2557605038925eaec4357c0e33"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/fixtures/simple-project/package.json",
+      "sha256": "551ee594b5b66bcc676c654b054bd4e283ba222ee442cbc2f13de9bffe6341f1"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/fixtures/simple-project/server.js",
+      "sha256": "5b51cf6144125be9d9d92b7f91a30400b37ac876a216fbff1ecfd1a879cd3ea0"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/fixtures/simple-project/test.js",
+      "sha256": "deccd99ffd3a8711b10bc157fe7956d69301c43dbae673ec996445000b39fb5f"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/fixtures/simple-project/utils.js",
+      "sha256": "eff8c8f755d6f720aa63575a2757f29d714bca7f4bc95d384271428b6f1d5b54"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/runner.js",
+      "sha256": "742b75f595dd061d5d8a5c113d887f4fef969bca6d534e426f3685661e758a81"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/scorer.js",
+      "sha256": "5291fbf078f63ad5433ed2aea6a5b3b6bda1e9aa61af761ad3ae15b7d296bfdd"
+    },
+    {
+      "path": "fixtures/memda-subset/eval/test.js",
+      "sha256": "58180bf59a0e9ef20050a4d5ef1d16b127845ad92f93a7f6a9ebc59308c0a29d"
+    },
+    {
+      "path": "fixtures/memda-subset/gitignore",
+      "sha256": "73658052d3c2c0ff910612c6bcb033ec71c3e3c2217982daf0035eb597438078",
+      "materializeAs": ".gitignore"
+    },
+    {
+      "path": "fixtures/memda-subset/llm/client.js",
+      "sha256": "466b51d24a01cfeb1c9f5a84f8e78c86c5d98e645e345919adb1803c4e2f8ac2"
+    },
+    {
+      "path": "fixtures/memda-subset/llm/providers.js",
+      "sha256": "038d8fdebe26ac2b1f5cd1ab226ee19b784b54baae95465327adf0af1ac0d004"
+    },
+    {
+      "path": "fixtures/memda-subset/llm/test.js",
+      "sha256": "1c53399868d836953af584d1a4657fa8161ea8d7d8b312c9377e94d9273cc098"
+    },
+    {
+      "path": "fixtures/memda-subset/package.json",
+      "sha256": "c9131ac349fe03d1df70c8bb447a2fc60a2cfb93de88c87f8b7f1d0c5140a25d"
+    },
+    {
+      "path": "fixtures/memda-subset/test.js",
+      "sha256": "f0b3183c55ba59c0d77dfb9d2af0f92dda81564f69c864b38b7a45502ee5b557"
+    },
+    {
+      "path": "fixtures/monorepo-basic/gitignore",
+      "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97",
+      "materializeAs": ".gitignore"
+    },
+    {
+      "path": "fixtures/monorepo-basic/package.json",
+      "sha256": "f47e1bc869090c8f5b7345a180e403f5000361b7d448c10dc1e538bec3ff2500"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/data.js",
+      "sha256": "f096ead3314ddd049402ce91e1d0be6b38190716dfb39d21cd97ceb756fba6d8"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/middleware.js",
+      "sha256": "7491858207385f260886fb42cba59816fb0a1493bb897e08e379d1afac39ae7a"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/package.json",
+      "sha256": "58ae4f7d8251fa4d73040e0163a0567150fac3e9df174e815d99dc21a9d8b086"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/routes.js",
+      "sha256": "c0061ac1ca1babdd9d9e907cde31ce34e14270265418b452b0ddd98e3b362095"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/server.js",
+      "sha256": "b69592c6a4715b7e695f48799892c7980be079d83b8f709ad27b7219ead21d48"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/api/test.js",
+      "sha256": "18625e519a1910c701af4b3c1a4464754c942a802c51c7e1ee7cde8dfb3d38f2"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/cli/commands.js",
+      "sha256": "416d54e3020b5d6c99deb6cfbb6ded050afdfe9bb0e2b3a6c8970d567bb6f75d"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/cli/index.js",
+      "sha256": "c4ed3bd1aa3f62a62f5427af8455347fa49c792454613966dc125f8c62aa698a"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/cli/output.js",
+      "sha256": "a0b41cbdf0af4302a84825f779817105391b857a4121ed7233c20d9ae19c0df8"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/cli/package.json",
+      "sha256": "399b5309193be6ba7ea01b2b110914432e4fcc3622cfec5c036590a65dda8ad7"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/cli/test.js",
+      "sha256": "bf02df5b058b6b3b2505026797ce2c8838b10f07d3c3995a77863d0e626f5561"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/shared/formatters.js",
+      "sha256": "f0f4f6d2ca32e69a1da435388fcb504deb69d1c12582dac9a507d829c366b417"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/shared/index.js",
+      "sha256": "f22b3388739a787504b0eabe41b1615b732d105a26a361ce050b0a716a61a453"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/shared/package.json",
+      "sha256": "a7e1487b4ce4896b7036a3035680a69596b3a897c4c19c719529c6ab8cb41846"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/shared/test.js",
+      "sha256": "237f1172e07a5e4d3be4cd784a71b6728ded6e8b5a88f96fdb234982c8ad3865"
+    },
+    {
+      "path": "fixtures/monorepo-basic/packages/shared/validators.js",
+      "sha256": "913d044950e876c773452071b53ac26a9d8fe78766f364d8c653ba74f95d70dd"
+    },
+    {
+      "path": "fixtures/monorepo-basic/test.js",
+      "sha256": "123ca99a465b7cc6d840f67d478e96a89a67c218d9ecb9c1dce402a8200454fa"
+    },
+    {
+      "path": "fixtures/node-cli/index.js",
+      "sha256": "e162c7fec98b74cc864b3650831e6daa685ce8a7521e8a5a578684a959e91e0f"
+    },
+    {
+      "path": "fixtures/node-cli/package.json",
+      "sha256": "d4a617c4777ce63968235cd7ba7c094852f23e5f7a6def5a92b713642d579b23"
+    },
+    {
+      "path": "fixtures/node-cli/test.js",
+      "sha256": "9f37c964c5c273c09bacbb2ffc08ddd56624c43509b279deb5e1ae997d7024fd"
+    },
+    {
+      "path": "fixtures/node-typed/package.json",
+      "sha256": "6b46a9b74c11c9239581b85a3c04241ddce20a2f5fcf9430c219ab76462e15f8"
+    },
+    {
+      "path": "fixtures/node-typed/src/handlers.js",
+      "sha256": "be78648df527337f1c09eadc1828abbad7d23100ffc895f7627030aba97b7538"
+    },
+    {
+      "path": "fixtures/node-typed/src/utils.js",
+      "sha256": "48602249479f7fb3a199b7d42da015056176b8bae09bda27983bb1f1603497d5"
+    },
+    {
+      "path": "fixtures/node-typed/test.js",
+      "sha256": "cb7a1b888dc5eb2e2c0e438ba13239c45aae2bab377ce8434afd084d6a6a6436"
+    },
+    {
+      "path": "fixtures/python-flask/app.py",
+      "sha256": "584ebc927d1d086e01e03b41152e5b99e40734760a9c93cee96c823ffa6f1ab2"
+    },
+    {
+      "path": "fixtures/python-flask/requirements.txt",
+      "sha256": "3e204f53d865be78fa016bdbc29e5045a4a26321ec88497e3ebc5d818803c50a"
+    },
+    {
+      "path": "fixtures/python-flask/test_app.py",
+      "sha256": "f7ec7d16b5715ff48d825cc54f31dcf056e34dd5c366345c5a5d2a5d60bab02b"
+    }
+  ]
+}

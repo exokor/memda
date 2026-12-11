@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "entry": "tools/dangling-global-lint.js",
+  "kind": "cjs",
+  "planSha256": "87f2b7cee921b89ddb51a17596a80ed59f626b0fcaf4558c2d0c00a2cf9734b3",
+  "state": "tools/dangling-global-lint/state.js",
+  "files": [
+    "tools/dangling-global-lint.js",
+    "tools/dangling-global-lint/state.js",
+    "tools/dangling-global-lint/parts/01-read-json.js",
+    "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "tools/dangling-global-lint/init/01.js"
+  ],
+  "names": {
+    "readJson": "tools/dangling-global-lint/parts/01-read-json.js",
+    "option": "tools/dangling-global-lint/parts/01-read-json.js",
+    "walk": "tools/dangling-global-lint/parts/01-read-json.js",
+    "clientJsFiles": "tools/dangling-global-lint/parts/01-read-json.js",
+    "relFromCtmRoot": "tools/dangling-global-lint/parts/01-read-json.js",
+    "serverTreeRegime": "tools/dangling-global-lint/parts/01-read-json.js",
+    "discoverServerTree": "tools/dangling-global-lint/parts/01-read-json.js",
+    "extractInlineScripts": "tools/dangling-global-lint/parts/01-read-json.js",
+    "extractScriptOrder": "tools/dangling-global-lint/parts/01-read-json.js",
+    "parse": "tools/dangling-global-lint/parts/01-read-json.js",
+    "walkBindingPattern": "tools/dangling-global-lint/parts/01-read-json.js",
+    "walkReferencePattern": "tools/dangling-global-lint/parts/01-read-json.js",
+    "umdRootParamFor": "tools/dangling-global-lint/parts/01-read-json.js",
+    "collect": "tools/dangling-global-lint/parts/01-read-json.js",
+    "resolvesLocally": "tools/dangling-global-lint/parts/01-read-json.js",
+    "findModuleTopLevelGlobalCaptures": "tools/dangling-global-lint/parts/01-read-json.js",
+    "runClient": "tools/dangling-global-lint/parts/01-read-json.js",
+    "newScope": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "declareName": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "scopeResolves": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "nearestFunctionScope": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "declarePatternNames": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "hoistVarDeclarations": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "hoistVarDeclarationsInBody": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "predeclareStatementLexicals": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "pageContextCalleeName": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "typeofGuardedNames": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "withTypeofGuards": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "collectFreeIdentifiers": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "clientDeclaredNames": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "readServerBaseline": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "clientAllowedGlobals": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "resolveFileReferences": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "runSpecs": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "runServer": "tools/dangling-global-lint/parts/02-hoist-var.js",
+    "main": "tools/dangling-global-lint/parts/02-hoist-var.js"
+  },
+  "splices": [
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "readJson",
+      "originalLine": 206
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "option",
+      "originalLine": 214
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "walk",
+      "originalLine": 218
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "clientJsFiles",
+      "originalLine": 243
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "relFromCtmRoot",
+      "originalLine": 248
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "serverTreeRegime",
+      "originalLine": 254
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "discoverServerTree",
+      "originalLine": 267
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "extractInlineScripts",
+      "originalLine": 273
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "extractScriptOrder",
+      "originalLine": 293
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "parse",
+      "originalLine": 306
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "walkBindingPattern",
+      "originalLine": 321
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "walkReferencePattern",
+      "originalLine": 377
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "umdRootParamFor",
+      "originalLine": 410
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "collect",
+      "originalLine": 428
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "resolvesLocally",
+      "originalLine": 624
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "findModuleTopLevelGlobalCaptures",
+      "originalLine": 635
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/01-read-json.js",
+      "name": "runClient",
+      "originalLine": 708
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "newScope",
+      "originalLine": 837
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "declareName",
+      "originalLine": 855
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "scopeResolves",
+      "originalLine": 859
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "nearestFunctionScope",
+      "originalLine": 866
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "declarePatternNames",
+      "originalLine": 872
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "hoistVarDeclarations",
+      "originalLine": 891
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "hoistVarDeclarationsInBody",
+      "originalLine": 918
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "predeclareStatementLexicals",
+      "originalLine": 922
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "pageContextCalleeName",
+      "originalLine": 939
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "typeofGuardedNames",
+      "originalLine": 959
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "withTypeofGuards",
+      "originalLine": 977
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "collectFreeIdentifiers",
+      "originalLine": 983
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "clientDeclaredNames",
+      "originalLine": 1295
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "readServerBaseline",
+      "originalLine": 1318
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "clientAllowedGlobals",
+      "originalLine": 1359
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "resolveFileReferences",
+      "originalLine": 1363
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "runSpecs",
+      "originalLine": 1418
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "runServer",
+      "originalLine": 1452
+    },
+    {
+      "file": "tools/dangling-global-lint/parts/02-hoist-var.js",
+      "name": "main",
+      "originalLine": 1586
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,5251 @@
+/* ===================================================================
+   Memda Session — Chat UI, Agent Badges, Tool Cards
+   =================================================================== */
+
+/* --- Agent color accents in session list --- */
+.session-item[data-agent="memda"] {
+  border-left: 3px solid #f59e0b;
+  background: #1e1a0e;
+}
+.session-item[data-agent="memda"].active {
+  box-shadow: 0 0 0 1px rgba(245,158,11,0.3);
+}
+.session-item[data-agent="claude"] {
+  border-left: 3px solid #c084fc;
+}
+.session-item[data-agent="claude-desktop"] {
+  border-left: 3px solid #d97757;
+}
+.session-item[data-agent="codex"] {
+  border-left: 3px solid #22c55e;
+}
+.session-item[data-agent="gemini"] {
+  border-left: 3px solid #3b82f6;
+}
+/* DeepSeek Harness — DeepSeek's signature blue #4D6BFE. */
+.session-item[data-agent="dsh"] {
+  border-left: 3px solid #4D6BFE;
+}
+.session-item[data-agent="shell"] {
+  border-left: 3px solid #6b7280;
+}
+
+/* --- Agent badges --- */
+.agent-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.agent-badge.memda {
+  background: rgba(245,158,11,0.18);
+  color: #f59e0b;
+}
+.agent-badge.claude {
+  background: rgba(192,132,252,0.18);
+  color: #c084fc;
+}
+.agent-badge.claude-desktop {
+  background: rgba(217,119,87,0.18);
+  color: #d97757;
+}
+.agent-badge.codex {
+  background: rgba(34,197,94,0.18);
+  color: #22c55e;
+}
+.agent-badge.gemini {
+  background: rgba(59,130,246,0.18);
+  color: #3b82f6;
+}
+.agent-badge.shell {
+  background: rgba(107,114,128,0.18);
+  color: #6b7280;
+}
+
+/* --- Memda session container --- */
+.memda-session {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--bg, #1a1b26);
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+.memda-session:not(.active) {
+  display: none;
+}
+
+/* Durable coding-goal truth. This is a sibling of both transcript surfaces,
+   so history pagination and Web/Conversation switching cannot replace it. */
+.memda-goal-strip-slot {
+  flex: 0 0 auto;
+  padding: 8px 14px 0;
+  background: var(--bg, #1a1b26);
+}
+.memda-goal-strip-slot[hidden] { display: none; }
+.memda-goal-strip {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid rgba(122,162,247,0.25);
+  border-left: 3px solid #7aa2f7;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(36,40,59,0.96), rgba(31,35,53,0.94));
+  box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+}
+.memda-goal-strip.tone-blocked,
+.memda-goal-strip.tone-paused {
+  border-color: rgba(224,175,104,0.38);
+  border-left-color: #e0af68;
+}
+.memda-goal-strip.tone-success {
+  border-color: rgba(158,206,106,0.35);
+  border-left-color: #9ece6a;
+}
+.memda-goal-header,
+.memda-goal-facts,
+.memda-goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.memda-goal-header { grid-column: 1; }
+/* Collapse is controlled explicitly with [hidden] rather than <details>: Chrome
+   does not reliably apply <details>' closed-state hiding here, painting the body
+   below a "collapsed" strip. [hidden] is deterministic. */
+.memda-goal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+.memda-goal-body[hidden] { display: none !important; }
+/* Collapsed by default: the whole strip is one line until the reader opens it. */
+.memda-goal-header[role="button"] {
+  cursor: pointer;
+  list-style: none;
+  padding: 0;
+}
+
+.memda-goal-header[role="button"]::after {
+  content: '▸';
+  margin-left: auto;
+  flex: 0 0 auto;
+  opacity: 0.55;
+  font-size: 10px;
+}
+.memda-goal-strip.is-open > .memda-goal-header::after { content: '▾'; }
+/* The objective rides in the summary as a single truncated line. */
+.memda-goal-objective-inline {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 12px;
+}
+.memda-goal-kicker {
+  color: #f2b86b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.memda-goal-status {
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  font-weight: 750;
+}
+.memda-goal-objective {
+  grid-column: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--fg, #c0caf5);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-goal-facts {
+  grid-column: 1;
+  flex-wrap: wrap;
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 11px;
+}
+.memda-goal-facts > span + span::before { content: '·'; margin-right: 8px; color: #565f89; }
+.memda-goal-blocker {
+  grid-column: 1;
+  color: #e0af68;
+  font-size: 11px;
+  font-weight: 650;
+}
+.memda-goal-attempts {
+  grid-column: 1;
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 11px;
+}
+.memda-goal-attempts summary { cursor: pointer; width: fit-content; }
+.memda-goal-attempt-row { display: block; padding: 3px 0 0 14px; }
+.memda-goal-actions {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+}
+.memda-goal-actions button {
+  border: 1px solid rgba(122,162,247,0.28);
+  border-radius: 6px;
+  padding: 5px 10px;
+  background: rgba(122,162,247,0.12);
+  color: #a9bffb;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+.memda-goal-actions button:hover:not(:disabled) { background: rgba(122,162,247,0.2); }
+.memda-goal-actions button:disabled { cursor: default; opacity: 0.55; }
+.memda-goal-actions .memda-goal-secondary-action {
+  border-color: rgba(224,175,104,0.28);
+  background: rgba(224,175,104,0.08);
+  color: #e0af68;
+}
+.memda-goal-strip > .memda-external-interaction {
+  grid-column: 1 / -1;
+}
+.memda-external-interaction {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(224,175,104,0.42);
+  border-left: 3px solid #e0af68;
+  border-radius: 8px;
+  background: rgba(224,175,104,0.08);
+  color: var(--fg, #c0caf5);
+}
+.memda-external-interaction.tone-sensitive {
+  border-color: rgba(187,154,247,0.48);
+  border-left-color: #bb9af7;
+  background: rgba(187,154,247,0.09);
+}
+.memda-external-interaction.tone-continuing {
+  border-color: rgba(122,162,247,0.4);
+  border-left-color: #7aa2f7;
+  background: rgba(122,162,247,0.08);
+}
+.memda-external-interaction.tone-blocked {
+  border-color: rgba(247,118,142,0.4);
+  border-left-color: #f7768e;
+  background: rgba(247,118,142,0.08);
+}
+.memda-external-interaction-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.memda-external-interaction-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--fg, #c0caf5);
+  font-size: 14px;
+  font-weight: 780;
+  overflow-wrap: anywhere;
+}
+.memda-external-interaction-badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: #f6c177;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.memda-external-interaction-detail {
+  margin: 8px 0 0;
+  max-width: 78ch;
+  color: var(--fg, #c0caf5);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.memda-external-interaction-facts,
+.memda-external-interaction-privacy {
+  margin: 6px 0 0;
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 11px;
+}
+.memda-external-interaction-shield {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: rgba(187,154,247,0.13);
+  color: #d8c7ff;
+  font-size: 12px;
+  font-weight: 680;
+}
+.memda-external-interaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.memda-external-interaction-more { position: relative; min-width: 0; }
+.memda-external-interaction-more > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid rgba(122,162,247,0.38);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+  list-style: none;
+}
+.memda-external-interaction-more > summary::-webkit-details-marker { display: none; }
+.memda-external-interaction-more-menu {
+  display: grid;
+  gap: 6px;
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  bottom: calc(100% + 6px);
+  min-width: 180px;
+  padding: 6px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 8px;
+  background: var(--bg-card, #24283b);
+  box-shadow: 0 10px 28px rgba(0,0,0,.3);
+}
+.memda-visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.memda-external-interaction-confirm {
+  display: grid; gap: 8px; margin-top: 12px; padding: 10px;
+  border: 1px solid currentColor; border-radius: 8px;
+}
+.memda-external-interaction-action,
+.memda-external-interaction-fallback button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 1px solid rgba(122,162,247,0.38);
+  border-radius: 8px;
+  background: rgba(122,162,247,0.12);
+  color: var(--fg, #c0caf5);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+}
+.memda-external-interaction-action.primary {
+  border-color: #7aa2f7;
+  background: #7aa2f7;
+  color: #111827;
+}
+.memda-external-interaction-action.danger {
+  border-color: rgba(247,118,142,0.5);
+  background: rgba(247,118,142,0.1);
+  color: #fda4af;
+}
+.memda-external-interaction-action:hover:not(:disabled),
+.memda-external-interaction-action:focus-visible,
+.memda-external-interaction-fallback button:focus-visible {
+  border-color: #a9bffb;
+  outline: 2px solid rgba(122,162,247,0.42);
+  outline-offset: 2px;
+}
+.memda-external-interaction[aria-busy="true"] .memda-external-interaction-action,
+.memda-external-interaction-action:disabled { cursor: progress; opacity: 0.58; }
+.memda-external-interaction-fallback {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.memda-external-interaction-fallback label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.memda-external-interaction-fallback textarea {
+  width: 100%;
+  min-height: 112px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid rgba(122,162,247,0.36);
+  border-radius: 7px;
+  background: rgba(15,19,36,0.8);
+  color: var(--fg, #c0caf5);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.memda-external-interaction.is-compact {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-left-width: 2px;
+}
+.memda-external-interaction.is-compact .memda-external-interaction-status { flex: 1 1 auto; }
+.memda-external-interaction.is-compact .memda-external-interaction-actions {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  margin-top: 0;
+  overflow: visible;
+}
+.memda-external-interaction.is-compact .memda-external-interaction-action { white-space: nowrap; }
+html[data-theme="light"] .memda-external-interaction {
+  border-color: rgba(154,103,20,0.34);
+  border-left-color: #985900;
+  background: #fff8ea;
+  color: #20242c;
+}
+html[data-theme="light"] .memda-external-interaction.tone-sensitive {
+  border-color: rgba(104,71,166,0.36);
+  border-left-color: #6847a6;
+  background: #f6f1ff;
+}
+html[data-theme="light"] .memda-external-interaction-title,
+html[data-theme="light"] .memda-external-interaction-detail { color: #20242c; }
+html[data-theme="light"] .memda-external-interaction-badge { color: #744300; background: #fff8ea; }
+html[data-theme="light"] .memda-external-interaction-action.danger {
+  color: #8b1735; border-color: #8b1735; background: #fff;
+}
+html[data-theme="light"] .memda-external-interaction-facts,
+html[data-theme="light"] .memda-external-interaction-privacy { color: #5d6574; }
+html[data-theme="light"] .memda-external-interaction-shield {
+  background: #eee8f8;
+  color: #4f347f;
+}
+html[data-theme="light"] .memda-external-interaction-fallback textarea {
+  background: #fff;
+  color: #20242c;
+}
+
+/* --- Session header (Sprint 2: merged with toolbar; single chrome row) --- */
+.memda-session-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--bg-card, #24283b);
+  border-bottom: 1px solid var(--border, #3b4261);
+  flex-shrink: 0;
+  min-height: 44px;
+}
+/* Overflow menu trigger (rare actions like Copy Command live here now). */
+.memda-header-overflow {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--fg-dim, #565f89);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 8px;
+  height: 24px;
+  font-family: inherit;
+}
+.memda-header-overflow:hover,
+.memda-header-overflow:focus-visible {
+  background: rgba(255,255,255,0.05);
+  color: var(--fg, #c0caf5);
+  border-color: var(--border, #3b4261);
+  outline: none;
+}
+.memda-header-overflow-menu {
+  background: var(--bg-card, #24283b);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  min-width: 180px;
+  padding: 4px;
+}
+.memda-header-overflow-item {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: var(--fg, #c0caf5);
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.memda-header-overflow-item:hover,
+.memda-header-overflow-item:focus-visible {
+  background: rgba(122, 162, 247, 0.12);
+  outline: none;
+}
+/* Sectioned menu (CTM-consistent: grouped Session / Review labels + divider). */
+.memda-header-overflow-section {
+  padding: 6px 10px 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-dim, #565f89);
+  user-select: none;
+}
+.memda-header-overflow-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border, #3b4261);
+}
+/* Compaction nudge — reuses the Claude/Codex `.compact-banner` (defined in
+   index.html), but anchored to `.memda-session` below the 44px header. */
+.memda-session > .memda-compact-banner {
+  top: 52px;
+  z-index: 12;
+}
+.memda-session-header .memda-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+/* Single-row identity: title · folder · N msgs, vertically centred against the
+   model chip / nav / ⋯ cluster on the right. The title yields space first
+   (ellipsis); the short basename + count never need to shrink. */
+.memda-session-header .session-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.memda-session-header .session-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--fg, #c0caf5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 3ch;
+}
+/* cwd · msgs meta now LEADS the right-aligned control cluster (no title/icon on
+   the left — CTM-faithful), so it centre-aligns against the 24px chip/nav/⋯. */
+.memda-session-header .session-meta {
+  font-size: 12px;
+  color: var(--fg-dim, #565f89);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  /* Clip a pathological long basename instead of overlapping the right-side
+     chip. The edit-picker flow toggles this to `visible` while editing so the
+     path-suggestions dropdown isn't cut off (see renderSessionCwdControl). */
+  overflow: hidden;
+}
+.memda-session-header .session-meta-sep {
+  flex: 0 0 auto;
+  color: var(--fg-dim, #565f89);
+  opacity: 0.55;
+}
+.memda-session-header .session-meta-count {
+  flex: 0 0 auto;
+}
+.memda-lineage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(122,162,247,0.18);
+  background: rgba(122,162,247,0.08);
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+}
+/* Working directory: folder icon + basename, both opening the path picker. */
+.memda-session-header .session-cwd {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.memda-session-header .session-cwd-icon {
+  display: inline-flex;
+  align-self: center;
+  color: var(--fg-dim, #565f89);
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: color 0.12s ease;
+}
+.memda-session-header .session-cwd:hover .session-cwd-icon,
+.memda-session-header .session-cwd-icon:hover {
+  color: var(--accent, #7aa2f7);
+}
+/* Working-directory path: brighter + clearly clickable (it opens a path picker). */
+.memda-session-header .session-cwd-label {
+  color: var(--fg-muted, #8b94bd);
+  font-weight: 500;
+  font-size: 12.5px;
+  cursor: pointer;
+  border-bottom: 1px dashed color-mix(in srgb, var(--fg-muted, #8b94bd) 55%, transparent);
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.memda-session-header .session-cwd-label:hover,
+.memda-session-header .session-cwd-label:focus-visible {
+  color: var(--fg, #c0caf5);
+  border-bottom-color: var(--accent, #7aa2f7);
+  outline: none;
+}
+.memda-session-header .session-cwd-empty {
+  font-style: italic;
+  color: var(--fg-dim, #565f89);
+}
+/* Inline path picker (reuses the New Session picker harness) sized for the header row. */
+.memda-session-header .session-cwd-picker {
+  display: inline-block;
+  vertical-align: middle;
+  min-width: 340px;
+  max-width: 60vw;
+}
+.memda-session-header .session-cwd-picker .ns-path-input-row input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg, #c0caf5);
+  border: 1px solid var(--accent, #7aa2f7);
+  border-radius: 5px;
+  padding: 3px 104px 3px 8px;
+  font-size: 12.5px;
+}
+.session-workspace-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(7, 10, 18, 0.58);
+}
+.session-workspace-modal {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(720px, calc(100vh - 32px));
+  overflow: visible;
+  background: var(--panel-bg, #1f2335);
+  color: var(--fg, #c0caf5);
+  border: 1px solid var(--border, #414868);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  padding: 18px;
+}
+.session-workspace-modal h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.session-workspace-form {
+  display: grid;
+  gap: 12px;
+}
+.session-workspace-label {
+  display: grid;
+  gap: 6px;
+  color: var(--fg-muted, #8b94bd);
+  font-size: 12px;
+  font-weight: 650;
+}
+.session-workspace-picker {
+  position: relative;
+}
+.session-workspace-picker .ns-path-input-row input,
+.session-workspace-branch-input,
+.session-workspace-base-input {
+  width: 100%;
+  min-height: 34px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg, #c0caf5);
+  border: 1px solid var(--border, #414868);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.session-workspace-picker .ns-path-input-row input {
+  padding-right: 108px;
+}
+.session-workspace-picker .ns-path-suggestions {
+  z-index: 10045;
+}
+.session-workspace-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  color: var(--fg, #c0caf5);
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.session-workspace-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: 0 0 auto;
+}
+.session-workspace-toggle span {
+  min-width: 0;
+}
+.session-workspace-worktree-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 10px;
+}
+.session-workspace-branch-input:disabled,
+.session-workspace-base-input:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.session-workspace-status {
+  min-height: 20px;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.session-workspace-status.info {
+  color: var(--accent, #7aa2f7);
+}
+.session-workspace-status.error {
+  color: var(--danger, #f7768e);
+}
+.session-workspace-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 2px;
+}
+.session-workspace-actions button {
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.session-workspace-secondary {
+  color: var(--fg-muted, #8b94bd);
+  background: transparent;
+  border: 1px solid var(--border, #414868);
+}
+.session-workspace-primary {
+  color: #101421;
+  background: var(--accent, #7aa2f7);
+  border: 1px solid var(--accent, #7aa2f7);
+}
+.session-workspace-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+@media (max-width: 700px) {
+  .session-workspace-modal-backdrop {
+    align-items: flex-start;
+    padding: 12px;
+  }
+  .session-workspace-modal {
+    width: 100%;
+  }
+  .session-workspace-worktree-fields {
+    grid-template-columns: 1fr;
+  }
+  .session-workspace-actions {
+    justify-content: stretch;
+  }
+  .session-workspace-actions button {
+    flex: 1 1 0;
+  }
+}
+
+.memda-prompt-purge-progress {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-left: 3px solid var(--yellow, #e0af68);
+  background: color-mix(in srgb, var(--yellow, #e0af68) 9%, transparent);
+  color: var(--fg, #c0caf5);
+  font-weight: 650;
+}
+
+.memda-purge-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 7, 13, 0.76);
+}
+
+.memda-purge-dialog {
+  width: min(520px, 100%);
+  max-height: min(680px, calc(100vh - 40px));
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 8px;
+  background: var(--bg2, #1f2335);
+  color: var(--fg, #c0caf5);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.memda-purge-dialog h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.memda-purge-dialog p { margin: 0; line-height: 1.55; }
+.memda-purge-impact { margin: 16px 0; padding-left: 22px; }
+.memda-purge-impact li + li { margin-top: 5px; }
+.memda-purge-boundary { margin-top: 16px !important; color: var(--fg-dim, #7f89ad); font-size: 12px; }
+.memda-purge-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.memda-purge-confirm { min-width: 132px; background: var(--red, #f7768e); color: #11131d; }
+
+@media (max-width: 520px) {
+  .memda-purge-backdrop { padding: 12px; }
+  .memda-purge-dialog { max-height: calc(100vh - 24px); padding: 16px; }
+  .memda-purge-actions { flex-direction: column-reverse; }
+  .memda-purge-actions button { width: 100%; min-height: 42px; }
+}
+.memda-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.memda-prompt-nav .memda-response-toggle {
+  width: auto;
+  min-width: 62px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.memda-session-header .model-select {
+  background: var(--bg, #1a1b26);
+  color: var(--fg, #c0caf5);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  max-width: 180px;
+}
+/* Model chip — mirrors the Claude/Codex `.model-switch-chip` (glyph + short name
+   + dim "· tokens · ctx%" badge), but stays clickable as the Memda model picker. */
+.memda-model-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  max-width: 320px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--bg-input, var(--bg, #1a1b26));
+  color: var(--fg, #c0caf5);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.memda-model-picker-btn.toolbar {
+  margin-left: auto;
+  min-width: 0;
+}
+.memda-model-picker-btn:hover,
+.memda-model-picker-btn:focus-visible {
+  border-color: #7aa2f7;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(122,162,247,0.25);
+}
+.memda-model-picker-provider {
+  color: #7aa2f7;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.memda-model-picker-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-model-picker-arrow {
+  flex-shrink: 0;
+  margin-left: 4px;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  line-height: 1;
+}
+.memda-model-picker-token {
+  min-width: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+/* Match CTM's dim token badge exactly: tabular-nums, no monospace, inherits 11px. */
+.memda-model-picker-token .model-token-badge {
+  display: inline-block;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fg-dim, #7a82a8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.memda-model-picker-token .model-token-badge.ctx-full {
+  color: var(--warning, #e0af68);
+}
+.memda-stat-badge {
+  font-size: 11px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  color: var(--fg-dim, #565f89);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 4px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.memda-stat-badge.cost {
+  color: #e0af68;
+}
+
+.memda-model-popover {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  max-height: min(620px, calc(100vh - 24px));
+  background: #181b28;
+  color: var(--fg, #c0caf5);
+  border: 1px solid #3b4261;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+.memda-model-panes {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.15fr) minmax(280px, 0.85fr);
+  min-height: 360px;
+  overflow: hidden;
+}
+.memda-model-search {
+  flex: 0 0 auto;
+  margin: 10px;
+  height: 34px;
+  padding: 6px 10px;
+  background: #11131d;
+  color: var(--fg, #c0caf5);
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.memda-model-search:focus {
+  border-color: #7aa2f7;
+  box-shadow: 0 0 0 1px rgba(122,162,247,0.25);
+}
+.memda-model-list {
+  overflow-y: auto;
+  padding: 0 8px 8px;
+  border-right: 1px solid #30364f;
+}
+.memda-model-config {
+  min-width: 0;
+  padding: 18px;
+  overflow-y: auto;
+  background: #151824;
+}
+.memda-model-config-eyebrow,
+.memda-model-effort-label {
+  color: #8f98c7;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.memda-model-config-title {
+  margin-top: 8px;
+  color: var(--fg, #c0caf5);
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.memda-model-config-provider {
+  margin-top: 5px;
+  color: #8f98c7;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.memda-model-effort-label {
+  margin-top: 24px;
+}
+.memda-model-effort-choices {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.memda-model-effort-choice,
+.memda-model-effort-fixed {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  background: #1b1f2f;
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+.memda-model-effort-choice {
+  cursor: pointer;
+}
+.memda-model-effort-choice:hover,
+.memda-model-effort-choice:focus-visible,
+.memda-model-effort-choice.selected {
+  border-color: #7aa2f7;
+  background: rgba(122,162,247,0.14);
+  outline: none;
+}
+.memda-model-effort-note {
+  margin-top: 10px;
+  color: #8f98c7;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.memda-model-section-title {
+  padding: 9px 6px 5px;
+  color: #8f98c7;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+.memda-model-row {
+  width: 100%;
+  min-height: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--fg, #c0caf5);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.memda-model-row:hover,
+.memda-model-row:focus-visible,
+.memda-model-row.kb-active,
+.memda-model-row.selected {
+  background: rgba(122,162,247,0.12);
+  border-color: rgba(122,162,247,0.35);
+  outline: none;
+}
+.memda-model-row-main {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.memda-model-row-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.memda-model-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.memda-model-cancel,
+.memda-model-apply {
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid #3b4261;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.memda-model-cancel { background: transparent; color: var(--fg, #c0caf5); }
+.memda-model-apply { background: #7aa2f7; border-color: #7aa2f7; color: #11131d; font-weight: 700; }
+@media (max-width: 680px) {
+  .memda-model-panes {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(220px, 1fr) auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .memda-model-list {
+    min-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid #30364f;
+  }
+  .memda-model-config { overflow: visible; }
+  .memda-model-footer { align-items: flex-start; gap: 8px; }
+  .memda-model-source-note { min-width: 0; }
+}
+.memda-smart-routing-row {
+  min-height: 46px;
+}
+.memda-smart-routing-copy,
+.memda-model-row-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.memda-smart-routing-desc,
+.memda-model-row-desc {
+  min-width: 0;
+  color: #8f98c7;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-smart-routing-agent-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 8px;
+}
+.memda-smart-routing-agent-label {
+  color: #8f98c7;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 2px;
+}
+.memda-smart-routing-agent-btn {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #a9b1d6;
+  border: 1px solid #3b4261;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.memda-smart-routing-agent-btn:hover,
+.memda-smart-routing-agent-btn:focus-visible,
+.memda-smart-routing-agent-btn.selected {
+  color: var(--fg, #c0caf5);
+  border-color: #7aa2f7;
+  background: rgba(122,162,247,0.12);
+  outline: none;
+}
+.memda-model-tag {
+  flex: 0 0 auto;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: #a9b1d6;
+  font-size: 10px;
+  font-weight: 600;
+}
+.memda-model-tag.accent {
+  background: rgba(34,197,94,0.14);
+  color: #22c55e;
+}
+.memda-model-tag.muted {
+  background: rgba(224,175,104,0.12);
+  color: #e0af68;
+}
+.memda-model-tag.compact {
+  background: rgba(122,162,247,0.14);
+  color: #7aa2f7;
+}
+.memda-model-tag.route {
+  max-width: 180px;
+  background: rgba(122,162,247,0.14);
+  color: #7aa2f7;
+}
+/* The route count is its own box: only the label is ellipsized. */
+.memda-model-tag.has-suffix { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; }
+.memda-model-tag-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memda-model-tag-suffix { flex: 0 0 auto; white-space: nowrap; }
+/* caveat: the amber warning tone (same family as --warning), readable on both themes. */
+.memda-model-tag.caveat {
+  background: rgba(224,175,104,0.14);
+  color: var(--warning, #e0af68);
+}
+html[data-theme="light"] .memda-model-tag.caveat {
+  background: rgba(146,64,14,0.12);
+  color: #92400e;
+}
+button.memda-model-tag {
+  border: 0;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: inherit;
+  cursor: pointer;
+}
+button.memda-model-tag:focus-visible {
+  outline: 1px solid #7aa2f7;
+  outline-offset: 1px;
+}
+.memda-model-banner {
+  font-size: 12px;
+  color: #a9b1d6;
+  padding: 2px 2px 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+.memda-model-banner button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #7aa2f7;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.memda-model-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-top: 1px solid #2f354f;
+  background: rgba(255,255,255,0.02);
+}
+.memda-model-source-note {
+  min-width: 0;
+  color: #8f98c7;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-model-legacy-toggle {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #8f98c7;
+  border: 1px solid #3b4261;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.memda-model-legacy-toggle:hover {
+  color: var(--fg, #c0caf5);
+  border-color: #7aa2f7;
+}
+.memda-model-empty {
+  padding: 18px 8px;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* CtmModelPicker (public/js/model-picker.js): tab strip, inline apply error, options. */
+.memda-model-row[role="option"].blocked { cursor: not-allowed; opacity: 0.6; }
+.memda-model-row.kb-active { outline: 1px solid rgba(122,162,247,0.55); outline-offset: -1px; }
+.ctm-model-picker-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px 0;
+  border-bottom: 1px solid #30364f;
+}
+.ctm-model-picker-tab {
+  padding: 6px 12px;
+  background: transparent;
+  color: #8f98c7;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ctm-model-picker-tab:hover,
+.ctm-model-picker-tab:focus-visible { color: var(--fg, #c0caf5); outline: none; }
+.ctm-model-picker-tab.selected {
+  color: var(--fg, #c0caf5);
+  background: #151824;
+  border-color: #30364f;
+  font-weight: 700;
+}
+/* Role options: the tablist drawn as two large Lead / Delegate options under a heading. */
+.ctm-model-picker-tabs-heading {
+  padding: 10px 12px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg, #c0caf5);
+}
+.ctm-model-picker-tabs.ctm-model-picker-roles {
+  gap: 8px;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid #30364f;
+}
+.ctm-model-picker-roles .ctm-model-picker-role {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid #30364f;
+  border-radius: 8px;
+  font-weight: 400;
+}
+.ctm-model-picker-roles .ctm-model-picker-role.selected {
+  background: rgba(122,162,247,0.16);
+  border-color: rgba(122,162,247,0.65);
+  font-weight: 700;
+}
+.ctm-model-picker-role-dot { flex: 0 0 auto; line-height: 1.3; color: #7aa2f7; }
+.ctm-model-picker-role-copy { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.ctm-model-picker-role-name { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+.ctm-model-picker-role-purpose { font-size: 11px; font-weight: 400; color: #8f98c7; }
+.ctm-model-picker-role-value { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctm-model-picker-alert {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  color: #f7768e;
+  background: rgba(247,118,142,0.08);
+  border-top: 1px solid rgba(247,118,142,0.35);
+  font-size: 12px;
+}
+.ctm-model-picker-alert[hidden] { display: none; }
+.memda-model-popover button:disabled { opacity: 0.55; cursor: default; }
+/* Delegate tab precedence ladder (public/js/session-model-picker.js): the winning rung is marked. */
+.ctm-delegate-ladder { display: flex; flex-direction: column; gap: 3px; margin: 6px 0; font-size: 12px; color: var(--fg-dim, #565f89); }
+.ctm-delegate-rung.ctm-rung-winning { color: var(--fg, #c0caf5); font-weight: 700; }
+/* status strip (the Delegate tab's banner): In use / Your default with links. */
+.ctm-delegate-strip { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; font-size: 12px; color: #a9b1d6; }
+.ctm-delegate-strip .ctm-delegate-strip-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #7aa2f7;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+.ctm-delegate-strip .ctm-delegate-strip-link:hover,
+.ctm-delegate-strip .ctm-delegate-strip-link:focus-visible { color: var(--fg, #c0caf5); outline: none; }
+.ctm-delegate-strip .memda-model-tag { flex: 0 0 auto; margin-left: 4px; }
+/* route pane: the Route: opener, the back button and the radio-style route rows. */
+button.memda-model-effort-note.ctm-route-line,
+button.memda-model-effort-note.ctm-route-back {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #7aa2f7;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-align: left;
+}
+button.memda-model-effort-note.ctm-route-line:hover,
+button.memda-model-effort-note.ctm-route-line:focus-visible,
+button.memda-model-effort-note.ctm-route-back:hover,
+button.memda-model-effort-note.ctm-route-back:focus-visible { color: var(--fg, #c0caf5); outline: none; }
+.ctm-delegate-routes { display: grid; gap: 6px; margin-top: 8px; }
+.ctm-delegate-route {
+  min-height: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 7px 10px;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  background: #1b1f2f;
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ctm-delegate-route:hover,
+.ctm-delegate-route:focus-visible,
+.ctm-delegate-route[aria-checked="true"] {
+  border-color: #7aa2f7;
+  background: rgba(122,162,247,0.14);
+  outline: none;
+}
+.ctm-delegate-route:disabled { opacity: 0.55; cursor: default; }
+.ctm-delegate-route-facts { color: #8f98c7; font-size: 11px; }
+
+/* --- CtmModelPicker.field: the settings-row button --- */
+/* Looks like a <select> — full width of its container, one line, ellipsized — but it is a plain
+   button that opens the APG combobox popover. */
+.ctm-model-field {
+  width: 100%;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  background: #1b1f2f;
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ctm-model-field:hover,
+.ctm-model-field:focus-visible { border-color: #7aa2f7; background: rgba(122,162,247,0.14); outline: none; }
+.ctm-model-field:disabled { opacity: 0.55; cursor: default; }
+.ctm-model-field-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctm-model-field-chevron { flex: 0 0 auto; color: #8f98c7; font-size: 11px; line-height: 1; }
+
+/* --- The field's detail pane (routes + the paid-route acknowledgement) --- */
+.ctm-model-choice-detail { display: grid; gap: 6px; }
+.ctm-model-choice-note { color: #e0af68; font-size: 12px; }
+.ctm-model-choice-hint { color: #8f98c7; font-size: 12px; }
+.ctm-model-choice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.ctm-model-choice-action {
+  min-height: 30px;
+  padding: 6px 10px;
+  border: 1px solid #3b4261;
+  border-radius: 6px;
+  background: #1b1f2f;
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ctm-model-choice-action:hover,
+.ctm-model-choice-action:focus-visible { border-color: #7aa2f7; background: rgba(122,162,247,0.14); outline: none; }
+.ctm-model-choice-cancel { color: #8f98c7; }
+
+/* --- Chat messages area --- */
+.memda-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  outline: none; /* no focus ring — keyboard events redirect to input */
+  overflow-anchor: none;
+}
+.memda-messages:not([data-memda-history-has-older="true"]):has(> .memda-turn)::before {
+  content: '';
+  flex: 1 0 0;
+}
+.memda-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  /* The column, not the answer body, owns the readable measure — the fix pinned
+     the measure to the body, which is why short answers still floated in the
+     middle of the panel. */
+  max-width: var(--memda-turn-measure, 84ch);
+  margin-inline: auto;
+  border: 1px solid rgba(59,66,97,0.72);
+  border-radius: 10px;
+  background: rgba(18,21,34,0.42);
+  padding: 6px;
+}
+.memda-turn.latest-prompt-turn {
+  border-color: rgba(122,162,247,0.36);
+  background: rgba(20,24,40,0.56);
+}
+.memda-turn.setup-turn {
+  border-style: dashed;
+}
+/* carryover: a turn with no prompt bubble whose output couldn't be
+   attributed to a prompt — labeled like .setup-turn's label (same
+   .memda-turn-setup-label rule below already gives it the font-size/dim
+   color), plus an 8px top margin so it doesn't sit flush against the card
+   edge. */
+.memda-turn-unattributed .memda-turn-setup-label {
+  margin-top: 8px;
+}
+.memda-turn-prompt {
+  min-width: 0;
+}
+.memda-turn-prompt .memda-msg {
+  background: rgba(122,162,247,0.055);
+  border-left-color: rgba(122,162,247,0.55);
+}
+.memda-turn-setup-label {
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+.memda-turn-responses {
+  margin-left: 40px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(122,162,247,0.18);
+  min-width: 0;
+}
+.memda-turn-responses > summary {
+  list-style: none;
+}
+.memda-turn-responses > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-turn-response-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  max-width: 100%;
+  border-radius: 6px;
+  color: var(--fg-dim, #565f89);
+  cursor: pointer;
+  font-size: 12px;
+  user-select: none;
+}
+.memda-turn-response-summary:hover,
+.memda-turn-response-summary:focus-visible {
+  background: rgba(122,162,247,0.07);
+  color: var(--fg, #c0caf5);
+  outline: none;
+}
+.memda-turn-chevron {
+  color: var(--fg-dim, #565f89);
+  font-size: 9px;
+  transition: transform 0.15s ease;
+}
+.memda-turn-responses[open] .memda-turn-chevron {
+  transform: rotate(90deg);
+}
+.memda-turn-response-label {
+  color: var(--fg, #c0caf5);
+  font-weight: 700;
+}
+.memda-turn-response-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-turn-response-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding-top: 6px;
+}
+/* Change 2: a coding-turn's assistant answer renders straight into the
+   responses body — no avatar column — so its card shares the same left
+   edge as the activity cards above it instead of sitting ~38px further
+   right (28px avatar + 10px gap). The .memda-turn-responses rail above
+    is unaffected; this only removes the extra
+   per-answer offset. */
+.memda-turn-answer {
+  min-width: 0;
+}
+.memda-turn-narration {
+  min-width: 0;
+  color: var(--fg, #c0caf5);
+}
+.memda-turn-narration.compact {
+  padding: 3px 8px;
+  border-left: 2px solid var(--border, #37415f);
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 12px;
+}
+.memda-turn-narration.substantive {
+  padding: 10px 12px;
+  border: 1px solid var(--border, #37415f);
+  border-radius: 6px;
+  background: var(--bg-panel, #1f2335);
+}
+.memda-live-narration { white-space: pre-wrap; }
+.memda-turn-narration-body > :first-child { margin-top: 0; }
+.memda-turn-narration-body > :last-child { margin-bottom: 0; }
+.memda-turn-empty {
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  padding: 4px 0 8px;
+}
+/* carryover: "No response recorded" — same size/color as the base
+   .memda-turn-empty rule above (shared with "Waiting for Memda
+   response…"), just italic so the two states read distinctly. */
+.memda-turn-empty-no-response {
+  font-style: italic;
+}
+.memda-inline-workbar-slot {
+  padding: 0;
+  background: transparent;
+}
+.memda-inline-workbar-slot .memda-workbar {
+  margin: 0 0 8px;
+}
+@media (max-width: 760px) {
+  .memda-turn-responses {
+    margin-left: 0;
+  }
+}
+
+.memda-composer-resize {
+  flex: 0 0 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card, #24283b);
+  border-top: 1px solid var(--border, #3b4261);
+  cursor: row-resize;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.memda-composer-resize-grip {
+  width: 54px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(122,162,247,0.28);
+  box-shadow: 0 0 0 1px rgba(122,162,247,0.08);
+  opacity: 0.68;
+  transition: width 0.12s ease, background 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+}
+.memda-composer-resize:hover,
+.memda-composer-resize:focus-visible,
+.memda-composer-resize.dragging {
+  background: color-mix(in srgb, var(--bg-card, #24283b) 82%, #7aa2f7);
+  border-top-color: rgba(122,162,247,0.6);
+  outline: none;
+}
+.memda-composer-resize:hover .memda-composer-resize-grip,
+.memda-composer-resize:focus-visible .memda-composer-resize-grip,
+.memda-composer-resize.dragging .memda-composer-resize-grip {
+  width: 74px;
+  background: rgba(122,162,247,0.76);
+  box-shadow: 0 0 0 2px rgba(122,162,247,0.14);
+  opacity: 1;
+}
+body.memda-composer-resizing {
+  cursor: row-resize;
+  user-select: none;
+}
+
+/* Sprint 3: empty-state — shown only when a session opens with zero
+   messages. Three example chips that prefill the input on click. */
+.memda-empty-state {
+  margin: auto;
+  padding: 24px 16px;
+  text-align: center;
+  user-select: none;
+}
+.memda-empty-headline {
+  font-size: 13px;
+  color: var(--fg-dim, #565f89);
+  margin-bottom: 12px;
+}
+.memda-empty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.memda-empty-chip {
+  background: var(--bg-card, #24283b);
+  border: 1px solid var(--border, #3b4261);
+  color: var(--fg, #c0caf5);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.memda-empty-chip:hover,
+.memda-empty-chip:focus-visible {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: var(--fg, #c0caf5);
+  outline: none;
+}
+
+.memda-history-notice-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  min-height: 34px;
+  margin: 10px 12px;
+  padding: 7px 10px;
+  border: 1px solid rgba(122,162,247,0.22);
+  border-radius: 6px;
+  background: rgba(122,162,247,0.06);
+  color: var(--fg-muted, #8f98c7);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.memda-history-loading-state {
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  padding: 22px;
+  border: 1px solid rgba(122,162,247,0.26);
+  border-radius: 8px;
+  background: var(--bg-card, #24283b);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.18);
+  text-align: left;
+  user-select: none;
+}
+.memda-history-content-status {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  margin: 0 10px 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(122,162,247,0.18);
+  background: var(--bg, #1a1b26);
+  color: var(--fg-muted, #8f98c7);
+  font-size: 12px;
+}
+.memda-history-recent-boundary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 14px 12px;
+  color: var(--fg-muted, #8f98c7);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.memda-history-recent-boundary::before,
+.memda-history-recent-boundary::after {
+  content: '';
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(122,162,247,0.22);
+}
+.memda-present-sentinel {
+  width: 100%;
+  height: 1px;
+  min-height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.memda-history-loading-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(122,162,247,0.28);
+  background: rgba(122,162,247,0.10);
+  color: #9ab5ff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.memda-history-loading-badge.error {
+  border-color: rgba(248,113,113,0.34);
+  background: rgba(248,113,113,0.10);
+  color: #fca5a5;
+}
+.memda-history-error-retry {
+  margin-top: 14px;
+}
+.memda-history-loading-spinner {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(154,181,255,0.25);
+  border-top-color: #9ab5ff;
+  animation: memda-history-spin 0.85s linear infinite;
+}
+.memda-history-loading-title {
+  color: var(--fg, #c0caf5);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.memda-history-loading-copy {
+  color: var(--fg-muted, #8f98c7);
+  font-size: 13px;
+  line-height: 1.45;
+}
+@keyframes memda-history-spin {
+  to { transform: rotate(360deg); }
+}
+
+.memda-msg {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 100%;
+  padding: 6px 10px 6px 8px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: background 0.12s ease;
+}
+/* Subtle role differentiation: assistant gets a small bg lift + amber rail
+   so it visually anchors as the agent's reply. User stays transparent. */
+.memda-msg[data-memda-role="assistant"] {
+  background: rgba(245, 158, 11, 0.04);
+  border-left-color: rgba(245, 158, 11, 0.5);
+}
+.memda-msg[data-memda-role="user"] {
+  background: transparent;
+  border-left-color: transparent;
+}
+
+/* Date divider — sits between messages on day boundaries. Slack/Discord style. */
+.memda-date-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 4px;
+  position: relative;
+  user-select: none;
+}
+.memda-date-divider::before,
+.memda-date-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border, #3b4261);
+  opacity: 0.5;
+}
+.memda-date-divider span {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--fg-dim, #565f89);
+  background: transparent;
+  padding: 0 12px;
+}
+.memda-msg-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.memda-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: #fff;
+}
+.memda-msg-avatar.user {
+  background: #4a9eff;
+}
+.memda-msg-avatar.assistant {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.memda-msg-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--fg, #c0caf5);
+}
+.memda-msg-time {
+  font-size: 11px;
+  color: var(--fg-dim, #565f89);
+}
+
+.memda-outbox-state {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.memda-outbox-state.pending {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent);
+}
+
+.memda-outbox-state.failed {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  color: var(--danger);
+}
+
+.memda-outbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+.memda-msg-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.memda-msg:hover .memda-msg-actions,
+.memda-msg:focus-within .memda-msg-actions {
+  opacity: 1;
+}
+.memda-msg-action,
+.memda-branch-btn {
+  height: 22px;
+  border: 1px solid rgba(122,162,247,0.28);
+  border-radius: 4px;
+  background: rgba(26,27,38,0.72);
+  color: var(--accent, #7aa2f7);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 0 7px;
+  cursor: pointer;
+}
+.memda-msg-action:hover,
+.memda-msg-action:focus-visible,
+.memda-branch-btn:hover,
+.memda-branch-btn:focus-visible {
+  border-color: rgba(122,162,247,0.68);
+  background: rgba(65,72,104,0.78);
+  color: var(--fg, #c0caf5);
+  outline: none;
+}
+.memda-msg-action.danger {
+  color: var(--red, #f7768e);
+  border-color: rgba(247,118,142,0.28);
+}
+.memda-msg-action.danger:hover,
+.memda-msg-action.danger:focus-visible {
+  border-color: rgba(247,118,142,0.7);
+}
+.memda-msg-action:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.memda-msg-more {
+  position: relative;
+}
+.memda-msg-more > summary {
+  width: 24px;
+  padding: 0;
+  text-align: center;
+  list-style: none;
+}
+.memda-msg-more > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-msg-more-menu {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  z-index: 12;
+  padding: 4px;
+  border: 1px solid rgba(122,162,247,0.28);
+  border-radius: 5px;
+  background: var(--bg, #1a1b26);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+}
+.memda-msg-more-menu .memda-msg-action {
+  width: max-content;
+  white-space: nowrap;
+}
+.memda-branch-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: 2px;
+}
+.memda-branch-btn {
+  width: 22px;
+  padding: 0;
+}
+.memda-branch-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.memda-branch-label {
+  min-width: 32px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fg-dim, #565f89);
+}
+.memda-attempt-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.memda-attempt-picker {
+  min-width: 180px;
+  max-width: 100%;
+  height: 26px;
+  border: 1px solid rgba(122,162,247,0.28);
+  border-radius: 4px;
+  background: rgba(26,27,38,0.72);
+  color: var(--fg, #c0caf5);
+  font-size: 11px;
+}
+.memda-attempt-label {
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+}
+.memda-msg-model {
+  font-size: 10px;
+  background: rgba(167,139,250,0.15);
+  color: #a78bfa;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.memda-msg-body {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--fg, #c0caf5);
+  overflow-wrap: break-word;
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+  user-select: text;
+  cursor: text;
+}
+.memda-msg-body p { margin: 0 0 8px; }
+.memda-msg-body p:last-child { margin-bottom: 0; }
+.memda-msg-body hr {
+  border: 0;
+  height: 1px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, rgba(86,95,137,0), rgba(86,95,137,0.48), rgba(86,95,137,0));
+}
+.memda-msg-body hr:first-child { margin-top: 6px; }
+.memda-msg-body hr:last-child { margin-bottom: 6px; }
+.memda-copy-block {
+  position: relative;
+  margin: 8px 0;
+}
+.memda-msg-body pre {
+  background: var(--bg, #1a1b26);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-size: 12px;
+  margin: 8px 0;
+}
+.memda-copy-block pre {
+  margin: 0;
+  padding-right: 68px;
+  min-height: 28px;
+}
+.memda-copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgba(122,162,247,0.35);
+  border-radius: 4px;
+  background: rgba(26,27,38,0.92);
+  color: #7aa2f7;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 22px;
+  cursor: pointer;
+  z-index: 1;
+}
+.memda-copy-btn:hover {
+  border-color: rgba(122,162,247,0.75);
+  background: rgba(41,46,66,0.96);
+  color: #c0caf5;
+}
+.memda-copy-btn:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+.memda-msg-body code {
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.9em;
+  background: rgba(255,255,255,0.06);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+.memda-msg-body pre code {
+  background: none;
+  padding: 0;
+}
+.memda-msg-body table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 12px;
+  width: 100%;
+}
+.memda-msg-body th,
+.memda-msg-body td {
+  border: 1px solid var(--border, #3b4261);
+  padding: 4px 8px;
+  text-align: left;
+}
+.memda-msg-body th {
+  background: rgba(255,255,255,0.04);
+  font-weight: 600;
+}
+.memda-msg-body ul,
+.memda-msg-body ol {
+  margin: 4px 0 8px 18px;
+}
+.memda-msg-body li {
+  margin-bottom: 2px;
+}
+.memda-msg-body blockquote {
+  border-left: 3px solid var(--border, #3b4261);
+  padding-left: 10px;
+  margin: 6px 0;
+  color: var(--fg-dim, #565f89);
+}
+.memda-answer-card {
+  margin: 8px 0;
+  border: 1px solid rgba(122,162,247,0.22);
+  border-left: 3px solid rgba(122,162,247,0.68);
+  border-radius: 10px;
+  background: rgba(26,27,38,0.48);
+  overflow: hidden;
+}
+.memda-answer-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 11px;
+  border-bottom: 1px solid rgba(122,162,247,0.14);
+  background: linear-gradient(180deg, rgba(122,162,247,0.065), transparent);
+}
+.memda-answer-card-header.answer {
+  border-bottom-color: rgba(125,207,255,0.16);
+}
+.memda-answer-card-header.summary {
+  border-bottom-color: rgba(158,206,106,0.16);
+}
+.memda-answer-card-header.missing {
+  border-bottom-color: rgba(247,118,142,0.16);
+}
+.memda-external-action-audit-card {
+  border-color: rgba(224,175,104,0.3);
+  border-left-color: rgba(224,175,104,0.82);
+  background: rgba(38,31,24,0.5);
+}
+.memda-external-action-audit-card .memda-answer-card-header {
+  border-bottom-color: rgba(224,175,104,0.2);
+  background: rgba(224,175,104,0.07);
+}
+.memda-external-action-audit-card .memda-msg-body {
+  color: var(--fg-muted, #a9b1d6);
+  font-size: 13px;
+}
+.memda-answer-card-title {
+  /* Quiet label register (uppercase, tracked, muted) — the card's CONTENT is
+     the loud element, not its chrome. 800-weight 12px read as a shouty chip. */
+  color: var(--fg-dim, #9aa5ce);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* Change 2: the "Memda" name (+ model chip, when it differs from the
+   session default) that used to live in the .memda-msg avatar row now
+   folds into the answer card header, ahead of the "Final answer" title. */
+.memda-answer-card-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.memda-answer-card-identity-name {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--fg, #c0caf5);
+  white-space: nowrap;
+}
+.memda-answer-card-copy-btn {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(122,162,247,0.3);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+.memda-answer-card-copy-btn:hover {
+  border-color: rgba(122,162,247,0.7);
+  color: var(--fg, #c0caf5);
+}
+.memda-answer-card-copy-btn:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+.memda-answer-card-badge {
+  border: 1px solid rgba(122,162,247,0.28);
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: rgba(122,162,247,0.08);
+  color: var(--fg-dim, #565f89);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.memda-answer-card-header.missing .memda-answer-card-badge {
+  border-color: rgba(247,118,142,0.32);
+  background: rgba(247,118,142,0.10);
+  color: #f7768e;
+}
+.memda-answer-card-time {
+  margin-left: auto;
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.memda-final-answer-card {
+  border-left-color: rgba(125,207,255,0.72);
+}
+/* The final answer renders as a DOCUMENT, not a chat bubble: readable measure
+   (~72ch), 14.5px/1.65 body, and headings scaled DOWN so a heading-heavy model
+   summary (Claude) keeps one voice inside the card while a terse bullet list
+   (Codex/GLM) still scans. Section separation comes from top-margin dominance
+   and an h2 hairline, not from big type. The CJK tail in the font stack keeps
+   GLM output (mixed CJK/Latin) on a proper CJK face instead of fallback glyphs. */
+.memda-final-answer-body {
+  /* the measure now lives on `.memda-turn`; this body just fills
+     the column instead of centring a narrower one inside it. */
+  padding: 13px 16px 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.memda-final-answer-body p { margin: 0 0 9px; }
+.memda-final-answer-body h1,
+.memda-final-answer-body h2,
+.memda-final-answer-body h3,
+.memda-final-answer-body h4 {
+  margin: 1.25em 0 0.4em;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--fg, #c0caf5);
+}
+.memda-final-answer-body h1 { font-size: 1.24em; }
+.memda-final-answer-body h2 {
+  font-size: 1.13em;
+  padding-top: 0.55em;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.memda-final-answer-body h3 { font-size: 1.04em; }
+.memda-final-answer-body h4 { font-size: 1em; color: var(--fg-dim, #9aa5ce); }
+.memda-final-answer-body h1:first-child,
+.memda-final-answer-body h2:first-child,
+.memda-final-answer-body h3:first-child,
+.memda-final-answer-body h4:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.memda-final-answer-body strong {
+  /* 700 bold blooms on dark backgrounds; 600 keeps emphasis without shouting. */
+  font-weight: 600;
+}
+.memda-final-answer-body ul,
+.memda-final-answer-body ol {
+  margin: 4px 0 10px 20px;
+}
+.memda-final-answer-body li { margin-bottom: 4px; }
+.memda-final-answer-body li > ul,
+.memda-final-answer-body li > ol { margin-bottom: 4px; }
+.memda-final-answer-body code {
+  font-size: 0.88em;
+  background: rgba(255,255,255,0.07);
+  padding: 1.5px 5px;
+  border-radius: 4px;
+}
+.memda-final-answer-body pre { font-size: 12.5px; overflow-x: auto; max-width: 100%; }
+.memda-final-answer-body pre code { background: none; padding: 0; }
+.memda-final-answer-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.memda-final-answer-body th,
+.memda-final-answer-body td {
+  /* Row hairlines only — full grids read as spreadsheets. */
+  border: 0;
+  border-bottom: 1px solid var(--border, #3b4261);
+  padding: 5px 10px;
+}
+.memda-final-answer-body th { background: none; }
+.memda-answer-card-copy {
+  display: grid;
+  gap: 5px;
+  padding: 10px 12px 11px;
+  color: var(--fg, #c0caf5);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.memda-answer-card-copy strong {
+  color: var(--fg, #c0caf5);
+}
+.memda-edit-card {
+  border: 1px solid rgba(122,162,247,0.34);
+  background: rgba(26,27,38,0.56);
+  border-radius: 6px;
+  padding: 8px;
+}
+.memda-edit-input {
+  width: 100%;
+  min-height: 86px;
+  resize: vertical;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 5px;
+  background: rgba(15,17,26,0.78);
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  line-height: 1.5;
+  padding: 8px 10px;
+  outline: none;
+}
+.memda-edit-input:focus {
+  border-color: var(--accent, #7aa2f7);
+  box-shadow: 0 0 0 2px rgba(122,162,247,0.18);
+}
+.memda-edit-hint {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--fg-dim, #565f89);
+}
+.memda-edit-worktree {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--fg-muted, #9aa5ce);
+  font-size: 12px;
+}
+.memda-edit-worktree input {
+  width: 14px;
+  height: 14px;
+}
+.memda-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.memda-canonical-projection-card {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  background: rgba(26, 27, 38, 0.48);
+}
+.memda-canonical-projection-card dl {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.35fr) minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.memda-canonical-projection-card dt { color: var(--fg-dim, #565f89); }
+.memda-canonical-projection-card dd { margin: 0; overflow-wrap: anywhere; }
+.memda-canonical-projection-card pre {
+  max-height: 320px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 11px;
+}
+.memda-canonical-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* --- Tool cards (Sprint 2: per-tool left-rail color for fast scannability) --- */
+.memda-tool-card {
+  background: var(--bg, #1a1b26);
+  border: 1px solid var(--border, #3b4261);
+  border-left: 2px solid #565f89;
+  border-radius: 6px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+/* Color the left rail by tool kind so a stack of 9 tool calls is scannable. */
+.memda-tool-card[data-tool-name="run_shell"],
+.memda-tool-card[data-tool-name="shell"],
+.memda-tool-card[data-tool-name="bash"] { border-left-color: #a78bfa; }
+.memda-tool-card[data-tool-name="read_file"],
+.memda-tool-card[data-tool-name="glob"],
+.memda-tool-card[data-tool-name="list_directory"],
+.memda-tool-card[data-tool-name="ls"] { border-left-color: #7aa2f7; }
+.memda-tool-card[data-tool-name="grep_files"],
+.memda-tool-card[data-tool-name="grep"] { border-left-color: #7dcfff; }
+.memda-tool-card[data-tool-name="edit_file"],
+.memda-tool-card[data-tool-name="write_file"],
+.memda-tool-card[data-tool-name="edit"],
+.memda-tool-card[data-tool-name="write"] { border-left-color: #9ece6a; }
+.memda-tool-card[data-tool-name="think"] { border-left-color: #e0af68; }
+.memda-tool-card[data-tool-name="search_memories"] { border-left-color: #bb9af7; }
+.memda-tool-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.memda-tool-header:hover,
+.memda-tool-header:focus-visible {
+  background: rgba(255,255,255,0.03);
+  outline: none;
+}
+.memda-tool-arrow {
+  font-size: 10px;
+  color: var(--fg-dim, #565f89);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.memda-tool-card[data-expanded="true"] .memda-tool-arrow {
+  transform: rotate(90deg);
+}
+.memda-tool-name {
+  font-weight: 600;
+  font-size: 12px;
+  color: #a78bfa;
+}
+.memda-tool-summary {
+  font-size: 12px;
+  color: var(--fg, #c0caf5);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-tool-summary:empty {
+  display: none;
+}
+/* Right-aligned duration chip — tertiary, dim, just enough signal. */
+.memda-tool-duration {
+  font-size: 10px;
+  color: var(--fg-dim, #565f89);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+.memda-tool-status {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.memda-tool-status.done {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+}
+.memda-tool-status.working {
+  background: rgba(245,158,11,0.15);
+  color: #f59e0b;
+}
+.memda-tool-status.error {
+  background: rgba(247,118,142,0.15);
+  color: #f7768e;
+}
+.memda-tool-output,
+.memda-tool-detail {
+  display: none;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border, #3b4261);
+  background: linear-gradient(180deg, rgba(22,22,30,0.96), rgba(18,19,28,0.98));
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg, #c0caf5);
+}
+.memda-tool-output:empty { display: none !important; }
+.memda-tool-card[data-expanded="true"] .memda-tool-output,
+.memda-tool-card[data-expanded="true"] > .memda-tool-detail,
+.memda-live-activity-item[open] > .memda-tool-detail {
+  display: block;
+}
+.memda-tool-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.memda-tool-detail-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 1px 7px;
+  border: 1px solid rgba(122,162,247,0.18);
+  border-radius: 999px;
+  background: rgba(122,162,247,0.08);
+  color: var(--fg-dim, #565f89);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.memda-tool-detail-chip.name {
+  color: #a78bfa;
+}
+.memda-tool-detail-chip.done {
+  border-color: rgba(158,206,106,0.28);
+  background: rgba(158,206,106,0.10);
+  color: #9ece6a;
+}
+.memda-tool-detail-chip.working {
+  border-color: rgba(224,175,104,0.32);
+  background: rgba(224,175,104,0.12);
+  color: #e0af68;
+}
+.memda-tool-detail-chip.error {
+  border-color: rgba(247,118,142,0.34);
+  background: rgba(247,118,142,0.12);
+  color: #f7768e;
+}
+.memda-tool-detail-chip.stopped {
+  border-color: rgba(156,163,175,0.34);
+  background: rgba(156,163,175,0.12);
+  color: #9ca3af;
+}
+.memda-tool-detail-chip.interrupted {
+  border-color: rgba(156,163,175,0.34);
+  background: rgba(156,163,175,0.12);
+  color: #9ca3af;
+}
+/* A tool card blocked on the user's approval — amber, matching the WORK-bar chip. */
+.memda-tool-detail-chip.awaiting_permission {
+  border-color: rgba(251,191,36,0.5);
+  background: rgba(251,191,36,0.14);
+  color: #fbbf24;
+}
+.memda-tool-detail-summary {
+  margin: 2px 0 8px;
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+}
+.memda-tool-detail-section {
+  margin-top: 8px;
+}
+.memda-tool-detail-label {
+  margin-bottom: 4px;
+  color: var(--fg-dim, #565f89);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.memda-tool-detail-pre {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(122,162,247,0.18);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(15,17,26,0.95), rgba(12,14,22,0.96)),
+    radial-gradient(circle at 0 0, rgba(122,162,247,0.12), transparent 34%);
+  color: var(--fg, #c0caf5);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: auto;
+  max-height: 260px;
+}
+.memda-tool-detail-pre.output {
+  max-height: 320px;
+}
+.memda-tool-detail-empty {
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+}
+
+.memda-live-activity {
+  margin: 10px 0 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #3b4261);
+  border-left: 2px solid #e0af68;
+  border-radius: 6px;
+  background: rgba(36, 40, 59, 0.52);
+}
+.memda-live-activity-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+/* Change 3: the completed/stopped variant renders as <details>/<summary> so
+   it collapses by default — reset the native marker/cursor the same way the
+   turn-responses and per-step <details> summaries already do. */
+.memda-live-activity > summary.memda-live-activity-header {
+  cursor: pointer;
+  list-style: none;
+}
+.memda-live-activity > summary.memda-live-activity-header::-webkit-details-marker {
+  display: none;
+}
+.memda-live-activity-chevron {
+  color: var(--fg-dim, #565f89);
+  font-size: 9px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+.memda-live-activity[open] .memda-live-activity-chevron {
+  transform: rotate(90deg);
+}
+.memda-live-activity-title {
+  color: #c0caf5;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.memda-live-activity-summary {
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* a terminal (interrupted) card's summary is the mandatory "what
+   happened / nothing is running now" sentence — let it wrap instead of
+   ellipsis-truncating like the old muted 1-line copy did. */
+.memda-live-activity-summary.memda-terminal-detail {
+  overflow: visible;
+  text-overflow: unset;
+  white-space: normal;
+  color: var(--fg, #c0caf5);
+}
+/* Status vocabulary: interruption is invisible today — `.stopped` was
+   stamped but had no rule at all. Family classes color-code the card by
+   what actually happened (mapping: interrupted-by-user = blue/neutral
+   "waiting on you", stopped-early = amber "needs you", failed /
+   interrupted-infra = red "genuine failure"); `.stopped` alone, with no
+   usable terminal info in its history, still gets a visible amber tell
+   instead of silently blending into a completed card. */
+.memda-live-activity.stopped {
+  border-left-color: #e0af68;
+  background: rgba(224, 175, 104, 0.06);
+}
+.memda-live-activity.memda-terminal-stopped-user {
+  border-left-color: #7aa2f7;
+  background: rgba(122, 162, 247, 0.08);
+}
+.memda-live-activity.memda-terminal-stopped-early {
+  border-left-color: #e0af68;
+  background: rgba(224, 175, 104, 0.08);
+}
+.memda-live-activity.memda-terminal-failed,
+.memda-live-activity.memda-terminal-interrupted-infra {
+  border-left-color: #f7768e;
+  background: rgba(247, 118, 142, 0.08);
+}
+.memda-live-activity.memda-terminal-legacy {
+  border-left-color: #e0af68;
+  background: rgba(224, 175, 104, 0.06);
+}
+
+.memda-live-activity.memda-terminal-completed-caveat {
+  border-color: var(--warning, #d9a441);
+}
+
+.memda-live-activity.memda-terminal-completed-caveat .memda-live-activity-title {
+  color: var(--warning, #d9a441);
+}
+.memda-live-activity.memda-terminal-stopped-user .memda-live-activity-title {
+  color: #7aa2f7;
+}
+.memda-live-activity.memda-terminal-stopped-early .memda-live-activity-title,
+.memda-live-activity.memda-terminal-legacy .memda-live-activity-title {
+  color: #e0af68;
+}
+.memda-live-activity.memda-terminal-failed .memda-live-activity-title,
+.memda-live-activity.memda-terminal-interrupted-infra .memda-live-activity-title {
+  color: #f7768e;
+}
+/* Defensive fallback for agent-ui-primitives.js's generic
+   data-status="cancelled" stamp (createActivity) when, for whatever reason,
+   no family class was added — never render a totally unstyled stopped card. */
+.memda-live-activity[data-status="cancelled"] {
+  border-left-color: #e0af68;
+}
+.memda-live-activity-stepmeta {
+  margin-top: 3px;
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+}
+.memda-live-focus {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-left: 2px solid #7aa2f7;
+  background: rgba(122, 162, 247, 0.07);
+}
+.memda-live-focus.reasoning {
+  border-left-color: #bb9af7;
+  background: rgba(187, 154, 247, 0.07);
+}
+.memda-live-focus-label {
+  color: var(--fg-dim, #8b93b3);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.memda-live-focus-body {
+  margin-top: 3px;
+  color: var(--fg, #c0caf5);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.memda-live-activity-list {
+  display: grid;
+  gap: 5px;
+  margin-top: 7px;
+}
+/* Retry history sits directly under the activity header (it explains the header
+   counts), so it is a self-contained strip instead of a bottom rule that looked
+   like a caption for whatever text happened to precede it. */
+.memda-provider-attempts {
+  margin-top: 7px;
+  border: 1px solid rgba(224, 175, 104, 0.28);
+  border-radius: 5px;
+  background: rgba(224, 175, 104, 0.08);
+  color: var(--fg-muted, #8b93b3);
+  font-size: 11px;
+}
+.memda-provider-attempts > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  padding: 3px 9px;
+  cursor: pointer;
+  list-style: none;
+}
+.memda-provider-attempts > summary::-webkit-details-marker { display: none; }
+.memda-provider-attempts-chevron {
+  flex: 0 0 auto;
+  color: #e0af68;
+  font-size: 9px;
+  transition: transform 0.15s ease;
+}
+.memda-provider-attempts[open] > summary .memda-provider-attempts-chevron { transform: rotate(90deg); }
+.memda-provider-attempts-label {
+  flex: 0 0 auto;
+  color: #e0af68;
+  font-weight: 700;
+}
+.memda-provider-attempts-count {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-dim, #8b93b3);
+}
+.memda-provider-attempt {
+  padding: 0 9px 5px 22px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.memda-activity-narration {
+  padding: 3px 2px 3px 22px;
+}
+.memda-activity-narration .memda-activity-narration-body {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg, #c0caf5);
+}
+.memda-activity-segments-dropped {
+  color: var(--fg-dim, #565f89);
+  font-size: 11.5px;
+}
+/* Reasoning uses the shared MR thinking pill (.thinking-block); this scopes its
+   width/indent inside the activity list. The -fallback variant renders when MR
+   hasn't loaded. */
+.memda-live-activity-list .memda-activity-reasoning {
+  margin: 2px 0 2px 22px;
+}
+.memda-activity-reasoning-fallback {
+  border-left: 2px solid var(--border, #3b4261);
+  padding: 2px 8px;
+}
+.memda-activity-reasoning-fallback > summary {
+  cursor: pointer;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  list-style: none;
+}
+.memda-activity-reasoning-fallback > summary::-webkit-details-marker { display: none; }
+.memda-activity-reasoning-fallback .memda-activity-reasoning-body {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg-dim, #9aa5ce);
+  padding: 4px 0 2px;
+}
+.memda-live-activity-item {
+  display: block;
+}
+.memda-live-activity-item > summary {
+  list-style: none;
+}
+.memda-live-activity-item > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-live-activity-row {
+  display: grid;
+  grid-template-columns: 12px 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 1px 2px;
+}
+.memda-live-activity-row:hover,
+.memda-live-activity-row:focus-visible,
+.memda-live-activity-item[open] > .memda-live-activity-row {
+  background: rgba(255,255,255,0.035);
+  outline: none;
+}
+.memda-live-activity-arrow {
+  color: var(--fg-dim, #565f89);
+  font-size: 9px;
+  transition: transform 0.16s ease;
+}
+.memda-live-activity-item[open] .memda-live-activity-arrow {
+  transform: rotate(90deg);
+}
+.memda-live-activity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e0af68;
+  box-shadow: 0 0 0 3px rgba(224, 175, 104, 0.12);
+}
+.memda-live-activity-row.done .memda-live-activity-dot {
+  background: #9ece6a;
+  box-shadow: 0 0 0 3px rgba(158, 206, 106, 0.12);
+}
+.memda-live-activity-row.error .memda-live-activity-dot {
+  background: #f7768e;
+  box-shadow: 0 0 0 3px rgba(247, 118, 142, 0.13);
+}
+.memda-live-activity-row.stopped .memda-live-activity-dot {
+  background: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.12);
+}
+/* fixes a call still 'working'/'awaiting_permission' when its turn
+   ends is settled to 'interrupted' (never left reading "Memda is thinking"
+   inside a dead card) — same neutral gray as .stopped, distinct status word. */
+.memda-live-activity-row.interrupted .memda-live-activity-dot {
+  background: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.12);
+}
+.memda-live-activity-main {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+}
+.memda-live-activity-name {
+  color: #c0caf5;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.memda-live-activity-text {
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-live-activity-text:empty {
+  display: none;
+}
+.memda-live-activity-meta,
+.memda-live-activity-more {
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.memda-live-activity-row.working .memda-live-activity-meta {
+  color: #e0af68;
+}
+.memda-live-activity-row.error .memda-live-activity-meta {
+  color: #f7768e;
+}
+.memda-live-activity-row.stopped .memda-live-activity-meta {
+  color: #9ca3af;
+}
+.memda-live-activity-row.interrupted .memda-live-activity-meta {
+  color: #9ca3af;
+}
+.memda-live-activity-hidden {
+  display: grid;
+  gap: 5px;
+}
+.memda-live-activity-hidden[hidden] {
+  display: none !important;
+}
+.memda-live-activity-more {
+  width: max-content;
+  max-width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: rgba(122,162,247,0.08);
+  color: var(--fg-dim, #565f89);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.memda-live-activity-more:hover,
+.memda-live-activity-more:focus-visible {
+  background: rgba(122,162,247,0.16);
+  color: var(--fg, #c0caf5);
+  outline: none;
+}
+.memda-live-activity-detail {
+  margin: 3px 0 5px 20px;
+  border: 1px solid rgba(122,162,247,0.16);
+  border-radius: 8px;
+}
+/* Change 3: cwd fact folded off the removed synthesized summary card. */
+.memda-live-activity-footer {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(122,162,247,0.14);
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-family: var(--mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+  overflow-wrap: anywhere;
+}
+
+/* one-click Resume/Retry/Details on a terminal (interrupted) card —
+   reuses the approval/permission-card action-row pattern. */
+.memda-terminal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.memda-terminal-action-btn {
+  border: 1px solid var(--border, #3b4261);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.memda-terminal-action-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.memda-terminal-action-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.memda-terminal-action-btn.primary {
+  border-color: rgba(122, 162, 247, 0.55);
+  background: rgba(122, 162, 247, 0.14);
+  color: #cfe0ff;
+}
+.memda-terminal-action-btn.primary:hover {
+  background: rgba(122, 162, 247, 0.22);
+}
+.memda-terminal-details {
+  flex-basis: 100%;
+}
+.memda-terminal-details > summary {
+  cursor: pointer;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  list-style: none;
+}
+.memda-terminal-details > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-terminal-details-pre {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(122,162,247,0.16);
+  border-radius: 6px;
+  background: rgba(11,13,17,0.6);
+  color: var(--fg-dim, #9aa5ce);
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow: auto;
+}
+
+/* composer-adjacent persistent affordance — a slim in-flow bar (not
+   the .compact-banner absolute overlay, which anchors near the top) sitting
+   just above the composer while the last turn ended interrupted. */
+.memda-interrupted-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 7px 11px;
+  border: 1px solid rgba(224, 175, 104, 0.4);
+  border-left: 3px solid #e0af68;
+  border-radius: 7px;
+  background: rgba(224, 175, 104, 0.08);
+  color: #e0af68;
+  font-size: 12px;
+}
+.memda-interrupted-banner[hidden] {
+  display: none;
+}
+.memda-interrupted-banner-msg {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-interrupted-banner-resume {
+  flex: 0 0 auto;
+  border: 1px solid rgba(224, 175, 104, 0.5);
+  background: rgba(224, 175, 104, 0.14);
+  color: #e0af68;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.memda-interrupted-banner-resume:hover {
+  background: rgba(224, 175, 104, 0.22);
+}
+.memda-interrupted-banner-resume:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* one-line affordance appended under a queue item stranded against an
+   interrupted session — same amber "waiting on you" tone as
+   .memda-interrupted-banner so a stranded queued prompt reads as part of
+   the same story, not a separate error. */
+.memda-queue-stranded-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(224, 175, 104, 0.3);
+  color: #e0af68;
+  font-size: 11px;
+  font-weight: 600;
+}
+.memda-queue-stranded-action {
+  border: none;
+  background: none;
+  padding: 0;
+  color: #e0af68;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.memda-queue-stranded-action:hover {
+  color: #f2c689;
+}
+.memda-queue-stranded-action:disabled {
+  opacity: 0.6;
+  cursor: default;
+  text-decoration: none;
+}
+
+.memda-final-narration {
+  border-left-color: rgba(187,154,247,0.62);
+  background: rgba(187,154,247,0.04);
+}
+.memda-final-narration > summary {
+  list-style: none;
+  cursor: pointer;
+}
+.memda-final-narration > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-final-narration > summary:hover,
+.memda-final-narration > summary:focus-visible {
+  outline: none;
+}
+.memda-final-narration-body {
+  margin: 0;
+  padding: 9px 12px 11px;
+  border-top: 1px solid rgba(122,162,247,0.12);
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+}
+
+.memda-tool-group {
+  background: var(--bg, #1a1b26);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+.memda-tool-group-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.memda-tool-group-header:hover,
+.memda-tool-group-header:focus-visible {
+  background: rgba(255,255,255,0.035);
+  outline: none;
+}
+.memda-tool-group-arrow {
+  font-size: 10px;
+  color: var(--fg-dim, #565f89);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.memda-tool-group[data-expanded="true"] .memda-tool-group-arrow {
+  transform: rotate(90deg);
+}
+.memda-tool-group-title {
+  color: #c0caf5;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.memda-tool-group-summary {
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.memda-tool-group-status {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.memda-tool-group-status.error {
+  background: rgba(247,118,142,0.15);
+  color: #f7768e;
+}
+.memda-tool-group-body {
+  display: none;
+  border-top: 1px solid var(--border, #3b4261);
+  padding: 6px 8px 8px;
+}
+.memda-tool-group[data-expanded="true"] .memda-tool-group-body {
+  display: block;
+}
+.memda-tool-group-body .memda-tool-card {
+  margin: 4px 0;
+}
+
+/* Spinner for in-progress tool calls */
+.memda-tool-status.working::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid rgba(245,158,11,0.3);
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: memda-spin 0.8s linear infinite;
+}
+@keyframes memda-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Composer persist wrapper ---
+   Wraps the resize handle + input bar + hints so they can be built ONCE per
+   session container and never detached again (detaching a focused element
+   blurs it — that repeated blur on every websocket-driven re-render was the
+   root cause of disrupted typing). `display: contents` means this wrapper
+   generates no box of its own: its children remain direct flex items of
+   `.memda-session`, so the existing flex-column layout below is unaffected. */
+.memda-composer-persist {
+  display: contents;
+}
+
+/* --- Input bar --- */
+.memda-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  background: var(--bg-card, #24283b);
+  border-top: 0;
+  flex-shrink: 0;
+  align-items: flex-end;
+}
+.memda-input-stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Scope composer layout recalculation to this subtree so a
+     forced reflow inside it (e.g. resizeComposerTextarea's height:'auto'
+     measure) doesn't have to walk the rest of the page. Verified safe: no
+     descendant (queue preview, attachment thumbs, composer toolbar/textarea,
+     markdown preview) uses position:fixed/absolute expecting a containing
+     block OUTSIDE this element -- the model picker, header overflow menu,
+     slash-picker and prompt-submission tray are all appended to
+     document.body / the session header, not this subtree. */
+  contain: layout;
+}
+.memda-composer-attachments {
+  display: flex;
+}
+.memda-queue-preview {
+  display: none;
+}
+.memda-workbar-slot {
+  flex: 0 0 auto;
+  padding: 0 16px;
+  background:
+    linear-gradient(180deg, rgba(15,19,36,0), rgba(15,19,36,0.26)),
+    var(--bg, #1a1b26);
+}
+.memda-workbar {
+  margin: 0 0 6px;
+  border: 1px solid rgba(122,162,247,0.20);
+  border-radius: 9px;
+  background: rgba(19,22,38,0.74);
+  box-shadow: none;
+  color: var(--fg, #c0caf5);
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 8px;
+}
+.memda-workbar.expanded {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
+}
+.memda-workbar-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.memda-workbar-kicker {
+  color: #f6c177;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+.memda-work-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(122,162,247,0.22);
+  border-radius: 999px;
+  background: rgba(122,162,247,0.09);
+  color: #b9c8ff;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.memda-work-chip.active { color: #bbf7d0; border-color: rgba(34,197,94,0.34); background: rgba(34,197,94,0.12); }
+.memda-work-chip.shell { color: #fde68a; border-color: rgba(245,158,11,0.34); background: rgba(245,158,11,0.11); }
+.memda-work-chip.agent { color: #a5f3fc; border-color: rgba(34,211,238,0.30); background: rgba(34,211,238,0.10); }
+.memda-work-chip.tool { color: #bfdbfe; border-color: rgba(96,165,250,0.30); background: rgba(96,165,250,0.10); }
+.memda-work-chip.skill { color: #ddd6fe; border-color: rgba(167,139,250,0.30); background: rgba(167,139,250,0.10); }
+.memda-work-chip.queued { color: #fed7aa; border-color: rgba(251,146,60,0.30); background: rgba(251,146,60,0.10); }
+.memda-work-chip.lagging {
+  color: var(--fg-muted, #8b93b3);
+  border-color: rgba(139,147,179,0.22);
+  background: rgba(139,147,179,0.07);
+  font-weight: 700;
+}
+/* Approval-blocked: amber + a gentle pulse so it never reads as a calm "running". */
+.memda-work-chip.awaiting {
+  color: #fbbf24;
+  border-color: rgba(251,191,36,0.55);
+  background: rgba(251,191,36,0.16);
+  animation: memda-awaiting-pulse 1.6s ease-in-out infinite;
+}
+@keyframes memda-awaiting-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0.0); }
+  50% { box-shadow: 0 0 0 3px rgba(251,191,36,0.16); }
+}
+.memda-workbar-summary.awaiting { color: #fbbf24; }
+/* a provider retry — amber + pulse like .awaiting (both mean "not
+   actually working right now"), but a distinct label so it never reads as
+   the same thing as an approval block. */
+.memda-work-chip.retrying {
+  color: #fbbf24;
+  border-color: rgba(251,191,36,0.55);
+  background: rgba(251,191,36,0.16);
+  animation: memda-awaiting-pulse 1.6s ease-in-out infinite;
+}
+/* the WORK bar's live status lines. Retry/wait detail is additive:
+   elapsed time remains visible while the provider is reconnecting or slow. */
+.memda-workbar-liveness {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-muted, #8b93b3);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.memda-workbar-liveness.retrying {
+  color: #fbbf24;
+  font-weight: 700;
+}
+.memda-workbar-liveness.waiting {
+  color: #e0af68;
+}
+.memda-workbar-liveness.stale {
+  color: #fbbf24;
+  font-weight: 700;
+}
+.memda-workbar-perm-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.memda-workbar-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.memda-workbar-perm-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid rgba(251,191,36,0.5);
+  background: rgba(251,191,36,0.14);
+  color: #fde68a;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.memda-workbar-perm-btn.deny {
+  border-color: rgba(248,113,113,0.5);
+  background: rgba(248,113,113,0.12);
+  color: #fca5a5;
+}
+.memda-workbar-perm-btn:hover:not(:disabled) { filter: brightness(1.2); }
+.memda-workbar-perm-btn:disabled { opacity: 0.5; cursor: default; }
+.memda-work-chip.done,
+.memda-work-chip.isolated {
+  color: var(--fg-dim, #7f849c);
+  border-color: rgba(127,132,156,0.22);
+  background: rgba(127,132,156,0.08);
+}
+.memda-workbar-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  font-weight: 650;
+}
+.memda-workbar-usage {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-muted, #8b93b3);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  padding-top: 4px;
+  border-top: 1px solid rgba(122,162,247,0.16);
+}
+.memda-workbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.memda-workbar-actions button,
+.memda-work-row-actions button {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(122,162,247,0.34);
+  border-radius: 9px;
+  background: rgba(122,162,247,0.12);
+  color: var(--fg, #c0caf5);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.memda-workbar-actions button:hover,
+.memda-workbar-actions button:focus-visible,
+.memda-work-row-actions button:hover,
+.memda-work-row-actions button:focus-visible {
+  border-color: rgba(122,162,247,0.72);
+  outline: none;
+}
+.memda-workbar-actions button.danger,
+.memda-workbar-stop,
+.memda-work-row-actions button.danger {
+  border-color: rgba(247,118,142,0.38);
+  background: rgba(247,118,142,0.12);
+  color: #fecdd3;
+}
+.memda-work-drawer {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(122,162,247,0.16);
+}
+@media (max-width: 900px) {
+  .memda-workbar,
+  .memda-workbar.expanded {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .memda-workbar-summary,
+  .memda-workbar-controls {
+    grid-column: 1 / -1;
+  }
+  .memda-workbar-controls {
+    justify-self: stretch;
+  }
+}
+@media (max-width: 680px) {
+  .memda-external-interaction-status,
+  .memda-external-interaction.is-compact {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .memda-external-interaction-actions,
+  .memda-external-interaction.is-compact .memda-external-interaction-actions {
+    width: 100%;
+    overflow: visible;
+  }
+  .memda-external-interaction-action { flex: 0 1 auto; max-width: 100%; }
+  .memda-external-interaction:not(.is-compact) .memda-external-interaction-action.primary {
+    flex: 1 0 100%; width: 100%;
+  }
+  .memda-external-interaction.is-compact .memda-external-interaction-actions {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .memda-external-interaction.is-compact .memda-external-interaction-action.primary { width: 100%; }
+  .memda-external-interaction-more-menu { left: 0; right: auto; max-width: calc(100vw - 32px); }
+}
+.memda-work-drawer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.memda-work-drawer-head strong {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.memda-work-drawer-head span {
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+}
+.memda-work-drawer-liveness {
+  margin: 0 0 10px;
+  padding: 7px 9px;
+  border: 1px solid rgba(158,206,106,0.24);
+  border-radius: 5px;
+  background: rgba(158,206,106,0.07);
+  color: #b9e98b;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.memda-work-group {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.memda-work-group-title {
+  color: #f6c177;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.memda-work-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px;
+  border: 1px solid rgba(122,162,247,0.14);
+  border-radius: 11px;
+  background: rgba(12,15,29,0.42);
+}
+.memda-work-row.completed {
+  opacity: 0.72;
+}
+.memda-work-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #a3e635;
+  box-shadow: 0 0 0 4px rgba(163,230,53,0.08);
+}
+.memda-work-row.failed .memda-work-dot,
+.memda-work-row.cancelled .memda-work-dot,
+.memda-work-row.stopped .memda-work-dot {
+  background: #f7768e;
+  box-shadow: 0 0 0 4px rgba(247,118,142,0.10);
+}
+.memda-work-row.completed .memda-work-dot {
+  background: #7aa2f7;
+  box-shadow: 0 0 0 4px rgba(122,162,247,0.08);
+}
+.memda-work-row-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.memda-work-row-title,
+.memda-work-row-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-work-row-title {
+  font-size: 12px;
+  font-weight: 800;
+}
+.memda-work-row-meta,
+.memda-work-row-preview,
+.memda-work-empty {
+  color: var(--fg-dim, #7f849c);
+  font-size: 11px;
+}
+.memda-work-focus {
+  outline: 2px solid rgba(245,158,11,0.75);
+  outline-offset: 3px;
+}
+.memda-queued-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border: 1px solid rgba(245,158,11,0.34);
+  border-left: 3px solid #f59e0b;
+  border-radius: 8px;
+  background: rgba(245,158,11,0.08);
+}
+.memda-queued-body {
+  min-width: 0;
+}
+.memda-queued-label {
+  color: #fbbf24;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.memda-queued-title {
+  margin-top: 2px;
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-queued-reason {
+  margin-top: 2px;
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.memda-queued-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.memda-queued-actions button {
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(122,162,247,0.34);
+  border-radius: 7px;
+  background: rgba(122,162,247,0.10);
+  color: var(--fg, #c0caf5);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.memda-queued-actions button:hover,
+.memda-queued-actions button:focus-visible {
+  border-color: rgba(122,162,247,0.70);
+  outline: none;
+}
+.memda-queued-actions button.danger {
+  border-color: rgba(247,118,142,0.34);
+  background: rgba(247,118,142,0.10);
+  color: #fca5a5;
+}
+
+/* ── Thin one-line queue status above the composer (replaces the yellow card) ── */
+.memda-queue-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(122, 162, 247, 0.28);
+  background: rgba(122, 162, 247, 0.07);
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text-dim, #a9b1d6);
+}
+.memda-queue-status.waiting {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.08);
+  color: #fcd34d;
+}
+.memda-queue-status-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memda-queue-status-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.memda-queue-status-btn {
+  border: 1px solid var(--border, #3b4261);
+  background: rgba(122, 162, 247, 0.10);
+  color: #c0caf5;
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.memda-queue-status-btn:hover,
+.memda-queue-status-btn:focus-visible {
+  border-color: #7aa2f7;
+  outline: none;
+}
+.memda-queue-status-btn.danger {
+  border-color: rgba(247, 118, 142, 0.34);
+  background: rgba(247, 118, 142, 0.10);
+  color: #fca5a5;
+}
+.memda-composer-shell {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(122,162,247,0.06), rgba(15,19,36,0.06)),
+    var(--bg, #1a1b26);
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.memda-composer-shell:focus-within {
+  border-color: rgba(245,158,11,0.88);
+  box-shadow:
+    0 0 0 1px rgba(245,158,11,0.18),
+    0 10px 28px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.memda-command-picker {
+  display: grid;
+  max-height: 180px;
+  overflow-y: auto;
+  border-bottom: 1px solid rgba(86,95,137,0.48);
+  background: var(--bg, #1a1b26);
+}
+.memda-command-picker[hidden] {
+  display: none;
+}
+.memda-command-picker-item {
+  display: grid;
+  grid-template-columns: minmax(88px, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg, #c0caf5);
+  text-align: left;
+  cursor: pointer;
+}
+.memda-command-picker-item:hover,
+.memda-command-picker-item.active {
+  background: rgba(122,162,247,0.14);
+}
+.memda-command-picker-name {
+  color: #7aa2f7;
+  font-family: var(--mono, monospace);
+  font-weight: 700;
+}
+.memda-command-picker-description {
+  min-width: 0;
+  color: var(--muted, #7982a9);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.memda-md-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(59,66,97,0.78);
+  background: rgba(36,40,59,0.78);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.memda-md-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 6px;
+  margin-right: 2px;
+  border-right: 1px solid rgba(86,95,137,0.35);
+}
+.memda-md-toolbar-group:last-child {
+  border-right: 0;
+  margin-left: auto;
+  padding-right: 0;
+}
+.memda-md-btn {
+  height: 26px;
+  min-width: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg-dim, #565f89);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.12s;
+}
+.memda-md-btn:hover,
+.memda-md-btn:focus-visible {
+  background: rgba(122,162,247,0.14);
+  border-color: rgba(122,162,247,0.36);
+  color: var(--fg, #c0caf5);
+  outline: none;
+}
+.memda-md-btn:active {
+  transform: translateY(1px);
+}
+.memda-md-btn.active,
+.memda-md-btn[aria-pressed="true"] {
+  background: rgba(245,158,11,0.18);
+  border-color: rgba(245,158,11,0.48);
+  color: #fbbf24;
+}
+.memda-attachment-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+.memda-attachment-strip.composer {
+  margin: 0;
+}
+.memda-attachment-strip.message,
+.memda-attachment-strip.queue {
+  gap: 10px;
+  margin: 8px 0 10px;
+}
+.memda-attachment-thumb {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  background: var(--bg, #1a1b26);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.memda-attachment-thumb:hover,
+.memda-attachment-thumb:focus-visible {
+  border-color: #7aa2f7;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(122,162,247,0.25);
+}
+.memda-attachment-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.memda-attachment-strip.message .memda-attachment-thumb {
+  width: min(220px, 100%);
+  height: 156px;
+  border-radius: 8px;
+  background: rgba(13, 18, 34, 0.92);
+}
+.memda-attachment-strip.queue .memda-attachment-thumb {
+  width: min(180px, 100%);
+  height: 126px;
+  border-radius: 8px;
+  background: rgba(13, 18, 34, 0.92);
+}
+.memda-attachment-strip.message .memda-attachment-thumb img,
+.memda-attachment-strip.queue .memda-attachment-thumb img {
+  object-fit: contain;
+}
+.memda-attachment-thumb--pending {
+  cursor: progress;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.memda-attachment-thumb--pending:hover,
+.memda-attachment-thumb--pending:focus-visible {
+  border-color: var(--border, #3b4261);
+  box-shadow: none;
+}
+.memda-attachment-thumb--failed {
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-color: rgba(247, 118, 142, 0.75);
+}
+.memda-attachment-retry {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  border: 1px solid rgba(247, 118, 142, 0.8);
+  border-radius: 4px;
+  padding: 2px 4px;
+  background: rgba(26, 27, 38, 0.94);
+  color: #f7768e;
+  font-size: 9px;
+  line-height: 12px;
+  cursor: pointer;
+}
+.memda-attachment-retry:focus-visible {
+  outline: 1px solid #f7768e;
+  outline-offset: 1px;
+}
+.memda-attachment-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(122, 162, 247, 0.25);
+  border-top-color: #7aa2f7;
+  animation: memda-attachment-spin 0.7s linear infinite;
+}
+@keyframes memda-attachment-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memda-attachment-spinner { animation-duration: 1.6s; }
+  .memda-history-loading-spinner { animation: none; }
+}
+.memda-attachment-token {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 1px 3px;
+  background: rgba(10, 14, 28, 0.74);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 13px;
+  pointer-events: none;
+}
+.memda-attachment-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(247,118,142,0.95);
+  color: #fff;
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.memda-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--fg, #c0caf5);
+  border: 0;
+  border-radius: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  min-height: 44px;
+  max-height: min(38vh, 260px);
+  line-height: 1.45;
+  outline: none;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.memda-input:focus {
+  outline: none;
+}
+.memda-input::placeholder {
+  color: var(--fg-dim, #565f89);
+}
+.memda-input.is-scrollable {
+  overflow-y: auto;
+}
+.memda-md-preview {
+  border-top: 1px solid rgba(59,66,97,0.78);
+  padding: 10px 12px 12px;
+  max-height: min(34vh, 220px);
+  overflow: auto;
+  background: rgba(15,19,36,0.58);
+  color: var(--fg, #c0caf5);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.memda-md-preview.open {
+  display: block;
+}
+.memda-md-preview-empty {
+  color: var(--fg-dim, #565f89);
+  font-style: italic;
+}
+.memda-md-preview > :first-child {
+  margin-top: 0;
+}
+.memda-md-preview > :last-child {
+  margin-bottom: 0;
+}
+.memda-md-preview pre {
+  background: rgba(0,0,0,0.24);
+  border: 1px solid rgba(86,95,137,0.35);
+  border-radius: 8px;
+  padding: 10px;
+  overflow: auto;
+}
+.memda-md-preview code {
+  background: rgba(122,162,247,0.12);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.memda-md-preview pre code {
+  background: transparent;
+  padding: 0;
+}
+.memda-attach-btn {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 8px;
+  background: var(--bg, #1a1b26);
+  color: var(--fg, #c0caf5);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.memda-attach-btn:hover,
+.memda-attach-btn:focus-visible {
+  border-color: #7aa2f7;
+  outline: none;
+}
+.memda-attach-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.memda-send-btn {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.memda-interject-btn {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  border-radius: 8px;
+  background: rgba(37, 99, 235, 0.14);
+  color: #bfdbfe;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.memda-interject-btn:hover,
+.memda-interject-btn:focus-visible {
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(96, 165, 250, 0.8);
+}
+
+.memda-interject-btn[hidden] {
+  display: none;
+}
+.memda-send-btn:hover {
+  opacity: 0.9;
+}
+.memda-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.memda-input-hints {
+  font-size: 10px;
+  color: var(--fg-dim, #565f89);
+  padding: 0 16px 6px;
+  background: var(--bg-card, #24283b);
+  flex-shrink: 0;
+}
+.memda-composer-busy-hint {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(251,191,36,0.24);
+  background: rgba(251,191,36,0.08);
+  color: #fbbf24;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.memda-composer-busy-hint[hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .memda-goal-strip-slot { padding: 7px 10px 0; }
+  .memda-goal-body { grid-template-columns: 1fr; }
+  .memda-goal-actions { grid-column: 1; grid-row: auto; justify-content: flex-end; }
+  .memda-goal-objective { white-space: normal; }
+  .memda-input-bar {
+    gap: 6px;
+    padding: 8px 10px 10px;
+  }
+  .memda-md-toolbar {
+    padding: 5px 6px;
+  }
+  .memda-md-btn {
+    height: 30px;
+    min-width: 34px;
+    padding: 0 9px;
+  }
+  .memda-input {
+    font-size: 16px;
+    min-height: 48px;
+    max-height: 32vh;
+  }
+  .memda-workbar-slot {
+    padding: 0 10px;
+  }
+  .memda-workbar {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .memda-workbar-summary {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+  .memda-work-row {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+  .memda-work-row-actions {
+    grid-column: 2;
+  }
+  .memda-send-btn {
+    min-height: 40px;
+    padding: 8px 13px;
+  }
+}
+.memda-msg-body img {
+  max-width: min(560px, 100%);
+  max-height: 360px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.memda-image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(5, 8, 15, 0.88);
+  cursor: zoom-out;
+}
+.memda-image-viewer img {
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  cursor: default;
+}
+
+/* --- Thinking indicator --- */
+.memda-thinking {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  color: var(--fg-dim, #565f89);
+  font-size: 13px;
+}
+.memda-thinking-dots span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #f59e0b;
+  border-radius: 50%;
+  animation: memda-dot-bounce 1.4s ease-in-out infinite;
+}
+.memda-thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
+.memda-thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes memda-dot-bounce {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Reasoning blocks: visible
+   "Thinking" cards rendered before the activity panel — intentionally NOT
+   named .memda-thinking (that class is the loading-dots "Memda is
+   thinking…" indicator above, removed wholesale by removeThinking() at
+   ~10 call sites; reusing it here would delete these blocks mid-stream). */
+.memda-reasoning-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.memda-reasoning-block {
+  color: var(--fg-dim, #565f89);
+  font-style: italic;
+}
+.memda-reasoning-block > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.memda-reasoning-block > summary::-webkit-details-marker {
+  display: none;
+}
+.memda-reasoning-block-header {
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  font-weight: 700;
+}
+.memda-reasoning-block-body {
+  padding-top: 4px;
+  font-size: 12px;
+}
+.memda-reasoning-state {
+  padding: 4px 0;
+  color: var(--fg-dim, #565f89);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* --- Turn thinking disclosure:
+   the ONE per-turn "Thinking" <details> that hosts the .memda-reasoning-block
+   nodes above, mounted as the first child of the turn's answer card / failed
+   panel. */
+.memda-turn-thinking { border-bottom: 1px solid rgba(122,162,247,0.14); padding: 6px 11px; color: var(--fg-dim, #565f89); font-size: 12px; }
+.memda-turn-thinking > summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+.memda-turn-thinking > summary::-webkit-details-marker { display: none; }
+.memda-turn-thinking > summary::before { content: '▸'; display: inline-block; transition: transform .12s ease; }
+.memda-turn-thinking[open] > summary::before { transform: rotate(90deg); }
+.memda-turn-thinking-label { font-weight: 600; letter-spacing: .02em; text-transform: uppercase; font-size: 11px; }
+.memda-turn-thinking-body { padding: 6px 0 2px 16px; font-style: italic; display: flex; flex-direction: column; gap: 8px; }
+.memda-turn-thinking-redacted { color: var(--fg-dim, #565f89); font-style: italic; }
+.memda-answer-card-meta { color: var(--fg-dim, #565f89); font-size: 11px; font-weight: 500; }
+.memda-turn-terminal-detail { padding: 6px 11px 0; color: var(--fg-dim, #565f89); font-size: 12px; }
+.memda-kind-note { padding: 4px 0; color: var(--fg-dim, #565f89); font-size: 12px; }
+
+/* --- Error notice --- */
+.memda-error-notice {
+  background: rgba(247,118,142,0.12);
+  border: 1px solid rgba(247,118,142,0.3);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #f7768e;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.memda-error-notice.provider {
+  border-left: 3px solid #f7768e;
+  color: #f2c0c8;
+}
+.memda-error-title {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.memda-error-body {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.memda-error-details {
+  margin-top: 6px;
+  color: #d7dde8;
+}
+.memda-error-details summary {
+  cursor: pointer;
+  color: #9fb0c8;
+}
+.memda-error-details pre {
+  margin: 6px 0 0;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #cbd5e1;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.memda-error-actions {
+  margin-top: 8px;
+}
+.memda-session-action-btn {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border, #414868);
+  background: var(--bg-light, #24283b);
+  color: var(--fg, #c0caf5);
+  cursor: pointer;
+  font-size: 12px;
+}
+.memda-session-action-btn.primary {
+  background: var(--accent, #7aa2f7);
+  border-color: var(--accent, #7aa2f7);
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Permission Request Card */
+.memda-perm-audit {
+  margin: 4px 48px;
+  padding-left: 9px;
+  border-left: 2px solid color-mix(in srgb, #f59e0b 55%, transparent);
+  color: var(--fg-dim);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.memda-perm-card {
+  margin: 8px 48px 8px 48px;
+  padding: 12px 14px;
+  border: 1px solid #f59e0b44;
+  border-left: 3px solid #f59e0b;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-light) 90%, #f59e0b 10%);
+}
+.memda-perm-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f59e0b;
+}
+.memda-perm-detail {
+  font-size: 12px;
+  color: var(--fg-dim);
+  margin-bottom: 4px;
+  font-family: var(--ctm-mono);
+}
+.memda-perm-detail code {
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+.memda-perm-reason {
+  font-size: 11px;
+  color: var(--fg-dim);
+  margin-bottom: 10px;
+}
+.memda-perm-actions {
+  display: flex;
+  gap: 8px;
+}
+.memda-perm-actions button {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.memda-perm-actions button:hover {
+  border-color: var(--fg-dim);
+}
+.memda-perm-actions .perm-allow-once {
+  background: #22c55e22;
+  border-color: #22c55e44;
+  color: #22c55e;
+}
+.memda-perm-actions .perm-allow-once:hover {
+  background: #22c55e33;
+}
+.memda-perm-actions .perm-allow-always {
+  background: #3b82f622;
+  border-color: #3b82f644;
+  color: #3b82f6;
+}
+.memda-perm-actions .perm-allow-always:hover {
+  background: #3b82f633;
+}
+.memda-perm-actions .perm-deny {
+  background: #ef444422;
+  border-color: #ef444444;
+  color: #ef4444;
+}
+.memda-perm-actions .perm-deny:hover {
+  background: #ef444433;
+}
+.memda-perm-card.resolved {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.memda-perm-card.resolved .memda-perm-actions {
+  display: none;
+}
+.memda-perm-card.resolved::after {
+  content: attr(data-resolved);
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.memda-perm-card.resolved.perm-approved::after {
+  color: #22c55e;
+}
+.memda-perm-card.resolved.perm-denied::after {
+  color: #ef4444;
+}
+.memda-perm-card.resolved.perm-expired::after {
+  color: #9ca3af;
+}
+/* Transient state between click and the server's authoritative outcome. The card
+   is dimmed and shows "Submitting…" but is NOT yet styled as approved/denied — an
+   orphaned card must not look successful before we know it resumed. */
+.memda-perm-card.perm-pending {
+  opacity: 0.7;
+}
+.memda-perm-card.perm-pending .memda-perm-actions {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.memda-perm-card.perm-pending::after {
+  content: attr(data-pending);
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+  color: #9ca3af;
+}
+/* — a card that reaches [data-status="resolving"]
+   shows a spinner so unclickable Allow/Deny reads as "in flight", not
+   broken. [data-error] is the shared primitive's re-arm fallback:
+   the ack timer fired with no terminal outcome — the card came back to
+   'pending' with buttons re-enabled and this text explaining why. */
+.memda-perm-card[data-status="resolving"] {
+  position: relative;
+}
+.memda-perm-card[data-status="resolving"]::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  border: 2px solid #f59e0b;
+  border-top-color: transparent;
+  animation: memda-perm-spin 0.8s linear infinite;
+}
+@keyframes memda-perm-spin {
+  to { transform: rotate(360deg); }
+}
+.memda-perm-card[data-error] {
+  border-color: #ef444488;
+}
+.memda-perm-card .perm-error {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #ef4444;
+}
+@media (prefers-reduced-motion: reduce) {
+  .memda-perm-card[data-status="resolving"]::before {
+    animation: none;
+  }
+}
+
+/* Light theme for Memda chat/session chrome. Terminal sessions now resolve
+   through the shared xterm theme contract; these selectors cover Memda's DOM
+   chat UI. */
+html[data-theme="light"] .session-item[data-agent="memda"] {
+  background: #fff8e7;
+}
+html[data-theme="light"] .session-item[data-agent="memda"].active {
+  box-shadow: 0 0 0 1px rgba(154,103,0,0.28);
+}
+html[data-theme="light"] .agent-badge.memda {
+  background: rgba(154,103,0,0.12);
+  color: #8a5700;
+}
+html[data-theme="light"] .memda-session,
+html[data-theme="light"] .memda-messages {
+  background: var(--bg);
+}
+html[data-theme="light"] .memda-turn {
+  background: rgba(255,255,255,0.68);
+  border-color: rgba(148,163,184,0.42);
+}
+html[data-theme="light"] .memda-turn.latest-prompt-turn {
+  background: rgba(248,250,252,0.9);
+  border-color: rgba(37,99,235,0.24);
+}
+html[data-theme="light"] .memda-turn-prompt .memda-msg {
+  background: rgba(37,99,235,0.055);
+  border-left-color: rgba(37,99,235,0.34);
+}
+html[data-theme="light"] .memda-turn-responses {
+  border-left-color: rgba(37,99,235,0.16);
+}
+html[data-theme="light"] .memda-turn-response-summary:hover,
+html[data-theme="light"] .memda-turn-response-summary:focus-visible {
+  background: rgba(37,99,235,0.06);
+}
+html[data-theme="light"] .memda-session-header,
+html[data-theme="light"] .memda-input-bar,
+html[data-theme="light"] .memda-input-hints,
+html[data-theme="light"] .memda-md-toolbar,
+html[data-theme="light"] .memda-composer-resize {
+  background: var(--bg-card);
+}
+html[data-theme="light"] .memda-composer-resize-grip {
+  background: rgba(37,99,235,0.22);
+  box-shadow: 0 0 0 1px rgba(37,99,235,0.08);
+}
+html[data-theme="light"] .memda-composer-resize:hover,
+html[data-theme="light"] .memda-composer-resize:focus-visible,
+html[data-theme="light"] .memda-composer-resize.dragging {
+  background: color-mix(in srgb, var(--bg-card) 86%, #2563eb);
+  border-top-color: rgba(37,99,235,0.45);
+}
+html[data-theme="light"] .memda-composer-resize:hover .memda-composer-resize-grip,
+html[data-theme="light"] .memda-composer-resize:focus-visible .memda-composer-resize-grip,
+html[data-theme="light"] .memda-composer-resize.dragging .memda-composer-resize-grip {
+  background: rgba(37,99,235,0.58);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.12);
+}
+html[data-theme="light"] .memda-composer-shell {
+  background: var(--bg-input);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.72);
+}
+html[data-theme="light"] .memda-composer-shell:focus-within {
+  border-color: rgba(154,103,0,0.55);
+  box-shadow:
+    0 0 0 2px rgba(154,103,0,0.08),
+    0 8px 22px rgba(34,49,73,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.72);
+}
+html[data-theme="light"] .memda-queued-card {
+  background: rgba(146,64,14,0.06);
+  border-color: rgba(146,64,14,0.22);
+  border-left-color: #b45309;
+}
+html[data-theme="light"] .memda-workbar-slot {
+  background: var(--bg);
+}
+html[data-theme="light"] .memda-goal-strip-slot { background: var(--bg); }
+html[data-theme="light"] .memda-goal-strip {
+  background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(246,248,252,0.96));
+  border-color: rgba(59,102,224,0.2);
+  box-shadow: 0 8px 22px rgba(34,49,73,0.08);
+}
+html[data-theme="light"] .memda-goal-status,
+html[data-theme="light"] .memda-goal-objective { color: #1e293b; }
+html[data-theme="light"] .memda-goal-facts,
+html[data-theme="light"] .memda-goal-attempts { color: #64748b; }
+html[data-theme="light"] .memda-workbar {
+  background:
+    radial-gradient(circle at 18px 10px, rgba(180,83,9,0.10), transparent 150px),
+    linear-gradient(135deg, rgba(255,255,255,0.96), rgba(246,248,252,0.94));
+  border-color: rgba(59,102,224,0.20);
+  box-shadow: 0 12px 28px rgba(34,49,73,0.10), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+html[data-theme="light"] .memda-workbar-kicker,
+html[data-theme="light"] .memda-work-group-title {
+  color: #92400e;
+}
+html[data-theme="light"] .memda-work-chip {
+  background: rgba(59,102,224,0.06);
+  color: #334155;
+}
+html[data-theme="light"] .memda-work-chip.active { color: #166534; background: rgba(22,163,74,0.08); border-color: rgba(22,163,74,0.22); }
+html[data-theme="light"] .memda-work-chip.shell { color: #92400e; background: rgba(180,83,9,0.08); border-color: rgba(180,83,9,0.22); }
+html[data-theme="light"] .memda-work-chip.done,
+html[data-theme="light"] .memda-work-chip.isolated {
+  color: #64748b;
+  background: rgba(100,116,139,0.06);
+}
+html[data-theme="light"] .memda-work-row {
+  background: rgba(255,255,255,0.66);
+  border-color: rgba(59,102,224,0.14);
+}
+html[data-theme="light"] .memda-workbar-actions button,
+html[data-theme="light"] .memda-work-row-actions button {
+  background: rgba(59,102,224,0.08);
+  color: var(--accent);
+}
+html[data-theme="light"] .memda-workbar-actions button.danger,
+html[data-theme="light"] .memda-workbar-stop,
+html[data-theme="light"] .memda-work-row-actions button.danger {
+  background: rgba(185,28,28,0.08);
+  color: var(--red);
+}
+html[data-theme="light"] .memda-queued-label {
+  color: #92400e;
+}
+html[data-theme="light"] .memda-queued-actions button {
+  background: rgba(59,102,224,0.08);
+  color: var(--accent);
+}
+html[data-theme="light"] .memda-queued-actions button.danger {
+  background: rgba(185,28,28,0.08);
+  color: var(--red);
+}
+html[data-theme="light"] .memda-md-toolbar {
+  border-bottom-color: var(--border);
+}
+html[data-theme="light"] .memda-header-overflow:hover,
+html[data-theme="light"] .memda-header-overflow:focus-visible,
+html[data-theme="light"] .memda-header-overflow-item:hover,
+html[data-theme="light"] .memda-header-overflow-item:focus-visible,
+html[data-theme="light"] .memda-tool-header:hover,
+html[data-theme="light"] .memda-empty-chip:hover,
+html[data-theme="light"] .memda-empty-chip:focus-visible {
+  background: var(--bg-hover);
+}
+html[data-theme="light"] .memda-header-overflow-menu,
+html[data-theme="light"] .memda-model-picker-menu,
+html[data-theme="light"] .memda-tool-card,
+html[data-theme="light"] .memda-tool-group,
+html[data-theme="light"] .memda-empty-chip,
+html[data-theme="light"] .memda-history-loading-state,
+html[data-theme="light"] .memda-history-notice-state,
+html[data-theme="light"] .memda-input,
+html[data-theme="light"] .memda-edit-card,
+html[data-theme="light"] .memda-session-header .model-select,
+html[data-theme="light"] .memda-model-picker-btn {
+  background: var(--bg-card);
+}
+html[data-theme="light"] .memda-history-notice-state {
+  border-color: rgba(37,99,235,0.18);
+  background: rgba(37,99,235,0.04);
+}
+html[data-theme="light"] .memda-history-content-status {
+  background: var(--bg, #f6f8fc);
+  border-color: rgba(37,99,235,0.14);
+}
+html[data-theme="light"] .memda-history-loading-badge {
+  border-color: rgba(37,99,235,0.22);
+  background: rgba(37,99,235,0.07);
+  color: #2454c6;
+}
+html[data-theme="light"] .memda-history-loading-spinner {
+  border-color: rgba(37,99,235,0.18);
+  border-top-color: #2563eb;
+}
+html[data-theme="light"] .memda-history-loading-copy {
+  color: var(--fg-muted);
+}
+html[data-theme="light"] .memda-history-loading-line {
+  background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(37,99,235,0.18), rgba(37,99,235,0.06));
+  background-size: 180% 100%;
+}
+html[data-theme="light"] .memda-edit-input {
+  background: var(--bg-input);
+  color: var(--fg);
+}
+html[data-theme="light"] .memda-msg-action,
+html[data-theme="light"] .memda-branch-btn {
+  background: rgba(255,255,255,0.88);
+  color: var(--accent);
+}
+html[data-theme="light"] .memda-msg-action:hover,
+html[data-theme="light"] .memda-msg-action:focus-visible,
+html[data-theme="light"] .memda-branch-btn:hover,
+html[data-theme="light"] .memda-branch-btn:focus-visible {
+  background: var(--bg-hover);
+  color: var(--fg);
+}
+html[data-theme="light"] .memda-msg[data-memda-role="assistant"] {
+  background: rgba(146,64,14,0.045);
+  border-left-color: rgba(146,64,14,0.28);
+}
+html[data-theme="light"] .memda-answer-card {
+  background: rgba(255,255,255,0.86);
+  border-color: rgba(37,99,235,0.18);
+  border-left-color: rgba(37,99,235,0.48);
+}
+html[data-theme="light"] .memda-external-action-audit-card {
+  border-color: rgba(151,99,24,0.3);
+  border-left-color: rgba(151,99,24,0.76);
+  background: rgba(255,248,233,0.9);
+}
+html[data-theme="light"] .memda-external-action-audit-card .memda-answer-card-header {
+  border-bottom-color: rgba(151,99,24,0.18);
+  background: rgba(151,99,24,0.06);
+}
+html[data-theme="light"] .memda-answer-card-header {
+  background: linear-gradient(180deg, rgba(37,99,235,0.055), transparent);
+  border-bottom-color: rgba(37,99,235,0.12);
+}
+html[data-theme="light"] .memda-answer-card-badge {
+  background: rgba(37,99,235,0.07);
+  border-color: rgba(37,99,235,0.18);
+  color: var(--fg-muted);
+}
+html[data-theme="light"] .memda-answer-card-header.missing .memda-answer-card-badge {
+  background: rgba(185,28,28,0.07);
+  border-color: rgba(185,28,28,0.20);
+  color: var(--red);
+}
+html[data-theme="light"] .memda-final-answer-card {
+  border-left-color: rgba(2,132,199,0.48);
+}
+html[data-theme="light"] .memda-final-answer-body h2 {
+  border-top-color: rgba(15,23,42,0.10);
+}
+html[data-theme="light"] .memda-final-answer-body code {
+  background: var(--code-bg);
+}
+html[data-theme="light"] .memda-final-narration {
+  background: rgba(124,58,237,0.04);
+  border-left-color: rgba(124,58,237,0.42);
+}
+html[data-theme="light"] .memda-msg-body code {
+  background: var(--code-bg);
+}
+html[data-theme="light"] .memda-msg-body pre,
+html[data-theme="light"] .memda-tool-output,
+html[data-theme="light"] .memda-tool-detail,
+html[data-theme="light"] .memda-tool-group-body,
+html[data-theme="light"] .memda-perm-detail code {
+  background: #f1f3f6;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+html[data-theme="light"] .memda-tool-detail-pre {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,250,252,0.98)),
+    radial-gradient(circle at 0 0, rgba(37,99,235,0.08), transparent 34%);
+  border-color: rgba(15,23,42,0.10);
+  color: #1e293b;
+}
+html[data-theme="light"] .memda-live-activity-row:hover,
+html[data-theme="light"] .memda-live-activity-row:focus-visible,
+html[data-theme="light"] .memda-live-activity-item[open] > .memda-live-activity-row {
+  background: rgba(15,23,42,0.045);
+}
+html[data-theme="light"] .memda-live-activity-more {
+  background: rgba(37,99,235,0.08);
+}
+html[data-theme="light"] .memda-live-activity-more:hover,
+html[data-theme="light"] .memda-live-activity-more:focus-visible {
+  background: rgba(37,99,235,0.14);
+  color: var(--fg);
+}
+html[data-theme="light"] .memda-msg-body th {
+  background: var(--bg-lighter);
+}
+html[data-theme="light"] .memda-copy-btn {
+  background: rgba(255,255,255,0.94);
+  color: var(--accent);
+}
+html[data-theme="light"] .memda-copy-btn:hover {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+html[data-theme="light"] .memda-error-notice.provider {
+  color: #7f1d1d;
+}
+html[data-theme="light"] .memda-error-title {
+  color: #7f1d1d;
+}
+html[data-theme="light"] .memda-error-details,
+html[data-theme="light"] .memda-error-details summary,
+html[data-theme="light"] .memda-error-details pre {
+  color: #334155;
+}
+html[data-theme="light"] .memda-image-viewer {
+  background: var(--overlay-bg);
+}
+
+/* ── Coding summary card (WS2) ─────────────────────────────────────────────
+   Deterministic, actionable wrap-up pinned atop a completed coding turn. Built
+   by MR.renderCodingSummaryHtml; data from coding-run-controller buildCodingSummary. */
+.coding-summary-card{
+  border:1px solid var(--border,#3b4261);border-radius:10px;
+  background:var(--bg-card,#24283b);
+  margin:8px 0 12px;overflow:hidden;
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+.coding-summary-card .csum-top{
+  display:flex;align-items:center;gap:9px;padding:9px 13px;
+  border-bottom:1px solid var(--border,#3b4261);
+  background:linear-gradient(180deg,rgba(122,162,247,.07),transparent);
+}
+.coding-summary-card .csum-badge{
+  font-size:11px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px;
+}
+.coding-summary-card .csum-badge.changed{background:rgba(224,175,104,.16);color:#e0af68;border:1px solid rgba(224,175,104,.4)}
+.coding-summary-card .csum-badge.ok{background:rgba(158,206,106,.16);color:#9ece6a;border:1px solid rgba(158,206,106,.4)}
+.coding-summary-card .csum-badge.err{background:rgba(247,118,142,.16);color:#f7768e;border:1px solid rgba(247,118,142,.42)}
+/* answered_from_context / partial_answer reuse the same gold "caution"
+   token the .changed badge already uses — a distinct, non-failure warning,
+   not a de-emphasized one. */
+.coding-summary-card .csum-badge.warn{background:rgba(224,175,104,.16);color:var(--yellow,#e0af68);border:1px solid rgba(224,175,104,.4)}
+.coding-summary-card .csum-verify{font-size:11px;font-weight:600}
+.coding-summary-card .csum-verify.ok{color:#9ece6a}
+/* Was #787c99 — dimmer than body text, so an
+   "unverified" turn read as de-emphasized rather than a caution. Recolored
+   to the stylesheet's existing warning/yellow token (var(--yellow), used
+   elsewhere in this file at .csum-badge.changed / .agent-step-card.is-running
+   / .agent-step-tool-row[data-status="running"]) instead of inventing a new
+   hex. */
+.coding-summary-card .csum-verify.warn{color:var(--yellow,#e0af68)}
+/* "not applicable" is a genuine non-claim ("nothing to verify"), not a
+   caution — keep it de-emphasized with the old dim tone. */
+.coding-summary-card .csum-verify.muted{color:#787c99}
+.coding-summary-card .csum-sec{padding:9px 13px;border-bottom:1px solid var(--border,#3b4261)}
+.coding-summary-card .csum-sec:last-child{border-bottom:0}
+.coding-summary-card .csum-lbl{
+  font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--fg-dim,#565f89);margin-bottom:6px;
+}
+.coding-summary-card .csum-file{display:flex;align-items:baseline;gap:8px;
+  font-family:var(--ctm-mono);font-size:12.5px;padding:1.5px 0}
+.coding-summary-card .csum-mk{color:#9ece6a;flex:0 0 auto}
+.coding-summary-card .csum-path{color:#7dcfff;word-break:break-all}
+.coding-summary-card .csum-runbox{
+  background:var(--bg,#1a1b26);border:1px solid var(--border,#3b4261);border-radius:7px;
+  padding:8px 10px;font-family:var(--ctm-mono);font-size:12px;
+}
+.coding-summary-card .csum-url{margin-bottom:3px}
+.coding-summary-card .csum-url a{color:#7dcfff;text-decoration:none}
+.coding-summary-card .csum-url a:hover{text-decoration:underline}
+.coding-summary-card .csum-cwd{color:var(--fg-dim,#565f89)}
+.coding-summary-card .csum-note{color:var(--fg,#c0caf5)}
+.coding-summary-card .csum-source{padding:2px 0;word-break:break-word}
+.coding-summary-card .csum-source-tool{color:#bb9af7;font-weight:700}
+.coding-summary-card .csum-source-detail{color:var(--fg,#c0caf5)}
+html[data-theme="light"] .coding-summary-card{background:#fff}
+html[data-theme="light"] .coding-summary-card .csum-runbox{background:#f4f5fb}
+.memda-web-surface {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.memda-history-jump-present {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--accent, #7aa2f7);
+  border-radius: 6px;
+  background: var(--bg, #1a1b26);
+  color: var(--fg, #c0caf5);
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+.memda-history-jump-present[hidden] { display: none; }
+.memda-history-jump-present:hover {
+  background: var(--bg-hl, #24283b);
+}
+.memda-history-jump-present:focus-visible {
+  outline: 3px solid rgba(122,162,247,0.42);
+  outline-offset: 2px;
+}
+.memda-web-surface[hidden] { display: none; }
+.memda-conversation-surface {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+.memda-surface-views {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  vertical-align: middle;
+}
+.memda-surface-view {
+  min-height: 24px;
+  min-width: 42px;
+  padding: 3px 9px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.memda-surface-view:last-child { border-right: 0; }
+.memda-surface-view:hover,
+.memda-surface-view:focus-visible { color: var(--fg); background: var(--bg-hover); outline: none; }
+.memda-surface-view.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+}
+.memda-session-details-close {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--fg-dim);
+  font: 700 12px/1 var(--font-ui, sans-serif);
+  cursor: pointer;
+}
+.memda-session-details-close:hover,
+.memda-session-details-close:focus-visible {
+  color: var(--fg);
+  border-color: var(--accent);
+  outline: none;
+}
+.memda-session-details-drawer {
+  position: absolute;
+  z-index: 45;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, calc(100% - 24px));
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  background: var(--bg-card, #24283b);
+  box-shadow: -14px 0 32px rgba(0, 0, 0, 0.34);
+  color: var(--fg);
+}
+.memda-session-details-drawer[hidden] { display: none; }
+.memda-session-details-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card, #24283b);
+}
+.memda-session-details-header h2,
+.memda-session-details-section h3 { margin: 0; letter-spacing: 0; }
+.memda-session-details-header h2 { font-size: 14px; }
+.memda-session-details-section {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.memda-session-details-section h3 {
+  margin-bottom: 10px;
+  color: var(--fg-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.memda-session-details-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.memda-session-details-row + .memda-session-details-row { border-top: 1px solid var(--border); }
+.memda-session-details-row span,
+.memda-session-details-row small,
+.memda-session-details-empty { color: var(--fg-dim); }
+.memda-session-details-row .memda-msg-action { align-self: flex-start; }
+.memda-session-details-evidence {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.42fr) minmax(0, 1fr);
+  gap: 3px 8px;
+  margin: 5px 0 0;
+}
+.memda-session-details-evidence dt { color: var(--fg-dim); }
+.memda-session-details-evidence dd { margin: 0; overflow-wrap: anywhere; }
+.memda-session-details-input { margin-top: 5px; }
+.memda-session-details-input summary { color: var(--accent); cursor: pointer; }
+.memda-session-details-input pre {
+  max-height: 260px;
+  margin: 8px 0 0;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 11px;
+}
+.memda-session-details-empty { margin: 0; font-size: 12px; }
+.memda-session-details-retry {
+  min-height: 28px;
+  margin-top: 9px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: 600 12px/1 var(--font-ui, sans-serif);
+  cursor: pointer;
+}
+.memda-session-details-retry:hover,
+.memda-session-details-retry:focus-visible {
+  border-color: var(--accent);
+  color: var(--fg);
+  outline: none;
+}
+.memda-session-inline-activity {
+  flex: 0 0 auto;
+  margin: 0 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+.memda-session-inline-activity > summary {
+  min-height: 30px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.memda-session-inline-activity-body {
+  padding: 0 10px 10px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 620px) {
+  .memda-session-details-drawer { width: 100%; }
+  .memda-session-header .session-meta-count,
+  .memda-session-header .session-meta-sep:first-of-type { display: none; }
+}
+.memda-history-diagnostics {
+  margin: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--fg-dim);
+  font-size: 11px;
+}
+.memda-history-diagnostics summary { padding: 7px 9px; cursor: pointer; }
+.memda-history-diagnostic-list { border-top: 1px solid var(--border); }
+.memda-history-diagnostic { padding: 7px 9px; white-space: pre-wrap; }
+.memda-history-diagnostic + .memda-history-diagnostic { border-top: 1px solid var(--border); }
+.memda-history-integrity-banner {
+  margin: 10px 12px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--warning, #f59e0b) 52%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warning, #f59e0b) 12%, transparent);
+  color: var(--text-primary, #e5e7eb);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Shared reasoning-led operational timeline: Review, Conversation, Memda. */
+.agent-step-group {
+  margin: 10px 0;
+  border-top: 1px solid var(--border, #3b4261);
+  border-bottom: 1px solid var(--border, #3b4261);
+  color: var(--fg, #c0caf5);
+}
+.agent-group-header {
+  min-height: 38px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--fg-dim, #7f89ad);
+  font-size: 11px;
+}
+.agent-group-header > div:first-child,
+.agent-group-time { display: flex; align-items: center; gap: 8px; }
+.agent-group-header strong { color: var(--fg, #c0caf5); font-size: 12px; }
+.agent-group-time { justify-content: flex-end; white-space: nowrap; }
+.agent-group-time strong { color: var(--blue, #7aa2f7); }
+.agent-step-list { display: grid; gap: 8px; padding: 0 0 10px; }
+.agent-step-card {
+  min-width: 0;
+  border: 1px solid var(--border, #3b4261);
+  border-left: 3px solid var(--blue, #7aa2f7);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg2, #1f2335) 82%, transparent);
+  overflow: hidden;
+}
+.agent-step-card.agent-step-progress { border-left-color: var(--green, #9ece6a); }
+.agent-step-card.agent-step-tools-only { border-left-color: var(--cyan, #7dcfff); }
+.agent-step-card.is-running { border-left-color: var(--yellow, #e0af68); }
+.agent-step-card.is-error,
+.agent-step-card.is-interrupted { border-left-color: var(--red, #f7768e); }
+.agent-step-header {
+  min-height: 34px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border, #3b4261) 70%, transparent);
+}
+.agent-step-label { font-weight: 700; color: var(--fg, #c0caf5); }
+.agent-step-time { color: var(--fg-dim, #7f89ad); font-size: 10px; white-space: nowrap; }
+.agent-step-body { padding: 9px 10px; line-height: 1.55; }
+.agent-step-body > .thinking-block,
+.agent-step-body > .review-msg {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.agent-step-tools { border-top: 1px solid color-mix(in srgb, var(--border, #3b4261) 70%, transparent); }
+.agent-step-tools > summary {
+  min-height: 32px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--cyan, #7dcfff);
+  font-size: 11px;
+  font-weight: 700;
+  list-style: none;
+}
+.agent-step-tools > summary::-webkit-details-marker { display: none; }
+.agent-step-tools > summary:hover { background: color-mix(in srgb, var(--cyan, #7dcfff) 8%, transparent); }
+.agent-tool-chevron {
+  flex: 0 0 auto;
+  color: var(--fg-dim, #7f89ad);
+  font-size: 9px;
+  transition: transform 0.15s ease;
+}
+.agent-step-tools[open] > summary .agent-tool-chevron { transform: rotate(90deg); }
+.agent-tool-title { flex: 0 0 auto; }
+.agent-tool-names {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-dim, #9aa5ce);
+  font-family: var(--ctm-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.agent-tool-status {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg-dim, #7f89ad) 18%, transparent);
+  color: var(--fg-dim, #7f89ad);
+  font-size: 10px;
+  font-weight: 600;
+}
+.agent-tool-status[data-run-status="running"] {
+  background: color-mix(in srgb, var(--yellow, #e0af68) 22%, transparent);
+  color: var(--yellow, #e0af68);
+}
+.agent-tool-status[data-run-status="error"],
+.agent-tool-status[data-run-status="interrupted"] {
+  background: color-mix(in srgb, var(--red, #f7768e) 22%, transparent);
+  color: var(--red, #f7768e);
+}
+.agent-tool-total { flex: 0 0 auto; color: var(--fg-dim, #7f89ad); font-size: 10px; font-weight: 500; }
+.agent-step-tool-list { border-top: 1px solid color-mix(in srgb, var(--border, #3b4261) 55%, transparent); }
+.agent-step-tool-row { padding: 7px 10px 9px; }
+.agent-step-tool-row + .agent-step-tool-row { border-top: 1px solid color-mix(in srgb, var(--border, #3b4261) 55%, transparent); }
+.agent-step-tool-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--fg-dim, #7f89ad); font-size: 10px; }
+.agent-step-tool-row > .tool-card,
+.agent-step-tool-row > .memda-live-activity-item,
+.agent-step-tool-row > .memda-live-activity-detail {
+  margin: 5px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.agent-step-tool-row > .tool-card > .msg-header { display: none; }
+.agent-step-tool-row > .tool-card > .msg-text { display: block; padding: 4px 0 0; }
+.agent-step-tool-row > .agent-step-tool-detail > summary { display: none; }
+.agent-step-tool-row > .agent-step-tool-detail > .memda-live-activity-detail { display: block; padding: 4px 0 0; }
+.agent-step-tool-row[data-status="error"] .agent-step-tool-meta { color: var(--red, #f7768e); }
+.agent-step-tool-row[data-status="running"] .agent-step-tool-meta { color: var(--yellow, #e0af68); }
+html[data-theme="light"] .agent-step-card { background: #fff; }
+
+.memda-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .agent-group-header,
+  .agent-step-header { align-items: flex-start; }
+  .agent-group-header { flex-direction: column; gap: 3px; }
+  .agent-group-time { width: 100%; justify-content: space-between; }
+  .agent-step-time { white-space: normal; text-align: right; }
+}

@@ -1,0 +1,440 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/usage-ledger-ingest.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          44,
+          55
+        ],
+        [
+          180,
+          198
+        ],
+        [
+          198,
+          209
+        ],
+        [
+          209,
+          297
+        ],
+        [
+          297,
+          349
+        ],
+        [
+          349,
+          378
+        ],
+        [
+          378,
+          436
+        ],
+        [
+          436,
+          480
+        ],
+        [
+          480,
+          553
+        ],
+        [
+          553,
+          597
+        ],
+        [
+          597,
+          619
+        ],
+        [
+          619,
+          654
+        ],
+        [
+          654,
+          666
+        ],
+        [
+          666,
+          718
+        ],
+        [
+          718,
+          780
+        ],
+        [
+          780,
+          823
+        ],
+        [
+          870,
+          965
+        ],
+        [
+          965,
+          1033
+        ],
+        [
+          1033,
+          1086
+        ],
+        [
+          1086,
+          1117
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1117,
+          1179
+        ],
+        [
+          1179,
+          1195
+        ],
+        [
+          1195,
+          1211
+        ],
+        [
+          1211,
+          1235
+        ],
+        [
+          1235,
+          1256
+        ],
+        [
+          1256,
+          1285
+        ],
+        [
+          1285,
+          1307
+        ],
+        [
+          1307,
+          1322
+        ],
+        [
+          1322,
+          1358
+        ],
+        [
+          1358,
+          1383
+        ],
+        [
+          1383,
+          1414
+        ],
+        [
+          1414,
+          1441
+        ],
+        [
+          1441,
+          1463
+        ],
+        [
+          1463,
+          1519
+        ],
+        [
+          1519,
+          1571
+        ],
+        [
+          1571,
+          1617
+        ],
+        [
+          1617,
+          1678
+        ],
+        [
+          1678,
+          1728
+        ],
+        [
+          1728,
+          1777
+        ],
+        [
+          1777,
+          1811
+        ],
+        [
+          1811,
+          1885
+        ],
+        [
+          1920,
+          1994
+        ],
+        [
+          1994,
+          2056
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          2056,
+          2140
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/usage-ledger-ingest.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "testList",
+      "id": "01-test-list",
+      "names": [
+        "testListDir",
+        "makeDir",
+        "open",
+        "serialize",
+        "writeLines",
+        "appendLines",
+        "claudeUser",
+        "claudeAssistant",
+        "taskBlock",
+        "codexSessionMeta",
+        "codexRecord",
+        "codexResponseItemRecord",
+        "codexTurnRecord",
+        "promptRows",
+        "countCalls",
+        "sumTokens",
+        "rollupRows",
+        "callRows",
+        "ingestAll",
+        "glmAssistant",
+        "claudeQueuedAttachment",
+        "claudeCommandEcho",
+        "dumpTable",
+        "compactBoundary",
+        "delegationResult",
+        "factCounts"
+      ],
+      "ranges": [
+        [
+          17,
+          29
+        ],
+        [
+          32,
+          38
+        ],
+        [
+          38,
+          44
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          67,
+          76
+        ],
+        [
+          76,
+          91
+        ],
+        [
+          91,
+          95
+        ],
+        [
+          95,
+          99
+        ],
+        [
+          99,
+          112
+        ],
+        [
+          112,
+          130
+        ],
+        [
+          130,
+          145
+        ],
+        [
+          145,
+          149
+        ],
+        [
+          149,
+          153
+        ],
+        [
+          153,
+          157
+        ],
+        [
+          157,
+          163
+        ],
+        [
+          163,
+          169
+        ],
+        [
+          169,
+          180
+        ],
+        [
+          823,
+          846
+        ],
+        [
+          846,
+          857
+        ],
+        [
+          857,
+          866
+        ],
+        [
+          866,
+          870
+        ],
+        [
+          1885,
+          1899
+        ],
+        [
+          1899,
+          1909
+        ],
+        [
+          1909,
+          1920
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "4d072684cbc00297dd0b139c930d67cc6f6eb84ea5155cce04ebf79d9c60583f",
+  "state": {
+    "bound": [
+      "test",
+      "after",
+      "openUsageLedger",
+      "createUsageIngestor",
+      "fileProvider",
+      "PARSER_VERSION",
+      "createLiveLane",
+      "rootsKey",
+      "normalizeRoots",
+      "claudeSubagentsDir",
+      "TMP_DIRS",
+      "STORES"
+    ],
+    "kinds": {
+      "PARSER_VERSION": "const",
+      "STORES": "const",
+      "TMP_DIRS": "const",
+      "after": "const",
+      "assert": "const",
+      "claudeSubagentsDir": "const",
+      "createLiveLane": "const",
+      "createUsageIngestor": "const",
+      "fileProvider": "const",
+      "fs": "const",
+      "normalizeRoots": "const",
+      "openUsageLedger": "const",
+      "os": "const",
+      "path": "const",
+      "rootsKey": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

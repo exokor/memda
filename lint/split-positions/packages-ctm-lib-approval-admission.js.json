@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/approval-admission.js",
+  "planSha256": "8c91a058ffeb9e442514a7245e7da8f6f35551ce1877ad38651a024f4114e841",
+  "files": {
+    "packages/ctm/lib/approval-admission/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:computeDeliveryBudget",
+          "lines": 3
+        },
+        {
+          "key": "const:createApprovalWriteExecutor",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_LEASE_TTL_MS",
+          "lines": 3
+        },
+        {
+          "key": "const:INTERACTION_KINDS",
+          "lines": 1
+        },
+        {
+          "key": "const:CONFIDENCE",
+          "lines": 1
+        },
+        {
+          "key": "const:OPTION_SCOPES",
+          "lines": 1
+        },
+        {
+          "key": "const:ACTION_KINDS",
+          "lines": 1
+        },
+        {
+          "key": "const:TRANSITION_RESULTS",
+          "lines": 1
+        },
+        {
+          "key": "const:EVIDENCE_CODES",
+          "lines": 4
+        },
+        {
+          "key": "const:DURABLE_ANSWER_ENABLED",
+          "lines": 5
+        },
+        {
+          "key": "const:DURABLE_DENY_ENABLED",
+          "lines": 8
+        },
+        {
+          "key": "const:DURABLE_COMMAND_ANSWER_ENABLED",
+          "lines": 5
+        },
+        {
+          "key": "const:INTERACTION_FIELDS",
+          "lines": 4
+        },
+        {
+          "key": "const:APPROVAL_FIELDS",
+          "lines": 4
+        },
+        {
+          "key": "const:OPTION_FIELDS",
+          "lines": 1
+        },
+        {
+          "key": "const:INPUT_FIELDS",
+          "lines": 1
+        },
+        {
+          "key": "const:providerContexts",
+          "lines": 1
+        },
+        {
+          "key": "const:issuedLeaseRecords",
+          "lines": 1
+        },
+        {
+          "key": "const:approvalWriteMutexTokens",
+          "lines": 1
+        },
+        {
+          "key": "const:LEASE_BOUND_FIELDS",
+          "lines": 5
+        },
+        {
+          "key": "const:sessionWriteMutexes",
+          "lines": 2
+        },
+        {
+          "key": "const:executeApprovalWrite",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 19
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 2,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 26
+        }
+      ]
+    },
+    "packages/ctm/lib/approval-admission/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:deepFreezeInteraction",
+          "lines": 14
+        },
+        {
+          "key": "fn:hasOnlyKeys",
+          "lines": 8
+        },
+        {
+          "key": "fn:hash32",
+          "lines": 4
+        },
+        {
+          "key": "fn:normalizeViewport",
+          "lines": 9
+        },
+        {
+          "key": "fn:safeText",
+          "lines": 8
+        },
+        {
+          "key": "fn:actionKindFor",
+          "lines": 10
+        },
+        {
+          "key": "fn:mappedInput",
+          "lines": 10
+        },
+        {
+          "key": "fn:declaredOptions",
+          "lines": 69
+        },
+        {
+          "key": "fn:unknownInteraction",
+          "lines": 14
+        },
+        {
+          "key": "fn:classifyProviderInteraction",
+          "lines": 76
+        },
+        {
+          "key": "fn:getProviderInteractionContext",
+          "lines": 4
+        },
+        {
+          "key": "fn:revalidateProviderInteraction",
+          "lines": 11
+        },
+        {
+          "key": "fn:verifyProviderTransition",
+          "lines": 28
+        },
+        {
+          "key": "fn:installProviderInteractionContract",
+          "lines": 14
+        },
+        {
+          "key": "fn:validateProviderInteraction",
+          "lines": 48
+        },
+        {
+          "key": "fn:inputDigest",
+          "lines": 7
+        },
+        {
+          "key": "fn:issueApprovalWriteLease",
+          "lines": 29
+        },
+        {
+          "key": "fn:validateApprovalWriteLease",
+          "lines": 22
+        },
+        {
+          "key": "fn:consumeApprovalWriteLease",
+          "lines": 8
+        },
+        {
+          "key": "fn:withApprovalWriteMutex",
+          "lines": 19
+        },
+        {
+          "key": "fn:validateTransitionResult",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,5062 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/db.js",
+  "kind": "cjs",
+  "planSha256": "124659348ebac6dff08e14b05a14304b944b7bdbf9037728286e4dc696428543",
+  "state": "packages/ctm/db/state.js",
+  "files": [
+    "packages/ctm/db.js",
+    "packages/ctm/db/state.js",
+    "packages/ctm/db/parts/01-sync-outbox.js",
+    "packages/ctm/db/parts/02-quick-check.js",
+    "packages/ctm/db/parts/03-write-lock.js",
+    "packages/ctm/db/parts/04-runtime-kernel.js",
+    "packages/ctm/db/parts/05-migrate-to.js",
+    "packages/ctm/db/parts/06-current-hosted.js",
+    "packages/ctm/db/parts/07-apply-sync.js",
+    "packages/ctm/db/parts/08-migrate-to-2.js",
+    "packages/ctm/db/parts/09-parse-runtime.js",
+    "packages/ctm/db/parts/10-classify-domain.js",
+    "packages/ctm/db/parts/11-list-conversation.js",
+    "packages/ctm/db/parts/12-run-migrations.js",
+    "packages/ctm/db/parts/13-run-migrations-2.js",
+    "packages/ctm/db/parts/14-record-sync.js",
+    "packages/ctm/db/parts/15-reorder-prompts.js",
+    "packages/ctm/db/parts/16-create-backup.js",
+    "packages/ctm/db/parts/17-queue-timestamp.js",
+    "packages/ctm/db/parts/18-list-approval.js",
+    "packages/ctm/db/parts/19-normalize-review.js",
+    "packages/ctm/db/parts/20-update-startup.js",
+    "packages/ctm/db/parts/21-list-session.js",
+    "packages/ctm/db/parts/22-load-scrollback.js",
+    "packages/ctm/db/parts/23-get-session.js",
+    "packages/ctm/db/parts/24-get-session-2.js",
+    "packages/ctm/db/parts/25-get-session-3.js",
+    "packages/ctm/db/parts/26-upsert-session.js",
+    "packages/ctm/db/parts/27-set-session.js",
+    "packages/ctm/db/parts/28-get-session-4.js",
+    "packages/ctm/db/init/01.js",
+    "packages/ctm/db/init/02.js"
+  ],
+  "names": {
+    "setErrorSink": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_reportDbError": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_expectedSqlite": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_ctmShadowSourceIdentity": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_shadowPrimaryStart": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_pathIsWithin": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_assertDevDbPathIsNotPrimary": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_maybeInstrumentMainDb": "packages/ctm/db/parts/01-sync-outbox.js",
+    "getMainDbBudget": "packages/ctm/db/parts/01-sync-outbox.js",
+    "registerInstanceIdentityInvalidator": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_invalidateInstanceIdentityAccessMemo": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_normalizeUserPath": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_ensureBackupDir": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_moveFileAcrossDevices": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_ctmBackupFile": "packages/ctm/db/parts/01-sync-outbox.js",
+    "moveBackupsToDir": "packages/ctm/db/parts/01-sync-outbox.js",
+    "getBackupRetentionDays": "packages/ctm/db/parts/01-sync-outbox.js",
+    "setBackupRetentionDays": "packages/ctm/db/parts/01-sync-outbox.js",
+    "resolveGitRoot": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_codexFileAgentSessionId": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_looksLikeCodexRolloutBasename": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_codexRolloutBasenameAgentSessionId": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_codexResumeAlias": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_normalizeAgentSessionIdentity": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_normalizeAgentThreadLineage": "packages/ctm/db/parts/01-sync-outbox.js",
+    "getDb": "packages/ctm/db/parts/01-sync-outbox.js",
+    "getBaseDbPath": "packages/ctm/db/parts/01-sync-outbox.js",
+    "setBaseDbPath": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_resetBaseDbPathOverride": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_clearDomainFlipStickyCache": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_closeDomainHandles": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_tableExistsMemoTtlMs": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_invalidateTableExistsMemo": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_enterSchemaMutation": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_exitSchemaMutation": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_tableColumnsOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_resetHostedPrimarySchemaMemo": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_dbPathForHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_hostedPrimarySchemaCacheReady": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_hostedToken": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_identityHostname": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_defaultHostedInstanceId": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_hostIdentityDataDir": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_osMachineIdHashOnce": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_hostIdentityFingerprints": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_recordInstanceLineage": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_parseSyncPayload": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncPayloadText": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_sqliteNowText": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncPeersConfigured": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_populationHistoryConfigured": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncFeatureEnabled": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncEntityId": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncOptionalRowId": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncJsonText": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncInteger": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_normalizeSqliteTimestamp": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncPayloadRecord": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_incomingSyncContentGeneration": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_getSyncLocalEntityIdOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_recordSyncIdMapOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_recordSyncPeerConflictOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_remapSyncForeignRowIdOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncPromptFtsOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_deletePromptFtsOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_handleLegacyBackfillFailure": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_applySyncFolderOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_applySyncPromptOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_capturePopulationHistoryOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncOutboxRow": "packages/ctm/db/parts/01-sync-outbox.js",
+    "syncOutboxDeliveredCeilingOnHandle": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncConfiguredPeerIds": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncConfiguredConsumerPeerIds": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_syncOutboxCreatedBefore": "packages/ctm/db/parts/01-sync-outbox.js",
+    "_migrationPackFileFromPath": "packages/ctm/db/parts/02-quick-check.js",
+    "_redactHostedMigrationSnapshot": "packages/ctm/db/parts/02-quick-check.js",
+    "_safeMigrationRelativePath": "packages/ctm/db/parts/02-quick-check.js",
+    "_stageHostedMigrationPackFiles": "packages/ctm/db/parts/02-quick-check.js",
+    "_ensureDataDirs": "packages/ctm/db/parts/02-quick-check.js",
+    "getStorageRisk": "packages/ctm/db/parts/02-quick-check.js",
+    "_storagePolicyEnvForCurrentThread": "packages/ctm/db/parts/02-quick-check.js",
+    "_checkStoragePolicy": "packages/ctm/db/parts/02-quick-check.js",
+    "_hasSqliteHeader": "packages/ctm/db/parts/02-quick-check.js",
+    "_quickCheckConnection": "packages/ctm/db/parts/02-quick-check.js",
+    "_quickCheckFile": "packages/ctm/db/parts/02-quick-check.js",
+    "_archiveDbFamily": "packages/ctm/db/parts/02-quick-check.js",
+    "_materializeBackupCandidate": "packages/ctm/db/parts/02-quick-check.js",
+    "_quoteSqlString": "packages/ctm/db/parts/02-quick-check.js",
+    "_hostedMigrationSnapshotFiles": "packages/ctm/db/parts/02-quick-check.js",
+    "_restoreLatestHealthyBackup": "packages/ctm/db/parts/02-quick-check.js",
+    "_recoverCorruptDbIfNeeded": "packages/ctm/db/parts/02-quick-check.js",
+    "_sqliteTimeoutMs": "packages/ctm/db/parts/03-write-lock.js",
+    "_sqlitePositiveInt": "packages/ctm/db/parts/03-write-lock.js",
+    "_closeOwnerWriteQueueNoDrain": "packages/ctm/db/parts/03-write-lock.js",
+    "_resetOwnerWriteQueue": "packages/ctm/db/parts/03-write-lock.js",
+    "_getOwnerWriteQueue": "packages/ctm/db/parts/03-write-lock.js",
+    "getOwnerWriteQueueStatus": "packages/ctm/db/parts/03-write-lock.js",
+    "drainOwnerWrites": "packages/ctm/db/parts/03-write-lock.js",
+    "_newWriteLockHist": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockHistAdd": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockBucketLabel": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockPercentile": "packages/ctm/db/parts/03-write-lock.js",
+    "_newWriteLockStats": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockLabelStat": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockCallerHint": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeLockWriterLabel": "packages/ctm/db/parts/03-write-lock.js",
+    "_onWriteLockEvent": "packages/ctm/db/parts/03-write-lock.js",
+    "_openDomainHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "_baseResidentDb": "packages/ctm/db/parts/03-write-lock.js",
+    "_isDomainFlippedInSettings": "packages/ctm/db/parts/03-write-lock.js",
+    "_getOrOpenDomainSiblingHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "getDomainDb": "packages/ctm/db/parts/03-write-lock.js",
+    "applyMediaJournalEntry": "packages/ctm/db/parts/03-write-lock.js",
+    "listPurgedDraftAttachmentIds": "packages/ctm/db/parts/03-write-lock.js",
+    "isDomainFlipped": "packages/ctm/db/parts/03-write-lock.js",
+    "dbFor": "packages/ctm/db/parts/03-write-lock.js",
+    "ensureTableSchema": "packages/ctm/db/parts/03-write-lock.js",
+    "_resolveTableDb": "packages/ctm/db/parts/03-write-lock.js",
+    "getRoutedDb": "packages/ctm/db/parts/03-write-lock.js",
+    "_tableColumns": "packages/ctm/db/parts/03-write-lock.js",
+    "_tableHasColumn": "packages/ctm/db/parts/03-write-lock.js",
+    "_tableExists": "packages/ctm/db/parts/03-write-lock.js",
+    "_safeAlterAddColumn": "packages/ctm/db/parts/03-write-lock.js",
+    "_ownerLineageReadRows": "packages/ctm/db/parts/03-write-lock.js",
+    "_latestInstanceLineage": "packages/ctm/db/parts/03-write-lock.js",
+    "_replaceInstanceIdentityRow": "packages/ctm/db/parts/03-write-lock.js",
+    "_backfillHostedIdentityProvenance": "packages/ctm/db/parts/03-write-lock.js",
+    "getHostedSyncSchemaStatus": "packages/ctm/db/parts/03-write-lock.js",
+    "inspectLease": "packages/ctm/db/parts/03-write-lock.js",
+    "_sessionContentGenerationOnHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "_writeSessionContentGenerationOnHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "_applySyncSettingOnHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "_syncOutboxConsumerPeerIdsOnHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "_repairDeferredLinksOnHandle": "packages/ctm/db/parts/03-write-lock.js",
+    "quickCheckDomainFile": "packages/ctm/db/parts/03-write-lock.js",
+    "enqueueOwnerWrite": "packages/ctm/db/parts/03-write-lock.js",
+    "getWriteLockStats": "packages/ctm/db/parts/03-write-lock.js",
+    "resetWriteLockStats": "packages/ctm/db/parts/03-write-lock.js",
+    "_openDbConnection": "packages/ctm/db/parts/03-write-lock.js",
+    "_openDbWithWalRecovery": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "legacyStartupTaskUsesClaudeStyleJsonl": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_promoteDomainSplitEnvFromDbState": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_reconcileDomainSplitClassificationAtBoot": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "connectDb": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "runtimeKernelSchemaSql": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "runtimeKernelCoreSchemaSql": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_columnsOnHandle": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_runImmediateSchemaTransaction": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_rebuildRuntimeKernelPayloadTablesV2": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_rebuildRuntimeEventPayloadTableV2": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_rebuildAuxiliaryConversationPayloadTablesV2": "packages/ctm/db/parts/04-runtime-kernel.js",
+    "_resetRuntimeKernelTablesCallCountForTest": "packages/ctm/db/parts/05-migrate-to.js",
+    "ensureRuntimeKernelTables": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureGoalEvidenceSourceIdentity": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureTerminalDraftLifecycleColumns": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureWorkerSessionsTable": "packages/ctm/db/parts/05-migrate-to.js",
+    "_runSetupTurnOwnerBackfill": "packages/ctm/db/parts/05-migrate-to.js",
+    "declaredIndexStatements": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureDeclaredIndexes": "packages/ctm/db/parts/05-migrate-to.js",
+    "_getSchemaVersionOnHandle": "packages/ctm/db/parts/05-migrate-to.js",
+    "getSchemaVersion": "packages/ctm/db/parts/05-migrate-to.js",
+    "setSchemaVersion": "packages/ctm/db/parts/05-migrate-to.js",
+    "_setMigrationStepForTests": "packages/ctm/db/parts/05-migrate-to.js",
+    "_getMigrationLadderInfo": "packages/ctm/db/parts/05-migrate-to.js",
+    "_applyRegisteredMigrationSteps": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV13": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV14": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV15": "packages/ctm/db/parts/05-migrate-to.js",
+    "ensureSessionSurfacePreferencesTable": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV16": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV17": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV18": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateEvidenceSchema": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV19": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV20": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV21": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV22": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV23": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV24": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV30": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV25": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV26": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV27": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV28": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV29": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV31": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV32": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV33": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateToV34": "packages/ctm/db/parts/05-migrate-to.js",
+    "advanceDomainSplitMigration": "packages/ctm/db/parts/05-migrate-to.js",
+    "runConversationSourceMigration": "packages/ctm/db/parts/05-migrate-to.js",
+    "getMemdaSubmitOrderMigrationStatus": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureSmartRoutingSummaryTables": "packages/ctm/db/parts/05-migrate-to.js",
+    "_ensureSessionModelPreferenceRoutingColumns": "packages/ctm/db/parts/05-migrate-to.js",
+    "_bootEnsuresCatalog": "packages/ctm/db/parts/05-migrate-to.js",
+    "migrateSchemaIfNeeded": "packages/ctm/db/parts/05-migrate-to.js",
+    "_machinesDb": "packages/ctm/db/parts/06-current-hosted.js",
+    "_ensureMachineRegistrySchema": "packages/ctm/db/parts/06-current-hosted.js",
+    "_currentHostedInstanceId": "packages/ctm/db/parts/06-current-hosted.js",
+    "getOrCreateInstanceIdentity": "packages/ctm/db/parts/06-current-hosted.js",
+    "_ensureHostedPrimarySchema": "packages/ctm/db/parts/06-current-hosted.js",
+    "_ensureSyncedEntitiesOriginKey": "packages/ctm/db/parts/06-current-hosted.js",
+    "isSameOwnerLineage": "packages/ctm/db/parts/06-current-hosted.js",
+    "getOwnerLineageComponent": "packages/ctm/db/parts/06-current-hosted.js",
+    "restampOwnerLineage": "packages/ctm/db/parts/06-current-hosted.js",
+    "listHostedWorkspaceBindings": "packages/ctm/db/parts/06-current-hosted.js",
+    "getCurrentHostedInstanceId": "packages/ctm/db/parts/06-current-hosted.js",
+    "_currentHostedInstanceIdStrict": "packages/ctm/db/parts/06-current-hosted.js",
+    "getCurrentHostedInstanceIdStrict": "packages/ctm/db/parts/06-current-hosted.js",
+    "getHostedIdentityState": "packages/ctm/db/parts/06-current-hosted.js",
+    "acquireLease": "packages/ctm/db/parts/06-current-hosted.js",
+    "renewLease": "packages/ctm/db/parts/06-current-hosted.js",
+    "transferLease": "packages/ctm/db/parts/06-current-hosted.js",
+    "transferSessionOwnership": "packages/ctm/db/parts/06-current-hosted.js",
+    "_syncOperationId": "packages/ctm/db/parts/06-current-hosted.js",
+    "_syncRowIsLocal": "packages/ctm/db/parts/06-current-hosted.js",
+    "_sessionReplicaOwnedLocallyOnHandle": "packages/ctm/db/parts/06-current-hosted.js",
+    "_discardStaleSessionReplicaOnHandle": "packages/ctm/db/parts/06-current-hosted.js",
+    "_normalizeAndValidateSyncBatchOnHandle": "packages/ctm/db/parts/06-current-hosted.js",
+    "_domainOutboxEntryIsLocalOnHandle": "packages/ctm/db/parts/06-current-hosted.js",
+    "_upsertSyncedEntityOnHandle": "packages/ctm/db/parts/07-apply-sync.js",
+    "_applySyncCtmSessionOnHandle": "packages/ctm/db/parts/07-apply-sync.js",
+    "_applySyncOrderOnHandle": "packages/ctm/db/parts/07-apply-sync.js",
+    "_enqueueSyncOutboxOnHandle": "packages/ctm/db/parts/07-apply-sync.js",
+    "getSyncHighWaterMark": "packages/ctm/db/parts/07-apply-sync.js",
+    "listSyncOutbox": "packages/ctm/db/parts/07-apply-sync.js",
+    "getSyncOutboxDeliveredSeq": "packages/ctm/db/parts/07-apply-sync.js",
+    "getOpenSyncGapConflict": "packages/ctm/db/parts/07-apply-sync.js",
+    "_syncEntityLastShippedAtOnHandle": "packages/ctm/db/parts/07-apply-sync.js",
+    "validateSyncEntries": "packages/ctm/db/parts/07-apply-sync.js",
+    "getSessionContentGeneration": "packages/ctm/db/parts/07-apply-sync.js",
+    "_createTablesInner": "packages/ctm/db/parts/07-apply-sync.js",
+    "createTables": "packages/ctm/db/parts/07-apply-sync.js",
+    "_machineUrls": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_machineRow": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listMachineRows": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_machineSelfRow": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "getMachineSelf": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listLivePairingOffers": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listHostSamples": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV12": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV11": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV10": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV7": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_isProviderChildAgentSessionRow": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listProviderChildAgentOwnerMappings": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV6": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV5": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV4": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV3": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV2": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "migrateToV1": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "createV1Tables": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "getSetting": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "getBackupDirInfo": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_applyPersistedBackupRetentionSetting": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "getSettingsByPrefix": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_sessionDiagnosticRetentionStatements": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_sweepSessionDiagnosticsRetention": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "flushSessionMetadataUpdates": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "updateAgentSessionTranscriptLink": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listSessionDiagnostics": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_runtimeJsonArray": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_runtimeJsonObject": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_parseRuntimeTask": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "getRuntimeTask": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "upsertRuntimeTask": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "updateRuntimeTask": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "listRuntimeTasks": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "deleteRuntimeTasksForSession": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "completeRuntimeTasksForTurn": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_parseJsonObject": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_parseJsonArray": "packages/ctm/db/parts/08-migrate-to-2.js",
+    "_parseRuntimeEvent": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_isNativeCanonicalUpgradeCandidate": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_canonicalInputStatusType": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_minimizedInputStatusPayload": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_opaqueRuntimeIdentity": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_minimizedDbIntegrityPayload": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_minimizedRuntimePayload": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_appendRuntimeEventOnHandle": "packages/ctm/db/parts/09-parse-runtime.js",
+    "appendRuntimeEvent": "packages/ctm/db/parts/09-parse-runtime.js",
+    "appendRuntimeEventsBatch": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listRuntimeEvents": "packages/ctm/db/parts/09-parse-runtime.js",
+    "hasRuntimeEvents": "packages/ctm/db/parts/09-parse-runtime.js",
+    "latestRuntimeEventOfTypes": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_runtimeUsageTimeMs": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_runtimeUsageIso": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_runtimeUsageNumber": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_runtimeUsageSnapshot": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_runtimeUsageEmptySummary": "packages/ctm/db/parts/09-parse-runtime.js",
+    "summarizeRuntimeTokenUsage": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_parseRuntimeTurn": "packages/ctm/db/parts/09-parse-runtime.js",
+    "getRuntimeTurn": "packages/ctm/db/parts/09-parse-runtime.js",
+    "upsertRuntimeTurn": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listRuntimeTurns": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_parseRuntimeInputEnvelope": "packages/ctm/db/parts/09-parse-runtime.js",
+    "insertRuntimeInputEnvelopeIfAbsent": "packages/ctm/db/parts/09-parse-runtime.js",
+    "upsertRuntimeInputEnvelope": "packages/ctm/db/parts/09-parse-runtime.js",
+    "updateRuntimeInputEnvelope": "packages/ctm/db/parts/09-parse-runtime.js",
+    "getRuntimeInputEnvelope": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listRuntimeInputEnvelopes": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_parseRuntimeRouteSnapshot": "packages/ctm/db/parts/09-parse-runtime.js",
+    "upsertRuntimeRouteSnapshot": "packages/ctm/db/parts/09-parse-runtime.js",
+    "getLatestRuntimeRouteSnapshot": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_parseRuntimeApproval": "packages/ctm/db/parts/09-parse-runtime.js",
+    "upsertRuntimeApproval": "packages/ctm/db/parts/09-parse-runtime.js",
+    "isRuntimeApprovalTerminal": "packages/ctm/db/parts/09-parse-runtime.js",
+    "resolveRuntimeApproval": "packages/ctm/db/parts/09-parse-runtime.js",
+    "expirePendingShadowRuntimeApprovalsBefore": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listRuntimeApprovals": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listPendingMemdaRuntimeApprovals": "packages/ctm/db/parts/09-parse-runtime.js",
+    "listNonTerminalPtyRuntimeApprovals": "packages/ctm/db/parts/09-parse-runtime.js",
+    "_classifyDomainSampleBoundEnabled": "packages/ctm/db/parts/10-classify-domain.js",
+    "_classifyDomainMaxBytes": "packages/ctm/db/parts/10-classify-domain.js",
+    "classifyDomain": "packages/ctm/db/parts/10-classify-domain.js",
+    "_syncPromptFts": "packages/ctm/db/parts/10-classify-domain.js",
+    "getPrompt": "packages/ctm/db/parts/10-classify-domain.js",
+    "listPrompts": "packages/ctm/db/parts/10-classify-domain.js",
+    "listChildPrompts": "packages/ctm/db/parts/10-classify-domain.js",
+    "getPromptVersions": "packages/ctm/db/parts/10-classify-domain.js",
+    "listFolders": "packages/ctm/db/parts/10-classify-domain.js",
+    "_pathExistsAsync": "packages/ctm/db/parts/10-classify-domain.js",
+    "_imageExtension": "packages/ctm/db/parts/10-classify-domain.js",
+    "_writeBufferStream": "packages/ctm/db/parts/10-classify-domain.js",
+    "_removeFileIfPresent": "packages/ctm/db/parts/10-classify-domain.js",
+    "_terminalDraftError": "packages/ctm/db/parts/10-classify-domain.js",
+    "_validateTerminalDraftImage": "packages/ctm/db/parts/10-classify-domain.js",
+    "_terminalDraftIdentity": "packages/ctm/db/parts/10-classify-domain.js",
+    "_assertLocalTerminalDraftOwnerSync": "packages/ctm/db/parts/10-classify-domain.js",
+    "assertLocalTerminalDraftOwnerSync": "packages/ctm/db/parts/10-classify-domain.js",
+    "assertLocalTerminalDraftOwner": "packages/ctm/db/parts/10-classify-domain.js",
+    "_terminalDraftPublic": "packages/ctm/db/parts/10-classify-domain.js",
+    "_atomicReplaceTerminalDraft": "packages/ctm/db/parts/10-classify-domain.js",
+    "getTerminalDraftImageInternal": "packages/ctm/db/parts/10-classify-domain.js",
+    "listTerminalDraftImages": "packages/ctm/db/parts/10-classify-domain.js",
+    "listTerminalDraftImageRevisions": "packages/ctm/db/parts/10-classify-domain.js",
+    "listMediaUploadRequests": "packages/ctm/db/parts/10-classify-domain.js",
+    "loadTerminalDraftRegistry": "packages/ctm/db/parts/10-classify-domain.js",
+    "_withTerminalDraftMutationLock": "packages/ctm/db/parts/10-classify-domain.js",
+    "_setTerminalDraftImageState": "packages/ctm/db/parts/10-classify-domain.js",
+    "setTerminalDraftImageState": "packages/ctm/db/parts/10-classify-domain.js",
+    "_beginTerminalDraftImageDelivery": "packages/ctm/db/parts/10-classify-domain.js",
+    "beginTerminalDraftImageDelivery": "packages/ctm/db/parts/10-classify-domain.js",
+    "reconcileStaleTerminalDraftImages": "packages/ctm/db/parts/10-classify-domain.js",
+    "completeTerminalDraftImageDelivery": "packages/ctm/db/parts/10-classify-domain.js",
+    "getImage": "packages/ctm/db/parts/10-classify-domain.js",
+    "updateImageAnnotations": "packages/ctm/db/parts/10-classify-domain.js",
+    "listImages": "packages/ctm/db/parts/10-classify-domain.js",
+    "_sanitizeSessionImageSegment": "packages/ctm/db/parts/10-classify-domain.js",
+    "_sessionImageTimestampSlug": "packages/ctm/db/parts/10-classify-domain.js",
+    "_sessionImagePromptHash": "packages/ctm/db/parts/10-classify-domain.js",
+    "_pathInsideDir": "packages/ctm/db/parts/10-classify-domain.js",
+    "purgeTerminalDraftImage": "packages/ctm/db/parts/10-classify-domain.js",
+    "_imageRowForReference": "packages/ctm/db/parts/10-classify-domain.js",
+    "_secureDraftImageForReference": "packages/ctm/db/parts/10-classify-domain.js",
+    "_resolveSessionImageReference": "packages/ctm/db/parts/10-classify-domain.js",
+    "_ensureRelativeSymlink": "packages/ctm/db/parts/10-classify-domain.js",
+    "_atomicWriteSessionImageManifest": "packages/ctm/db/parts/10-classify-domain.js",
+    "recordSessionImageRefsOnHandle": "packages/ctm/db/parts/10-classify-domain.js",
+    "recordSessionImageRefs": "packages/ctm/db/parts/10-classify-domain.js",
+    "readSessionImageRefs": "packages/ctm/db/parts/10-classify-domain.js",
+    "createChain": "packages/ctm/db/parts/11-list-conversation.js",
+    "getChain": "packages/ctm/db/parts/11-list-conversation.js",
+    "listChains": "packages/ctm/db/parts/11-list-conversation.js",
+    "updateChain": "packages/ctm/db/parts/11-list-conversation.js",
+    "deleteChain": "packages/ctm/db/parts/11-list-conversation.js",
+    "_invalidatePermRulesCache": "packages/ctm/db/parts/11-list-conversation.js",
+    "listPermRules": "packages/ctm/db/parts/11-list-conversation.js",
+    "addPermRule": "packages/ctm/db/parts/11-list-conversation.js",
+    "removePermRule": "packages/ctm/db/parts/11-list-conversation.js",
+    "setPermRuleExceptions": "packages/ctm/db/parts/11-list-conversation.js",
+    "bulkSetPermRules": "packages/ctm/db/parts/11-list-conversation.js",
+    "getPermRulesByProject": "packages/ctm/db/parts/11-list-conversation.js",
+    "listPermissionRules": "packages/ctm/db/parts/11-list-conversation.js",
+    "upsertPermissionRule": "packages/ctm/db/parts/11-list-conversation.js",
+    "deletePermissionRule": "packages/ctm/db/parts/11-list-conversation.js",
+    "listPermissionLog": "packages/ctm/db/parts/11-list-conversation.js",
+    "_permissionLogShape": "packages/ctm/db/parts/11-list-conversation.js",
+    "addPermissionLog": "packages/ctm/db/parts/11-list-conversation.js",
+    "getAllSessionTitles": "packages/ctm/db/parts/11-list-conversation.js",
+    "getAlwaysAskTools": "packages/ctm/db/parts/11-list-conversation.js",
+    "setAlwaysAsk": "packages/ctm/db/parts/11-list-conversation.js",
+    "_normalizeConversationTimestamp": "packages/ctm/db/parts/11-list-conversation.js",
+    "_lastMessageAtFromMessages": "packages/ctm/db/parts/11-list-conversation.js",
+    "_sessionHasExactTokens": "packages/ctm/db/parts/11-list-conversation.js",
+    "_tokenSummaryFromMessageMetadata": "packages/ctm/db/parts/11-list-conversation.js",
+    "_storedBreakdownFromSummary": "packages/ctm/db/parts/11-list-conversation.js",
+    "commitConversationDelta": "packages/ctm/db/parts/11-list-conversation.js",
+    "repairConversationOrderKeys": "packages/ctm/db/parts/11-list-conversation.js",
+    "enrollConversationSource": "packages/ctm/db/parts/11-list-conversation.js",
+    "getConversationSource": "packages/ctm/db/parts/11-list-conversation.js",
+    "listConversationSourcesForSession": "packages/ctm/db/parts/11-list-conversation.js",
+    "listConversationSourceMembers": "packages/ctm/db/parts/11-list-conversation.js",
+    "listConversationSourceManifest": "packages/ctm/db/parts/11-list-conversation.js",
+    "pickDisplayTitle": "packages/ctm/db/parts/11-list-conversation.js",
+    "_listCanonicalSessionConversations": "packages/ctm/db/parts/11-list-conversation.js",
+    "listSessionRowMetadata": "packages/ctm/db/parts/11-list-conversation.js",
+    "_canonicalConversationCountsFromRegistry": "packages/ctm/db/parts/11-list-conversation.js",
+    "_semanticConversationCountsFromMessages": "packages/ctm/db/parts/11-list-conversation.js",
+    "_warnIfDomainRoutingFault": "packages/ctm/db/parts/11-list-conversation.js",
+    "getSessionLastFootprint": "packages/ctm/db/parts/11-list-conversation.js",
+    "_resetStartupTaskColumnCache": "packages/ctm/db/parts/11-list-conversation.js",
+    "_startupTaskColumns": "packages/ctm/db/parts/11-list-conversation.js",
+    "_resetAgentSessionColumnCache": "packages/ctm/db/parts/11-list-conversation.js",
+    "_runMigrationsInner": "packages/ctm/db/parts/12-run-migrations.js",
+    "runMigrations": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "_agentSessionColumns": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "_updateCodingSessionModelOnHandle": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "createTemplate": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "listTemplates": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "getTemplate": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "deleteTemplate": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "trackPromptUsage": "packages/ctm/db/parts/13-run-migrations-2.js",
+    "getPromptUsageStats": "packages/ctm/db/parts/14-record-sync.js",
+    "setWalCheckpointRunner": "packages/ctm/db/parts/14-record-sync.js",
+    "flushWal": "packages/ctm/db/parts/14-record-sync.js",
+    "upsertHostedWorkspaceBinding": "packages/ctm/db/parts/14-record-sync.js",
+    "seedHostedWorkspaceBindings": "packages/ctm/db/parts/14-record-sync.js",
+    "enqueueSyncOutbox": "packages/ctm/db/parts/14-record-sync.js",
+    "_maybeEnqueueDomainOutbox": "packages/ctm/db/parts/14-record-sync.js",
+    "recordSyncPeerConflict": "packages/ctm/db/parts/14-record-sync.js",
+    "recordSyncOutboxServed": "packages/ctm/db/parts/14-record-sync.js",
+    "markSyncOutboxDeliveredThrough": "packages/ctm/db/parts/14-record-sync.js",
+    "pruneSyncOutbox": "packages/ctm/db/parts/14-record-sync.js",
+    "applySyncPurgeCommand": "packages/ctm/db/parts/14-record-sync.js",
+    "upsertMachineRow": "packages/ctm/db/parts/14-record-sync.js",
+    "recordMachineProbe": "packages/ctm/db/parts/14-record-sync.js",
+    "deleteMachineRow": "packages/ctm/db/parts/14-record-sync.js",
+    "setMachineSelf": "packages/ctm/db/parts/14-record-sync.js",
+    "replaceRosterMachines": "packages/ctm/db/parts/14-record-sync.js",
+    "deleteAllMachineRows": "packages/ctm/db/parts/14-record-sync.js",
+    "insertPairingOffer": "packages/ctm/db/parts/14-record-sync.js",
+    "markPairingOfferRedeemed": "packages/ctm/db/parts/14-record-sync.js",
+    "burnLivePairingOffers": "packages/ctm/db/parts/14-record-sync.js",
+    "recordHostSample": "packages/ctm/db/parts/14-record-sync.js",
+    "setSetting": "packages/ctm/db/parts/14-record-sync.js",
+    "setBackupDir": "packages/ctm/db/parts/14-record-sync.js",
+    "_applyPersistedBackupDirSetting": "packages/ctm/db/parts/14-record-sync.js",
+    "createPrompt": "packages/ctm/db/parts/14-record-sync.js",
+    "updatePrompt": "packages/ctm/db/parts/14-record-sync.js",
+    "setPromptParent": "packages/ctm/db/parts/14-record-sync.js",
+    "createGroupFromPrompts": "packages/ctm/db/parts/14-record-sync.js",
+    "deletePrompt": "packages/ctm/db/parts/14-record-sync.js",
+    "duplicatePrompt": "packages/ctm/db/parts/14-record-sync.js",
+    "reorderPrompts": "packages/ctm/db/parts/15-reorder-prompts.js",
+    "reorderFolders": "packages/ctm/db/parts/16-create-backup.js",
+    "restorePromptVersion": "packages/ctm/db/parts/16-create-backup.js",
+    "createFolder": "packages/ctm/db/parts/16-create-backup.js",
+    "updateFolder": "packages/ctm/db/parts/16-create-backup.js",
+    "deleteFolder": "packages/ctm/db/parts/16-create-backup.js",
+    "updateSessionModel": "packages/ctm/db/parts/16-create-backup.js",
+    "updateSessionLastFootprint": "packages/ctm/db/parts/16-create-backup.js",
+    "updateCodingSessionModel": "packages/ctm/db/parts/16-create-backup.js",
+    "checkpointWal": "packages/ctm/db/parts/16-create-backup.js",
+    "shrinkMemory": "packages/ctm/db/parts/16-create-backup.js",
+    "runVacuum": "packages/ctm/db/parts/16-create-backup.js",
+    "checkpointWalOrThrow": "packages/ctm/db/parts/16-create-backup.js",
+    "_gzipBackup": "packages/ctm/db/parts/16-create-backup.js",
+    "_gzipBackupAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_spawnTarBackupAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_backupPaths": "packages/ctm/db/parts/16-create-backup.js",
+    "_liveDomainSiblingPaths": "packages/ctm/db/parts/16-create-backup.js",
+    "_domainBackupNameFor": "packages/ctm/db/parts/16-create-backup.js",
+    "_domainBackupNameCandidates": "packages/ctm/db/parts/16-create-backup.js",
+    "_existingDomainBackupMembers": "packages/ctm/db/parts/16-create-backup.js",
+    "_existingDomainBackupMembersAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_vacuumSiblingSnapshot": "packages/ctm/db/parts/16-create-backup.js",
+    "_snapshotDomainSiblingsAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_snapshotDomainSiblingsSync": "packages/ctm/db/parts/16-create-backup.js",
+    "_discardPartialBackupSet": "packages/ctm/db/parts/16-create-backup.js",
+    "_reclaimBackupDestinationSet": "packages/ctm/db/parts/16-create-backup.js",
+    "copyLiveDatabaseTo": "packages/ctm/db/parts/16-create-backup.js",
+    "listBackups": "packages/ctm/db/parts/16-create-backup.js",
+    "listBackupsAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_refreshHostedBackupStatusInBackground": "packages/ctm/db/parts/16-create-backup.js",
+    "getHostedBackupStatus": "packages/ctm/db/parts/16-create-backup.js",
+    "_flippedDomainsInBackupCandidate": "packages/ctm/db/parts/16-create-backup.js",
+    "deleteBackup": "packages/ctm/db/parts/16-create-backup.js",
+    "_assertPromptPurgeBackupInventoryIsLocal": "packages/ctm/db/parts/16-create-backup.js",
+    "_promptPurgeBackupVersion": "packages/ctm/db/parts/16-create-backup.js",
+    "listPromptPurgeBackupVersions": "packages/ctm/db/parts/16-create-backup.js",
+    "deletePromptPurgeBackupVersion": "packages/ctm/db/parts/16-create-backup.js",
+    "restoreAndVerifyPromptPurgeBackupAbsent": "packages/ctm/db/parts/16-create-backup.js",
+    "cleanOldBackups": "packages/ctm/db/parts/16-create-backup.js",
+    "_finalizeBackupAsync": "packages/ctm/db/parts/16-create-backup.js",
+    "_finalizeBackup": "packages/ctm/db/parts/16-create-backup.js",
+    "createBackup": "packages/ctm/db/parts/16-create-backup.js",
+    "createBackupFromPath": "packages/ctm/db/parts/16-create-backup.js",
+    "createBackupSync": "packages/ctm/db/parts/16-create-backup.js",
+    "createPromptPurgeBackupBaseline": "packages/ctm/db/parts/16-create-backup.js",
+    "setBackupRunner": "packages/ctm/db/parts/16-create-backup.js",
+    "getBackupRunnerStats": "packages/ctm/db/parts/16-create-backup.js",
+    "_skipBackupWithoutRunner": "packages/ctm/db/parts/16-create-backup.js",
+    "_allowInThreadBackupForTests": "packages/ctm/db/parts/16-create-backup.js",
+    "startDailyBackup": "packages/ctm/db/parts/16-create-backup.js",
+    "closeDb": "packages/ctm/db/parts/16-create-backup.js",
+    "queueTimestampMs": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "rowToPromptQueue": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "saveQueue": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "loadQueue": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "loadAllQueues": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "loadRecoverableDeferredQueues": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "deleteQueueDb": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "listAutoApprovals": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "upsertAutoApproval": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "toggleAutoApproval": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "deleteAutoApproval": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "getEnabledAutoApprovals": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "_invalidateApprovalRulesListCache": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "retirePoisonedApprovalRules": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "listApprovalRules": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "upsertApprovalRule": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "findApprovalRuleBySignature": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "toggleApprovalRule": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "deleteApprovalRule": "packages/ctm/db/parts/17-queue-timestamp.js",
+    "incrementApprovalRuleMatch": "packages/ctm/db/parts/18-list-approval.js",
+    "_approvalCategory": "packages/ctm/db/parts/18-list-approval.js",
+    "_approvalOptionFlags": "packages/ctm/db/parts/18-list-approval.js",
+    "_approvalDigest": "packages/ctm/db/parts/18-list-approval.js",
+    "_approvalActionAllowed": "packages/ctm/db/parts/18-list-approval.js",
+    "_pruneActiveApprovalContexts": "packages/ctm/db/parts/18-list-approval.js",
+    "_rememberActiveApprovalContext": "packages/ctm/db/parts/18-list-approval.js",
+    "_forgetActiveApprovalContext": "packages/ctm/db/parts/18-list-approval.js",
+    "_approvalRowWithActiveContext": "packages/ctm/db/parts/18-list-approval.js",
+    "overlayActiveApprovalRows": "packages/ctm/db/parts/18-list-approval.js",
+    "addApprovalDecision": "packages/ctm/db/parts/18-list-approval.js",
+    "_permissionIntentMismatch": "packages/ctm/db/parts/18-list-approval.js",
+    "claimMemdaPermissionResolution": "packages/ctm/db/parts/18-list-approval.js",
+    "commitMemdaPermissionResolution": "packages/ctm/db/parts/18-list-approval.js",
+    "expireOpenMemdaPermissions": "packages/ctm/db/parts/18-list-approval.js",
+    "listForwardingMemdaPermissionResolutions": "packages/ctm/db/parts/18-list-approval.js",
+    "getRepeatApprovalState": "packages/ctm/db/parts/18-list-approval.js",
+    "listApprovalDecisions": "packages/ctm/db/parts/18-list-approval.js",
+    "getApprovalDecisionsByIds": "packages/ctm/db/parts/18-list-approval.js",
+    "resolveApprovalDecision": "packages/ctm/db/parts/18-list-approval.js",
+    "getPendingEscalations": "packages/ctm/db/parts/18-list-approval.js",
+    "_bindApprovalObservationRow": "packages/ctm/db/parts/18-list-approval.js",
+    "addApprovalObservation": "packages/ctm/db/parts/18-list-approval.js",
+    "addApprovalObservationsBatch": "packages/ctm/db/parts/18-list-approval.js",
+    "pruneApprovalObservations": "packages/ctm/db/parts/18-list-approval.js",
+    "listApprovalObservations": "packages/ctm/db/parts/18-list-approval.js",
+    "getApprovalRescuePattern": "packages/ctm/db/parts/18-list-approval.js",
+    "saveApprovalRescuePattern": "packages/ctm/db/parts/18-list-approval.js",
+    "listApprovalRescuePatterns": "packages/ctm/db/parts/18-list-approval.js",
+    "getApprovalAiRefinementRule": "packages/ctm/db/parts/18-list-approval.js",
+    "listApprovalAiRefinementRules": "packages/ctm/db/parts/18-list-approval.js",
+    "_invalidateActiveApprovalRulesCache": "packages/ctm/db/parts/18-list-approval.js",
+    "pruneApprovalAiRefinementRules": "packages/ctm/db/parts/18-list-approval.js",
+    "saveApprovalAiRefinementRule": "packages/ctm/db/parts/18-list-approval.js",
+    "_queryActiveApprovalAiRefinementRules": "packages/ctm/db/parts/19-normalize-review.js",
+    "findActiveApprovalAiRefinementRules": "packages/ctm/db/parts/19-normalize-review.js",
+    "saveApprovalAiRefinementWarning": "packages/ctm/db/parts/19-normalize-review.js",
+    "listApprovalAiRefinementWarnings": "packages/ctm/db/parts/19-normalize-review.js",
+    "createReview": "packages/ctm/db/parts/19-normalize-review.js",
+    "getReview": "packages/ctm/db/parts/19-normalize-review.js",
+    "listReviews": "packages/ctm/db/parts/19-normalize-review.js",
+    "updateReview": "packages/ctm/db/parts/19-normalize-review.js",
+    "deleteReview": "packages/ctm/db/parts/19-normalize-review.js",
+    "normalizeReviewCommentSeverity": "packages/ctm/db/parts/19-normalize-review.js",
+    "normalizeReviewCommentStatus": "packages/ctm/db/parts/19-normalize-review.js",
+    "normalizeReviewCommentSide": "packages/ctm/db/parts/19-normalize-review.js",
+    "normalizeReviewCommentAnchor": "packages/ctm/db/parts/19-normalize-review.js",
+    "addReviewComment": "packages/ctm/db/parts/19-normalize-review.js",
+    "updateReviewComment": "packages/ctm/db/parts/19-normalize-review.js",
+    "deleteReviewComment": "packages/ctm/db/parts/19-normalize-review.js",
+    "getSessionAnalysis": "packages/ctm/db/parts/19-normalize-review.js",
+    "getAllSessionAnalyses": "packages/ctm/db/parts/19-normalize-review.js",
+    "getSessionAnalysisCount": "packages/ctm/db/parts/19-normalize-review.js",
+    "replaceInsightGroups": "packages/ctm/db/parts/19-normalize-review.js",
+    "listInsightGroups": "packages/ctm/db/parts/19-normalize-review.js",
+    "replaceInsightSkills": "packages/ctm/db/parts/19-normalize-review.js",
+    "listInsightSkills": "packages/ctm/db/parts/19-normalize-review.js",
+    "replaceInsightRecommendations": "packages/ctm/db/parts/19-normalize-review.js",
+    "listInsightRecommendations": "packages/ctm/db/parts/19-normalize-review.js",
+    "startAnalysisRun": "packages/ctm/db/parts/19-normalize-review.js",
+    "completeAnalysisRun": "packages/ctm/db/parts/19-normalize-review.js",
+    "getLastAnalysisRun": "packages/ctm/db/parts/19-normalize-review.js",
+    "getInsightsData": "packages/ctm/db/parts/19-normalize-review.js",
+    "_normalizeSessionSurface": "packages/ctm/db/parts/19-normalize-review.js",
+    "_sessionSurfacePreferenceRow": "packages/ctm/db/parts/19-normalize-review.js",
+    "getSessionSurfacePreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "upsertSessionSurfacePreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "clearSessionSurfacePreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "_canonicalSessionModelPreferenceId": "packages/ctm/db/parts/19-normalize-review.js",
+    "migrateToV9": "packages/ctm/db/parts/19-normalize-review.js",
+    "_cleanSessionModelPreferenceInput": "packages/ctm/db/parts/19-normalize-review.js",
+    "_normalizeSmartRoutingModeForDb": "packages/ctm/db/parts/19-normalize-review.js",
+    "_normalizeSmartRoutingAgentForDb": "packages/ctm/db/parts/19-normalize-review.js",
+    "getSessionModelPreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "upsertSessionSmartRoutingPreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "clearSessionModelPreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "upsertSessionModelPreference": "packages/ctm/db/parts/19-normalize-review.js",
+    "_smartRoutingSummaryRow": "packages/ctm/db/parts/19-normalize-review.js",
+    "getSmartRoutingSummary": "packages/ctm/db/parts/19-normalize-review.js",
+    "upsertSmartRoutingSummary": "packages/ctm/db/parts/19-normalize-review.js",
+    "_startupTaskRawOnHandle": "packages/ctm/db/parts/19-normalize-review.js",
+    "_insertStartupTaskRow": "packages/ctm/db/parts/19-normalize-review.js",
+    "markStartupTaskUserPromptInput": "packages/ctm/db/parts/19-normalize-review.js",
+    "heartbeatStartupTasks": "packages/ctm/db/parts/20-update-startup.js",
+    "_startupTaskRow": "packages/ctm/db/parts/20-update-startup.js",
+    "_syncSnapshotEntriesOnHandle": "packages/ctm/db/parts/20-update-startup.js",
+    "createSyncResyncSnapshot": "packages/ctm/db/parts/20-update-startup.js",
+    "createSyncLocalSnapshot": "packages/ctm/db/parts/20-update-startup.js",
+    "reconcileSyncOutbox": "packages/ctm/db/parts/20-update-startup.js",
+    "createHostedMigrationPack": "packages/ctm/db/parts/20-update-startup.js",
+    "_maybeEnqueueStartupTaskOutbox": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskWorkspaceMapping": "packages/ctm/db/parts/20-update-startup.js",
+    "addStartupTask": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskLabel": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskTitle": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskMcpProfile": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskAgentSession": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskClaudeSession": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskBranch": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskCwd": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskAttentionDismissal": "packages/ctm/db/parts/20-update-startup.js",
+    "updateStartupTaskLifecycle": "packages/ctm/db/parts/20-update-startup.js",
+    "backfillMemdaStartupTaskActivity": "packages/ctm/db/parts/20-update-startup.js",
+    "removeStartupTask": "packages/ctm/db/parts/20-update-startup.js",
+    "markStartupTaskExited": "packages/ctm/db/parts/20-update-startup.js",
+    "_startupTaskRestorable": "packages/ctm/db/parts/20-update-startup.js",
+    "getStartupTask": "packages/ctm/db/parts/20-update-startup.js",
+    "repointStartupTaskWorkspace": "packages/ctm/db/parts/20-update-startup.js",
+    "offerStoppedSessionHandoff": "packages/ctm/db/parts/20-update-startup.js",
+    "listStartupTasks": "packages/ctm/db/parts/20-update-startup.js",
+    "getCtmSessionOwnerRow": "packages/ctm/db/parts/20-update-startup.js",
+    "findSessionsMissingStartupTask": "packages/ctm/db/parts/20-update-startup.js",
+    "markStartupTaskParked": "packages/ctm/db/parts/20-update-startup.js",
+    "reviveStartupTask": "packages/ctm/db/parts/20-update-startup.js",
+    "clearStartupTasks": "packages/ctm/db/parts/20-update-startup.js",
+    "listSessionLinkedRefs": "packages/ctm/db/parts/21-list-session.js",
+    "appendScrollbackBatch": "packages/ctm/db/parts/21-list-session.js",
+    "cleanupScrollbackChunkSeqIntegrity": "packages/ctm/db/parts/21-list-session.js",
+    "initDb": "packages/ctm/db/parts/21-list-session.js",
+    "restoreBackup": "packages/ctm/db/parts/21-list-session.js",
+    "getNextScrollbackSeq": "packages/ctm/db/parts/22-load-scrollback.js",
+    "loadScrollback": "packages/ctm/db/parts/22-load-scrollback.js",
+    "loadScrollbackTail": "packages/ctm/db/parts/22-load-scrollback.js",
+    "clearScrollback": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_hashScrollbackArgs": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_normalizeScrollbackIdentity": "packages/ctm/db/parts/22-load-scrollback.js",
+    "getScrollbackIdentity": "packages/ctm/db/parts/22-load-scrollback.js",
+    "setScrollbackIdentity": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_scrollbackIdentityIds": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_scrollbackIdentityMismatch": "packages/ctm/db/parts/22-load-scrollback.js",
+    "inspectScrollbackForSession": "packages/ctm/db/parts/22-load-scrollback.js",
+    "prepareScrollbackForSession": "packages/ctm/db/parts/22-load-scrollback.js",
+    "listHooks": "packages/ctm/db/parts/22-load-scrollback.js",
+    "getEnabledHooks": "packages/ctm/db/parts/22-load-scrollback.js",
+    "createHook": "packages/ctm/db/parts/22-load-scrollback.js",
+    "deleteHook": "packages/ctm/db/parts/22-load-scrollback.js",
+    "toggleHook": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_hasFtsTable": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_deleteAnalysisFts": "packages/ctm/db/parts/22-load-scrollback.js",
+    "deleteSessionAnalysis": "packages/ctm/db/parts/22-load-scrollback.js",
+    "deleteStaleAnalyses": "packages/ctm/db/parts/22-load-scrollback.js",
+    "upsertAnalysisFts": "packages/ctm/db/parts/22-load-scrollback.js",
+    "upsertSessionAnalysis": "packages/ctm/db/parts/22-load-scrollback.js",
+    "invalidateFtsRowidMap": "packages/ctm/db/parts/22-load-scrollback.js",
+    "backfillFts": "packages/ctm/db/parts/22-load-scrollback.js",
+    "ftsSearchAnalyses": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_yieldToEventLoop": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_hashBufferIncremental": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_writeImageBlob": "packages/ctm/db/parts/22-load-scrollback.js",
+    "saveImage": "packages/ctm/db/parts/22-load-scrollback.js",
+    "saveImageDecoupled": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_applyTerminalDraftImage": "packages/ctm/db/parts/22-load-scrollback.js",
+    "applyTerminalDraftImage": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_messageTextForFts": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_messageSearchTerms": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_messageSearchSnippet": "packages/ctm/db/parts/22-load-scrollback.js",
+    "getMessageExtractionStats": "packages/ctm/db/parts/22-load-scrollback.js",
+    "resetMessageExtractionStats": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_sessionRowsGeneration": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_markSessionRowsKnownDense": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_sessionRowsKnownDense": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_sessionMessageRowsDensity": "packages/ctm/db/parts/22-load-scrollback.js",
+    "_messageRowToObject": "packages/ctm/db/parts/23-get-session.js",
+    "setSessionRowsShadowRepairReader": "packages/ctm/db/parts/23-get-session.js",
+    "markRowCursorRegistryFullySeeded": "packages/ctm/db/parts/23-get-session.js",
+    "_sessionMessageRowsForShadowRepair": "packages/ctm/db/parts/23-get-session.js",
+    "_sessionMessageRowCountsForShadowRepair": "packages/ctm/db/parts/23-get-session.js",
+    "_canonicalRowOwnerId": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionMessagesArray": "packages/ctm/db/parts/23-get-session.js",
+    "_getSessionConversationFromCanonicalRows": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionRowConversation": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionRowMetadata": "packages/ctm/db/parts/23-get-session.js",
+    "_conversationV2HistoryEnabledFor": "packages/ctm/db/parts/23-get-session.js",
+    "_sessionMessageRowStats": "packages/ctm/db/parts/23-get-session.js",
+    "_getSmartRoutingSummaryFingerprint": "packages/ctm/db/parts/23-get-session.js",
+    "getSmartRoutingSummaryRefreshInput": "packages/ctm/db/parts/23-get-session.js",
+    "_invalidateRowsAvailCache": "packages/ctm/db/parts/23-get-session.js",
+    "_setExtractedSourceLen": "packages/ctm/db/parts/23-get-session.js",
+    "extractSessionMessages": "packages/ctm/db/parts/23-get-session.js",
+    "_tryAppendNewSessionMessages": "packages/ctm/db/parts/23-get-session.js",
+    "replaceSessionMessages": "packages/ctm/db/parts/23-get-session.js",
+    "replaceSessionMessagesFromConversation": "packages/ctm/db/parts/23-get-session.js",
+    "_currentTranscriptParserVersion": "packages/ctm/db/parts/23-get-session.js",
+    "seedRowCursorRegistry": "packages/ctm/db/parts/23-get-session.js",
+    "_rowCursorStateFromRegistry": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionRowSourceCursorState": "packages/ctm/db/parts/23-get-session.js",
+    "_sourceCursorFreshnessForRows": "packages/ctm/db/parts/23-get-session.js",
+    "_recordSessionRowsRead": "packages/ctm/db/parts/23-get-session.js",
+    "_conversationProjectionState": "packages/ctm/db/parts/23-get-session.js",
+    "sessionContentRowsAvailable": "packages/ctm/db/parts/23-get-session.js",
+    "sessionRowsBackfillPending": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionMessageRowsDensity": "packages/ctm/db/parts/23-get-session.js",
+    "getSessionMessagesPage": "packages/ctm/db/parts/23-get-session.js",
+    "_rowCountMemoKey": "packages/ctm/db/parts/23-get-session.js",
+    "countSessionMessageRows": "packages/ctm/db/parts/23-get-session.js",
+    "_defaultSessionTurnStart": "packages/ctm/db/parts/24-get-session-2.js",
+    "getSessionMessagesTurnPage": "packages/ctm/db/parts/24-get-session-2.js",
+    "runContentRowsBackfillSweep": "packages/ctm/db/parts/24-get-session-2.js",
+    "getSessionRowsStatus": "packages/ctm/db/parts/24-get-session-2.js",
+    "retireLegacyStores": "packages/ctm/db/parts/24-get-session-2.js",
+    "_messageFreshnessStatsForId": "packages/ctm/db/parts/24-get-session-2.js",
+    "getSessionMessageIndexFreshness": "packages/ctm/db/parts/24-get-session-2.js",
+    "getSessionRowRegistryFreshness": "packages/ctm/db/parts/24-get-session-2.js",
+    "getSessionUserPromptFreshness": "packages/ctm/db/parts/24-get-session-2.js",
+    "_sessionRowsSearchableStats": "packages/ctm/db/parts/24-get-session-2.js",
+    "_legacySessionMessagesStats": "packages/ctm/db/parts/24-get-session-2.js",
+    "_legacySessionMessagesNeedRefresh": "packages/ctm/db/parts/24-get-session-2.js",
+    "_staleSessionMessageCandidates": "packages/ctm/db/parts/24-get-session-2.js",
+    "refreshSessionMessagesFromConversation": "packages/ctm/db/parts/24-get-session-2.js",
+    "extractSessionMessagesAsync": "packages/ctm/db/parts/24-get-session-2.js",
+    "backfillSessionMessages": "packages/ctm/db/parts/24-get-session-2.js",
+    "backfillSessionMessagesAsync": "packages/ctm/db/parts/24-get-session-2.js",
+    "ftsSearchMessages": "packages/ctm/db/parts/24-get-session-2.js",
+    "listWorkspaces": "packages/ctm/db/parts/25-get-session-3.js",
+    "createWorkspace": "packages/ctm/db/parts/25-get-session-3.js",
+    "updateWorkspace": "packages/ctm/db/parts/25-get-session-3.js",
+    "deleteWorkspace": "packages/ctm/db/parts/25-get-session-3.js",
+    "addSessionToWorkspace": "packages/ctm/db/parts/25-get-session-3.js",
+    "removeSessionFromWorkspace": "packages/ctm/db/parts/25-get-session-3.js",
+    "recordLeadRouteLaunchOwnership": "packages/ctm/db/parts/25-get-session-3.js",
+    "autoTagAllPrompts": "packages/ctm/db/parts/25-get-session-3.js",
+    "invalidateSessionCachesForIds": "packages/ctm/db/parts/25-get-session-3.js",
+    "cleanupOrphanScrollbackIdentities": "packages/ctm/db/parts/25-get-session-3.js",
+    "deleteAgentSessionForCtm": "packages/ctm/db/parts/25-get-session-3.js",
+    "reapGhostSessions": "packages/ctm/db/parts/25-get-session-3.js",
+    "_sanitizeFtsQuery": "packages/ctm/db/parts/25-get-session-3.js",
+    "ftsSearchPrompts": "packages/ctm/db/parts/25-get-session-3.js",
+    "upsertSkillUsage": "packages/ctm/db/parts/25-get-session-3.js",
+    "listSkillUsage": "packages/ctm/db/parts/25-get-session-3.js",
+    "_orderedAgentSessionsForCtm": "packages/ctm/db/parts/25-get-session-3.js",
+    "_agentSessionIdsFromRows": "packages/ctm/db/parts/25-get-session-3.js",
+    "_sqlPlaceholders": "packages/ctm/db/parts/25-get-session-3.js",
+    "_deleteRowsBySessionIds": "packages/ctm/db/parts/25-get-session-3.js",
+    "_deleteRowsByCtmSessionId": "packages/ctm/db/parts/25-get-session-3.js",
+    "_cleanupDetachedProviderChildCtmSession": "packages/ctm/db/parts/25-get-session-3.js",
+    "detachPromotedProviderChildSessions": "packages/ctm/db/parts/25-get-session-3.js",
+    "migrateToV8": "packages/ctm/db/parts/25-get-session-3.js",
+    "_defaultMigrationSteps": "packages/ctm/db/parts/25-get-session-3.js",
+    "_resetMigrationStepsForTests": "packages/ctm/db/parts/25-get-session-3.js",
+    "listSmartRoutingSummaries": "packages/ctm/db/parts/25-get-session-3.js",
+    "getLatestAgentSessionForCtm": "packages/ctm/db/parts/25-get-session-3.js",
+    "getSessionIdentity": "packages/ctm/db/parts/25-get-session-3.js",
+    "selectSessionTokensRow": "packages/ctm/db/parts/25-get-session-3.js",
+    "getSessionTokens": "packages/ctm/db/parts/25-get-session-3.js",
+    "getSessionConversationSourceIds": "packages/ctm/db/parts/25-get-session-3.js",
+    "_orderedAgentSortKey": "packages/ctm/db/parts/25-get-session-3.js",
+    "_compareOrderedAgentRowsDesc": "packages/ctm/db/parts/25-get-session-3.js",
+    "normalizeDbCreatedAt": "packages/ctm/db/parts/25-get-session-3.js",
+    "_mergeCtmAgent": "packages/ctm/db/parts/25-get-session-3.js",
+    "resolveSession": "packages/ctm/db/parts/25-get-session-3.js",
+    "batchRestoreIdentities": "packages/ctm/db/parts/25-get-session-3.js",
+    "upsertSession": "packages/ctm/db/parts/26-upsert-session.js",
+    "importHostedMigrationPack": "packages/ctm/db/parts/26-upsert-session.js",
+    "projectSessionMetadata": "packages/ctm/db/parts/26-upsert-session.js",
+    "updateSessionTokens": "packages/ctm/db/parts/26-upsert-session.js",
+    "upsertAgentSessionIdentity": "packages/ctm/db/parts/27-set-session.js",
+    "_applySyncDomainEntryOnHandle": "packages/ctm/db/parts/27-set-session.js",
+    "applySyncSnapshot": "packages/ctm/db/parts/27-set-session.js",
+    "applySyncEntries": "packages/ctm/db/parts/27-set-session.js",
+    "getForkForDesktopUuid": "packages/ctm/db/parts/27-set-session.js",
+    "listDesktopForks": "packages/ctm/db/parts/27-set-session.js",
+    "setSessionStar": "packages/ctm/db/parts/27-set-session.js",
+    "getStarredSessionIds": "packages/ctm/db/parts/27-set-session.js",
+    "_resolveCtmSessionIdForWrite": "packages/ctm/db/parts/27-set-session.js",
+    "_normalizeSessionTitle": "packages/ctm/db/parts/27-set-session.js",
+    "setSessionTitleNew": "packages/ctm/db/parts/27-set-session.js",
+    "setSessionTitle": "packages/ctm/db/parts/27-set-session.js",
+    "setSessionTitleStatusNew": "packages/ctm/db/parts/27-set-session.js",
+    "setSessionTitleMirror": "packages/ctm/db/parts/27-set-session.js",
+    "getSessionTitleMirror": "packages/ctm/db/parts/27-set-session.js",
+    "getSessionTitleSourceById": "packages/ctm/db/parts/28-get-session-4.js",
+    "getSessionTitleNew": "packages/ctm/db/parts/28-get-session-4.js",
+    "getSessionTitle": "packages/ctm/db/parts/28-get-session-4.js",
+    "isSessionUserRenamed": "packages/ctm/db/parts/28-get-session-4.js",
+    "getSessionTitlesByIds": "packages/ctm/db/parts/28-get-session-4.js",
+    "getSessionDisplayTitleInfo": "packages/ctm/db/parts/28-get-session-4.js",
+    "_normalizeTitleCompare": "packages/ctm/db/parts/28-get-session-4.js",
+    "_titleLooksLikePromptFallback": "packages/ctm/db/parts/28-get-session-4.js",
+    "_titleLooksLikePromptCommand": "packages/ctm/db/parts/28-get-session-4.js",
+    "repairCodexSessionMetadataFromConversations": "packages/ctm/db/parts/28-get-session-4.js",
+    "_newerTimestamp": "packages/ctm/db/parts/28-get-session-4.js",
+    "_mergeCodexAgentRow": "packages/ctm/db/parts/28-get-session-4.js",
+    "repairCodexRolloutAgentIdentities": "packages/ctm/db/parts/28-get-session-4.js",
+    "getAllSessionsData": "packages/ctm/db/parts/28-get-session-4.js",
+    "getAgentSessions": "packages/ctm/db/parts/28-get-session-4.js",
+    "getAgentSession": "packages/ctm/db/parts/28-get-session-4.js",
+    "getAgentSessionByCtmId": "packages/ctm/db/parts/28-get-session-4.js",
+    "insertWorkerSession": "packages/ctm/db/parts/28-get-session-4.js",
+    "createSessionWithStartupTask": "packages/ctm/db/parts/28-get-session-4.js",
+    "getWorkerSession": "packages/ctm/db/parts/28-get-session-4.js",
+    "listWorkerTranscriptRows": "packages/ctm/db/parts/28-get-session-4.js",
+    "listWorkerSessionsByParent": "packages/ctm/db/parts/28-get-session-4.js",
+    "listLatestTerminalWorkerSessionsByRoute": "packages/ctm/db/parts/28-get-session-4.js",
+    "updateWorkerSession": "packages/ctm/db/parts/28-get-session-4.js",
+    "listLiveWorkerSessions": "packages/ctm/db/parts/28-get-session-4.js",
+    "listTerminalWorkerSessionsSince": "packages/ctm/db/parts/28-get-session-4.js",
+    "listWorkerStartupTaskIds": "packages/ctm/db/parts/28-get-session-4.js",
+    "listHiddenWorkerStartupTaskIds": "packages/ctm/db/parts/28-get-session-4.js",
+    "deleteCtmSession": "packages/ctm/db/parts/28-get-session-4.js",
+    "upsertSessionIndex": "packages/ctm/db/parts/28-get-session-4.js",
+    "deleteAgentSessionIdentity": "packages/ctm/db/parts/28-get-session-4.js",
+    "clearScrollbackIdentities": "packages/ctm/db/parts/28-get-session-4.js",
+    "resolveSessionId": "packages/ctm/db/parts/28-get-session-4.js",
+    "runLegacyRowStoreUpgrade": "packages/ctm/db/parts/28-get-session-4.js",
+    "ensureConversationStoreV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "commitConversationBatchV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "readConversationItemsV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "getConversationCursorV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "readSessionUserPrompts": "packages/ctm/db/parts/28-get-session-4.js",
+    "searchConversationItemsV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "verifyConversationFtsV2": "packages/ctm/db/parts/28-get-session-4.js",
+    "getLegacyRowStoreUpgradeStatus": "packages/ctm/db/parts/28-get-session-4.js",
+    "listPendingConversationUpdates": "packages/ctm/db/parts/28-get-session-4.js",
+    "drainFtsIndexDebt": "packages/ctm/db/parts/28-get-session-4.js",
+    "markConversationUpdatePublished": "packages/ctm/db/parts/28-get-session-4.js",
+    "markConversationUpdateUnresolvable": "packages/ctm/db/parts/28-get-session-4.js",
+    "redriveConversationSourceDebt": "packages/ctm/db/parts/28-get-session-4.js",
+    "getDirectShadowStats": "packages/ctm/db/parts/28-get-session-4.js",
+    "applyAgentTitleBackfillRows": "packages/ctm/db/parts/28-get-session-4.js",
+    "runDbOwnerMutationAction": "packages/ctm/db/parts/28-get-session-4.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "setErrorSink",
+      "originalLine": 3
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_reportDbError",
+      "originalLine": 14
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_expectedSqlite",
+      "originalLine": 213
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_ctmShadowSourceIdentity",
+      "originalLine": 216
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_shadowPrimaryStart",
+      "originalLine": 221
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_pathIsWithin",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_assertDevDbPathIsNotPrimary",
+      "originalLine": 310
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_maybeInstrumentMainDb",
+      "originalLine": 339
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "getMainDbBudget",
+      "originalLine": 342
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "registerInstanceIdentityInvalidator",
+      "originalLine": 369
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_invalidateInstanceIdentityAccessMemo",
+      "originalLine": 372
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_normalizeUserPath",
+      "originalLine": 418
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_ensureBackupDir",
+      "originalLine": 427
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_moveFileAcrossDevices",
+      "originalLine": 440
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_ctmBackupFile",
+      "originalLine": 451
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "moveBackupsToDir",
+      "originalLine": 455
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "getBackupRetentionDays",
+      "originalLine": 481
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "setBackupRetentionDays",
+      "originalLine": 485
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "resolveGitRoot",
+      "originalLine": 489
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_codexFileAgentSessionId",
+      "originalLine": 511
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_looksLikeCodexRolloutBasename",
+      "originalLine": 524
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_codexRolloutBasenameAgentSessionId",
+      "originalLine": 530
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_codexResumeAlias",
+      "originalLine": 535
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_normalizeAgentSessionIdentity",
+      "originalLine": 541
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_normalizeAgentThreadLineage",
+      "originalLine": 568
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "getDb",
+      "originalLine": 589
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "getBaseDbPath",
+      "originalLine": 597
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "setBaseDbPath",
+      "originalLine": 600
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_resetBaseDbPathOverride",
+      "originalLine": 608
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_clearDomainFlipStickyCache",
+      "originalLine": 612
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_closeDomainHandles",
+      "originalLine": 616
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_tableExistsMemoTtlMs",
+      "originalLine": 629
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_invalidateTableExistsMemo",
+      "originalLine": 633
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_enterSchemaMutation",
+      "originalLine": 634
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_exitSchemaMutation",
+      "originalLine": 646
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_tableColumnsOnHandle",
+      "originalLine": 679
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_resetHostedPrimarySchemaMemo",
+      "originalLine": 684
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_dbPathForHandle",
+      "originalLine": 689
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_hostedPrimarySchemaCacheReady",
+      "originalLine": 698
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_hostedToken",
+      "originalLine": 707
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_identityHostname",
+      "originalLine": 713
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_defaultHostedInstanceId",
+      "originalLine": 724
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_hostIdentityDataDir",
+      "originalLine": 747
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_osMachineIdHashOnce",
+      "originalLine": 751
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_hostIdentityFingerprints",
+      "originalLine": 771
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_recordInstanceLineage",
+      "originalLine": 805
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_parseSyncPayload",
+      "originalLine": 827
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncPayloadText",
+      "originalLine": 838
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_sqliteNowText",
+      "originalLine": 846
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncPeersConfigured",
+      "originalLine": 850
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_populationHistoryConfigured",
+      "originalLine": 860
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncFeatureEnabled",
+      "originalLine": 886
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncEntityId",
+      "originalLine": 897
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncOptionalRowId",
+      "originalLine": 902
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncJsonText",
+      "originalLine": 908
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncInteger",
+      "originalLine": 918
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_normalizeSqliteTimestamp",
+      "originalLine": 923
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncPayloadRecord",
+      "originalLine": 931
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_incomingSyncContentGeneration",
+      "originalLine": 941
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_getSyncLocalEntityIdOnHandle",
+      "originalLine": 948
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_recordSyncIdMapOnHandle",
+      "originalLine": 961
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_recordSyncPeerConflictOnHandle",
+      "originalLine": 976
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_remapSyncForeignRowIdOnHandle",
+      "originalLine": 998
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncPromptFtsOnHandle",
+      "originalLine": 1028
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_deletePromptFtsOnHandle",
+      "originalLine": 1046
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_handleLegacyBackfillFailure",
+      "originalLine": 1060
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_applySyncFolderOnHandle",
+      "originalLine": 1069
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_applySyncPromptOnHandle",
+      "originalLine": 1117
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_capturePopulationHistoryOnHandle",
+      "originalLine": 1199
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncOutboxRow",
+      "originalLine": 1216
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "syncOutboxDeliveredCeilingOnHandle",
+      "originalLine": 1242
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncConfiguredPeerIds",
+      "originalLine": 1263
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncConfiguredConsumerPeerIds",
+      "originalLine": 1275
+    },
+    {
+      "file": "packages/ctm/db/parts/01-sync-outbox.js",
+      "name": "_syncOutboxCreatedBefore",
+      "originalLine": 1317
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_migrationPackFileFromPath",
+      "originalLine": 1328
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_redactHostedMigrationSnapshot",
+      "originalLine": 1343
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_safeMigrationRelativePath",
+      "originalLine": 1364
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_stageHostedMigrationPackFiles",
+      "originalLine": 1373
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_ensureDataDirs",
+      "originalLine": 1421
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "getStorageRisk",
+      "originalLine": 1430
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_storagePolicyEnvForCurrentThread",
+      "originalLine": 1434
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_checkStoragePolicy",
+      "originalLine": 1438
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_hasSqliteHeader",
+      "originalLine": 1447
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_quickCheckConnection",
+      "originalLine": 1459
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_quickCheckFile",
+      "originalLine": 1474
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_archiveDbFamily",
+      "originalLine": 1494
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_materializeBackupCandidate",
+      "originalLine": 1508
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_quoteSqlString",
+      "originalLine": 1517
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_hostedMigrationSnapshotFiles",
+      "originalLine": 1521
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_restoreLatestHealthyBackup",
+      "originalLine": 1573
+    },
+    {
+      "file": "packages/ctm/db/parts/02-quick-check.js",
+      "name": "_recoverCorruptDbIfNeeded",
+      "originalLine": 1599
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_sqliteTimeoutMs",
+      "originalLine": 1634
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_sqlitePositiveInt",
+      "originalLine": 1639
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_closeOwnerWriteQueueNoDrain",
+      "originalLine": 1644
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_resetOwnerWriteQueue",
+      "originalLine": 1651
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_getOwnerWriteQueue",
+      "originalLine": 1660
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "getOwnerWriteQueueStatus",
+      "originalLine": 1670
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "drainOwnerWrites",
+      "originalLine": 1688
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_newWriteLockHist",
+      "originalLine": 1695
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockHistAdd",
+      "originalLine": 1698
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockBucketLabel",
+      "originalLine": 1705
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockPercentile",
+      "originalLine": 1709
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_newWriteLockStats",
+      "originalLine": 1720
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockLabelStat",
+      "originalLine": 1739
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockCallerHint",
+      "originalLine": 1747
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeLockWriterLabel",
+      "originalLine": 1766
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_onWriteLockEvent",
+      "originalLine": 1785
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_openDomainHandle",
+      "originalLine": 1824
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_baseResidentDb",
+      "originalLine": 1850
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_isDomainFlippedInSettings",
+      "originalLine": 1865
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_getOrOpenDomainSiblingHandle",
+      "originalLine": 1877
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "getDomainDb",
+      "originalLine": 1892
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "applyMediaJournalEntry",
+      "originalLine": 1908
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "listPurgedDraftAttachmentIds",
+      "originalLine": 1910
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "isDomainFlipped",
+      "originalLine": 1914
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "dbFor",
+      "originalLine": 1927
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "ensureTableSchema",
+      "originalLine": 1941
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_resolveTableDb",
+      "originalLine": 1958
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "getRoutedDb",
+      "originalLine": 1977
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_tableColumns",
+      "originalLine": 2012
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_tableHasColumn",
+      "originalLine": 2016
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_tableExists",
+      "originalLine": 2024
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_safeAlterAddColumn",
+      "originalLine": 2039
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_ownerLineageReadRows",
+      "originalLine": 2046
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_latestInstanceLineage",
+      "originalLine": 2056
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_replaceInstanceIdentityRow",
+      "originalLine": 2081
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_backfillHostedIdentityProvenance",
+      "originalLine": 2097
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "getHostedSyncSchemaStatus",
+      "originalLine": 2158
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "inspectLease",
+      "originalLine": 2172
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_sessionContentGenerationOnHandle",
+      "originalLine": 2177
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_writeSessionContentGenerationOnHandle",
+      "originalLine": 2210
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_applySyncSettingOnHandle",
+      "originalLine": 2233
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_syncOutboxConsumerPeerIdsOnHandle",
+      "originalLine": 2263
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_repairDeferredLinksOnHandle",
+      "originalLine": 2284
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "quickCheckDomainFile",
+      "originalLine": 2322
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "enqueueOwnerWrite",
+      "originalLine": 2334
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "getWriteLockStats",
+      "originalLine": 2346
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "resetWriteLockStats",
+      "originalLine": 2397
+    },
+    {
+      "file": "packages/ctm/db/parts/03-write-lock.js",
+      "name": "_openDbConnection",
+      "originalLine": 2403
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_openDbWithWalRecovery",
+      "originalLine": 2474
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "legacyStartupTaskUsesClaudeStyleJsonl",
+      "originalLine": 2491
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_promoteDomainSplitEnvFromDbState",
+      "originalLine": 2498
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_reconcileDomainSplitClassificationAtBoot",
+      "originalLine": 2530
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "connectDb",
+      "originalLine": 2551
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "runtimeKernelSchemaSql",
+      "originalLine": 2583
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "runtimeKernelCoreSchemaSql",
+      "originalLine": 2637
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_columnsOnHandle",
+      "originalLine": 2928
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_runImmediateSchemaTransaction",
+      "originalLine": 2932
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_rebuildRuntimeKernelPayloadTablesV2",
+      "originalLine": 2938
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_rebuildRuntimeEventPayloadTableV2",
+      "originalLine": 2999
+    },
+    {
+      "file": "packages/ctm/db/parts/04-runtime-kernel.js",
+      "name": "_rebuildAuxiliaryConversationPayloadTablesV2",
+      "originalLine": 3057
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_resetRuntimeKernelTablesCallCountForTest",
+      "originalLine": 3296
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "ensureRuntimeKernelTables",
+      "originalLine": 3299
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureGoalEvidenceSourceIdentity",
+      "originalLine": 3353
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureTerminalDraftLifecycleColumns",
+      "originalLine": 3377
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureWorkerSessionsTable",
+      "originalLine": 3405
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_runSetupTurnOwnerBackfill",
+      "originalLine": 3435
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "declaredIndexStatements",
+      "originalLine": 3462
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureDeclaredIndexes",
+      "originalLine": 3490
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_getSchemaVersionOnHandle",
+      "originalLine": 3529
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "getSchemaVersion",
+      "originalLine": 3544
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "setSchemaVersion",
+      "originalLine": 3548
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_setMigrationStepForTests",
+      "originalLine": 3554
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_getMigrationLadderInfo",
+      "originalLine": 3559
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_applyRegisteredMigrationSteps",
+      "originalLine": 3566
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV13",
+      "originalLine": 3603
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV14",
+      "originalLine": 3624
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV15",
+      "originalLine": 3630
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "ensureSessionSurfacePreferencesTable",
+      "originalLine": 3638
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV16",
+      "originalLine": 3656
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV17",
+      "originalLine": 3663
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV18",
+      "originalLine": 3668
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateEvidenceSchema",
+      "originalLine": 3731
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV19",
+      "originalLine": 3735
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV20",
+      "originalLine": 3736
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV21",
+      "originalLine": 3737
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV22",
+      "originalLine": 3737
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV23",
+      "originalLine": 3738
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV24",
+      "originalLine": 3739
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV30",
+      "originalLine": 3739
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV25",
+      "originalLine": 3742
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV26",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV27",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV28",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV29",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV31",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV32",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV33",
+      "originalLine": 3743
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateToV34",
+      "originalLine": 3757
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "advanceDomainSplitMigration",
+      "originalLine": 3757
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "runConversationSourceMigration",
+      "originalLine": 3892
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "getMemdaSubmitOrderMigrationStatus",
+      "originalLine": 3900
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureSmartRoutingSummaryTables",
+      "originalLine": 3904
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_ensureSessionModelPreferenceRoutingColumns",
+      "originalLine": 3936
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "_bootEnsuresCatalog",
+      "originalLine": 3957
+    },
+    {
+      "file": "packages/ctm/db/parts/05-migrate-to.js",
+      "name": "migrateSchemaIfNeeded",
+      "originalLine": 4012
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_machinesDb",
+      "originalLine": 4052
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_ensureMachineRegistrySchema",
+      "originalLine": 4072
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_currentHostedInstanceId",
+      "originalLine": 4093
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "getOrCreateInstanceIdentity",
+      "originalLine": 4106
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_ensureHostedPrimarySchema",
+      "originalLine": 4199
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_ensureSyncedEntitiesOriginKey",
+      "originalLine": 4421
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "isSameOwnerLineage",
+      "originalLine": 4463
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "getOwnerLineageComponent",
+      "originalLine": 4475
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "restampOwnerLineage",
+      "originalLine": 4488
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "listHostedWorkspaceBindings",
+      "originalLine": 4629
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "getCurrentHostedInstanceId",
+      "originalLine": 4650
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_currentHostedInstanceIdStrict",
+      "originalLine": 4654
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "getCurrentHostedInstanceIdStrict",
+      "originalLine": 4678
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "getHostedIdentityState",
+      "originalLine": 4682
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "acquireLease",
+      "originalLine": 4693
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "renewLease",
+      "originalLine": 4706
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "transferLease",
+      "originalLine": 4718
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "transferSessionOwnership",
+      "originalLine": 4739
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_syncOperationId",
+      "originalLine": 4766
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_syncRowIsLocal",
+      "originalLine": 4780
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_sessionReplicaOwnedLocallyOnHandle",
+      "originalLine": 4788
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_discardStaleSessionReplicaOnHandle",
+      "originalLine": 4811
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_normalizeAndValidateSyncBatchOnHandle",
+      "originalLine": 4898
+    },
+    {
+      "file": "packages/ctm/db/parts/06-current-hosted.js",
+      "name": "_domainOutboxEntryIsLocalOnHandle",
+      "originalLine": 4955
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_upsertSyncedEntityOnHandle",
+      "originalLine": 4980
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_applySyncCtmSessionOnHandle",
+      "originalLine": 4999
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_applySyncOrderOnHandle",
+      "originalLine": 5089
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_enqueueSyncOutboxOnHandle",
+      "originalLine": 5110
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "getSyncHighWaterMark",
+      "originalLine": 5161
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "listSyncOutbox",
+      "originalLine": 5170
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "getSyncOutboxDeliveredSeq",
+      "originalLine": 5193
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "getOpenSyncGapConflict",
+      "originalLine": 5202
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_syncEntityLastShippedAtOnHandle",
+      "originalLine": 5233
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "validateSyncEntries",
+      "originalLine": 5260
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "getSessionContentGeneration",
+      "originalLine": 5273
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "_createTablesInner",
+      "originalLine": 5286
+    },
+    {
+      "file": "packages/ctm/db/parts/07-apply-sync.js",
+      "name": "createTables",
+      "originalLine": 5591
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_machineUrls",
+      "originalLine": 5597
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_machineRow",
+      "originalLine": 5603
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listMachineRows",
+      "originalLine": 5619
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_machineSelfRow",
+      "originalLine": 5631
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "getMachineSelf",
+      "originalLine": 5640
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listLivePairingOffers",
+      "originalLine": 5655
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listHostSamples",
+      "originalLine": 5678
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV12",
+      "originalLine": 5689
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV11",
+      "originalLine": 5704
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV10",
+      "originalLine": 5715
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV7",
+      "originalLine": 5730
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_isProviderChildAgentSessionRow",
+      "originalLine": 5746
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listProviderChildAgentOwnerMappings",
+      "originalLine": 5759
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV6",
+      "originalLine": 5764
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV5",
+      "originalLine": 5775
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV4",
+      "originalLine": 5785
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV3",
+      "originalLine": 5795
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV2",
+      "originalLine": 5815
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "migrateToV1",
+      "originalLine": 5829
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "createV1Tables",
+      "originalLine": 5844
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "getSetting",
+      "originalLine": 5848
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "getBackupDirInfo",
+      "originalLine": 5857
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_applyPersistedBackupRetentionSetting",
+      "originalLine": 5870
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "getSettingsByPrefix",
+      "originalLine": 5878
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_sessionDiagnosticRetentionStatements",
+      "originalLine": 5888
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_sweepSessionDiagnosticsRetention",
+      "originalLine": 5976
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "flushSessionMetadataUpdates",
+      "originalLine": 6011
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "updateAgentSessionTranscriptLink",
+      "originalLine": 6060
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listSessionDiagnostics",
+      "originalLine": 6079
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_runtimeJsonArray",
+      "originalLine": 6098
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_runtimeJsonObject",
+      "originalLine": 6109
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_parseRuntimeTask",
+      "originalLine": 6120
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "getRuntimeTask",
+      "originalLine": 6126
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "upsertRuntimeTask",
+      "originalLine": 6135
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "updateRuntimeTask",
+      "originalLine": 6202
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "listRuntimeTasks",
+      "originalLine": 6216
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "deleteRuntimeTasksForSession",
+      "originalLine": 6221
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "completeRuntimeTasksForTurn",
+      "originalLine": 6230
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_parseJsonObject",
+      "originalLine": 6249
+    },
+    {
+      "file": "packages/ctm/db/parts/08-migrate-to-2.js",
+      "name": "_parseJsonArray",
+      "originalLine": 6258
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_parseRuntimeEvent",
+      "originalLine": 6267
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_isNativeCanonicalUpgradeCandidate",
+      "originalLine": 6274
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_canonicalInputStatusType",
+      "originalLine": 6281
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_minimizedInputStatusPayload",
+      "originalLine": 6295
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_opaqueRuntimeIdentity",
+      "originalLine": 6302
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_minimizedDbIntegrityPayload",
+      "originalLine": 6306
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_minimizedRuntimePayload",
+      "originalLine": 6314
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_appendRuntimeEventOnHandle",
+      "originalLine": 6352
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "appendRuntimeEvent",
+      "originalLine": 6407
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "appendRuntimeEventsBatch",
+      "originalLine": 6411
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listRuntimeEvents",
+      "originalLine": 6423
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "hasRuntimeEvents",
+      "originalLine": 6433
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "latestRuntimeEventOfTypes",
+      "originalLine": 6443
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_runtimeUsageTimeMs",
+      "originalLine": 6469
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_runtimeUsageIso",
+      "originalLine": 6480
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_runtimeUsageNumber",
+      "originalLine": 6485
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_runtimeUsageSnapshot",
+      "originalLine": 6494
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_runtimeUsageEmptySummary",
+      "originalLine": 6526
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "summarizeRuntimeTokenUsage",
+      "originalLine": 6557
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_parseRuntimeTurn",
+      "originalLine": 6694
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "getRuntimeTurn",
+      "originalLine": 6723
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "upsertRuntimeTurn",
+      "originalLine": 6729
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listRuntimeTurns",
+      "originalLine": 6766
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_parseRuntimeInputEnvelope",
+      "originalLine": 6777
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "insertRuntimeInputEnvelopeIfAbsent",
+      "originalLine": 6807
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "upsertRuntimeInputEnvelope",
+      "originalLine": 6834
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "updateRuntimeInputEnvelope",
+      "originalLine": 6893
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "getRuntimeInputEnvelope",
+      "originalLine": 6904
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listRuntimeInputEnvelopes",
+      "originalLine": 6910
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_parseRuntimeRouteSnapshot",
+      "originalLine": 6921
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "upsertRuntimeRouteSnapshot",
+      "originalLine": 6954
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "getLatestRuntimeRouteSnapshot",
+      "originalLine": 7006
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "_parseRuntimeApproval",
+      "originalLine": 7102
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "upsertRuntimeApproval",
+      "originalLine": 7134
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "isRuntimeApprovalTerminal",
+      "originalLine": 7164
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "resolveRuntimeApproval",
+      "originalLine": 7181
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "expirePendingShadowRuntimeApprovalsBefore",
+      "originalLine": 7229
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listRuntimeApprovals",
+      "originalLine": 7248
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listPendingMemdaRuntimeApprovals",
+      "originalLine": 7259
+    },
+    {
+      "file": "packages/ctm/db/parts/09-parse-runtime.js",
+      "name": "listNonTerminalPtyRuntimeApprovals",
+      "originalLine": 7268
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_classifyDomainSampleBoundEnabled",
+      "originalLine": 7280
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_classifyDomainMaxBytes",
+      "originalLine": 7307
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "classifyDomain",
+      "originalLine": 7310
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_syncPromptFts",
+      "originalLine": 7328
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "getPrompt",
+      "originalLine": 7350
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listPrompts",
+      "originalLine": 7357
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listChildPrompts",
+      "originalLine": 7366
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "getPromptVersions",
+      "originalLine": 7375
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listFolders",
+      "originalLine": 7382
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_pathExistsAsync",
+      "originalLine": 7389
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_imageExtension",
+      "originalLine": 7410
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_writeBufferStream",
+      "originalLine": 7415
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_removeFileIfPresent",
+      "originalLine": 7443
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_terminalDraftError",
+      "originalLine": 7451
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_validateTerminalDraftImage",
+      "originalLine": 7458
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_terminalDraftIdentity",
+      "originalLine": 7464
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_assertLocalTerminalDraftOwnerSync",
+      "originalLine": 7473
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "assertLocalTerminalDraftOwnerSync",
+      "originalLine": 7496
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "assertLocalTerminalDraftOwner",
+      "originalLine": 7500
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_terminalDraftPublic",
+      "originalLine": 7506
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_atomicReplaceTerminalDraft",
+      "originalLine": 7538
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "getTerminalDraftImageInternal",
+      "originalLine": 7551
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listTerminalDraftImages",
+      "originalLine": 7561
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listTerminalDraftImageRevisions",
+      "originalLine": 7567
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listMediaUploadRequests",
+      "originalLine": 7572
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "loadTerminalDraftRegistry",
+      "originalLine": 7586
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_withTerminalDraftMutationLock",
+      "originalLine": 7607
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_setTerminalDraftImageState",
+      "originalLine": 7617
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "setTerminalDraftImageState",
+      "originalLine": 7648
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_beginTerminalDraftImageDelivery",
+      "originalLine": 7652
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "beginTerminalDraftImageDelivery",
+      "originalLine": 7675
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "reconcileStaleTerminalDraftImages",
+      "originalLine": 7680
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "completeTerminalDraftImageDelivery",
+      "originalLine": 7705
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "getImage",
+      "originalLine": 7710
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "updateImageAnnotations",
+      "originalLine": 7714
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "listImages",
+      "originalLine": 7718
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_sanitizeSessionImageSegment",
+      "originalLine": 7722
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_sessionImageTimestampSlug",
+      "originalLine": 7733
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_sessionImagePromptHash",
+      "originalLine": 7744
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_pathInsideDir",
+      "originalLine": 7749
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "purgeTerminalDraftImage",
+      "originalLine": 7755
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_imageRowForReference",
+      "originalLine": 7785
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_secureDraftImageForReference",
+      "originalLine": 7820
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_resolveSessionImageReference",
+      "originalLine": 7900
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_ensureRelativeSymlink",
+      "originalLine": 7907
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "_atomicWriteSessionImageManifest",
+      "originalLine": 7921
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "recordSessionImageRefsOnHandle",
+      "originalLine": 7938
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "recordSessionImageRefs",
+      "originalLine": 8048
+    },
+    {
+      "file": "packages/ctm/db/parts/10-classify-domain.js",
+      "name": "readSessionImageRefs",
+      "originalLine": 8052
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "createChain",
+      "originalLine": 8078
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getChain",
+      "originalLine": 8098
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listChains",
+      "originalLine": 8111
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "updateChain",
+      "originalLine": 8118
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "deleteChain",
+      "originalLine": 8151
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_invalidatePermRulesCache",
+      "originalLine": 8157
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listPermRules",
+      "originalLine": 8160
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "addPermRule",
+      "originalLine": 8181
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "removePermRule",
+      "originalLine": 8192
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "setPermRuleExceptions",
+      "originalLine": 8201
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "bulkSetPermRules",
+      "originalLine": 8215
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getPermRulesByProject",
+      "originalLine": 8234
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listPermissionRules",
+      "originalLine": 8246
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "upsertPermissionRule",
+      "originalLine": 8254
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "deletePermissionRule",
+      "originalLine": 8264
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listPermissionLog",
+      "originalLine": 8270
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_permissionLogShape",
+      "originalLine": 8283
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "addPermissionLog",
+      "originalLine": 8294
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getAllSessionTitles",
+      "originalLine": 8314
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getAlwaysAskTools",
+      "originalLine": 8320
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "setAlwaysAsk",
+      "originalLine": 8329
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_normalizeConversationTimestamp",
+      "originalLine": 8352
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_lastMessageAtFromMessages",
+      "originalLine": 8372
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_sessionHasExactTokens",
+      "originalLine": 8386
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_tokenSummaryFromMessageMetadata",
+      "originalLine": 8402
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_storedBreakdownFromSummary",
+      "originalLine": 8410
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "commitConversationDelta",
+      "originalLine": 8414
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "repairConversationOrderKeys",
+      "originalLine": 8418
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "enrollConversationSource",
+      "originalLine": 8425
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getConversationSource",
+      "originalLine": 8429
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listConversationSourcesForSession",
+      "originalLine": 8433
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listConversationSourceMembers",
+      "originalLine": 8437
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listConversationSourceManifest",
+      "originalLine": 8441
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "pickDisplayTitle",
+      "originalLine": 8445
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_listCanonicalSessionConversations",
+      "originalLine": 8472
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "listSessionRowMetadata",
+      "originalLine": 8481
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_canonicalConversationCountsFromRegistry",
+      "originalLine": 8504
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_semanticConversationCountsFromMessages",
+      "originalLine": 8538
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_warnIfDomainRoutingFault",
+      "originalLine": 8548
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "getSessionLastFootprint",
+      "originalLine": 8556
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_resetStartupTaskColumnCache",
+      "originalLine": 8568
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_startupTaskColumns",
+      "originalLine": 8573
+    },
+    {
+      "file": "packages/ctm/db/parts/11-list-conversation.js",
+      "name": "_resetAgentSessionColumnCache",
+      "originalLine": 8584
+    },
+    {
+      "file": "packages/ctm/db/parts/12-run-migrations.js",
+      "name": "_runMigrationsInner",
+      "originalLine": 8587
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "runMigrations",
+      "originalLine": 9827
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "_agentSessionColumns",
+      "originalLine": 9841
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "_updateCodingSessionModelOnHandle",
+      "originalLine": 9851
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "createTemplate",
+      "originalLine": 9893
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "listTemplates",
+      "originalLine": 9909
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "getTemplate",
+      "originalLine": 9916
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "deleteTemplate",
+      "originalLine": 9923
+    },
+    {
+      "file": "packages/ctm/db/parts/13-run-migrations-2.js",
+      "name": "trackPromptUsage",
+      "originalLine": 9934
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "getPromptUsageStats",
+      "originalLine": 9944
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "setWalCheckpointRunner",
+      "originalLine": 9955
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "flushWal",
+      "originalLine": 9958
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "upsertHostedWorkspaceBinding",
+      "originalLine": 9997
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "seedHostedWorkspaceBindings",
+      "originalLine": 10022
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "enqueueSyncOutbox",
+      "originalLine": 10050
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "_maybeEnqueueDomainOutbox",
+      "originalLine": 10083
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "recordSyncPeerConflict",
+      "originalLine": 10099
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "recordSyncOutboxServed",
+      "originalLine": 10107
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "markSyncOutboxDeliveredThrough",
+      "originalLine": 10127
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "pruneSyncOutbox",
+      "originalLine": 10161
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "applySyncPurgeCommand",
+      "originalLine": 10207
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "upsertMachineRow",
+      "originalLine": 10267
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "recordMachineProbe",
+      "originalLine": 10309
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "deleteMachineRow",
+      "originalLine": 10326
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "setMachineSelf",
+      "originalLine": 10336
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "replaceRosterMachines",
+      "originalLine": 10362
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "deleteAllMachineRows",
+      "originalLine": 10414
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "insertPairingOffer",
+      "originalLine": 10422
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "markPairingOfferRedeemed",
+      "originalLine": 10462
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "burnLivePairingOffers",
+      "originalLine": 10479
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "recordHostSample",
+      "originalLine": 10496
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "setSetting",
+      "originalLine": 10508
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "setBackupDir",
+      "originalLine": 10532
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "_applyPersistedBackupDirSetting",
+      "originalLine": 10549
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "createPrompt",
+      "originalLine": 10561
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "updatePrompt",
+      "originalLine": 10607
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "setPromptParent",
+      "originalLine": 10686
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "createGroupFromPrompts",
+      "originalLine": 10712
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "deletePrompt",
+      "originalLine": 10777
+    },
+    {
+      "file": "packages/ctm/db/parts/14-record-sync.js",
+      "name": "duplicatePrompt",
+      "originalLine": 10830
+    },
+    {
+      "file": "packages/ctm/db/parts/15-reorder-prompts.js",
+      "name": "reorderPrompts",
+      "originalLine": 10877
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "reorderFolders",
+      "originalLine": 10897
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "restorePromptVersion",
+      "originalLine": 10917
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "createFolder",
+      "originalLine": 10926
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "updateFolder",
+      "originalLine": 10949
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "deleteFolder",
+      "originalLine": 10970
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "updateSessionModel",
+      "originalLine": 10987
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "updateSessionLastFootprint",
+      "originalLine": 11007
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "updateCodingSessionModel",
+      "originalLine": 11024
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "checkpointWal",
+      "originalLine": 11049
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "shrinkMemory",
+      "originalLine": 11057
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "runVacuum",
+      "originalLine": 11076
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "checkpointWalOrThrow",
+      "originalLine": 11092
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_gzipBackup",
+      "originalLine": 11107
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_gzipBackupAsync",
+      "originalLine": 11121
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_spawnTarBackupAsync",
+      "originalLine": 11142
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_backupPaths",
+      "originalLine": 11160
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_liveDomainSiblingPaths",
+      "originalLine": 11172
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_domainBackupNameFor",
+      "originalLine": 11186
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_domainBackupNameCandidates",
+      "originalLine": 11193
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_existingDomainBackupMembers",
+      "originalLine": 11200
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_existingDomainBackupMembersAsync",
+      "originalLine": 11217
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_vacuumSiblingSnapshot",
+      "originalLine": 11234
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_snapshotDomainSiblingsAsync",
+      "originalLine": 11256
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_snapshotDomainSiblingsSync",
+      "originalLine": 11272
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_discardPartialBackupSet",
+      "originalLine": 11300
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_reclaimBackupDestinationSet",
+      "originalLine": 11310
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "copyLiveDatabaseTo",
+      "originalLine": 11321
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "listBackups",
+      "originalLine": 11350
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "listBackupsAsync",
+      "originalLine": 11377
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_refreshHostedBackupStatusInBackground",
+      "originalLine": 11415
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "getHostedBackupStatus",
+      "originalLine": 11426
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_flippedDomainsInBackupCandidate",
+      "originalLine": 11473
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "deleteBackup",
+      "originalLine": 11489
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_assertPromptPurgeBackupInventoryIsLocal",
+      "originalLine": 11510
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_promptPurgeBackupVersion",
+      "originalLine": 11519
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "listPromptPurgeBackupVersions",
+      "originalLine": 11541
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "deletePromptPurgeBackupVersion",
+      "originalLine": 11546
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "restoreAndVerifyPromptPurgeBackupAbsent",
+      "originalLine": 11562
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "cleanOldBackups",
+      "originalLine": 11603
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_finalizeBackupAsync",
+      "originalLine": 11608
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_finalizeBackup",
+      "originalLine": 11645
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "createBackup",
+      "originalLine": 11681
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "createBackupFromPath",
+      "originalLine": 11695
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "createBackupSync",
+      "originalLine": 11729
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "createPromptPurgeBackupBaseline",
+      "originalLine": 11743
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "setBackupRunner",
+      "originalLine": 11752
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "getBackupRunnerStats",
+      "originalLine": 11762
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_skipBackupWithoutRunner",
+      "originalLine": 11774
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "_allowInThreadBackupForTests",
+      "originalLine": 11789
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "startDailyBackup",
+      "originalLine": 11793
+    },
+    {
+      "file": "packages/ctm/db/parts/16-create-backup.js",
+      "name": "closeDb",
+      "originalLine": 11817
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "queueTimestampMs",
+      "originalLine": 11844
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "rowToPromptQueue",
+      "originalLine": 11856
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "saveQueue",
+      "originalLine": 11875
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "loadQueue",
+      "originalLine": 11886
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "loadAllQueues",
+      "originalLine": 11892
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "loadRecoverableDeferredQueues",
+      "originalLine": 11897
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "deleteQueueDb",
+      "originalLine": 11955
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "listAutoApprovals",
+      "originalLine": 11959
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "upsertAutoApproval",
+      "originalLine": 11964
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "toggleAutoApproval",
+      "originalLine": 11981
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "deleteAutoApproval",
+      "originalLine": 11985
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "getEnabledAutoApprovals",
+      "originalLine": 11989
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "_invalidateApprovalRulesListCache",
+      "originalLine": 11993
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "retirePoisonedApprovalRules",
+      "originalLine": 11994
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "listApprovalRules",
+      "originalLine": 12041
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "upsertApprovalRule",
+      "originalLine": 12050
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "findApprovalRuleBySignature",
+      "originalLine": 12078
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "toggleApprovalRule",
+      "originalLine": 12085
+    },
+    {
+      "file": "packages/ctm/db/parts/17-queue-timestamp.js",
+      "name": "deleteApprovalRule",
+      "originalLine": 12092
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "incrementApprovalRuleMatch",
+      "originalLine": 12099
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_approvalCategory",
+      "originalLine": 12115
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_approvalOptionFlags",
+      "originalLine": 12120
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_approvalDigest",
+      "originalLine": 12128
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_approvalActionAllowed",
+      "originalLine": 12136
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_pruneActiveApprovalContexts",
+      "originalLine": 12141
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_rememberActiveApprovalContext",
+      "originalLine": 12155
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_forgetActiveApprovalContext",
+      "originalLine": 12179
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_approvalRowWithActiveContext",
+      "originalLine": 12190
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "overlayActiveApprovalRows",
+      "originalLine": 12196
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "addApprovalDecision",
+      "originalLine": 12200
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_permissionIntentMismatch",
+      "originalLine": 12249
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "claimMemdaPermissionResolution",
+      "originalLine": 12267
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "commitMemdaPermissionResolution",
+      "originalLine": 12311
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "expireOpenMemdaPermissions",
+      "originalLine": 12354
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "listForwardingMemdaPermissionResolutions",
+      "originalLine": 12397
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "getRepeatApprovalState",
+      "originalLine": 12403
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "listApprovalDecisions",
+      "originalLine": 12431
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "getApprovalDecisionsByIds",
+      "originalLine": 12440
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "resolveApprovalDecision",
+      "originalLine": 12451
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "getPendingEscalations",
+      "originalLine": 12457
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_bindApprovalObservationRow",
+      "originalLine": 12465
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "addApprovalObservation",
+      "originalLine": 12496
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "addApprovalObservationsBatch",
+      "originalLine": 12503
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "pruneApprovalObservations",
+      "originalLine": 12527
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "listApprovalObservations",
+      "originalLine": 12604
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "getApprovalRescuePattern",
+      "originalLine": 12613
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "saveApprovalRescuePattern",
+      "originalLine": 12618
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "listApprovalRescuePatterns",
+      "originalLine": 12747
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "getApprovalAiRefinementRule",
+      "originalLine": 12757
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "listApprovalAiRefinementRules",
+      "originalLine": 12762
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "_invalidateActiveApprovalRulesCache",
+      "originalLine": 12772
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "pruneApprovalAiRefinementRules",
+      "originalLine": 12783
+    },
+    {
+      "file": "packages/ctm/db/parts/18-list-approval.js",
+      "name": "saveApprovalAiRefinementRule",
+      "originalLine": 12860
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_queryActiveApprovalAiRefinementRules",
+      "originalLine": 12989
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "findActiveApprovalAiRefinementRules",
+      "originalLine": 12999
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "saveApprovalAiRefinementWarning",
+      "originalLine": 13008
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "listApprovalAiRefinementWarnings",
+      "originalLine": 13077
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "createReview",
+      "originalLine": 13087
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getReview",
+      "originalLine": 13124
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "listReviews",
+      "originalLine": 13132
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "updateReview",
+      "originalLine": 13144
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "deleteReview",
+      "originalLine": 13161
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "normalizeReviewCommentSeverity",
+      "originalLine": 13165
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "normalizeReviewCommentStatus",
+      "originalLine": 13170
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "normalizeReviewCommentSide",
+      "originalLine": 13175
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "normalizeReviewCommentAnchor",
+      "originalLine": 13180
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "addReviewComment",
+      "originalLine": 13185
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "updateReviewComment",
+      "originalLine": 13214
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "deleteReviewComment",
+      "originalLine": 13229
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getSessionAnalysis",
+      "originalLine": 13239
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getAllSessionAnalyses",
+      "originalLine": 13243
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getSessionAnalysisCount",
+      "originalLine": 13247
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "replaceInsightGroups",
+      "originalLine": 13251
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "listInsightGroups",
+      "originalLine": 13265
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "replaceInsightSkills",
+      "originalLine": 13270
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "listInsightSkills",
+      "originalLine": 13285
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "replaceInsightRecommendations",
+      "originalLine": 13290
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "listInsightRecommendations",
+      "originalLine": 13304
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "startAnalysisRun",
+      "originalLine": 13341
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "completeAnalysisRun",
+      "originalLine": 13346
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getLastAnalysisRun",
+      "originalLine": 13351
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getInsightsData",
+      "originalLine": 13384
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_normalizeSessionSurface",
+      "originalLine": 13424
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_sessionSurfacePreferenceRow",
+      "originalLine": 13431
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getSessionSurfacePreference",
+      "originalLine": 13445
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "upsertSessionSurfacePreference",
+      "originalLine": 13457
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "clearSessionSurfacePreference",
+      "originalLine": 13485
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_canonicalSessionModelPreferenceId",
+      "originalLine": 13500
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "migrateToV9",
+      "originalLine": 13507
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_cleanSessionModelPreferenceInput",
+      "originalLine": 13523
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_normalizeSmartRoutingModeForDb",
+      "originalLine": 13558
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_normalizeSmartRoutingAgentForDb",
+      "originalLine": 13567
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getSessionModelPreference",
+      "originalLine": 13575
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "upsertSessionSmartRoutingPreference",
+      "originalLine": 13613
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "clearSessionModelPreference",
+      "originalLine": 13663
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "upsertSessionModelPreference",
+      "originalLine": 13701
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_smartRoutingSummaryRow",
+      "originalLine": 13741
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "getSmartRoutingSummary",
+      "originalLine": 13770
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "upsertSmartRoutingSummary",
+      "originalLine": 13783
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_startupTaskRawOnHandle",
+      "originalLine": 13841
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "_insertStartupTaskRow",
+      "originalLine": 13861
+    },
+    {
+      "file": "packages/ctm/db/parts/19-normalize-review.js",
+      "name": "markStartupTaskUserPromptInput",
+      "originalLine": 13892
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "heartbeatStartupTasks",
+      "originalLine": 13907
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "_startupTaskRow",
+      "originalLine": 13927
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "_syncSnapshotEntriesOnHandle",
+      "originalLine": 13944
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "createSyncResyncSnapshot",
+      "originalLine": 14043
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "createSyncLocalSnapshot",
+      "originalLine": 14083
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "reconcileSyncOutbox",
+      "originalLine": 14107
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "createHostedMigrationPack",
+      "originalLine": 14233
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "_maybeEnqueueStartupTaskOutbox",
+      "originalLine": 14291
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskWorkspaceMapping",
+      "originalLine": 14306
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "addStartupTask",
+      "originalLine": 14330
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskLabel",
+      "originalLine": 14339
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskTitle",
+      "originalLine": 14349
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskMcpProfile",
+      "originalLine": 14353
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskAgentSession",
+      "originalLine": 14362
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskClaudeSession",
+      "originalLine": 14389
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskBranch",
+      "originalLine": 14393
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskCwd",
+      "originalLine": 14404
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskAttentionDismissal",
+      "originalLine": 14415
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "updateStartupTaskLifecycle",
+      "originalLine": 14442
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "backfillMemdaStartupTaskActivity",
+      "originalLine": 14468
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "removeStartupTask",
+      "originalLine": 14520
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "markStartupTaskExited",
+      "originalLine": 14561
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "_startupTaskRestorable",
+      "originalLine": 14585
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "getStartupTask",
+      "originalLine": 14596
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "repointStartupTaskWorkspace",
+      "originalLine": 14602
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "offerStoppedSessionHandoff",
+      "originalLine": 14629
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "listStartupTasks",
+      "originalLine": 14669
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "getCtmSessionOwnerRow",
+      "originalLine": 14674
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "findSessionsMissingStartupTask",
+      "originalLine": 14712
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "markStartupTaskParked",
+      "originalLine": 14746
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "reviveStartupTask",
+      "originalLine": 14772
+    },
+    {
+      "file": "packages/ctm/db/parts/20-update-startup.js",
+      "name": "clearStartupTasks",
+      "originalLine": 14799
+    },
+    {
+      "file": "packages/ctm/db/parts/21-list-session.js",
+      "name": "listSessionLinkedRefs",
+      "originalLine": 14812
+    },
+    {
+      "file": "packages/ctm/db/parts/21-list-session.js",
+      "name": "appendScrollbackBatch",
+      "originalLine": 14846
+    },
+    {
+      "file": "packages/ctm/db/parts/21-list-session.js",
+      "name": "cleanupScrollbackChunkSeqIntegrity",
+      "originalLine": 14865
+    },
+    {
+      "file": "packages/ctm/db/parts/21-list-session.js",
+      "name": "initDb",
+      "originalLine": 14881
+    },
+    {
+      "file": "packages/ctm/db/parts/21-list-session.js",
+      "name": "restoreBackup",
+      "originalLine": 14923
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "getNextScrollbackSeq",
+      "originalLine": 15051
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "loadScrollback",
+      "originalLine": 15059
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "loadScrollbackTail",
+      "originalLine": 15066
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "clearScrollback",
+      "originalLine": 15102
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_hashScrollbackArgs",
+      "originalLine": 15107
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_normalizeScrollbackIdentity",
+      "originalLine": 15137
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "getScrollbackIdentity",
+      "originalLine": 15151
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "setScrollbackIdentity",
+      "originalLine": 15155
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_scrollbackIdentityIds",
+      "originalLine": 15181
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_scrollbackIdentityMismatch",
+      "originalLine": 15188
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "inspectScrollbackForSession",
+      "originalLine": 15200
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "prepareScrollbackForSession",
+      "originalLine": 15234
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "listHooks",
+      "originalLine": 15295
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "getEnabledHooks",
+      "originalLine": 15300
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "createHook",
+      "originalLine": 15304
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "deleteHook",
+      "originalLine": 15314
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "toggleHook",
+      "originalLine": 15318
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_hasFtsTable",
+      "originalLine": 15322
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_deleteAnalysisFts",
+      "originalLine": 15335
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "deleteSessionAnalysis",
+      "originalLine": 15347
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "deleteStaleAnalyses",
+      "originalLine": 15352
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "upsertAnalysisFts",
+      "originalLine": 15376
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "upsertSessionAnalysis",
+      "originalLine": 15405
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "invalidateFtsRowidMap",
+      "originalLine": 15447
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "backfillFts",
+      "originalLine": 15452
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "ftsSearchAnalyses",
+      "originalLine": 15480
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_yieldToEventLoop",
+      "originalLine": 15514
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_hashBufferIncremental",
+      "originalLine": 15518
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_writeImageBlob",
+      "originalLine": 15531
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "saveImage",
+      "originalLine": 15565
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "saveImageDecoupled",
+      "originalLine": 15586
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_applyTerminalDraftImage",
+      "originalLine": 15618
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "applyTerminalDraftImage",
+      "originalLine": 15665
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_messageTextForFts",
+      "originalLine": 15669
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_messageSearchTerms",
+      "originalLine": 15711
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_messageSearchSnippet",
+      "originalLine": 15720
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "getMessageExtractionStats",
+      "originalLine": 15742
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "resetMessageExtractionStats",
+      "originalLine": 15745
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_sessionRowsGeneration",
+      "originalLine": 15751
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_markSessionRowsKnownDense",
+      "originalLine": 15760
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_sessionRowsKnownDense",
+      "originalLine": 15764
+    },
+    {
+      "file": "packages/ctm/db/parts/22-load-scrollback.js",
+      "name": "_sessionMessageRowsDensity",
+      "originalLine": 15770
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_messageRowToObject",
+      "originalLine": 15797
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "setSessionRowsShadowRepairReader",
+      "originalLine": 15817
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "markRowCursorRegistryFullySeeded",
+      "originalLine": 15821
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_sessionMessageRowsForShadowRepair",
+      "originalLine": 15825
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_sessionMessageRowCountsForShadowRepair",
+      "originalLine": 15837
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_canonicalRowOwnerId",
+      "originalLine": 15850
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionMessagesArray",
+      "originalLine": 15869
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_getSessionConversationFromCanonicalRows",
+      "originalLine": 15880
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionRowConversation",
+      "originalLine": 15997
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionRowMetadata",
+      "originalLine": 16003
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_conversationV2HistoryEnabledFor",
+      "originalLine": 16012
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_sessionMessageRowStats",
+      "originalLine": 16035
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_getSmartRoutingSummaryFingerprint",
+      "originalLine": 16070
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSmartRoutingSummaryRefreshInput",
+      "originalLine": 16110
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_invalidateRowsAvailCache",
+      "originalLine": 16162
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_setExtractedSourceLen",
+      "originalLine": 16163
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "extractSessionMessages",
+      "originalLine": 16173
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_tryAppendNewSessionMessages",
+      "originalLine": 16223
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "replaceSessionMessages",
+      "originalLine": 16292
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "replaceSessionMessagesFromConversation",
+      "originalLine": 16374
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_currentTranscriptParserVersion",
+      "originalLine": 16378
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "seedRowCursorRegistry",
+      "originalLine": 16393
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_rowCursorStateFromRegistry",
+      "originalLine": 16402
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionRowSourceCursorState",
+      "originalLine": 16500
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_sourceCursorFreshnessForRows",
+      "originalLine": 16535
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_recordSessionRowsRead",
+      "originalLine": 16551
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_conversationProjectionState",
+      "originalLine": 16556
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "sessionContentRowsAvailable",
+      "originalLine": 16580
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "sessionRowsBackfillPending",
+      "originalLine": 16605
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionMessageRowsDensity",
+      "originalLine": 16621
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "getSessionMessagesPage",
+      "originalLine": 16649
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "_rowCountMemoKey",
+      "originalLine": 16656
+    },
+    {
+      "file": "packages/ctm/db/parts/23-get-session.js",
+      "name": "countSessionMessageRows",
+      "originalLine": 16689
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_defaultSessionTurnStart",
+      "originalLine": 16734
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "getSessionMessagesTurnPage",
+      "originalLine": 16740
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "runContentRowsBackfillSweep",
+      "originalLine": 16844
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "getSessionRowsStatus",
+      "originalLine": 16854
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "retireLegacyStores",
+      "originalLine": 16860
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_messageFreshnessStatsForId",
+      "originalLine": 16867
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "getSessionMessageIndexFreshness",
+      "originalLine": 16967
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "getSessionRowRegistryFreshness",
+      "originalLine": 16986
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "getSessionUserPromptFreshness",
+      "originalLine": 17005
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_sessionRowsSearchableStats",
+      "originalLine": 17047
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_legacySessionMessagesStats",
+      "originalLine": 17068
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_legacySessionMessagesNeedRefresh",
+      "originalLine": 17083
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "_staleSessionMessageCandidates",
+      "originalLine": 17091
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "refreshSessionMessagesFromConversation",
+      "originalLine": 17154
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "extractSessionMessagesAsync",
+      "originalLine": 17167
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "backfillSessionMessages",
+      "originalLine": 17214
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "backfillSessionMessagesAsync",
+      "originalLine": 17232
+    },
+    {
+      "file": "packages/ctm/db/parts/24-get-session-2.js",
+      "name": "ftsSearchMessages",
+      "originalLine": 17266
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "listWorkspaces",
+      "originalLine": 17367
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "createWorkspace",
+      "originalLine": 17373
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "updateWorkspace",
+      "originalLine": 17380
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "deleteWorkspace",
+      "originalLine": 17393
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "addSessionToWorkspace",
+      "originalLine": 17398
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "removeSessionFromWorkspace",
+      "originalLine": 17404
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "recordLeadRouteLaunchOwnership",
+      "originalLine": 17409
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "autoTagAllPrompts",
+      "originalLine": 17460
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "invalidateSessionCachesForIds",
+      "originalLine": 17486
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "cleanupOrphanScrollbackIdentities",
+      "originalLine": 17531
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "deleteAgentSessionForCtm",
+      "originalLine": 17553
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "reapGhostSessions",
+      "originalLine": 17563
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_sanitizeFtsQuery",
+      "originalLine": 17568
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "ftsSearchPrompts",
+      "originalLine": 17578
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "upsertSkillUsage",
+      "originalLine": 17609
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "listSkillUsage",
+      "originalLine": 17620
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_orderedAgentSessionsForCtm",
+      "originalLine": 17626
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_agentSessionIdsFromRows",
+      "originalLine": 17640
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_sqlPlaceholders",
+      "originalLine": 17646
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_deleteRowsBySessionIds",
+      "originalLine": 17650
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_deleteRowsByCtmSessionId",
+      "originalLine": 17669
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_cleanupDetachedProviderChildCtmSession",
+      "originalLine": 17673
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "detachPromotedProviderChildSessions",
+      "originalLine": 17701
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "migrateToV8",
+      "originalLine": 17759
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_defaultMigrationSteps",
+      "originalLine": 17773
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_resetMigrationStepsForTests",
+      "originalLine": 17836
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "listSmartRoutingSummaries",
+      "originalLine": 17860
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "getLatestAgentSessionForCtm",
+      "originalLine": 17888
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "getSessionIdentity",
+      "originalLine": 17904
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "selectSessionTokensRow",
+      "originalLine": 17960
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "getSessionTokens",
+      "originalLine": 17981
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "getSessionConversationSourceIds",
+      "originalLine": 17992
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_orderedAgentSortKey",
+      "originalLine": 18011
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_compareOrderedAgentRowsDesc",
+      "originalLine": 18028
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "normalizeDbCreatedAt",
+      "originalLine": 18038
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "_mergeCtmAgent",
+      "originalLine": 18045
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "resolveSession",
+      "originalLine": 18091
+    },
+    {
+      "file": "packages/ctm/db/parts/25-get-session-3.js",
+      "name": "batchRestoreIdentities",
+      "originalLine": 18104
+    },
+    {
+      "file": "packages/ctm/db/parts/26-upsert-session.js",
+      "name": "upsertSession",
+      "originalLine": 18306
+    },
+    {
+      "file": "packages/ctm/db/parts/26-upsert-session.js",
+      "name": "importHostedMigrationPack",
+      "originalLine": 18636
+    },
+    {
+      "file": "packages/ctm/db/parts/26-upsert-session.js",
+      "name": "projectSessionMetadata",
+      "originalLine": 18743
+    },
+    {
+      "file": "packages/ctm/db/parts/26-upsert-session.js",
+      "name": "updateSessionTokens",
+      "originalLine": 18791
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "upsertAgentSessionIdentity",
+      "originalLine": 18825
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "_applySyncDomainEntryOnHandle",
+      "originalLine": 18956
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "applySyncSnapshot",
+      "originalLine": 18983
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "applySyncEntries",
+      "originalLine": 19090
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "getForkForDesktopUuid",
+      "originalLine": 19262
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "listDesktopForks",
+      "originalLine": 19278
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "setSessionStar",
+      "originalLine": 19291
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "getStarredSessionIds",
+      "originalLine": 19309
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "_resolveCtmSessionIdForWrite",
+      "originalLine": 19319
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "_normalizeSessionTitle",
+      "originalLine": 19331
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "setSessionTitleNew",
+      "originalLine": 19335
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "setSessionTitle",
+      "originalLine": 19407
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "setSessionTitleStatusNew",
+      "originalLine": 19408
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "setSessionTitleMirror",
+      "originalLine": 19428
+    },
+    {
+      "file": "packages/ctm/db/parts/27-set-session.js",
+      "name": "getSessionTitleMirror",
+      "originalLine": 19436
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getSessionTitleSourceById",
+      "originalLine": 19442
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getSessionTitleNew",
+      "originalLine": 19468
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getSessionTitle",
+      "originalLine": 19481
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "isSessionUserRenamed",
+      "originalLine": 19485
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getSessionTitlesByIds",
+      "originalLine": 19489
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getSessionDisplayTitleInfo",
+      "originalLine": 19528
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "_normalizeTitleCompare",
+      "originalLine": 19591
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "_titleLooksLikePromptFallback",
+      "originalLine": 19595
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "_titleLooksLikePromptCommand",
+      "originalLine": 19604
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "repairCodexSessionMetadataFromConversations",
+      "originalLine": 19608
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "_newerTimestamp",
+      "originalLine": 19767
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "_mergeCodexAgentRow",
+      "originalLine": 19775
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "repairCodexRolloutAgentIdentities",
+      "originalLine": 19795
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getAllSessionsData",
+      "originalLine": 19922
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getAgentSessions",
+      "originalLine": 19934
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getAgentSession",
+      "originalLine": 19941
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getAgentSessionByCtmId",
+      "originalLine": 19948
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "insertWorkerSession",
+      "originalLine": 19957
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "createSessionWithStartupTask",
+      "originalLine": 19988
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getWorkerSession",
+      "originalLine": 20022
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listWorkerTranscriptRows",
+      "originalLine": 20028
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listWorkerSessionsByParent",
+      "originalLine": 20042
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listLatestTerminalWorkerSessionsByRoute",
+      "originalLine": 20042
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "updateWorkerSession",
+      "originalLine": 20051
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listLiveWorkerSessions",
+      "originalLine": 20089
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listTerminalWorkerSessionsSince",
+      "originalLine": 20099
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listWorkerStartupTaskIds",
+      "originalLine": 20102
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listHiddenWorkerStartupTaskIds",
+      "originalLine": 20104
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "deleteCtmSession",
+      "originalLine": 20104
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "upsertSessionIndex",
+      "originalLine": 20222
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "deleteAgentSessionIdentity",
+      "originalLine": 20225
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "clearScrollbackIdentities",
+      "originalLine": 20230
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "resolveSessionId",
+      "originalLine": 20233
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "runLegacyRowStoreUpgrade",
+      "originalLine": 20243
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "ensureConversationStoreV2",
+      "originalLine": 20247
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "commitConversationBatchV2",
+      "originalLine": 20251
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "readConversationItemsV2",
+      "originalLine": 20255
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getConversationCursorV2",
+      "originalLine": 20259
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "readSessionUserPrompts",
+      "originalLine": 20262
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "searchConversationItemsV2",
+      "originalLine": 20266
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "verifyConversationFtsV2",
+      "originalLine": 20269
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getLegacyRowStoreUpgradeStatus",
+      "originalLine": 20272
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "listPendingConversationUpdates",
+      "originalLine": 20275
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "drainFtsIndexDebt",
+      "originalLine": 20279
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "markConversationUpdatePublished",
+      "originalLine": 20283
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "markConversationUpdateUnresolvable",
+      "originalLine": 20287
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "redriveConversationSourceDebt",
+      "originalLine": 20293
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "getDirectShadowStats",
+      "originalLine": 20297
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "applyAgentTitleBackfillRows",
+      "originalLine": 20302
+    },
+    {
+      "file": "packages/ctm/db/parts/28-get-session-4.js",
+      "name": "runDbOwnerMutationAction",
+      "originalLine": 20623
+    }
+  ],
+  "oversize": []
+}

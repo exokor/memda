@@ -1,0 +1,408 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/program/events.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          61
+        ],
+        [
+          61,
+          66
+        ],
+        [
+          66,
+          70
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          75,
+          80
+        ],
+        [
+          80,
+          86
+        ],
+        [
+          86,
+          94
+        ],
+        [
+          94,
+          100
+        ],
+        [
+          100,
+          101
+        ],
+        [
+          214,
+          235
+        ],
+        [
+          235,
+          239
+        ],
+        [
+          239,
+          250
+        ],
+        [
+          250,
+          252
+        ],
+        [
+          292,
+          298
+        ],
+        [
+          298,
+          299
+        ],
+        [
+          299,
+          300
+        ],
+        [
+          300,
+          303
+        ],
+        [
+          303,
+          304
+        ],
+        [
+          558,
+          563
+        ],
+        [
+          563,
+          585
+        ],
+        [
+          1482,
+          1499
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/program/events",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 46 alone holds 704 lines, more than the part budget 550"
+  ],
+  "parts": [
+    {
+      "alias": "stageBefore",
+      "id": "01-stage-before",
+      "names": [
+        "stageBeforeReport",
+        "activeEmTarget",
+        "withPayload",
+        "markAsksDelivered",
+        "memberRoleOf",
+        "isLandingAttention",
+        "settleExpiredRides",
+        "isRideEvent",
+        "rideNoticeLine",
+        "takeRideNotices",
+        "createRideCarrierForDbModule"
+      ],
+      "ranges": [
+        [
+          101,
+          127
+        ],
+        [
+          127,
+          138
+        ],
+        [
+          138,
+          177
+        ],
+        [
+          177,
+          197
+        ],
+        [
+          197,
+          214
+        ],
+        [
+          252,
+          264
+        ],
+        [
+          264,
+          292
+        ],
+        [
+          304,
+          317
+        ],
+        [
+          317,
+          331
+        ],
+        [
+          331,
+          405
+        ],
+        [
+          405,
+          433
+        ]
+      ]
+    },
+    {
+      "alias": "isCurrent",
+      "id": "02-is-current",
+      "names": [
+        "isCurrentAddressee",
+        "dropStaleAddressees",
+        "withRulingProvenance",
+        "ownerDeliveryGate",
+        "createLaneQuestionProducer",
+        "deliverOutOfBand",
+        "referenceReaders",
+        "rulingsQuietLanes",
+        "ownerBlockOf",
+        "readAskForNotice"
+      ],
+      "ranges": [
+        [
+          433,
+          464
+        ],
+        [
+          464,
+          493
+        ],
+        [
+          493,
+          512
+        ],
+        [
+          512,
+          521
+        ],
+        [
+          521,
+          558
+        ],
+        [
+          585,
+          696
+        ],
+        [
+          696,
+          723
+        ],
+        [
+          723,
+          738
+        ],
+        [
+          738,
+          762
+        ],
+        [
+          762,
+          779
+        ]
+      ]
+    },
+    {
+      "alias": "createEvent",
+      "id": "03-create-event",
+      "names": [
+        "createEventRouter"
+      ],
+      "ranges": [
+        [
+          779,
+          1482
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "13a6aee453db42d2f5ec79cb1f11037a228b5720dc44fc5c5ce8382098221026",
+  "state": {
+    "bound": [
+      "getLane",
+      "getMember",
+      "getProgram",
+      "latestReports",
+      "listLanes",
+      "EVENT_BACKOFF",
+      "GONE_MEMBER_SAYS",
+      "EVENT_KINDS",
+      "DELIVERY_TEXT_MAX",
+      "CLAIM_LIMIT",
+      "DEFAULT_OWNER",
+      "LANDING_TERMINAL_STATES",
+      "MESSAGE_BODY_MAX",
+      "AGE_STAMP_MIN_MS",
+      "NEXT_ACTION_ATTENTION",
+      "backoffMsFor",
+      "programLabelFor",
+      "activeProgramIds",
+      "stageChangeEvent",
+      "landingJobIdFor",
+      "programIdOf",
+      "relayBatches",
+      "buildPrompt",
+      "mergeClaimed",
+      "watchdogSentence",
+      "eventLine",
+      "watchNoticeText",
+      "grantLine",
+      "grantTargetSummary",
+      "ageSuffix",
+      "NEXT_ACTION",
+      "NEXT_ACTION_WATCHDOG",
+      "NEXT_ACTION_RULING",
+      "NEXT_ACTION_GRANT",
+      "footerFor",
+      "REPLY_NOT_UNDERSTOOD",
+      "computeLaneStage",
+      "createRemoteDelivery",
+      "createAttentionStore",
+      "ASK_SETTLE_KIND",
+      "ASK_SETTLE_UNDELIVERED",
+      "NO_ROUTE_CODES",
+      "createRulings",
+      "createLaneWake",
+      "createAskUndeliverable",
+      "ASK_PROGRAM_ID",
+      "QUESTION_MAX",
+      "ANSWER_MAX",
+      "verdictFor",
+      "wakeBudgetEnabled",
+      "rideClaim",
+      "isRetiredAlertFact",
+      "progressLedgerEnabled",
+      "PROGRAM_SCOPED_KINDS",
+      "ASK_SETTLE_TERMINAL_CODES"
+    ],
+    "kinds": {
+      "AGE_STAMP_MIN_MS": "const",
+      "ANSWER_MAX": "const",
+      "ASK_PROGRAM_ID": "const",
+      "ASK_SETTLE_KIND": "const",
+      "ASK_SETTLE_NO_MACHINE": "const",
+      "ASK_SETTLE_TERMINAL_CODES": "const",
+      "ASK_SETTLE_UNDELIVERED": "const",
+      "CLAIM_LIMIT": "const",
+      "DEFAULT_OWNER": "const",
+      "DELIVERY_TEXT_MAX": "const",
+      "EVENT_BACKOFF": "const",
+      "EVENT_KINDS": "const",
+      "GONE_MEMBER_SAYS": "const",
+      "LANDING_TERMINAL_STATES": "const",
+      "MESSAGE_BODY_MAX": "const",
+      "NEXT_ACTION": "const",
+      "NEXT_ACTION_ATTENTION": "const",
+      "NEXT_ACTION_GRANT": "const",
+      "NEXT_ACTION_RULING": "const",
+      "NEXT_ACTION_WATCHDOG": "const",
+      "NOT_CURRENT_ADDRESSEE": "const",
+      "NO_ROUTE_CODES": "const",
+      "PROGRAM_SCOPED_KINDS": "const",
+      "QUESTION_MAX": "const",
+      "REPLY_NOT_UNDERSTOOD": "const",
+      "RIDE_EXPIRED": "const",
+      "RIDE_HOLD_MS": "const",
+      "RIDE_LEASE_OWNER": "const",
+      "RIDE_NOTICE_LINE_MAX": "const",
+      "RIDE_NOTICE_MAX": "const",
+      "RIDE_NOTICE_TEXT_MAX": "const",
+      "RIDE_OVERFLOW": "const",
+      "activeProgramIds": "const",
+      "ageSuffix": "const",
+      "backoffMsFor": "const",
+      "buildPrompt": "const",
+      "computeLaneStage": "const",
+      "createAskUndeliverable": "const",
+      "createAttentionStore": "const",
+      "createLaneWake": "const",
+      "createRemoteDelivery": "const",
+      "createRulings": "const",
+      "eventLine": "const",
+      "footerFor": "const",
+      "getLane": "const",
+      "getMember": "const",
+      "getProgram": "const",
+      "grantLine": "const",
+      "grantTargetSummary": "const",
+      "isRetiredAlertFact": "const",
+      "landingJobIdFor": "const",
+      "latestReports": "const",
+      "listLanes": "const",
+      "mergeClaimed": "const",
+      "programIdOf": "const",
+      "programLabelFor": "const",
+      "progressLedgerEnabled": "const",
+      "relayBatches": "const",
+      "rideClaim": "const",
+      "stageChangeEvent": "const",
+      "verdictFor": "const",
+      "wakeBudgetEnabled": "const",
+      "watchNoticeText": "const",
+      "watchdogSentence": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "NOT_CURRENT_ADDRESSEE",
+      "RIDE_HOLD_MS",
+      "RIDE_EXPIRED",
+      "RIDE_NOTICE_MAX",
+      "RIDE_NOTICE_TEXT_MAX",
+      "RIDE_NOTICE_LINE_MAX",
+      "RIDE_LEASE_OWNER",
+      "RIDE_OVERFLOW",
+      "ASK_SETTLE_NO_MACHINE"
+    ]
+  },
+  "target": 600,
+  "version": 1
+}

@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-08-07",
+  "machine": "local-macos-arm64",
+  "scenario": "typing-under-compact-burst.spec.js",
+  "contract": {
+    "p95KeydownToEchoPaintMs": 250,
+    "maxEchoGapMs": 500,
+    "maxStreamingToIdleLongTaskRatio": 2
+  },
+  "result": {
+    "status": "failed",
+    "activeSession": {
+      "characterP95Ms": 291.9,
+      "characterMaxMs": 330,
+      "navigationP95Ms": 917.9,
+      "navigationMaxMs": 917.9,
+      "attributableLongAnimationFrames": 2,
+      "unattributedLongAnimationFrames": 10
+    },
+    "backgroundSession": {
+      "status": "fixture-failed-before-measurement",
+      "error": "window._ctmState.sessions unavailable during createFixtureSession"
+    }
+  },
+  "note": "Captured from a clean local main tree before the change under test. Values are copied from the Playwright reporter; the failed background fixture is retained in the baseline failure set."
+}

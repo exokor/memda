@@ -1,0 +1,600 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/remote-machine-proxy.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          53,
+          58
+        ],
+        [
+          89,
+          115
+        ],
+        [
+          115,
+          129
+        ],
+        [
+          129,
+          137
+        ],
+        [
+          178,
+          180
+        ],
+        [
+          180,
+          189
+        ],
+        [
+          189,
+          195
+        ],
+        [
+          195,
+          203
+        ],
+        [
+          203,
+          223
+        ],
+        [
+          223,
+          255
+        ],
+        [
+          255,
+          275
+        ],
+        [
+          275,
+          310
+        ],
+        [
+          310,
+          315
+        ],
+        [
+          315,
+          359
+        ],
+        [
+          359,
+          402
+        ],
+        [
+          402,
+          419
+        ],
+        [
+          419,
+          437
+        ],
+        [
+          437,
+          465
+        ],
+        [
+          465,
+          487
+        ],
+        [
+          487,
+          499
+        ],
+        [
+          499,
+          540
+        ],
+        [
+          540,
+          549
+        ],
+        [
+          549,
+          551
+        ],
+        [
+          551,
+          552
+        ],
+        [
+          552,
+          553
+        ],
+        [
+          553,
+          554
+        ],
+        [
+          567,
+          586
+        ],
+        [
+          586,
+          606
+        ],
+        [
+          606,
+          656
+        ],
+        [
+          656,
+          674
+        ],
+        [
+          674,
+          688
+        ],
+        [
+          688,
+          699
+        ],
+        [
+          699,
+          700
+        ],
+        [
+          700,
+          701
+        ],
+        [
+          701,
+          709
+        ],
+        [
+          709,
+          727
+        ],
+        [
+          727,
+          751
+        ],
+        [
+          751,
+          786
+        ],
+        [
+          786,
+          820
+        ],
+        [
+          820,
+          852
+        ],
+        [
+          852,
+          871
+        ],
+        [
+          871,
+          877
+        ],
+        [
+          877,
+          878
+        ],
+        [
+          878,
+          879
+        ],
+        [
+          879,
+          880
+        ],
+        [
+          880,
+          881
+        ],
+        [
+          881,
+          882
+        ],
+        [
+          882,
+          883
+        ],
+        [
+          883,
+          884
+        ],
+        [
+          884,
+          885
+        ],
+        [
+          885,
+          893
+        ],
+        [
+          893,
+          894
+        ],
+        [
+          953,
+          992
+        ],
+        [
+          992,
+          1002
+        ],
+        [
+          1002,
+          1039
+        ],
+        [
+          1039,
+          1053
+        ],
+        [
+          1053,
+          1065
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1065,
+          1086
+        ],
+        [
+          1086,
+          1099
+        ],
+        [
+          1099,
+          1126
+        ],
+        [
+          1126,
+          1163
+        ],
+        [
+          1163,
+          1198
+        ],
+        [
+          1198,
+          1217
+        ],
+        [
+          1217,
+          1238
+        ],
+        [
+          1238,
+          1250
+        ],
+        [
+          1260,
+          1272
+        ],
+        [
+          1272,
+          1292
+        ],
+        [
+          1292,
+          1311
+        ],
+        [
+          1311,
+          1325
+        ],
+        [
+          1352,
+          1372
+        ],
+        [
+          1372,
+          1397
+        ],
+        [
+          1397,
+          1416
+        ],
+        [
+          1416,
+          1443
+        ],
+        [
+          1443,
+          1454
+        ],
+        [
+          1454,
+          1467
+        ],
+        [
+          1467,
+          1492
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/remote-machine-proxy.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "papi",
+      "id": "01-api",
+      "names": [
+        "api",
+        "readInstanceId",
+        "hookDeps",
+        "jsonResponse",
+        "callHook",
+        "captureProxyLog",
+        "observationDeps",
+        "hostEnv",
+        "seedProjectEntry",
+        "hubRegistryRows",
+        "proxied",
+        "repoPathForCache",
+        "mkNonGitDir",
+        "mkRepoWithSub"
+      ],
+      "ranges": [
+        [
+          58,
+          81
+        ],
+        [
+          81,
+          89
+        ],
+        [
+          137,
+          147
+        ],
+        [
+          147,
+          155
+        ],
+        [
+          155,
+          165
+        ],
+        [
+          165,
+          178
+        ],
+        [
+          554,
+          567
+        ],
+        [
+          894,
+          909
+        ],
+        [
+          909,
+          927
+        ],
+        [
+          927,
+          933
+        ],
+        [
+          933,
+          953
+        ],
+        [
+          1250,
+          1260
+        ],
+        [
+          1325,
+          1334
+        ],
+        [
+          1334,
+          1352
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ae27224aa34f01daefa0bc4409a4c775527b0918120a779d7d22ef10c31978e4",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "EventEmitter",
+      "sanitizedGitEnv",
+      "execFileSync",
+      "hangGuardMsFor",
+      "waitFor",
+      "startServer",
+      "proxy",
+      "gitUtils",
+      "HANG_GUARD_MS",
+      "PEER_TOKENS",
+      "KIND_OPTOUT",
+      "FakeRequest",
+      "FakeResponse",
+      "BOX_ROW",
+      "proxyLines",
+      "registry",
+      "SIGNIN_BOX_A",
+      "SIGNIN_BOX_B",
+      "loginStateUrl",
+      "ip",
+      "LAN_ORIGIN",
+      "FALLBACK_ORIGIN",
+      "PAIRED_ROW",
+      "GITHUB_PROXIED_ROUTES",
+      "CWD_NOT_A_GIT_WORK_TREE_HINT"
+    ],
+    "kinds": {
+      "BOX_HIDDEN_REPO_NAME": "const",
+      "BOX_ROW": "const",
+      "BOX_TAG": "const",
+      "CWD_NOT_A_GIT_WORK_TREE_HINT": "const",
+      "EventEmitter": "const",
+      "FALLBACK_ORIGIN": "const",
+      "FakeRequest": "class",
+      "FakeResponse": "class",
+      "GITHUB_PROXIED_ROUTES": "const",
+      "HANG_GUARD_MS": "const",
+      "HUB_HIDDEN_REPO_NAME": "const",
+      "HUB_TAG": "const",
+      "KIND_OPTOUT": "const",
+      "LAN_ORIGIN": "const",
+      "OBSERVED_AT": "const",
+      "PAIRED_ROW": "const",
+      "PEER_TOKENS": "const",
+      "SIGNIN_BOX_A": "const",
+      "SIGNIN_BOX_B": "const",
+      "MEMDA_API": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "box": "let",
+      "boxDir": "let",
+      "boxHome": "let",
+      "boxInstanceId": "let",
+      "execFileSync": "const",
+      "fs": "const",
+      "gitUtils": "const",
+      "hangGuardMsFor": "const",
+      "http": "const",
+      "hub": "let",
+      "hubDir": "let",
+      "hubHome": "let",
+      "hubInstanceId": "let",
+      "ip": "const",
+      "loginStateUrl": "const",
+      "os": "const",
+      "path": "const",
+      "proxy": "const",
+      "proxyLines": "const",
+      "registry": "const",
+      "sanitizedGitEnv": "const",
+      "startServer": "const",
+      "test": "const",
+      "tmpRoot": "let",
+      "waitFor": "const"
+    },
+    "mutable": [
+      "tmpRoot",
+      "hubDir",
+      "boxDir",
+      "hub",
+      "box",
+      "hubInstanceId",
+      "boxInstanceId",
+      "boxHome",
+      "hubHome"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "http",
+      "os",
+      "path",
+      "MEMDA_API",
+      "HUB_TAG",
+      "BOX_TAG",
+      "OBSERVED_AT",
+      "HUB_HIDDEN_REPO_NAME",
+      "BOX_HIDDEN_REPO_NAME"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

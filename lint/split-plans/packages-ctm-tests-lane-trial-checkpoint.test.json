@@ -1,0 +1,578 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/lane-trial-checkpoint.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          55
+        ],
+        [
+          55,
+          58
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          157,
+          161
+        ],
+        [
+          184,
+          212
+        ],
+        [
+          212,
+          228
+        ],
+        [
+          228,
+          238
+        ],
+        [
+          238,
+          246
+        ],
+        [
+          246,
+          264
+        ],
+        [
+          264,
+          278
+        ],
+        [
+          278,
+          300
+        ],
+        [
+          300,
+          318
+        ],
+        [
+          318,
+          329
+        ],
+        [
+          329,
+          402
+        ],
+        [
+          402,
+          422
+        ],
+        [
+          422,
+          428
+        ],
+        [
+          431,
+          466
+        ],
+        [
+          512,
+          560
+        ],
+        [
+          560,
+          586
+        ],
+        [
+          586,
+          616
+        ],
+        [
+          616,
+          630
+        ],
+        [
+          630,
+          672
+        ],
+        [
+          672,
+          697
+        ],
+        [
+          697,
+          720
+        ],
+        [
+          720,
+          744
+        ],
+        [
+          777,
+          823
+        ],
+        [
+          823,
+          831
+        ],
+        [
+          831,
+          866
+        ],
+        [
+          895,
+          897
+        ],
+        [
+          897,
+          908
+        ],
+        [
+          908,
+          923
+        ],
+        [
+          923,
+          943
+        ],
+        [
+          943,
+          958
+        ],
+        [
+          958,
+          968
+        ],
+        [
+          968,
+          1007
+        ],
+        [
+          1007,
+          1041
+        ],
+        [
+          1041,
+          1069
+        ],
+        [
+          1069,
+          1093
+        ],
+        [
+          1093,
+          1109
+        ],
+        [
+          1109,
+          1118
+        ],
+        [
+          1118,
+          1119
+        ],
+        [
+          1119,
+          1120
+        ],
+        [
+          1120,
+          1122
+        ],
+        [
+          1122,
+          1123
+        ],
+        [
+          1123,
+          1124
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1229,
+          1298
+        ],
+        [
+          1298,
+          1307
+        ],
+        [
+          1307,
+          1399
+        ],
+        [
+          1399,
+          1413
+        ],
+        [
+          1413,
+          1417
+        ],
+        [
+          1417,
+          1472
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/lane-trial-checkpoint.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmemoryDb",
+      "id": "01-memory-db",
+      "names": [
+        "memoryDb",
+        "injectedGit",
+        "mkRepo",
+        "stageFile",
+        "ownerStore",
+        "laneTrialMutateFor",
+        "world",
+        "doorDeps",
+        "refusalCode",
+        "verdictBlock",
+        "insertRequested",
+        "writeMarker",
+        "runCheck",
+        "responseRecorder",
+        "jsonReq",
+        "withRuntimeToken",
+        "job",
+        "guardrailDepsFor",
+        "landJob",
+        "failJob",
+        "endedLane",
+        "wp5Fixture",
+        "makeDataDir",
+        "runReportCli"
+      ],
+      "ranges": [
+        [
+          58,
+          64
+        ],
+        [
+          64,
+          88
+        ],
+        [
+          88,
+          99
+        ],
+        [
+          103,
+          109
+        ],
+        [
+          109,
+          115
+        ],
+        [
+          115,
+          118
+        ],
+        [
+          118,
+          157
+        ],
+        [
+          161,
+          175
+        ],
+        [
+          175,
+          184
+        ],
+        [
+          428,
+          431
+        ],
+        [
+          466,
+          480
+        ],
+        [
+          480,
+          486
+        ],
+        [
+          486,
+          512
+        ],
+        [
+          744,
+          756
+        ],
+        [
+          756,
+          766
+        ],
+        [
+          766,
+          777
+        ],
+        [
+          866,
+          884
+        ],
+        [
+          884,
+          895
+        ],
+        [
+          1124,
+          1129
+        ],
+        [
+          1129,
+          1134
+        ],
+        [
+          1134,
+          1138
+        ],
+        [
+          1138,
+          1216
+        ],
+        [
+          1216,
+          1223
+        ],
+        [
+          1223,
+          1229
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "482bd4e450d252e19c11b78de0320ae99eeb44d45bd7c5ce1048a1362a8ebeb8",
+  "state": {
+    "bound": [
+      "makeGitRepo",
+      "gitIn",
+      "resolveAgentDir",
+      "check",
+      "createProgramStore",
+      "createLaneTrialStore",
+      "programsApi",
+      "checkpoint",
+      "brief",
+      "store",
+      "guardrail",
+      "enrollLane",
+      "buildBoard",
+      "createWatchdog",
+      "OPEN_DBS",
+      "gitDirOf",
+      "headOf",
+      "treeOf",
+      "TREE",
+      "OID_A",
+      "buildTrialReport",
+      "laneTrialReport",
+      "LANE_TRIALS_DDL",
+      "DOOR_STAFFING"
+    ],
+    "kinds": {
+      "ARM_B_MODEL": "const",
+      "AT": "const",
+      "DOOR_EM": "const",
+      "DOOR_STAFFING": "const",
+      "Database": "const",
+      "LANE_TRIALS_DDL": "const",
+      "MARKER_FILENAME": "const",
+      "OID_A": "const",
+      "OPEN_DBS": "const",
+      "REVIEWER_MODEL": "const",
+      "REVIEWER_ROUTE": "const",
+      "REVIEW_SEQ": "let",
+      "SESSION_B": "const",
+      "SESSION_OTHER": "const",
+      "T0": "const",
+      "T1": "const",
+      "TREE": "const",
+      "T_BEFORE": "const",
+      "assert": "const",
+      "brief": "const",
+      "buildBoard": "const",
+      "buildTrialReport": "const",
+      "check": "const",
+      "checkpoint": "const",
+      "createLaneTrialStore": "const",
+      "createProgramStore": "const",
+      "createWatchdog": "const",
+      "enrollLane": "const",
+      "fs": "const",
+      "gitDirOf": "const",
+      "gitIn": "const",
+      "guardrail": "const",
+      "headOf": "const",
+      "laneTrialReport": "const",
+      "makeGitRepo": "const",
+      "os": "const",
+      "path": "const",
+      "programsApi": "const",
+      "resolveAgentDir": "const",
+      "store": "const",
+      "test": "const",
+      "treeOf": "const"
+    },
+    "mutable": [
+      "REVIEW_SEQ"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "test",
+      "Database",
+      "AT",
+      "SESSION_B",
+      "SESSION_OTHER",
+      "REVIEWER_MODEL",
+      "REVIEWER_ROUTE",
+      "ARM_B_MODEL",
+      "MARKER_FILENAME",
+      "T0",
+      "T1",
+      "T_BEFORE",
+      "DOOR_EM"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

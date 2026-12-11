@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/memda/turn.js",
+  "planSha256": "94ffa4722bd6f7d3d33c305caf8d0ec978806e71785d3bd3583884ebc5e5a203",
+  "files": {
+    "packages/ctm/lib/memda/turn/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:serverConfig",
+          "lines": 44
+        },
+        {
+          "key": "const:smartRoutingManager",
+          "lines": 1
+        },
+        {
+          "key": "const:runtimeApprovals",
+          "lines": 1
+        },
+        {
+          "key": "const:runtimeRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaClient",
+          "lines": 1
+        },
+        {
+          "key": "const:broadcastWsFrameToSession",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaTranscript",
+          "lines": 1
+        },
+        {
+          "key": "const:remoteRelayStore",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaHistoryRepairMetrics",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveMemdaRuntimeTurnId",
+          "lines": 1
+        },
+        {
+          "key": "const:deferQueueSend",
+          "lines": 1
+        },
+        {
+          "key": "const:completeRuntimeTurnRecord",
+          "lines": 1
+        },
+        {
+          "key": "const:beginMemdaTurnObservation,observeMemdaSessionTurnEvent,clearMemdaTurnObservation,resolveMemdaTurnResult",
+          "lines": 1
+        },
+        {
+          "key": "const:classifyMemdaTurnOutcome,buildMemdaSuccessTerminalData,memdaLivenessBumpForProgressEvent,resolveMemdaResumeContext",
+          "lines": 1
+        },
+        {
+          "key": "const:runtimeTurnProjectionForGoal",
+          "lines": 1
+        },
+        {
+          "key": "const:enqueueConversationEditBridge",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaStoredTurnIdForPrompt",
+          "lines": 1
+        },
+        {
+          "key": "const:createMemdaUnavailableError,isRetriableMemdaReadyError,retryMemdaReadyRequest",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveMemdaChatContext",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveMemdaApprovalLifecycle",
+          "lines": 1
+        },
+        {
+          "key": "const:closeMemdaPermissionsForClosedRun",
+          "lines": 1
+        },
+        {
+          "key": "const:applyMemdaToolEvent,cliFallbackToolToFlatEvent,cloneToolCalls,projectMemdaBranchMessages",
+          "lines": 1
+        },
+        {
+          "key": "const:materializeConversationSource",
+          "lines": 1
+        },
+        {
+          "key": "const:auditExternalActionReply,buildCurrentTurnExternalActionApprovalsForMessage,buildExternalActionApprovalsForMessage,extractLatestPendingExternalActions",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveReasoningControl,validateReasoningEffort,resolveCodingReasoningEffort",
+          "lines": 1
+        },
+        {
+          "key": "const:createWaitingForModelEvent",
+          "lines": 1
+        },
+        {
+          "key": "const:projectCanonicalTurnEvent",
+          "lines": 1
+        },
+        {
+          "key": "const:REQUIRED_DEPS",
+          "lines": 64
+        },
+        {
+          "key": "let:_deps",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 30
+        }
+      ]
+    },
+    "packages/ctm/lib/memda/turn/parts/01-configure.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 19
+        },
+        {
+          "key": "fn:_requireConfigured",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    },
+    "packages/ctm/lib/memda/turn/parts/02-handle-memda.js": {
+      "blocks": [
+        {
+          "key": "fn:handleMemdaMessageWithTranscriptLease",
+          "lines": 1208
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    }
+  }
+}

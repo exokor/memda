@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "reportKind": "agent-run-shadow-campaign",
+  "manifestDigest": "2fceb4c55f1a091dc38d378d9885c9ab6300ab1637b3b643f21155a8f553707d",
+  "observationsPerScenario": 20,
+  "requiredScenarioClasses": [
+    "no-tool-answer",
+    "edit",
+    "multi-tool",
+    "permission-wait",
+    "provider-retry",
+    "tool-failure",
+    "budget-exhaustion",
+    "cancellation",
+    "restart-reconnect",
+    "completion-verification"
+  ],
+  "integrity": {
+    "missingTerminalEvents": 0,
+    "duplicateToolTerminals": 0,
+    "committedWithUnmetEvidence": 0,
+    "droppedRequiredFollowUps": 0,
+    "restartProjectionMismatches": 0,
+    "unexplainedShadowMismatches": 0
+  },
+  "authorities": {
+    "run": {
+      "authority": "run",
+      "ready": true,
+      "total": 200,
+      "minimumObservations": 200,
+      "matches": 200,
+      "mismatches": 0,
+      "mismatchCodes": [],
+      "observedScenarioClasses": [
+        "budget-exhaustion",
+        "cancellation",
+        "completion-verification",
+        "edit",
+        "multi-tool",
+        "no-tool-answer",
+        "permission-wait",
+        "provider-retry",
+        "restart-reconnect",
+        "tool-failure"
+      ],
+      "missingScenarioClasses": [],
+      "restartReconnectObserved": true,
+      "reasons": [],
+      "campaignDigest": "4c1f826e295b83b92ebef4738a2732a502a830556f155dcd9e53015519f4ba87",
+      "samples": [
+        {
+          "scenarioClass": "no-tool-answer",
+          "legacyDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "candidateDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "matched": true
+        },
+        {
+          "scenarioClass": "edit",
+          "legacyDigest": "09a1afd3dbe5499f79ef73557d5030b5f84dd73dee530d5b7eeed8adbe07d233",
+          "candidateDigest": "09a1afd3dbe5499f79ef73557d5030b5f84dd73dee530d5b7eeed8adbe07d233",
+          "matched": true
+        },
+        {
+          "scenarioClass": "multi-tool",
+          "legacyDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "candidateDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "matched": true
+        },
+        {
+          "scenarioClass": "permission-wait",
+          "legacyDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "candidateDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "matched": true
+        },
+        {
+          "scenarioClass": "provider-retry",
+          "legacyDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "candidateDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "matched": true
+        },
+        {
+          "scenarioClass": "tool-failure",
+          "legacyDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "candidateDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "matched": true
+        },
+        {
+          "scenarioClass": "budget-exhaustion",
+          "legacyDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "candidateDigest": "3de9ba8e73fdf25e1b38200c5ec6cdf9e73c6dad4fd8ab0a73c8cddf8f99ca91",
+          "matched": true
+        },
+        {
+          "scenarioClass": "cancellation",
+          "legacyDigest": "d22048894316827fe44c8e0d4f835bc23f37cd430cbc3a967832ae37fb16dc99",
+          "candidateDigest": "d22048894316827fe44c8e0d4f835bc23f37cd430cbc3a967832ae37fb16dc99",
+          "matched": true
+        },
+        {
+          "scenarioClass": "restart-reconnect",
+          "legacyDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "candidateDigest": "bfc2ab254a34264fa50c9fe8dfbd3d20fb2d5a3939e85fd7bea07ee85f81096e",
+          "matched": true
+        },
+        {
+          "scenarioClass": "completion-verification",
+          "legacyDigest": "4ec6d2cd9296f77c9aba5a01f22e4eebaac4463b455e215c48a54d78b4ff1a64",
+          "candidateDigest": "4ec6d2cd9296f77c9aba5a01f22e4eebaac4463b455e215c48a54d78b4ff1a64",
+          "matched": true
+        }
+      ]
+    },
+    "sampling": {
+      "authority": "sampling",
+      "ready": true,
+      "total": 200,
+      "minimumObservations": 200,
+      "matches": 200,
+      "mismatches": 0,
+      "mismatchCodes": [],
+      "observedScenarioClasses": [
+        "budget-exhaustion",
+        "cancellation",
+        "completion-verification",
+        "edit",
+        "multi-tool",
+        "no-tool-answer",
+        "permission-wait",
+        "provider-retry",
+        "restart-reconnect",
+        "tool-failure"
+      ],
+      "missingScenarioClasses": [],
+      "restartReconnectObserved": true,
+      "reasons": [],
+      "campaignDigest": "c411f3cdf0574d9d3ff200ddfe1bfcd1270311b1a887cf3ed80ec7a9ffd4af4d",
+      "samples": [
+        {
+          "scenarioClass": "no-tool-answer",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        },
+        {
+          "scenarioClass": "edit",
+          "legacyDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "candidateDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "matched": true
+        },
+        {
+          "scenarioClass": "multi-tool",
+          "legacyDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "candidateDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "matched": true
+        },
+        {
+          "scenarioClass": "permission-wait",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        },
+        {
+          "scenarioClass": "provider-retry",
+          "legacyDigest": "cc35c4c91c48797cb58de9d3ba1a54658b212124a6eba419e7681393d33b7909",
+          "candidateDigest": "cc35c4c91c48797cb58de9d3ba1a54658b212124a6eba419e7681393d33b7909",
+          "matched": true
+        },
+        {
+          "scenarioClass": "tool-failure",
+          "legacyDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "candidateDigest": "cd7ec1d80a599e968ce17c5891d2fd897a4960a2c1cfcfe8d4f54b0281b9e933",
+          "matched": true
+        },
+        {
+          "scenarioClass": "budget-exhaustion",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        },
+        {
+          "scenarioClass": "cancellation",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        },
+        {
+          "scenarioClass": "restart-reconnect",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        },
+        {
+          "scenarioClass": "completion-verification",
+          "legacyDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "candidateDigest": "02b137bef6e2dae127d84fddca05083a394a4c5006cc0f11b31d1e632ea413b8",
+          "matched": true
+        }
+      ]
+    },
+    "tool": {
+      "authority": "tool",
+      "ready": true,
+      "total": 200,
+      "minimumObservations": 200,
+      "matches": 200,
+      "mismatches": 0,
+      "mismatchCodes": [],
+      "observedScenarioClasses": [
+        "budget-exhaustion",
+        "cancellation",
+        "completion-verification",
+        "edit",
+        "multi-tool",
+        "no-tool-answer",
+        "permission-wait",
+        "provider-retry",
+        "restart-reconnect",
+        "tool-failure"
+      ],
+      "missingScenarioClasses": [],
+      "restartReconnectObserved": true,
+      "reasons": [],
+      "campaignDigest": "411386733b96e8d2455b8be51567d9eea95f59cc05616f8049022da966d53683",
+      "samples": [
+        {
+          "scenarioClass": "no-tool-answer",
+          "legacyDigest": "22d6c912e841f9037d23b31fd201e3c6b11f45088e76f753ec74d31848e50eb5",
+          "candidateDigest": "22d6c912e841f9037d23b31fd201e3c6b11f45088e76f753ec74d31848e50eb5",
+          "matched": true
+        },
+        {
+          "scenarioClass": "edit",
+          "legacyDigest": "35de18efb919a8b56d8e05a89f1ac5e60bc49f040f9fece03fe52bb21240aebc",
+          "candidateDigest": "35de18efb919a8b56d8e05a89f1ac5e60bc49f040f9fece03fe52bb21240aebc",
+          "matched": true
+        },
+        {
+          "scenarioClass": "multi-tool",
+          "legacyDigest": "2f283a1273898e6ed0b57515b221e960297d2215aaf42a49439eec2df49bacf3",
+          "candidateDigest": "2f283a1273898e6ed0b57515b221e960297d2215aaf42a49439eec2df49bacf3",
+          "matched": true
+        },
+        {
+          "scenarioClass": "permission-wait",
+          "legacyDigest": "7b3021492485822b138101ff803c7200f14ec778cb4c46f29219abbf2fa22699",
+          "candidateDigest": "7b3021492485822b138101ff803c7200f14ec778cb4c46f29219abbf2fa22699",
+          "matched": true
+        },
+        {
+          "scenarioClass": "provider-retry",
+          "legacyDigest": "fe769075720cbe886c43ace5446ee33f625c479b48da40b3fb973a7b54133233",
+          "candidateDigest": "fe769075720cbe886c43ace5446ee33f625c479b48da40b3fb973a7b54133233",
+          "matched": true
+        },
+        {
+          "scenarioClass": "tool-failure",
+          "legacyDigest": "d965895fca0b7d6e75b10aefed83fb1a6af3b4ae415d044d3bad15f74af38c99",
+          "candidateDigest": "d965895fca0b7d6e75b10aefed83fb1a6af3b4ae415d044d3bad15f74af38c99",
+          "matched": true
+        },
+        {
+          "scenarioClass": "budget-exhaustion",
+          "legacyDigest": "7bff7be2513a97e2f269768de18091772dcae163282e9feaa90062cb663d2d05",
+          "candidateDigest": "7bff7be2513a97e2f269768de18091772dcae163282e9feaa90062cb663d2d05",
+          "matched": true
+        },
+        {
+          "scenarioClass": "cancellation",
+          "legacyDigest": "83b7acb558e1c4d395604844ec4cf83fdff0542dcd3736fe263365f4b3f60068",
+          "candidateDigest": "83b7acb558e1c4d395604844ec4cf83fdff0542dcd3736fe263365f4b3f60068",
+          "matched": true
+        },
+        {
+          "scenarioClass": "restart-reconnect",
+          "legacyDigest": "14c6b16b2b15e5cb5d1975daeba5f2e8fddc5880eeac5c8465d53b66acb2f6a4",
+          "candidateDigest": "14c6b16b2b15e5cb5d1975daeba5f2e8fddc5880eeac5c8465d53b66acb2f6a4",
+          "matched": true
+        },
+        {
+          "scenarioClass": "completion-verification",
+          "legacyDigest": "161bd78dd9dbbc3f733fa44d8dc20628cf466619c463ebb8f6edab16c5e19119",
+          "candidateDigest": "161bd78dd9dbbc3f733fa44d8dc20628cf466619c463ebb8f6edab16c5e19119",
+          "matched": true
+        }
+      ]
+    },
+    "completion": {
+      "authority": "completion",
+      "ready": true,
+      "total": 200,
+      "minimumObservations": 200,
+      "matches": 200,
+      "mismatches": 0,
+      "mismatchCodes": [],
+      "observedScenarioClasses": [
+        "budget-exhaustion",
+        "cancellation",
+        "completion-verification",
+        "edit",
+        "multi-tool",
+        "no-tool-answer",
+        "permission-wait",
+        "provider-retry",
+        "restart-reconnect",
+        "tool-failure"
+      ],
+      "missingScenarioClasses": [],
+      "restartReconnectObserved": true,
+      "reasons": [],
+      "campaignDigest": "c877c77f14c9317383abf29ce02f3792a886ced05253226c69e734b462e42df2",
+      "samples": [
+        {
+          "scenarioClass": "no-tool-answer",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        },
+        {
+          "scenarioClass": "edit",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        },
+        {
+          "scenarioClass": "multi-tool",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        },
+        {
+          "scenarioClass": "permission-wait",
+          "legacyDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "candidateDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "matched": true
+        },
+        {
+          "scenarioClass": "provider-retry",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        },
+        {
+          "scenarioClass": "tool-failure",
+          "legacyDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "candidateDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "matched": true
+        },
+        {
+          "scenarioClass": "budget-exhaustion",
+          "legacyDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "candidateDigest": "2795eeb73a7e746cd065ba6b2f47457a7611e7c7abb90ad7c4cb6f53049cb945",
+          "matched": true
+        },
+        {
+          "scenarioClass": "cancellation",
+          "legacyDigest": "bf605a5b5cefe57b6c0caefec70df1311a11e263405ab6257348d81dbb3c51cc",
+          "candidateDigest": "bf605a5b5cefe57b6c0caefec70df1311a11e263405ab6257348d81dbb3c51cc",
+          "matched": true
+        },
+        {
+          "scenarioClass": "restart-reconnect",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        },
+        {
+          "scenarioClass": "completion-verification",
+          "legacyDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "candidateDigest": "556cc7b3b211b9d369ac85b348cd55b9a103afc7761a8637cfd54aeb0f2f3521",
+          "matched": true
+        }
+      ]
+    }
+  }
+}

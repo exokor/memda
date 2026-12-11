@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/ollama.js",
+  "kind": "cjs",
+  "planSha256": "d4bb8f8aecd8f50dd6ecde23af734e89c6264820d83e8c5f67c482b76c773012",
+  "state": "packages/agent/llm/ollama/state.js",
+  "files": [
+    "packages/agent/llm/ollama.js",
+    "packages/agent/llm/ollama/state.js",
+    "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "packages/agent/llm/ollama/parts/02-response-from.js",
+    "packages/agent/llm/ollama/init/01.js"
+  ],
+  "names": {
+    "isGemma4Model": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "isFastGemma4Model": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "envPositiveInt": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "defaultNumCtxForModel": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "isReasoningCapableOllamaModel": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "capabilitiesForOllamaModel": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "resolveThinkValue": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "buildOllamaOptions": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "compactError": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "durationNsToMs": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "usageFromOpenAICompat": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "textFromContent": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "messagesToOllamaNative": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+    "responseFromOllamaNative": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "fetchJson": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "ollamaModelName": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "extractContextLengthFromModelInfo": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "fetchOllamaModelContextLength": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "recordOllamaPulledModelContextFact": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "isLocalCallInFlight": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "_inFlightCount": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "withInFlightTracking": "packages/agent/llm/ollama/parts/02-response-from.js",
+    "createOllamaProvider": "packages/agent/llm/ollama/parts/02-response-from.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "isGemma4Model",
+      "originalLine": 5
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "isFastGemma4Model",
+      "originalLine": 9
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "envPositiveInt",
+      "originalLine": 13
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "defaultNumCtxForModel",
+      "originalLine": 19
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "isReasoningCapableOllamaModel",
+      "originalLine": 24
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "capabilitiesForOllamaModel",
+      "originalLine": 28
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "resolveThinkValue",
+      "originalLine": 35
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "buildOllamaOptions",
+      "originalLine": 53
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "compactError",
+      "originalLine": 63
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "durationNsToMs",
+      "originalLine": 70
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "usageFromOpenAICompat",
+      "originalLine": 75
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "textFromContent",
+      "originalLine": 99
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/01-is-gemma4.js",
+      "name": "messagesToOllamaNative",
+      "originalLine": 117
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "responseFromOllamaNative",
+      "originalLine": 178
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "fetchJson",
+      "originalLine": 211
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "ollamaModelName",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "extractContextLengthFromModelInfo",
+      "originalLine": 234
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "fetchOllamaModelContextLength",
+      "originalLine": 249
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "recordOllamaPulledModelContextFact",
+      "originalLine": 266
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "isLocalCallInFlight",
+      "originalLine": 283
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "_inFlightCount",
+      "originalLine": 287
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "withInFlightTracking",
+      "originalLine": 291
+    },
+    {
+      "file": "packages/agent/llm/ollama/parts/02-response-from.js",
+      "name": "createOllamaProvider",
+      "originalLine": 300
+    }
+  ],
+  "oversize": []
+}

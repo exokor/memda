@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+memda-config.json
+*.db
+*.db-wal
+*.db-shm
+eval/results/
+eval/chat-eval-report.json
+skills/_bundled/**/.watermark.json
+tests/.timings.json
+# Quarantine pass-streak cache -- rebuilt every run, not evidence. Quarantine
+# evidence is local: tests/.deflake/ is gitignored, quarantine.json cites the settled deflake
+# log by content hash, and whole-file pass receipts ride the release commit message.
+tests/.quarantine-streaks.json

@@ -1,0 +1,637 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/mcp-integration.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          24,
+          31
+        ],
+        [
+          31,
+          51
+        ],
+        [
+          51,
+          54
+        ],
+        [
+          54,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          62,
+          71
+        ],
+        [
+          71,
+          88
+        ],
+        [
+          103,
+          118
+        ],
+        [
+          203,
+          205
+        ],
+        [
+          297,
+          303
+        ],
+        [
+          307,
+          316
+        ],
+        [
+          316,
+          317
+        ],
+        [
+          627,
+          629
+        ],
+        [
+          629,
+          631
+        ],
+        [
+          631,
+          632
+        ],
+        [
+          632,
+          639
+        ],
+        [
+          1349,
+          1379
+        ],
+        [
+          1998,
+          2023
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/mcp-integration",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ],
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_targetClient",
+        "ensureFailureMessage",
+        "memdaMcpUrl",
+        "_stdioTransportForced",
+        "_requestedMcpTransport",
+        "memdaMcpStdioConfig",
+        "memdaMcpConfig",
+        "_entryTransport",
+        "_argsEqual",
+        "_expectedOwnConfig",
+        "_ownStdioAuthority",
+        "_isRecognizedOwnStdioJsonEntry",
+        "_classifyOwnJsonEntry",
+        "_copyWithCommand",
+        "_ownCommandTransition",
+        "_jsonEntryMatchesExpected",
+        "_home",
+        "readMcpTombstones",
+        "_captureTombstonesOnce",
+        "_isTombstoned",
+        "_projectDir",
+        "_targetBase",
+        "_targetPaths",
+        "_legacyClaudeProjectPath",
+        "_isDetected",
+        "_isInstructionTargetDetected",
+        "_readJsonConfig",
+        "_planJsonInsertion",
+        "_verifyJsonOwnEntry",
+        "_planOwnJsonEntryEdits",
+        "_jsonStatus",
+        "_isOrphanTransportPath",
+        "_hasUnownedMemdaFragments",
+        "_tomlString",
+        "_classifyOwnTomlEntry",
+        "_codexStatus",
+        "_codexOwnBlockText",
+        "_codexConvertedBlockText",
+        "_verifyTomlOwnEntry",
+        "_planCodexTarget",
+        "memdaAgentMemoryInstructions",
+        "_upsertMarkedBlock",
+        "_instructionStatus",
+        "_ensureInstructionTarget",
+        "_readInstructionText",
+        "detectAgentMemoryInstructions",
+        "_instructionWriteRefusal",
+        "_ownEvidenceIdentity",
+        "_settleUnusedHistorySource",
+        "_admitHistoryDirectoryChain",
+        "_historyManifestPaths",
+        "_priorRecordedTuple",
+        "_priorOwnRecordProof",
+        "_readPriorOwnEvidence"
+      ],
+      "ranges": [
+        [
+          88,
+          95
+        ],
+        [
+          95,
+          103
+        ],
+        [
+          118,
+          122
+        ],
+        [
+          122,
+          132
+        ],
+        [
+          132,
+          143
+        ],
+        [
+          143,
+          160
+        ],
+        [
+          160,
+          167
+        ],
+        [
+          167,
+          175
+        ],
+        [
+          175,
+          181
+        ],
+        [
+          181,
+          198
+        ],
+        [
+          198,
+          203
+        ],
+        [
+          205,
+          223
+        ],
+        [
+          223,
+          251
+        ],
+        [
+          251,
+          273
+        ],
+        [
+          273,
+          291
+        ],
+        [
+          291,
+          297
+        ],
+        [
+          303,
+          307
+        ],
+        [
+          317,
+          336
+        ],
+        [
+          336,
+          379
+        ],
+        [
+          379,
+          390
+        ],
+        [
+          390,
+          394
+        ],
+        [
+          394,
+          398
+        ],
+        [
+          398,
+          407
+        ],
+        [
+          407,
+          412
+        ],
+        [
+          412,
+          419
+        ],
+        [
+          419,
+          424
+        ],
+        [
+          424,
+          433
+        ],
+        [
+          433,
+          462
+        ],
+        [
+          462,
+          474
+        ],
+        [
+          474,
+          547
+        ],
+        [
+          547,
+          573
+        ],
+        [
+          573,
+          595
+        ],
+        [
+          595,
+          621
+        ],
+        [
+          621,
+          627
+        ],
+        [
+          639,
+          700
+        ],
+        [
+          700,
+          738
+        ],
+        [
+          738,
+          744
+        ],
+        [
+          744,
+          775
+        ],
+        [
+          775,
+          785
+        ],
+        [
+          785,
+          890
+        ],
+        [
+          890,
+          902
+        ],
+        [
+          902,
+          915
+        ],
+        [
+          915,
+          930
+        ],
+        [
+          930,
+          950
+        ],
+        [
+          950,
+          964
+        ],
+        [
+          964,
+          975
+        ],
+        [
+          975,
+          989
+        ],
+        [
+          1202,
+          1224
+        ],
+        [
+          1379,
+          1389
+        ],
+        [
+          1389,
+          1425
+        ],
+        [
+          1425,
+          1446
+        ],
+        [
+          1446,
+          1468
+        ],
+        [
+          1468,
+          1495
+        ],
+        [
+          1495,
+          1543
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "ensureAgentMemoryInstructions",
+        "detectMcpIntegrations",
+        "_pluginRoutingFlagEnabled",
+        "_planSessionPluginRouting",
+        "_planSessionPluginEdits",
+        "_verifySessionPluginEdits",
+        "_planDisabledMcpServersMerge",
+        "_ownershipRecordsForJob",
+        "_writeEnsureSnapshot",
+        "_ensurePrivateDirectory",
+        "ensureMcpIntegrations",
+        "injectMcpConfigs",
+        "_postMcp",
+        "testMemdaMcpEndpoint",
+        "_requestStdio",
+        "testMemdaMcpStdio"
+      ],
+      "ranges": [
+        [
+          989,
+          1003
+        ],
+        [
+          1003,
+          1027
+        ],
+        [
+          1027,
+          1034
+        ],
+        [
+          1034,
+          1081
+        ],
+        [
+          1081,
+          1142
+        ],
+        [
+          1142,
+          1160
+        ],
+        [
+          1160,
+          1202
+        ],
+        [
+          1224,
+          1269
+        ],
+        [
+          1269,
+          1314
+        ],
+        [
+          1314,
+          1349
+        ],
+        [
+          1543,
+          1835
+        ],
+        [
+          1835,
+          1839
+        ],
+        [
+          1839,
+          1875
+        ],
+        [
+          1875,
+          1905
+        ],
+        [
+          1905,
+          1926
+        ],
+        [
+          1926,
+          1998
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "be76853579c106af6696db33371a58eea7a870c3f8f66f7125a58d2aff3ce37b",
+  "state": {
+    "bound": [
+      "spawn",
+      "gatewayPathsFor",
+      "ownRuntimeAuthority",
+      "memdaMcpStdioScript",
+      "isWritableOnlyByOwner",
+      "assertNotReserved",
+      "withClientConfigLock",
+      "captureClientConfigFile",
+      "assertOwnManagedRuntimeSelection",
+      "captureOwnManagedRuntime",
+      "isMcpOwnAuthorityError",
+      "verifyOwnManagedRuntimeAsync",
+      "OWN_RUNTIME_CONTEXT",
+      "captureOwnRuntime",
+      "ownRuntimeRefusal",
+      "scopedOwnRuntime",
+      "ownStdioScript",
+      "CODEX_SHARED_CONTROLS",
+      "ClientConfigError",
+      "OPERATIONS",
+      "applySourceEdits",
+      "asClient",
+      "attributionOptions",
+      "buildOwnershipManifest",
+      "emptyJsonDocumentText",
+      "creationBoundaryEvidence",
+      "entryEvidence",
+      "entryMatchesEmitted",
+      "isClientConfigError",
+      "isSupportedCodexControl",
+      "isPlainObject",
+      "parseClientConfig",
+      "validateOwnershipManifest",
+      "buildManagedAgentInstructions",
+      "MEMDA_MCP_TRANSPORTS",
+      "MCP_TARGETS",
+      "MCP_TARGET_CLIENTS",
+      "AGENT_INSTRUCTION_TARGETS",
+      "_OWN_JSON_ENTRY_FIELDS",
+      "getMcpAutoConfigSkipReason",
+      "MCP_TOMBSTONES_RELATIVE_PATH",
+      "CODEX_STDIO_ENV_VARS",
+      "CODEX_OWN_TABLE",
+      "_CODEX_OWN_TRANSPORT_FIELDS",
+      "CODEX_ENV_VAR_VARIANTS"
+    ],
+    "kinds": {
+      "AGENT_INSTRUCTIONS_BEGIN": "const",
+      "AGENT_INSTRUCTIONS_END": "const",
+      "AGENT_INSTRUCTION_TARGETS": "const",
+      "CODEX_ENV_VAR_VARIANTS": "const",
+      "CODEX_OWN_TABLE": "const",
+      "CODEX_SHARED_CONTROLS": "const",
+      "CODEX_STDIO_ENV_VARS": "const",
+      "ClientConfigError": "const",
+      "ENSURE_MEMDA_ENTRY_OPERATION": "const",
+      "MCP_TARGETS": "const",
+      "MCP_TARGET_CLIENTS": "const",
+      "MCP_TOMBSTONES_RELATIVE_PATH": "const",
+      "OPERATIONS": "const",
+      "OWN_RUNTIME_CONTEXT": "const",
+      "MEMDA_MCP_TRANSPORTS": "const",
+      "MEMDA_SERVER_NAME": "const",
+      "_CODEX_OWN_TRANSPORT_FIELDS": "const",
+      "_OWN_JSON_ENTRY_FIELDS": "const",
+      "_tombstoneWarnedOnce": "let",
+      "applySourceEdits": "const",
+      "asClient": "const",
+      "assertNotReserved": "const",
+      "assertOwnManagedRuntimeSelection": "const",
+      "attributionOptions": "const",
+      "buildManagedAgentInstructions": "const",
+      "buildOwnershipManifest": "const",
+      "captureClientConfigFile": "const",
+      "captureOwnManagedRuntime": "const",
+      "captureOwnRuntime": "const",
+      "creationBoundaryEvidence": "const",
+      "crypto": "const",
+      "emptyJsonDocumentText": "const",
+      "entryEvidence": "const",
+      "entryMatchesEmitted": "const",
+      "fs": "const",
+      "gatewayPathsFor": "const",
+      "getMcpAutoConfigSkipReason": "const",
+      "http": "const",
+      "isClientConfigError": "const",
+      "isMcpOwnAuthorityError": "const",
+      "isPlainObject": "const",
+      "isSupportedCodexControl": "const",
+      "isWritableOnlyByOwner": "const",
+      "ownRuntimeAuthority": "const",
+      "ownRuntimeRefusal": "const",
+      "ownStdioScript": "const",
+      "parseClientConfig": "const",
+      "path": "const",
+      "scopedOwnRuntime": "const",
+      "spawn": "const",
+      "validateOwnershipManifest": "const",
+      "verifyOwnManagedRuntimeAsync": "const",
+      "memdaMcpStdioScript": "const",
+      "withClientConfigLock": "const"
+    },
+    "mutable": [
+      "_tombstoneWarnedOnce"
+    ],
+    "pure": [
+      "crypto",
+      "fs",
+      "http",
+      "path",
+      "MEMDA_SERVER_NAME",
+      "AGENT_INSTRUCTIONS_BEGIN",
+      "AGENT_INSTRUCTIONS_END",
+      "ENSURE_MEMDA_ENTRY_OPERATION"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,31 @@
+{
+  "entry": "packages/ctm/lib/resume-session-coordinator.js",
+  "files": [
+    "packages/ctm/lib/resume-session-coordinator.js",
+    "packages/ctm/lib/resume-session-coordinator/state.js",
+    "packages/ctm/lib/resume-session-coordinator/parts/01-record-classify.js",
+    "packages/ctm/lib/resume-session-coordinator/parts/02-create-resume.js",
+    "packages/ctm/lib/resume-session-coordinator/init/01.js"
+  ],
+  "kind": "cjs",
+  "names": {
+    "createResumeSessionCoordinator": "packages/ctm/lib/resume-session-coordinator/parts/02-create-resume.js",
+    "recordClassifyMiss": "packages/ctm/lib/resume-session-coordinator/parts/01-record-classify.js"
+  },
+  "oversize": [],
+  "planSha256": "3740cdfd73b7731dd516bb34a57892a76515e2a93253e62713c28fe925120a3f",
+  "splices": [
+    {
+      "file": "packages/ctm/lib/resume-session-coordinator/parts/01-record-classify.js",
+      "name": "recordClassifyMiss",
+      "originalLine": 30
+    },
+    {
+      "file": "packages/ctm/lib/resume-session-coordinator/parts/02-create-resume.js",
+      "name": "createResumeSessionCoordinator",
+      "originalLine": 74
+    }
+  ],
+  "state": "packages/ctm/lib/resume-session-coordinator/state.js",
+  "version": 1
+}

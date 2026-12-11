@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "files": {
+    "lib/approval-attention-runtime.js": {
+      "wait-write:_waitingForInput = ": 1
+    },
+    "lib/idle-notify.js": {
+      "wait-write:_waitingForInput = ": 2,
+      "wait-eval:reconcileSessionWaitState(": 1
+    },
+    "lib/image-delivery-readiness.js": {
+      "spine-read": 1
+    },
+    "lib/session-capture.js": {
+      "spine-read": 12
+    },
+    "lib/session-create/attachment.js": {
+      "wait-write:_waitingForInput = ": 2
+    },
+    "lib/session-standup.js": {
+      "spine-read": 1
+    },
+    "lib/session-status-runtime.js": {
+      "wait-write:_waitingForInput = ": 1,
+      "background-evidence:AGENT_BACKGROUND_WORK": 1
+    },
+    "lib/session-stream.js": {
+      "spine-read": 10
+    },
+    "lib/terminal-input-prepared.js": {
+      "wait-write:_waitingForInput = ": 1
+    },
+    "public/index.html": {
+      "client-derivation:_lastOutputAt": 5,
+      "wait-write:_waitingForInput = ": 9
+    },
+    "public/js/core/session-commands.js": {
+      "client-derivation:_lastOutputAt": 1
+    },
+    "public/js/stream-status-reconciler.js": {
+      "spine-read": 2
+    },
+    "public/js/terminal/runtime-10.js": {
+      "client-derivation:_lastOutputAt": 1
+    },
+    "public/js/terminal/runtime-16.js": {
+      "client-derivation:_lastOutputAt": 4
+    },
+    "public/js/terminal/runtime-18.js": {
+      "client-derivation:_lastOutputAt": 2
+    },
+    "public/js/terminal/runtime-21.js": {
+      "wait-write:_waitingForInput = ": 1
+    },
+    "server/approvals.js": {
+      "wait-write:_waitingForInput = ": 2
+    },
+    "server/init/07.js": {
+      "wait-eval:reconcileSessionWaitState(": 1
+    },
+    "server/parts/03-complete-restore.js": {
+      "wait-write:_waitingForInput = ": 3
+    },
+    "server/parts/19-mark-server.js": {
+      "background-evidence:AGENT_BACKGROUND_WORK": 1
+    },
+    "server/parts/30-wait-state.js": {
+      "wait-write:_waitingForInput = ": 6,
+      "wait-eval:reconcileSessionWaitState(": 3
+    }
+  }
+}

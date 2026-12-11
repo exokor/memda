@@ -1,0 +1,168 @@
+{
+  "_doc": "The declared set of memory guards and the form each must keep. Enforced by bin/memory-guard-default-lint.js, which fails on an undeclared symbol matching any listed prefix, on a stale declaration, on a default-ON guard rewritten as `=== '1'`, and on a numeric default that moved without this file moving with it. The scan scope was widened from a fixed 2-file list to a directory walk (roots/exclude) so a guard's real read sites can't sit outside what's checked.",
+  "roots": [
+    "lib",
+    "bin",
+    "workers",
+    "server.js",
+    "server",
+    "db.js",
+    "db"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests",
+    "public",
+    "docs",
+    "lib/feature-manifest.js"
+  ],
+  "prefixes": [
+    "CTM_MIRROR_",
+    "CTM_IDLE_PARK",
+    "CTM_SESSION_RSS_",
+    "CTM_SCROLLBACK_ARCHIVE",
+    "CTM_EXITED_",
+    "CTM_PTY_QUEUE_",
+    "CTM_HYDRATION_ALIGNED",
+    "CTM_HYDRATION_FORWARD_DRIFT",
+    "CTM_RESTORE_SCROLLBACK_MAX_BYTES",
+    "CTM_ARCHIVE_PENDING_MAX_ROWS",
+    "CTM_READPOOL_IDLE_",
+    "CTM_DESKTOP_INDEX_IDLE_EXIT_MS",
+    "CTM_HOST_POOL_EMPTY_EXIT_MS",
+    "CTM_DB_CACHE_KIB"
+  ],
+  "guards": {
+    "CTM_IDLE_PARK": {
+      "file": "lib/session-lifecycle.js",
+      "form": "default-on",
+      "note": "Idle reclaim. The single most consequential default here — with it off, no idle session is ever reclaimed."
+    },
+    "CTM_IDLE_PARK_SHADOW": {
+      "file": "lib/session-lifecycle.js",
+      "form": "declared-off",
+      "note": "Observation-only mode: it makes the reclaimer LOG what it would have parked instead of parking it. Default-ON would disable the fix, so default-off is the correct polarity here — this is the exception the rule needs, not a violation of it."
+    },
+    "CTM_IDLE_PARK_AFTER_MS": {
+      "file": "lib/session-lifecycle.js",
+      "form": "numeric",
+      "default": "30 * 60_000"
+    },
+    "CTM_SESSION_RSS_BUDGET_MB": {
+      "file": "lib/session-lifecycle.js",
+      "form": "numeric",
+      "default": "defaultSessionRssBudgetMB()",
+      "note": "MemoryBudgetController.observe() is inert at 0, so a zero default silently disables the budget lane. The helper sizes it from os.totalmem(); 0 remains the explicit operator disable."
+    },
+    "CTM_SESSION_RSS_WHALE_MB": {
+      "file": "lib/session-lifecycle.js",
+      "form": "numeric",
+      "default": "2048"
+    },
+    "CTM_MIRROR_FOREGROUND_ROWS": {
+      "file": "lib/terminal-snapshot-options.js",
+      "form": "numeric",
+      "default": "2000",
+      "note": "Flipped from 10000 to 2000 now that the archive read path and history viewport make rows past the mirror still reachable. tests/headless-term-mirror-budget.test.js holds the byte budget for whichever value this is."
+    },
+    "CTM_MIRROR_BACKGROUND_ROWS": {
+      "file": "lib/terminal-snapshot-options.js",
+      "form": "numeric",
+      "default": "300"
+    },
+    "CTM_MIRROR_RIGHTSIZE": {
+      "file": "lib/terminal-snapshot-options.js",
+      "form": "default-on",
+      "note": "The master switch for mirror right-sizing. `=== '1'` here would leave every mirror at full foreground depth while the code still looked implemented -- same failure mode default-on guards against everywhere else. The flag is checked ONCE, inside _shrinkMirrorStep, which every shrink entry point (trimMirrors, the 'trim-mirrors' IPC op, and set-visibility's _applyMirrorSizeForVisibility) routes through -- so flag-off genuinely refuses every shrink, not just the set-visibility path. Restore (_restoreMirror) is never gated by this flag, by design: a mirror shrunk before the flag was flipped off must still come back to full depth when it re-foregrounds."
+    },
+    "CTM_MIRROR_TRIM_STEP_ROWS": {
+      "file": "lib/terminal-snapshot-options.js",
+      "form": "numeric",
+      "default": "250"
+    },
+    "CTM_MIRROR_TRIM_MAX_ROWS_PER_SWEEP": {
+      "file": "lib/terminal-snapshot-options.js",
+      "form": "numeric",
+      "default": "8000"
+    },
+    "CTM_SCROLLBACK_ARCHIVE": {
+      "file": [
+        "lib/scrollback-archive-store.js",
+        "lib/headless-term-service/parts/01-functions.js"
+      ],
+      "form": "default-on",
+      "note": "The archive kill-switch. This guard's declared prefix once existed with NO guards entry, so its two real read sites (scrollback-archive-store.js's ARCHIVE_ENABLED and headless-term-service.js's _captureEnabled()) were unscanned and a flip to `=== '1'` in either passed silently. lib/terminal-snapshot-options.js and lib/scrollback-archive-capture.js only ever mention the symbol name in a comment -- never a read -- so they are deliberately not listed here."
+    },
+    "CTM_EXITED_SNAPSHOT_MAX_BYTES": {
+      "file": "server/init/10.js",
+      "form": "numeric",
+      "default": "8 * 1024 * 1024",
+      "note": "Byte cap on the exited-terminal-snapshot TTL map, alongside (not instead of) its TTL. Read as `Math.max(256 * 1024, Number(process.env.CTM_EXITED_SNAPSHOT_MAX_BYTES) || 8 * 1024 * 1024)`; the 256KB floor cannot be lowered by the env var, only the 8MB default can be raised or lowered above the floor."
+    },
+    "CTM_PTY_QUEUE_MAX_CHARS": {
+      "file": "server/init/04.js",
+      "form": "numeric",
+      "default": "S.PTY_DATA_QUEUE_HARD_MAX_CHARS",
+      "note": "The per-session PTY output queue bound. Read as `Math.max(PTY_OUTPUT_DRAIN_SLICE_CHARS, Math.min(PTY_DATA_QUEUE_HARD_MAX_CHARS, Number(process.env.CTM_PTY_QUEUE_MAX_CHARS) || PTY_DATA_QUEUE_HARD_MAX_CHARS))` -- the hard max (4 * 1024 * 1024, declared just above the read site) is a floor the env var cannot raise past; the env var can only lower the effective cap toward PTY_OUTPUT_DRAIN_SLICE_CHARS. Declaring the default as the constant name (rather than resolving it to `4 * 1024 * 1024`) keeps this lint honest about what the source text actually says at the read site."
+    },
+    "CTM_HYDRATION_ALIGNED": {
+      "file": "server/init/11.js",
+      "form": "default-on",
+      "note": "Master switch for aligned (unsuppressed, loss-free) restore-scrollback hydration replay. Off reverts to exactly the earlier shape -- every seeded restore-replay feed suppresses archive capture and the mirror-cap overflow is dropped unarchived, same as today."
+    },
+    "CTM_HYDRATION_FORWARD_DRIFT": {
+      "file": "lib/hydration-alignment.js",
+      "form": "default-on",
+      "note": "Master switch for accepting forward drift (recordedSeamRow < archiveLastRow) as alignment, not just exact equality. Off reproduces exactly the earlier refusal for a forward-drift snapshot (reason 'seam-moved') -- every such restore falls back to the lossy suppressed replay, same as today. Read inside decideAlignment() so the pure function stays independently unit-testable via an explicit forwardDriftEnabled override."
+    },
+    "CTM_RESTORE_SCROLLBACK_MAX_BYTES": {
+      "file": "server/init/11.js",
+      "form": "numeric",
+      "default": "8*1024*1024",
+      "note": "Revived from a dead constant (was declared, never read) into a real hard ceiling on the MISALIGNED/suppressed hydration fallback's input size -- an ALIGNED replay is deliberately exempt (see _hydrateRestoredScrollbackFeed's ceiling-asymmetry comment in server.js). Default raised from the old dead value (768 * 1024) now that it does real work."
+    },
+    "CTM_ARCHIVE_PENDING_MAX_ROWS": {
+      "file": "lib/scrollback-archive-store.js",
+      "form": "numeric",
+      "default": "200000",
+      "note": "Bounds the in-memory `pending` buffer append() feeds between flushes -- a stalled/failing writer previously let it grow without limit. Sized as WEDGE protection, deliberately far above any legitimate burst: a real-service burst must never trip it, or the archive goes lossy (standing anti-goal). Read as `Math.max(1000, Number(process.env.CTM_ARCHIVE_PENDING_MAX_ROWS) || 200000)`; '0' is NOT unlimited (the `||` sends it straight to the default, same idiom as this file's other CTM_ARCHIVE_* knobs), and the 1000-row floor stops an operator setting it absurdly low from defeating the cap's purpose."
+    },
+    "CTM_MIRROR_CONTROL_FLUSH_GUARD": {
+      "file": "workers/session-host-process.js",
+      "form": "default-on",
+      "note": "Surfaced by the scan-scope widening into workers/. Not a memory-footprint guard by function -- it protects an open synchronized-update block in the hosted mirror feed coalescer (lib/mirror-feed-sanitize.js's protectIncompleteOnFlush) from being torn by a control-traffic flush. Declared here, rather than narrowing the CTM_MIRROR_ prefix to exclude it, because narrowing the prefix to dodge one non-memory guard would also blind the lint to a genuine future CTM_MIRROR_* memory guard landing in workers/. Default-ON kept for consistency with every other declared guard in this file, even though its polarity is not this file's chief concern."
+    },
+    "CTM_READPOOL_IDLE_RETIRE_MS": {
+      "file": "lib/env-flags.js",
+      "form": "numeric",
+      "default": "10 * 60_000",
+      "note": "Standing idle-worker retirement, distinct from the pre-existing pressure-time retireIdleWorkers({keep:2}) call which has no idle filter. Dual-purpose read: `!== '0'` gates whether the standing timer runs at all (default ON), and the same symbol's `Number(...) || 10 * 60_000` read sets the idle threshold itself -- '0' disables the timer outright rather than meaning a zero-length idle window."
+    },
+    "CTM_READPOOL_IDLE_KEEP": {
+      "file": "lib/env-flags.js",
+      "form": "numeric",
+      "default": "2",
+      "note": "Floor the standing idle-retirement timer will not shrink the read pool below. `Math.max(1, ...)` wrapper enforces the documented min-1 floor even if an operator sets 0 or a negative value."
+    },
+    "CTM_DESKTOP_INDEX_IDLE_EXIT_MS": {
+      "file": "workers/claude-desktop-index-process.js",
+      "form": "numeric",
+      "default": "15 * 60_000",
+      "note": "Desktop-index worker process exits cleanly after this long with zero requests served. '0' disables idle-exit. The client (lib/claude-desktop-index-client.js) treats a deliberate idle-exit as normal and re-forks lazily on the next request instead of auto-restarting immediately."
+    },
+    "CTM_HOST_POOL_EMPTY_EXIT_MS": {
+      "file": "workers/session-host-pool-process.js",
+      "form": "numeric",
+      "default": "5 * 60_000",
+      "note": "Session-host-pool process exits cleanly after this long with zero pooled sessions. '0' disables empty-exit. lib/session-host-manager.js treats a deliberate empty-exit as normal (no crash-loop backoff) and re-forks on the next session create."
+    },
+    "CTM_DB_CACHE_KIB": {
+      "file": [
+        "db/parts/03-write-lock.js"
+      ],
+      "form": "numeric",
+      "default": "2000",
+      "note": "Explicit `PRAGMA cache_size` intent-declaration on the two long-lived RW handles (main + db-owner, both opened through the same _openDbConnection). Read as a positive KiB magnitude (`Number(process.env.CTM_DB_CACHE_KIB) || 2000`) and applied negative at the pragma call site (`cache_size = -${cacheSizeKib}`) -- SQLite's own compiled default is -2000 (negative = KiB, not pages), so this makes the previously-implicit default explicit and env-overridable without changing actual cache sizing."
+    }
+  }
+}

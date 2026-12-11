@@ -1,0 +1,176 @@
+{
+  "pins": [
+    {
+      "id": "single-scheduler-of-user-work-agent",
+      "target": "<a4:agent.js>",
+      "raw": true,
+      "must": [
+        "name: 'jobs'"
+      ],
+      "mustNot": [
+        "name: 'tasks'",
+        "name: 'skills'"
+      ],
+      "why": "Exactly ONE scheduler registration owns user-scheduled work. The `tasks` and `skills` registrations were replaced by the single `jobs` job (jobs/job-runner.js runDueJobs); their return would restore the second failure policy that the consolidation removed.",
+      "from": "acceptance criterion (single scheduler)"
+    },
+    {
+      "id": "single-scheduler-of-user-work-runner",
+      "target": "jobs/job-runner.js",
+      "raw": true,
+      "must": [
+        "function runDueJobs\\(",
+        "function runJobNow\\(",
+        "function recoverLostRuns\\("
+      ],
+      "mustNot": [
+        "function runDueTasks\\(",
+        "function runDueSkills\\("
+      ],
+      "why": "The one engine — the `jobs` scheduler job body, the out-of-band run-now entry point, and the daemon-start lost-run recovery — must be defined here and nowhere else.",
+      "from": "acceptance criterion (single scheduler)"
+    },
+    {
+      "id": "no-legacy-task-engine-import",
+      "target": "<a4:api-memda.js>",
+      "raw": true,
+      "mustNot": [
+        "loops/tasks",
+        "http/tasks-api"
+      ],
+      "why": "The legacy task engine is DELETED — loops/tasks.js (runDueTasks + the on-demand runTaskById/stopTask/log path) and http/tasks-api.js (its HTTP surface) are gone, and the `tasks` scheduler registration went with them. api-memda.js must not re-import or re-dispatch either module: a reappearing require here is the second engine coming back. (The pin that used to guard loops/tasks.js itself is retired: the pin schema has no 'target must not exist' form.)",
+      "from": "acceptance criterion (legacy engine deleted)"
+    },
+    {
+      "id": "no-legacy-task-routes-in-server",
+      "target": "<logical:packages/agent/server.js>",
+      "raw": true,
+      "mustNot": [
+        "require('./lib/task-run-now')",
+        "'tasks.stop'",
+        "'tasks.getLogs'",
+        "startTaskRunNow"
+      ],
+      "why": "server.js was the OTHER legacy dispatcher — it served `POST /api/memda/tasks/:id/stop`, `POST /api/memda/tasks/:id/run-now` and `GET /api/memda/tasks/:id/logs`, reached lib/task-run-now.js and the tasks.stop/tasks.getLogs runtime-worker ops, and re-exported the run-now starter. All of that is deleted; the jobs routes (dispatched by api-memda.js into http/jobs-api.js) are the replacements. This pin makes the deletion stick: the deleted module's require, its two worker op names, or the deleted export reappearing in the daemon's request handler is the second engine coming back. Combined with `no-legacy-task-engine-import` (api-memda.js) it covers both dispatch sites. NOTE the patterns are `raw` code fragments (quoted op names, an exact require call) rather than bare paths: raw pins cannot tell a comment from code, and server.js's own explanatory comments necessarily name the deleted routes, so a bare-path pattern would trip on its own documentation.",
+      "from": "acceptance criterion (legacy engine deleted)"
+    },
+    {
+      "id": "no-runDueSkills-definition",
+      "target": "skills/skill-planner.js",
+      "raw": true,
+      "mustNot": [
+        "function runDueSkills\\("
+      ],
+      "why": "skill-planner.js keeps on-demand skill execution and the self-heal helpers, but its interval engine runDueSkills is deleted (its bodies moved to jobs/job-runner.js).",
+      "from": "acceptance criterion (single scheduler)"
+    },
+    {
+      "id": "no-runDueSkills-definition-trigger-registry",
+      "target": "skills/trigger-registry.js",
+      "raw": true,
+      "mustNot": [
+        "function runDueSkills\\("
+      ],
+      "why": "The trigger-kind switch (once/interval/calendar) now lives in jobs/job-dispatch-decision.js; trigger-registry.js keeps only its plugin-facing getTrigger surface (http/skills-api.js:314) and must not grow an engine back.",
+      "from": "acceptance criterion (single scheduler)"
+    },
+    {
+      "id": "single-scheduler-of-user-work-agent",
+      "target": "<a4:agent.js>",
+      "raw": true,
+      "must": [
+        "name: 'jobs'"
+      ],
+      "mustNot": [
+        "name: 'tasks'",
+        "name: 'skills'"
+      ],
+      "why": "Exactly ONE scheduler registration owns user-scheduled work. The `tasks` and `skills` registrations were replaced by the single `jobs` job (jobs/job-runner.js runDueJobs); their return would restore the second failure policy the single engine removed."
+    },
+    {
+      "id": "single-scheduler-of-user-work-runner",
+      "target": "jobs/job-runner.js",
+      "raw": true,
+      "must": [
+        "function runDueJobs\\(",
+        "function runJobNow\\(",
+        "function recoverLostRuns\\("
+      ],
+      "mustNot": [
+        "function runDueTasks\\(",
+        "function runDueSkills\\("
+      ],
+      "why": "The one engine — the `jobs` scheduler job body, the out-of-band run-now entry point, and the daemon-start lost-run recovery — must be defined here and nowhere else."
+    },
+    {
+      "id": "no-legacy-task-engine-import",
+      "target": "<a4:api-memda.js>",
+      "raw": true,
+      "mustNot": [
+        "loops/tasks",
+        "http/tasks-api"
+      ],
+      "why": "The legacy task engine is DELETED — loops/tasks.js (runDueTasks + the on-demand runTaskById/stopTask/log path) and http/tasks-api.js (its HTTP surface) are gone, and the `tasks` scheduler registration went with them. api-memda.js must not re-import or re-dispatch either module: a reappearing require here is the second engine coming back. (The pin that used to guard loops/tasks.js itself is retired: the pin schema has no 'target must not exist' form.)"
+    },
+    {
+      "id": "no-legacy-task-routes-in-server",
+      "target": "<logical:packages/agent/server.js>",
+      "raw": true,
+      "mustNot": [
+        "require('./lib/task-run-now')",
+        "'tasks.stop'",
+        "'tasks.getLogs'",
+        "startTaskRunNow"
+      ],
+      "why": "server.js was the OTHER legacy dispatcher — it served `POST /api/memda/tasks/:id/stop`, `POST /api/memda/tasks/:id/run-now` and `GET /api/memda/tasks/:id/logs`, reached lib/task-run-now.js and the tasks.stop/tasks.getLogs runtime-worker ops, and re-exported the run-now starter. All of that is deleted; the jobs routes (dispatched by api-memda.js into http/jobs-api.js) are the replacements. This pin makes the deletion stick: the deleted module's require, its two worker op names, or the deleted export reappearing in the daemon's request handler is the second engine coming back. Combined with `no-legacy-task-engine-import` (api-memda.js) it covers both dispatch sites. NOTE the patterns are `raw` code fragments (quoted op names, an exact require call) rather than bare paths: raw pins cannot tell a comment from code, and server.js's own explanatory comments necessarily name the deleted routes, so a bare-path pattern would trip on its own documentation."
+    },
+    {
+      "id": "no-runDueSkills-definition",
+      "target": "skills/skill-planner.js",
+      "raw": true,
+      "mustNot": [
+        "function runDueSkills\\("
+      ],
+      "why": "skill-planner.js keeps on-demand skill execution and the self-heal helpers, but its interval engine runDueSkills is deleted (its bodies moved to jobs/job-runner.js)."
+    },
+    {
+      "id": "no-runDueSkills-definition-trigger-registry",
+      "target": "skills/trigger-registry.js",
+      "raw": true,
+      "mustNot": [
+        "function runDueSkills\\("
+      ],
+      "why": "The trigger-kind switch (once/interval/calendar) now lives in jobs/job-dispatch-decision.js; trigger-registry.js keeps only its plugin-facing getTrigger surface (http/skills-api.js:314) and must not grow an engine back."
+    },
+    {
+      "id": "mcp-census-native-registration",
+      "target": "tests-slow/mcp-gateway-survival-soak.test.js",
+      "must": [
+        "registerNativeCensusTests\\s*\\(\\s*test\\s*\\)"
+      ],
+      "why": "The real CLI assertions remain registered in explicit native qualification, never silently deleted."
+    },
+    {
+      "id": "mcp-census-native-assertions",
+      "target": "tests/helpers/mcp-census-harness.js",
+      "must": [
+        "evidence\\.matchedLines\\.length\\s*>=\\s*1",
+        "await\\s+assertClaudeAuthenticated\\s*\\(",
+        "createLoginTripwire\\s*\\(",
+        "await\\s+close\\s*;"
+      ],
+      "mustNot": [
+        "\\.skip\\s*\\("
+      ],
+      "why": "Retain the native negative control, authentication/tripwire and native-close boundaries without prerequisite skips."
+    },
+    {
+      "id": "mcp-census-fast-boundary",
+      "target": "tests-integration/mcp-gateway-census-gate.test.js",
+      "mustNot": [
+        "registerNativeCensusTests\\s*\\(\\s*test\\s*\\)"
+      ],
+      "why": "The credential-free fast owner must not accidentally register the real CLI suite."
+    }
+  ]
+}

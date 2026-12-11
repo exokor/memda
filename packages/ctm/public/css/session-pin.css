@@ -1,0 +1,192 @@
+/* Active-session pin control. Uses shared CTM theme variables with fallbacks. */
+.session-provider-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-muted, var(--fg, #9aa0a6));
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.session-provider-pin:hover {
+  border-color: var(--border, rgba(128, 128, 128, 0.45));
+  color: var(--fg, inherit);
+}
+
+.session-provider-pin:focus-visible {
+  outline: 2px solid var(--accent, #f0a020);
+  outline-offset: 1px;
+}
+
+.session-provider-pin .session-pin-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.session-provider-pin .session-pin-logo svg,
+.session-provider-pin .session-pin-logo img {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.session-provider-pin.is-pinned {
+  color: var(--yellow, #e0af68);
+  background: var(--warning-soft, rgba(224, 175, 104, 0.14));
+  border-color: var(--yellow, #e0af68);
+}
+
+.session-pin-badge {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--yellow, #e0af68);
+  box-shadow: 0 0 0 1px var(--bg, rgba(0, 0, 0, 0.35));
+}
+
+.session-pin-badge svg {
+  display: block;
+  width: 7px;
+  height: 7px;
+  color: var(--bg, #202333);
+}
+
+.session-pin-saving {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border: 1px dotted currentColor;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.session-provider-pin.is-pending {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.session-provider-pin.is-pending .session-pin-saving {
+  display: block;
+}
+
+.session-pinned-sep {
+  color: var(--yellow, #e0af68);
+  margin-top: 6px;
+}
+
+.session-pin-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-provider-pin {
+    transition: none;
+  }
+}
+/* Inside the 24px icon slot the pin button keeps no outer margin, so it never overflows the column. */
+.session-icon-slot > .session-provider-pin { margin: 0; }
+
+/* ------------------------------------------------------------------------------------------------
+   The GROUP HEAD's folder icon and
+   its pin button, both drawn by public/js/core/user-groups.js#userGroupHeadHtml. The pin was a bare
+   `<button class="session-pin group-pin">` with no rule anywhere, so Chrome painted its default button
+   chrome -- a grey filled square with a black glyph in the agent-icon column. Here it becomes the flat
+   trailing icon control it should be; the folder takes the icon column and the pin follows the label.
+   Theme variables only (app.css :root), so the light/dark switch needs no rule of its own. */
+
+/* The folder icon. Its colour only: the 24px column (and so the label's x) comes from
+   `.session-icon-slot` (app.css), the very class every session row's agent glyph sits in -- reuse the
+   one grid rather than re-declaring it here, where the two would drift apart. */
+.group-icon { color: var(--fg-muted, var(--fg, #9aa0a6)); }
+.group-icon svg { display: block; width: 14px; height: 14px; }
+
+.group-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--fg-muted, var(--fg, #9aa0a6));
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  /* Unpinned: out of the way until the head is hovered or the control is reached by keyboard. */
+  opacity: 0;
+  transition: opacity 120ms ease, color 120ms ease;
+}
+.group-pin svg { display: block; fill: currentColor; }
+
+/* Reveal on the Active head's hover, on the Recent summary's hover, or on any keyboard focus inside
+   either. The Recent head is a `<summary class="recent-group-summary">`, not a `.group-head`, so it
+   needs its own selector -- without it an unpinned Recent pin would stay invisible forever. */
+.group-head:hover .group-pin,
+.group-head:focus-within .group-pin,
+.recent-group-summary:hover .group-pin,
+.recent-group-summary:focus-within .group-pin {
+  opacity: 0.7;
+}
+
+/* Pinned: always visible, in the accent colour (never hidden, so the state is readable at a glance). */
+.group-pin.pinned,
+.group-pin[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--accent, #7aa2f7);
+}
+
+.group-pin:hover { opacity: 1; }
+.group-pin:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: 1px;
+}
+
+/* The Recent summary is a flex row with its own 6px gap and wraps the button (program-group-render.js#
+   _recentGroupHtml), so the button's own left margin would double that gap; the wrapper's stop-click
+   span stays inline-flex so the icon sits on the summary's own baseline grid. */
+.recent-group-pin { display: inline-flex; }
+.recent-group-pin .group-pin { margin-left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .group-pin { transition: none; }
+}

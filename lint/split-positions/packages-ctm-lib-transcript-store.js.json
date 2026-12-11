@@ -1,0 +1,1409 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/transcript-store.js",
+  "planSha256": "a86f824392037d76ba597a939dffe9271dc23e4365ba1a964df0cb087020f684",
+  "files": {
+    "packages/ctm/lib/transcript-store/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:codexMessageFromEntry,codexStructuredMessageFromEntry,codexRolloutIdFromPath,createCodexUserDeduper",
+          "lines": 6
+        },
+        {
+          "key": "const:claudeFileSessionId,_usageMetadata",
+          "lines": 1
+        },
+        {
+          "key": "const:structuredCapture",
+          "lines": 1
+        },
+        {
+          "key": "const:TOOL_ROW_KINDS",
+          "lines": 2
+        },
+        {
+          "key": "const:createIngestCooldown",
+          "lines": 1
+        },
+        {
+          "key": "const:adoptSelfLinkedConversationPartition",
+          "lines": 1
+        },
+        {
+          "key": "const:nextChunkEnd",
+          "lines": 1
+        },
+        {
+          "key": "const:initialIngestChunkSize",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveMaxInlineBytes,boundRecoverableMutation",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeVisibleText,normalizeTranscriptMessage,boundParsedMessage",
+          "lines": 1
+        },
+        {
+          "key": "const:classifyUserProvenance,claudeQueuedPromptEntry",
+          "lines": 1
+        },
+        {
+          "key": "const:boundedGlobalReplace,boundedTrim",
+          "lines": 1
+        },
+        {
+          "key": "const:sortTimelineMessages",
+          "lines": 1
+        },
+        {
+          "key": "const:ensureConversationKernelTables,enrollConversationSource,getConversationSource,historySourceSupport,providerAdapterKind,isLogAdapterProvider,listConversationSourceMembers,reconcileConversationLogMember",
+          "lines": 1
+        },
+        {
+          "key": "const:commitConversationDelta",
+          "lines": 1
+        },
+        {
+          "key": "const:messagesToDurableItems",
+          "lines": 1
+        },
+        {
+          "key": "const:commitConversationBatchV2,getConversationCursorV2",
+          "lines": 1
+        },
+        {
+          "key": "const:readCompleteLines",
+          "lines": 1
+        },
+        {
+          "key": "const:transcriptSource",
+          "lines": 1
+        },
+        {
+          "key": "const:OVERSIZED_LINE_ERROR_CODE,OVERSIZED_LINE_DIAGNOSTIC,resolveOversizedLine,seedBakCursorFromBase,transcriptCursorSourceId,_v2SourceFingerprint",
+          "lines": 1
+        },
+        {
+          "key": "const:alignToNextRecordBoundary,cursorFullGuard,planTailFirstRecovery,resolveMemberFingerprint,resolveStartCursor,sameFileIdentity",
+          "lines": 1
+        },
+        {
+          "key": "const:seedBakTranscriptFileCursor",
+          "lines": 1
+        },
+        {
+          "key": "const:commitConversationBatchAndTranscriptCursor,prepareCursorGuardCommit,prepareCursorGuardStart",
+          "lines": 1
+        },
+        {
+          "key": "const:projectProviderLines",
+          "lines": 1
+        },
+        {
+          "key": "const:seedSkipFor",
+          "lines": 1
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "let:errorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:shouldYieldAfterChunk",
+          "lines": 1
+        },
+        {
+          "key": "const:createImportMetrics",
+          "lines": 1
+        },
+        {
+          "key": "const:extractTitleSignalFromRecord",
+          "lines": 3
+        },
+        {
+          "key": "const:getAgentCapabilities",
+          "lines": 1
+        },
+        {
+          "key": "const:applyAgentTitleSignals",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_INITIAL_TAIL_BYTES",
+          "lines": 3
+        },
+        {
+          "key": "const:CODEX_ASSISTANT_SEMANTIC_DEDUPE_WINDOW_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:OVERSIZED_RECORD_PREFIX_CHARS",
+          "lines": 3
+        },
+        {
+          "key": "const:MAX_INLINE_ROW_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:_defaultIngestCooldown",
+          "lines": 1
+        },
+        {
+          "key": "const:_loggedPermanentIngestFailures",
+          "lines": 5
+        },
+        {
+          "key": "const:_rowCoverageProbeAt",
+          "lines": 1
+        },
+        {
+          "key": "const:_insertChunkHoldSamples",
+          "lines": 1
+        },
+        {
+          "key": "const:_transcriptTablesEnsured",
+          "lines": 8
+        },
+        {
+          "key": "const:_cursorResetWarnedAt",
+          "lines": 8
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 73
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 35
+        },
+        {
+          "kind": "drop",
+          "ri": 36,
+          "di": 4,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 38
+        },
+        {
+          "kind": "drop",
+          "ri": 39,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 40,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 47
+        },
+        {
+          "kind": "drop",
+          "ri": 48,
+          "di": 7,
+          "surplus": 6
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 49
+        },
+        {
+          "kind": "drop",
+          "ri": 50,
+          "di": 8,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 51,
+          "di": 9,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 52,
+          "di": 10,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 53,
+          "di": 11,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 54
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/01-ensure-transcript.js": {
+      "blocks": [
+        {
+          "key": "fn:setErrorSink",
+          "lines": 3
+        },
+        {
+          "key": "fn:_recordInsertChunkHold",
+          "lines": 5
+        },
+        {
+          "key": "fn:getInsertChunkHoldStats",
+          "lines": 13
+        },
+        {
+          "key": "fn:boundedImportSliceBudget",
+          "lines": 6
+        },
+        {
+          "key": "fn:sha1",
+          "lines": 3
+        },
+        {
+          "key": "fn:normalizedSemanticText",
+          "lines": 4
+        },
+        {
+          "key": "fn:timestampMs",
+          "lines": 5
+        },
+        {
+          "key": "fn:parseMetadataJson",
+          "lines": 10
+        },
+        {
+          "key": "fn:normalizeProvider",
+          "lines": 7
+        },
+        {
+          "key": "fn:validatedTruncatedJsonRecord",
+          "lines": 37
+        },
+        {
+          "key": "fn:isProvenNonRetainedOversizedRecord",
+          "lines": 8
+        },
+        {
+          "key": "fn:sourceIdFromPath",
+          "lines": 5
+        },
+        {
+          "key": "fn:isHardTranscriptIngestError",
+          "lines": 8
+        },
+        {
+          "key": "fn:ingestDeadletterEnabled",
+          "lines": 7
+        },
+        {
+          "key": "fn:classifyTranscriptIngestError",
+          "lines": 12
+        },
+        {
+          "key": "fn:sameFileShape",
+          "lines": 9
+        },
+        {
+          "key": "fn:shouldSkipHardTranscriptFailure",
+          "lines": 14
+        },
+        {
+          "key": "fn:isSubagentTranscriptPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:loadedTranscriptMessageFromRow",
+          "lines": 49
+        },
+        {
+          "key": "fn:_ensureTranscriptEventsFts",
+          "lines": 26
+        },
+        {
+          "key": "fn:ensureTranscriptTables",
+          "lines": 177
+        },
+        {
+          "key": "fn:setConversationImportLowProgress",
+          "lines": 11
+        },
+        {
+          "key": "fn:getFtsIndexDebt",
+          "lines": 10
+        },
+        {
+          "key": "fn:drainFtsIndexDebt",
+          "lines": 66
+        },
+        {
+          "key": "fn:listPendingConversationUpdates",
+          "lines": 19
+        },
+        {
+          "key": "fn:markConversationUpdatePublished",
+          "lines": 15
+        },
+        {
+          "key": "fn:markConversationUpdateUnresolvable",
+          "lines": 30
+        },
+        {
+          "key": "fn:_adaptFtsChunkIds",
+          "lines": 13
+        },
+        {
+          "key": "fn:backfillTranscriptEventsFtsBatch",
+          "lines": 123
+        },
+        {
+          "key": "fn:hasTranscriptEventsFts",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/02-apply-codex.js": {
+      "blocks": [
+        {
+          "key": "fn:hasSessionMessageRows",
+          "lines": 8
+        },
+        {
+          "key": "fn:ensureSessionMessageRowsCanonicalColumns",
+          "lines": 32
+        },
+        {
+          "key": "fn:visibleTextFromClaudeContent",
+          "lines": 10
+        },
+        {
+          "key": "fn:cleanClaudeUserText",
+          "lines": 15
+        },
+        {
+          "key": "fn:estimateRowTokens",
+          "lines": 7
+        },
+        {
+          "key": "fn:codexMessagesFromEntry",
+          "lines": 57
+        },
+        {
+          "key": "fn:applyCodexAssistantSemanticIdentity",
+          "lines": 31
+        },
+        {
+          "key": "fn:applyCodexSemanticIdentityAcrossPasses",
+          "lines": 29
+        },
+        {
+          "key": "fn:messagesFromEntry",
+          "lines": 12
+        },
+        {
+          "key": "fn:shouldDropInheritedClaudeEntry",
+          "lines": 14
+        },
+        {
+          "key": "fn:claudeMessagesFromEntry",
+          "lines": 196
+        },
+        {
+          "key": "fn:messageFromEntry",
+          "lines": 81
+        },
+        {
+          "key": "fn:artifactText",
+          "lines": 11
+        },
+        {
+          "key": "fn:capabilityRouteText",
+          "lines": 7
+        },
+        {
+          "key": "fn:eventHash",
+          "lines": 9
+        },
+        {
+          "key": "fn:canonicalRowMessage",
+          "lines": 20
+        },
+        {
+          "key": "fn:sessionRowMeta",
+          "lines": 8
+        },
+        {
+          "key": "fn:contentMessageUuid",
+          "lines": 11
+        },
+        {
+          "key": "fn:stableMessageUuid",
+          "lines": 19
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/03-source-row.js": {
+      "blocks": [
+        {
+          "key": "fn:sourceRowHighWaterQuery",
+          "lines": 31
+        },
+        {
+          "key": "fn:sourceRowHighWaterForFile",
+          "lines": 17
+        },
+        {
+          "key": "fn:rekeyTranscriptCursorToNewPath",
+          "lines": 30
+        },
+        {
+          "key": "fn:resolveOwningCtmSessionId",
+          "lines": 16
+        },
+        {
+          "key": "fn:healSelfLinkedTranscriptRows",
+          "lines": 16
+        },
+        {
+          "key": "fn:healSelfLinkedTranscriptKeys",
+          "lines": 42
+        },
+        {
+          "key": "fn:tailFirstRecoveryOptions",
+          "lines": 22
+        },
+        {
+          "key": "fn:resolveTranscriptParseWindow",
+          "lines": 30
+        },
+        {
+          "key": "fn:transcriptRowBackfillCursorFor",
+          "lines": 24
+        },
+        {
+          "key": "fn:updateTranscriptRowBackfillCursor",
+          "lines": 20
+        },
+        {
+          "key": "fn:_recordCursorReset",
+          "lines": 37
+        },
+        {
+          "key": "fn:_recordByteBackfillRange",
+          "lines": 40
+        },
+        {
+          "key": "let:_parseTranscriptTail",
+          "lines": 12
+        },
+        {
+          "key": "fn:parseTranscriptTail",
+          "lines": 17
+        },
+        {
+          "key": "fn:_conversationV2Enabled",
+          "lines": 15
+        },
+        {
+          "key": "fn:_safeCompleteLineOffset",
+          "lines": 6
+        },
+        {
+          "key": "fn:_storedHumanTurns",
+          "lines": 32
+        },
+        {
+          "key": "fn:_hasProvenanceColumn",
+          "lines": 13
+        },
+        {
+          "key": "fn:reconcileRecordedPromptOrigin",
+          "lines": 24
+        },
+        {
+          "key": "fn:_sourceOriginContext",
+          "lines": 14
+        },
+        {
+          "key": "fn:_ingestJsonlFileV2",
+          "lines": 276
+        },
+        {
+          "key": "assign:exports.sourceRowHighWaterQuery",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.sourceRowHighWaterForFile",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.rekeyTranscriptCursorToNewPath",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.resolveOwningCtmSessionId",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.healSelfLinkedTranscriptRows",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.healSelfLinkedTranscriptKeys",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.tailFirstRecoveryOptions",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.resolveTranscriptParseWindow",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.transcriptRowBackfillCursorFor",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.updateTranscriptRowBackfillCursor",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports._recordCursorReset",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports._recordByteBackfillRange",
+          "lines": 1
+        },
+        {
+          "key": "assign:exports.parseTranscriptTail",
+          "lines": 1
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 17
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/04-ingest-jsonl.js": {
+      "blocks": [
+        {
+          "key": "fn:_ingestJsonlFile",
+          "lines": 1243
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/05-get-session.js": {
+      "blocks": [
+        {
+          "key": "fn:_publishRowCursorSnapshots",
+          "lines": 13
+        },
+        {
+          "key": "fn:_publishTranscriptIngestCursor",
+          "lines": 10
+        },
+        {
+          "key": "fn:reconcileSeededCursor",
+          "lines": 38
+        },
+        {
+          "key": "fn:ingestJsonlFile",
+          "lines": 29
+        },
+        {
+          "key": "fn:dryRunTranscriptByteBackfill",
+          "lines": 53
+        },
+        {
+          "key": "fn:drainTranscriptByteBackfill",
+          "lines": 137
+        },
+        {
+          "key": "fn:ftsSearchTranscriptEvents",
+          "lines": 40
+        },
+        {
+          "key": "fn:transcriptSourceIds",
+          "lines": 23
+        },
+        {
+          "key": "fn:getLocalTranscriptLedger",
+          "lines": 23
+        },
+        {
+          "key": "fn:loadTranscriptMessages",
+          "lines": 48
+        },
+        {
+          "key": "fn:_resolveSessionRowIds",
+          "lines": 15
+        },
+        {
+          "key": "fn:sessionMessagesRowsAvailable",
+          "lines": 33
+        },
+        {
+          "key": "fn:_whereIds",
+          "lines": 5
+        },
+        {
+          "key": "fn:countSessionMessages",
+          "lines": 7
+        },
+        {
+          "key": "fn:getSessionMessagesPage",
+          "lines": 19
+        },
+        {
+          "key": "fn:getSessionTurnsPage",
+          "lines": 27
+        },
+        {
+          "key": "fn:enrichTranscriptRowsForSession",
+          "lines": 28
+        },
+        {
+          "key": "fn:findUnenrichedSessions",
+          "lines": 12
+        },
+        {
+          "key": "fn:getSessionTokenSum",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        }
+      ]
+    },
+    "packages/ctm/lib/transcript-store/parts/06-mark-transcript.js": {
+      "blocks": [
+        {
+          "key": "fn:mergeMessageLists",
+          "lines": 18
+        },
+        {
+          "key": "fn:backfillSessionRowsFromTranscriptEvents",
+          "lines": 183
+        },
+        {
+          "key": "fn:drainRowBackfillCursorReconcile",
+          "lines": 116
+        },
+        {
+          "key": "fn:catchUpTranscriptFiles",
+          "lines": 270
+        },
+        {
+          "key": "fn:markTranscriptFileError",
+          "lines": 65
+        },
+        {
+          "key": "fn:markTranscriptFileStatus",
+          "lines": 50
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[gate] job=verify-main-deadbeefdead train=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef base=deadbeefdeadbeefdeadbeefdeadbeefdeadbee1 tip=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef tree=deadbeefdeadbeefdeadbeefdeadbeefdeadbee2
+[landing-execution] {"id":"5e555d5e-5e55-42d2-8281-6b21cedafc81","trainId":"verify-main-deadbeefdead","memberIds":["verify-main-deadbeefdead"],"state":"running","startedAt":1794691785762}
+[cachePaths] node_modules packages/ctm/node_modules memda/node_modules create-memda/node_modules ctm-relay/node_modules plugins/relay/node_modules shared/relay-runtime/node_modules
+$ bash bin/test-gate.sh --commit --staged-snapshot --root "$LAND_TRAIN" --evidence-root "$(git rev-parse --path-format=absolute --git-common-dir)/landing/evidence/$LAND_JOB" --selection-out "$LAND_SELECTION_OUT" --plan-base "$LAND_BASE" --fail-fast
+[test-gate] --plan-base deadbeefdeadbeefdeadbeefdeadbeefdeadbee1 is not an ancestor of HEAD
+[gate] commit-gate: exited 2
+[worktree] {"removed":true}

@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/client-config-lock.js",
+  "kind": "cjs",
+  "planSha256": "4586f3b35bb21e96a585cd0d445ba61dfb56235b828c24703da037cc36457d85",
+  "state": "packages/agent/lib/client-config-lock/state.js",
+  "files": [
+    "packages/agent/lib/client-config-lock.js",
+    "packages/agent/lib/client-config-lock/state.js",
+    "packages/agent/lib/client-config-lock/parts/01-fs-ops.js",
+    "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "packages/agent/lib/client-config-lock/init/01.js"
+  ],
+  "names": {
+    "_fsOps": "packages/agent/lib/client-config-lock/parts/01-fs-ops.js",
+    "_errno": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_fail": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_cleanupCode": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_pushIssue": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_mergeSecondaryIssues": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_exactInteger": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_identityOf": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_uidOf": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_uidMatches": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_nlinkOf": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_sizeOf": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_modeBits": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_isGroupOrOtherWritable": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_hasStickyBit": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_sameIdentity": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_decimalIdentity": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "resolveHomeDirectory": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "resolveLockDirectory": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_admitDirectoryComponent": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_canonicalizePath": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_resolveWithDeferredTail": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_materializeDeferredParents": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_prepareDeferredParents": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_assertParentBinding": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_holdDirectoryGuard": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_unwindSourceHandles": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_releaseGuard": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_validateExistingDatabaseStat": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "admitMutexDatabase": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "refuseLegacyLock": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "isBusyError": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_quickCheckOk": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_defaultNow": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_defaultSchedule": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_validateTimeout": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_validateSeam": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "createClientConfigLock": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_admitAncestors": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_deadlineFrom": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_awaitSeam": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_assertUnchanged": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_releaseDatabase": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_releaseAll": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_carryAttribution": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_newError": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_primaryError": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_callbackContext": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+    "_observeSidecarIdentities": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_parseDecimalIdentity": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_contextIdentity": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "assertNotReserved": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_readAll": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_decodeFatalUtf8": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_writeAll": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "captureClientConfigFile": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "_clientConfigSource": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+    "atomicWriteFileSync": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/01-fs-ops.js",
+      "name": "_fsOps",
+      "originalLine": 52
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_errno",
+      "originalLine": 61
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_fail",
+      "originalLine": 65
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_cleanupCode",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_pushIssue",
+      "originalLine": 83
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_mergeSecondaryIssues",
+      "originalLine": 88
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_exactInteger",
+      "originalLine": 111
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_identityOf",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_uidOf",
+      "originalLine": 125
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_uidMatches",
+      "originalLine": 129
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_nlinkOf",
+      "originalLine": 133
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_sizeOf",
+      "originalLine": 137
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_modeBits",
+      "originalLine": 142
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_isGroupOrOtherWritable",
+      "originalLine": 146
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_hasStickyBit",
+      "originalLine": 150
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_sameIdentity",
+      "originalLine": 154
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_decimalIdentity",
+      "originalLine": 158
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "resolveHomeDirectory",
+      "originalLine": 165
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "resolveLockDirectory",
+      "originalLine": 203
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_admitDirectoryComponent",
+      "originalLine": 228
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_canonicalizePath",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_resolveWithDeferredTail",
+      "originalLine": 289
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_materializeDeferredParents",
+      "originalLine": 315
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_prepareDeferredParents",
+      "originalLine": 362
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_assertParentBinding",
+      "originalLine": 389
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_holdDirectoryGuard",
+      "originalLine": 416
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_unwindSourceHandles",
+      "originalLine": 441
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_releaseGuard",
+      "originalLine": 471
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_validateExistingDatabaseStat",
+      "originalLine": 487
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "admitMutexDatabase",
+      "originalLine": 506
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "refuseLegacyLock",
+      "originalLine": 549
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "isBusyError",
+      "originalLine": 563
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_quickCheckOk",
+      "originalLine": 574
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_defaultNow",
+      "originalLine": 585
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_defaultSchedule",
+      "originalLine": 589
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_validateTimeout",
+      "originalLine": 595
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_validateSeam",
+      "originalLine": 601
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "createClientConfigLock",
+      "originalLine": 606
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_admitAncestors",
+      "originalLine": 825
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_deadlineFrom",
+      "originalLine": 848
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_awaitSeam",
+      "originalLine": 854
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_assertUnchanged",
+      "originalLine": 860
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_releaseDatabase",
+      "originalLine": 880
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_releaseAll",
+      "originalLine": 899
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_carryAttribution",
+      "originalLine": 903
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_newError",
+      "originalLine": 910
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_primaryError",
+      "originalLine": 928
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/02-errno.js",
+      "name": "_callbackContext",
+      "originalLine": 945
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_observeSidecarIdentities",
+      "originalLine": 959
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_parseDecimalIdentity",
+      "originalLine": 985
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_contextIdentity",
+      "originalLine": 993
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "assertNotReserved",
+      "originalLine": 1002
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_readAll",
+      "originalLine": 1040
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_decodeFatalUtf8",
+      "originalLine": 1072
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_writeAll",
+      "originalLine": 1080
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "captureClientConfigFile",
+      "originalLine": 1091
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "_clientConfigSource",
+      "originalLine": 1237
+    },
+    {
+      "file": "packages/agent/lib/client-config-lock/parts/03-observe-sidecar.js",
+      "name": "atomicWriteFileSync",
+      "originalLine": 1521
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/agent-hooks-installer.js",
+  "kind": "cjs",
+  "planSha256": "fd0a5dc37357cb22535183e27d9abbb47faa623484763e08a051df6b4d817596",
+  "state": "packages/ctm/lib/agent-hooks-installer/state.js",
+  "files": [
+    "packages/ctm/lib/agent-hooks-installer.js",
+    "packages/ctm/lib/agent-hooks-installer/state.js",
+    "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "packages/ctm/lib/agent-hooks-installer/init/01.js"
+  ],
+  "names": {
+    "expandHome": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "buildHookCommand": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "ctmMarker": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "planTerminalManagedAgent": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readFileErrorMessage": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "safeReadFile": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "safeReadFileAsync": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "parseClaudeSettingsPayload": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readClaudeSettings": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readClaudeSettingsAsync": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "patchClaudeSettings": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "isOwnClaudeHook": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "removeOwnClaudeHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "unpatchClaudeSettings": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readCursorHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "isOwnCursorHook": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "patchCursorHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "unpatchCursorHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "backupCursorHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readCodexConfig": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "readOpencodePlugin": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "planOpencodePlugin": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "planInstall": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "planUninstall": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "applyPlan": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "install": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "uninstall": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "collectOwnHooks": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "hookStatus": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+    "isInstalled": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "expandHome",
+      "originalLine": 41
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "buildHookCommand",
+      "originalLine": 49
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "ctmMarker",
+      "originalLine": 58
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "planTerminalManagedAgent",
+      "originalLine": 64
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readFileErrorMessage",
+      "originalLine": 78
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "safeReadFile",
+      "originalLine": 88
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "safeReadFileAsync",
+      "originalLine": 92
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "parseClaudeSettingsPayload",
+      "originalLine": 95
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readClaudeSettings",
+      "originalLine": 103
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readClaudeSettingsAsync",
+      "originalLine": 107
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "patchClaudeSettings",
+      "originalLine": 120
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "isOwnClaudeHook",
+      "originalLine": 144
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "removeOwnClaudeHooks",
+      "originalLine": 154
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "unpatchClaudeSettings",
+      "originalLine": 167
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readCursorHooks",
+      "originalLine": 180
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "isOwnCursorHook",
+      "originalLine": 194
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "patchCursorHooks",
+      "originalLine": 200
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "unpatchCursorHooks",
+      "originalLine": 219
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "backupCursorHooks",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readCodexConfig",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "readOpencodePlugin",
+      "originalLine": 250
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "planOpencodePlugin",
+      "originalLine": 259
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "planInstall",
+      "originalLine": 285
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "planUninstall",
+      "originalLine": 348
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "applyPlan",
+      "originalLine": 383
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "install",
+      "originalLine": 408
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "uninstall",
+      "originalLine": 416
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "collectOwnHooks",
+      "originalLine": 421
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "hookStatus",
+      "originalLine": 438
+    },
+    {
+      "file": "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+      "name": "isInstalled",
+      "originalLine": 506
+    }
+  ],
+  "oversize": []
+}

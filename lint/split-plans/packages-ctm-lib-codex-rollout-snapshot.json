@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-rollout-snapshot.js",
+  "kind": "cjs",
+  "sourceSha256": "3024fda2b84ba83fd3c3c19113afba6672e474adc7f98a2afceadb1d3cfcb430",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/codex-rollout-snapshot",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "snapshotScrollbackFingerprint",
+        "stripAnsi",
+        "normalizeLine",
+        "SEAM_NEWER_TRANSCRIPT_TEXT",
+        "markSeamNewerTranscript",
+        "seamText",
+        "seamLine",
+        "appendSeam",
+        "splitLines",
+        "normalizeRenderedText",
+        "lineStartOffset",
+        "trimHistoryAtViewportSuffix",
+        "firstFullyWitnessedLine",
+        "trimHistoryAtGridSuffix",
+        "viewportEntersAltScreen",
+        "capHistoryAnsiLines",
+        "composeCodexHistorySnapshot",
+        "codexViewportLooksSettled",
+        "cachedSnapshotServeDecision",
+        "durableScrollbackSeedDecision",
+        "frameOwnedCacheReplayDecision",
+        "liveRolloutSnapshotComposeDecision",
+        "shouldSuppressMidTurnRestore"
+      ],
+      "ranges": [
+        [
+          6,
+          13
+        ],
+        [
+          13,
+          36
+        ],
+        [
+          36,
+          44
+        ],
+        [
+          50,
+          53
+        ],
+        [
+          55,
+          64
+        ],
+        [
+          64,
+          72
+        ],
+        [
+          72,
+          82
+        ],
+        [
+          82,
+          93
+        ],
+        [
+          93,
+          98
+        ],
+        [
+          98,
+          107
+        ],
+        [
+          107,
+          121
+        ],
+        [
+          121,
+          182
+        ],
+        [
+          182,
+          205
+        ],
+        [
+          205,
+          292
+        ],
+        [
+          292,
+          308
+        ],
+        [
+          308,
+          407
+        ],
+        [
+          407,
+          567
+        ],
+        [
+          567,
+          578
+        ],
+        [
+          578,
+          592
+        ],
+        [
+          592,
+          613
+        ],
+        [
+          613,
+          626
+        ],
+        [
+          626,
+          636
+        ],
+        [
+          636,
+          652
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          50
+        ],
+        [
+          53,
+          55
+        ],
+        [
+          652,
+          680
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "looksLikeCodexTranscriptPagerSnapshot",
+      "findDistinctiveSeamMatch",
+      "normalizedSeamLines",
+      "ageLabel"
+    ],
+    "pure": [
+      "crypto",
+      "CRLF",
+      "CONTENT_SEAM_TEXT",
+      "SEAM_STALE_TEXT",
+      "SEAM_NEWER_TRANSCRIPT_MARKER",
+      "SEAM_LINE_PATTERN"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "looksLikeCodexTranscriptPagerSnapshot": "const",
+      "findDistinctiveSeamMatch": "const",
+      "normalizedSeamLines": "const",
+      "ageLabel": "const",
+      "CRLF": "const",
+      "CONTENT_SEAM_TEXT": "const",
+      "SEAM_STALE_TEXT": "const",
+      "SEAM_NEWER_TRANSCRIPT_MARKER": "const",
+      "SEAM_LINE_PATTERN": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

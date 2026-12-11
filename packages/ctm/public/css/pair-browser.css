@@ -1,0 +1,57 @@
+/* The pairing page's own stylesheet, following public/css/owner-login.css: one card, the same
+   Tokyo-Night palette, a dark and a light scheme. No red anywhere — every line this page can
+   show is neutral, and there is no error/red class to style. */
+:root {
+  color-scheme: dark light;
+  --pair-bg: #16161e;
+  --pair-surface: #1f2335;
+  --pair-fg: #c0caf5;
+  --pair-dim: #a9b1d6;
+  --pair-border: #414868;
+  --pair-accent: #7aa2f7;
+  --pair-focus: #bb9af7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--pair-bg);
+  color: var(--pair-fg);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.pair-card {
+  width: min(100%, 440px);
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid var(--pair-border);
+  border-radius: 14px;
+  background: var(--pair-surface);
+  box-shadow: 0 20px 70px rgb(0 0 0 / 24%);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--pair-fg); font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+.brand-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: var(--pair-accent); color: #16161e; font-weight: 800; }
+.eyebrow { margin: 26px 0 4px; color: var(--pair-accent); font-size: 12px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(24px, 5vw, 31px); line-height: 1.2; }
+.status { min-height: 52px; margin: 18px 0 0; padding: 12px 14px; border: 1px solid var(--pair-border); border-radius: 9px; color: var(--pair-fg); overflow-wrap: anywhere; }
+.pair-code { margin: 18px 0 0; font: 700 clamp(40px, 12vw, 60px)/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-align: center; overflow-wrap: anywhere; }
+.pair-hint { margin: 10px 0 0; color: var(--pair-dim); text-align: center; }
+.primary-link, .secondary-button { display: inline-flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 650; text-align: center; text-decoration: none; cursor: pointer; }
+/* Found by OCR-ing the real page: `display: inline-flex` above beats the UA stylesheet's
+   `[hidden] { display: none }`, so both actions stayed visible in every state. Keep them hidden. */
+.primary-link[hidden], .secondary-button[hidden] { display: none; }
+.primary-link { margin-top: 20px; background: var(--pair-accent); color: #16161e; }
+.secondary-button { margin-top: 12px; border-color: var(--pair-border); background: transparent; color: var(--pair-fg); }
+.privacy-note { margin: 20px 0 0; color: var(--pair-dim); font-size: 13px; }
+:focus-visible { outline: 3px solid var(--pair-focus); outline-offset: 3px; }
+
+@media (prefers-color-scheme: light) {
+  :root { --pair-bg: #f4f6fb; --pair-surface: #fff; --pair-fg: #20263a; --pair-dim: #4d5872; --pair-border: #cbd2e0; --pair-accent: #3269d2; --pair-focus: #7742ce; }
+  .brand-mark { color: #fff; }
+  .primary-link { color: #fff; }
+}

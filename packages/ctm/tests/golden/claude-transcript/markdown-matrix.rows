@@ -1,0 +1,34 @@
+⏺ \u001b[1mHeading One\u001b[0m
+
+  \u001b[1mHeading Two\u001b[0m
+
+  \u001b[1;2mHeading Three\u001b[0m
+
+  A paragraph with \u001b[1mbold\u001b[22m \u001b[3mem\u001b[23m \u001b[38;5;180mcode\u001b[39m \u001b[9mdel\u001b[29m link (https://example.com/x) and a bare
+  https://example.com/bare url.
+
+  - top level
+    - nested level two
+      - nested level three
+
+  1. ordered one
+  2. ordered two
+
+  - [ ] todo open
+  - [x] todo done
+  - item with fenced code
+    \u001b[38;5;180mconsole.log(1)\u001b[0m\u001b[0m
+
+  ┌───────┬──────────────────────────────────────────────────────────────────┐
+  │ Name  │                           Description                            │
+  ├───────┼──────────────────────────────────────────────────────────────────┤
+  │ short │ this is a fairly long description that should truncate at the    │
+  │       │ sixty column width we render this table under                    │
+  └───────┴──────────────────────────────────────────────────────────────────┘
+
+\u001b[2m│ \u001b[0m  a quoted line
+\u001b[2m│ \u001b[0m  - quoted nested bullet
+
+\u001b[2m────────────────────────────────────────────────────────────────────────────────\u001b[0m
+
+  after two blank lines

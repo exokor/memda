@@ -1,0 +1,227 @@
+{
+  "entries": [
+    {
+      "file": "tests-integration/mcp-contract.test.js",
+      "test": "(file)",
+      "evidence": "reproduced on main; intermittent failure; reruns flaky",
+      "owner": "maintainer",
+      "created": "2026-12-01",
+      "expires": "2026-12-16",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/llm/claude-cli.test.js",
+      "test": "50 concurrent calls, half aborted, leak no temp dir and cross no output",
+      "evidence": "a landing-log rerun failed; test failed before passing on a diagnostic rerun",
+      "owner": "maintainer",
+      "created": "2026-12-01",
+      "expires": "2026-12-08"
+    },
+    {
+      "file": "tests-integration/server.test.js",
+      "test": "(file)",
+      "evidence": "reproduced on main; intermittent failure; reruns flaky",
+      "owner": "maintainer",
+      "created": "2026-12-02",
+      "expires": "2026-12-16",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/brain-memories-module.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests/session-link-families.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests/chat-api-options.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests/owner-presence-tool-text.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/claim-state-tool.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "maintainer",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/brain.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/migration-baseline-parity.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/telemetry-process-client.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/delegate-skill-templates.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests-integration/model-identity-verify.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14"
+    },
+    {
+      "file": "tests/outbound-inventory-complete.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request pending"
+    },
+    {
+      "file": "tests/credential-inventory-complete.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request pending"
+    },
+    {
+      "file": "tests-integration/main-loop-static-contract.test.js",
+      "test": "(file)",
+      "evidence": "a landing-log rerun failed; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request pending"
+    },
+    {
+      "file": "tests/memory-index-hygiene.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/action-memory-live-writer.test.js",
+      "test": "never-ready owner startup times out, is reaped, and the next start can retry",
+      "evidence": "landing verifier: failed on the merged tip; test failed before passing on a diagnostic rerun; [flaky-recurrence] tests-integration/action-memory-live-writer.test.js::never-ready owner startup times out, i",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/ddl-outside-runner-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request pending"
+    },
+    {
+      "file": "tests-slow/mcp-gateway-survival-soak.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by a recent commit in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request pending"
+    },
+    {
+      "file": "tests-e2e/mcp-transport.test.js",
+      "test": "recycles the embedded readonly brain between requests after its request budget",
+      "evidence": "landing verifier: failed on the merged tip; test failed before passing on a diagnostic rerun; [flaky-recurrence] tests-e2e/mcp-transport.test.js::recycles the embedded readonly brain between requests afte",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/update-check-anonymous.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/mcp-gateway-census-gate.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/task-router.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/owner-voice.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-11",
+      "expires": "2026-12-18",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/brain-owner-worker-client.test.js",
+      "test": "getStatus and the exit error carry the real exit code AND signal (process transport)",
+      "evidence": "landing verifier: failed on the merged tip; test failed before passing on a diagnostic rerun; [flaky-recurrence] tests-integration/brain-owner-worker-client.test.js::getStatus and the exit error carry the",
+      "owner": "land-verifier",
+      "created": "2026-12-11",
+      "expires": "2026-12-18",
+      "note": "auto-quarantined by the landing queue"
+    }
+  ]
+}

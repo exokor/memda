@@ -1,0 +1,6 @@
+{"at":"2099-01-01T00:00:00.000Z","event":"grant","role":"verifier","tenantId":"t-ver","cpuSlots":4,"leaseId":"v1","runId":"run-synthetic-1","pid":40001}
+{"at":"2099-01-01T00:00:00.000Z","event":"grant","tenantId":"t-alpha","cpuSlots":2,"leaseId":"a1","runId":"run-synthetic-1","pid":40002}
+{"at":"2099-01-01T00:00:10.000Z","event":"grant","tenantId":"t-beta","cpuSlots":3,"leaseId":"b1","runId":"run-synthetic-2","pid":40003}
+{"at":"2099-01-01T00:00:20.000Z","event":"release","tenantId":"t-alpha","cpuSlots":2,"leaseId":"a1","runId":"run-synthetic-1","pid":40002}
+{"at":"2099-01-01T00:00:30.000Z","event":"release","role":"verifier","tenantId":"t-ver","cpuSlots":4,"leaseId":"v1","runId":"run-synthetic-1","pid":40001}
+{"at":"2099-01-01T00:00:40.000Z","event":"release","tenantId":"t-beta","cpuSlots":3,"leaseId":"b1","runId":"run-synthetic-2","pid":40003}

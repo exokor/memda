@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/headless-term-service.js",
+  "kind": "cjs",
+  "planSha256": "9aad2f8b22db9976a8b70aca7282291981959ad57f0fda4961a20f7b81b3ec70",
+  "state": "packages/ctm/lib/headless-term-service/state.js",
+  "files": [
+    "packages/ctm/lib/headless-term-service.js",
+    "packages/ctm/lib/headless-term-service/state.js",
+    "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "packages/ctm/lib/headless-term-service/parts/03-functions.js",
+    "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+    "packages/ctm/lib/headless-term-service/init/01.js"
+  ],
+  "names": {
+    "setOpStampBuffer": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_opCode": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_sid32": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stampOp": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_clearOp": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "postTransport": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_pruneRecentlyDestroyedSessions": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_noteRecentlyDestroyedSession": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_deliverKeyframeRequest": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_getScrollbackArchive": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_setScrollbackArchiveForTests": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_captureEnabled": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_rememberPendingStateSyncClient": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "createStallWarningRegistry": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_boundedStateSyncEnvMs": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncViewerKey": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "boundedActivationResponseText": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_noteInflightRecovered": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncNudgeEnter": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncNudgeExit": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncFramesSuppressed": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncSynchronizedOutputOpen": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncMidSyncHold": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncScheduleHeldEmit": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_noteWorkerTypingStage": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_pendingTypingInteractionIds": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_noteWorkerTypingStagePending": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_noteEmitRefusedGate": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncOnMirrorWrite": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncReset": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_destroySessionState": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "getOrCreate": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_ensureLiveEvidenceTerm": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_writeLiveEvidence": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_trackCursor": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_temporalGateOk": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_gateApproval": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_debugLinesFromText": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_logGateMiss": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_approvalOutputHasHint": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "getVisibleText": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "getFullText": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "getViewportText": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "viewportFingerprint": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_writeHeadlessSync": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncDataCompletesSynchronizedOutput": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "enqueueWrite": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "normalizeQueueWaitTimeoutMs": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_awaitQueueBounded": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_createPaintedRecorder": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncMapIdentity": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncLineSource": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncPackedEqual": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_observePaintedSettled": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_paintedNudgeAllows": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_observePainted": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncRowUnchanged": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "_stateSyncCachedRow": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+    "enqueueSessionOp": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "projectDrawableCursor": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_noteCursorNormalization": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "extractGridFromTerm": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "extractGrid": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_writeParsed": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_extractBootstrapReplayGrid": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_mirrorVisibility": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_shrinkMirrorStep": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_shrinkMirror": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_restoreMirror": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_applyMirrorSizeForVisibility": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "trimMirrors": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "getFrameEmitterSessionCount": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "_liveEvidenceBytes": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "getMirrorsReport": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+    "handleMessage": "packages/ctm/lib/headless-term-service/parts/03-functions.js",
+    "dispatchHeadlessMessage": "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+    "bindHeadlessTerminalService": "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+    "hasTerminal": "packages/ctm/lib/headless-term-service/parts/04-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "setOpStampBuffer",
+      "originalLine": 92
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_opCode",
+      "originalLine": 97
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_sid32",
+      "originalLine": 103
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stampOp",
+      "originalLine": 110
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_clearOp",
+      "originalLine": 126
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "postTransport",
+      "originalLine": 137
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_pruneRecentlyDestroyedSessions",
+      "originalLine": 173
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_noteRecentlyDestroyedSession",
+      "originalLine": 180
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_deliverKeyframeRequest",
+      "originalLine": 199
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_getScrollbackArchive",
+      "originalLine": 246
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_setScrollbackArchiveForTests",
+      "originalLine": 250
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_captureEnabled",
+      "originalLine": 253
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_rememberPendingStateSyncClient",
+      "originalLine": 273
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "createStallWarningRegistry",
+      "originalLine": 296
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_boundedStateSyncEnvMs",
+      "originalLine": 394
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncViewerKey",
+      "originalLine": 424
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "boundedActivationResponseText",
+      "originalLine": 427
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_noteInflightRecovered",
+      "originalLine": 523
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncNudgeEnter",
+      "originalLine": 627
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncNudgeExit",
+      "originalLine": 638
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncFramesSuppressed",
+      "originalLine": 644
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncSynchronizedOutputOpen",
+      "originalLine": 661
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncMidSyncHold",
+      "originalLine": 666
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncScheduleHeldEmit",
+      "originalLine": 695
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_noteWorkerTypingStage",
+      "originalLine": 723
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_pendingTypingInteractionIds",
+      "originalLine": 736
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_noteWorkerTypingStagePending",
+      "originalLine": 744
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_noteEmitRefusedGate",
+      "originalLine": 749
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncOnMirrorWrite",
+      "originalLine": 757
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncReset",
+      "originalLine": 846
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_destroySessionState",
+      "originalLine": 855
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "getOrCreate",
+      "originalLine": 867
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_ensureLiveEvidenceTerm",
+      "originalLine": 982
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_writeLiveEvidence",
+      "originalLine": 993
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_trackCursor",
+      "originalLine": 1013
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_temporalGateOk",
+      "originalLine": 1032
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_gateApproval",
+      "originalLine": 1042
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_debugLinesFromText",
+      "originalLine": 1083
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_logGateMiss",
+      "originalLine": 1090
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_approvalOutputHasHint",
+      "originalLine": 1115
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "getVisibleText",
+      "originalLine": 1136
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "getFullText",
+      "originalLine": 1147
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "getViewportText",
+      "originalLine": 1165
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "viewportFingerprint",
+      "originalLine": 1177
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_writeHeadlessSync",
+      "originalLine": 1219
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncDataCompletesSynchronizedOutput",
+      "originalLine": 1232
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "enqueueWrite",
+      "originalLine": 1237
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "normalizeQueueWaitTimeoutMs",
+      "originalLine": 1326
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_awaitQueueBounded",
+      "originalLine": 1327
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_createPaintedRecorder",
+      "originalLine": 1344
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncMapIdentity",
+      "originalLine": 2809
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncLineSource",
+      "originalLine": 2824
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncPackedEqual",
+      "originalLine": 2838
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_observePaintedSettled",
+      "originalLine": 2853
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_paintedNudgeAllows",
+      "originalLine": 2865
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_observePainted",
+      "originalLine": 2877
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncRowUnchanged",
+      "originalLine": 2882
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/01-functions.js",
+      "name": "_stateSyncCachedRow",
+      "originalLine": 2887
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "enqueueSessionOp",
+      "originalLine": 1354
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "projectDrawableCursor",
+      "originalLine": 2589
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_noteCursorNormalization",
+      "originalLine": 2616
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "extractGridFromTerm",
+      "originalLine": 2658
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "extractGrid",
+      "originalLine": 2769
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_writeParsed",
+      "originalLine": 2774
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_extractBootstrapReplayGrid",
+      "originalLine": 2778
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_mirrorVisibility",
+      "originalLine": 2911
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_shrinkMirrorStep",
+      "originalLine": 2928
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_shrinkMirror",
+      "originalLine": 3021
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_restoreMirror",
+      "originalLine": 3046
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_applyMirrorSizeForVisibility",
+      "originalLine": 3059
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "trimMirrors",
+      "originalLine": 3080
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "getFrameEmitterSessionCount",
+      "originalLine": 3140
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "_liveEvidenceBytes",
+      "originalLine": 3151
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/02-functions.js",
+      "name": "getMirrorsReport",
+      "originalLine": 3164
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/03-functions.js",
+      "name": "handleMessage",
+      "originalLine": 1379
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+      "name": "dispatchHeadlessMessage",
+      "originalLine": 2471
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+      "name": "bindHeadlessTerminalService",
+      "originalLine": 2494
+    },
+    {
+      "file": "packages/ctm/lib/headless-term-service/parts/04-functions.js",
+      "name": "hasTerminal",
+      "originalLine": 3138
+    }
+  ],
+  "oversize": []
+}

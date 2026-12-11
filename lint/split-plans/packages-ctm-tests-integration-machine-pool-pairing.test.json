@@ -1,0 +1,529 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/machine-pool-pairing.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          59
+        ],
+        [
+          59,
+          61
+        ],
+        [
+          61,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          69
+        ],
+        [
+          69,
+          74
+        ],
+        [
+          74,
+          75
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          76,
+          83
+        ],
+        [
+          83,
+          85
+        ],
+        [
+          85,
+          106
+        ],
+        [
+          106,
+          122
+        ],
+        [
+          122,
+          123
+        ],
+        [
+          123,
+          124
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          125,
+          126
+        ],
+        [
+          126,
+          127
+        ],
+        [
+          127,
+          128
+        ],
+        [
+          128,
+          130
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          350,
+          402
+        ],
+        [
+          402,
+          415
+        ],
+        [
+          415,
+          485
+        ],
+        [
+          485,
+          502
+        ],
+        [
+          502,
+          536
+        ],
+        [
+          536,
+          605
+        ],
+        [
+          605,
+          638
+        ],
+        [
+          638,
+          661
+        ],
+        [
+          661,
+          703
+        ],
+        [
+          703,
+          759
+        ],
+        [
+          759,
+          837
+        ],
+        [
+          837,
+          877
+        ],
+        [
+          877,
+          890
+        ],
+        [
+          890,
+          891
+        ],
+        [
+          891,
+          897
+        ],
+        [
+          897,
+          899
+        ],
+        [
+          899,
+          900
+        ],
+        [
+          900,
+          905
+        ],
+        [
+          905,
+          909
+        ],
+        [
+          909,
+          910
+        ],
+        [
+          910,
+          975
+        ],
+        [
+          975,
+          1013
+        ],
+        [
+          1013,
+          1094
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1094,
+          1270
+        ],
+        [
+          1270,
+          1281
+        ],
+        [
+          1281,
+          1282
+        ],
+        [
+          1282,
+          1283
+        ],
+        [
+          1283,
+          1286
+        ],
+        [
+          1286,
+          1288
+        ],
+        [
+          1288,
+          1289
+        ],
+        [
+          1289,
+          1290
+        ],
+        [
+          1334,
+          1336
+        ],
+        [
+          1336,
+          1337
+        ],
+        [
+          1337,
+          1372
+        ],
+        [
+          1372,
+          1398
+        ],
+        [
+          1398,
+          1437
+        ],
+        [
+          1437,
+          1470
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/machine-pool-pairing.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "papi",
+      "id": "01-api",
+      "names": [
+        "api",
+        "readInstanceId",
+        "rawApi",
+        "mintOffer",
+        "pairFrom",
+        "configurePopulation",
+        "withPairingDb",
+        "identity",
+        "join",
+        "startLegacyStub",
+        "poolFile",
+        "readPool",
+        "machineIds",
+        "listedMachines",
+        "tokenNeedles",
+        "codeNeedles",
+        "needles",
+        "scanDataDir",
+        "popRuntimeDeps",
+        "peerAuth",
+        "popCall"
+      ],
+      "ranges": [
+        [
+          131,
+          161
+        ],
+        [
+          161,
+          169
+        ],
+        [
+          169,
+          200
+        ],
+        [
+          200,
+          207
+        ],
+        [
+          207,
+          212
+        ],
+        [
+          212,
+          230
+        ],
+        [
+          230,
+          244
+        ],
+        [
+          244,
+          253
+        ],
+        [
+          253,
+          258
+        ],
+        [
+          258,
+          285
+        ],
+        [
+          285,
+          289
+        ],
+        [
+          289,
+          293
+        ],
+        [
+          293,
+          297
+        ],
+        [
+          297,
+          303
+        ],
+        [
+          303,
+          313
+        ],
+        [
+          313,
+          320
+        ],
+        [
+          320,
+          325
+        ],
+        [
+          325,
+          350
+        ],
+        [
+          1290,
+          1312
+        ],
+        [
+          1312,
+          1317
+        ],
+        [
+          1317,
+          1334
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d0fb8e8eeb4ee49f75a5f07a55bdff6ada63a5f4789c8908c0b0524f0b9f3f53",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "execFileSync",
+      "hangGuardMsFor",
+      "waitFor",
+      "sanitizedGitEnv",
+      "startServer",
+      "pickPort",
+      "TOKEN_PREFIX",
+      "createMachinePool",
+      "poolIdOf",
+      "normalizeCode",
+      "HANG_GUARD_MS",
+      "KIND_OPTOUT",
+      "LEGACY_BULK_ROUTES",
+      "HOSTS",
+      "hosts",
+      "mintedCodes",
+      "seenBodies",
+      "hubRoleApi",
+      "resolveOwnerMachineChannel",
+      "populationTestDeps",
+      "closeAllHubRoleFixtures",
+      "ownerCall",
+      "ownerAuthFixture",
+      "popBody",
+      "populationApi",
+      "populationRuntimeModule",
+      "dispatchApi",
+      "Readable"
+    ],
+    "kinds": {
+      "CODE_SHAPE": "const",
+      "Database": "const",
+      "HANG_GUARD_MS": "const",
+      "HOSTS": "const",
+      "KIND_OPTOUT": "const",
+      "LEGACY_BULK_ROUTES": "const",
+      "LEGACY_STUB_ID": "const",
+      "LOOPBACK_ONLY_PRELOAD_NAME": "const",
+      "LOOPBACK_ONLY_PRELOAD_SOURCE": "const",
+      "POP_POOL": "const",
+      "POP_RUNTIME_POOL": "const",
+      "POP_RUNTIME_SELF": "const",
+      "POP_RUNTIME_T": "const",
+      "POP_T0": "const",
+      "Readable": "const",
+      "TOKEN_PREFIX": "const",
+      "WRONG_CODE": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "closeAllHubRoleFixtures": "const",
+      "controlCodeOnD": "let",
+      "createMachinePool": "const",
+      "dispatchApi": "const",
+      "execFileSync": "const",
+      "fs": "const",
+      "hangGuardMsFor": "const",
+      "hosts": "const",
+      "http": "const",
+      "hubRoleApi": "const",
+      "legacyStub": "let",
+      "loopbackOnlyPreloadPath": "let",
+      "mintedCodes": "const",
+      "normalizeCode": "const",
+      "os": "const",
+      "ownerAuthFixture": "const",
+      "ownerCall": "const",
+      "path": "const",
+      "pickPort": "const",
+      "poolIdOf": "const",
+      "popBody": "const",
+      "populationApi": "const",
+      "populationRuntimeModule": "const",
+      "populationTestDeps": "const",
+      "resolveOwnerMachineChannel": "const",
+      "sanitizedGitEnv": "const",
+      "seenBodies": "const",
+      "startServer": "const",
+      "test": "const",
+      "tmpRoot": "let",
+      "waitFor": "const"
+    },
+    "mutable": [
+      "tmpRoot",
+      "loopbackOnlyPreloadPath",
+      "controlCodeOnD",
+      "legacyStub"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "http",
+      "os",
+      "path",
+      "Database",
+      "CODE_SHAPE",
+      "WRONG_CODE",
+      "LOOPBACK_ONLY_PRELOAD_NAME",
+      "LOOPBACK_ONLY_PRELOAD_SOURCE",
+      "LEGACY_STUB_ID",
+      "POP_POOL",
+      "POP_T0",
+      "POP_RUNTIME_SELF",
+      "POP_RUNTIME_POOL",
+      "POP_RUNTIME_T"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

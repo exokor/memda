@@ -1,0 +1,89 @@
+{
+  "repoRoot": "../../..",
+  "rows": [
+    {
+      "id": "ws-golden-switch-types",
+      "metric": "ws-golden switch types",
+      "ceiling": 0,
+      "target": 0,
+      "wp": "WP-5"
+    },
+    {
+      "id": "route-golden-chain-routes",
+      "metric": "route-golden chain routes",
+      "ceiling": 54,
+      "target": 0,
+      "wp": "WP-5"
+    },
+    {
+      "id": "occluding-dom-writers-index-html",
+      "metric": "occluding-dom-writers (index.html)",
+      "ceiling": 0,
+      "target": 0,
+      "wp": "WP-4"
+    },
+    {
+      "id": "handle-create-span",
+      "metric": "handleCreate span (server.js)",
+      "ceiling": 3421,
+      "target": 800,
+      "wp": "WP-5"
+    },
+    {
+      "id": "handle-memda-api-span",
+      "metric": "handleMemdaApi span (packages/agent/api-memda.js)",
+      "ceiling": 496,
+      "target": 800,
+      "wp": "WP-7"
+    },
+    {
+      "id": "run-agent-loop-internal-span",
+      "metric": "runAgentLoopInternal span (packages/agent/coding-orchestrator.js)",
+      "ceiling": 2715,
+      "target": 800,
+      "wp": "WP-7"
+    },
+    {
+      "id": "chat-span",
+      "metric": "chat span (packages/agent/chat.js)",
+      "ceiling": 2747,
+      "target": 800,
+      "wp": "WP-7"
+    },
+    {
+      "id": "memda-scc-size",
+      "metric": "memda largest require-cycle SCC (packages/agent/brain.js SCC)",
+      "ceiling": 0,
+      "target": 0,
+      "wp": "WP-7"
+    },
+    {
+      "id": "server-js-lines",
+      "metric": "server.js lines",
+      "ceiling": 70254,
+      "target": 65000,
+      "wp": "WP-5"
+    },
+    {
+      "id": "index-html-lines",
+      "metric": "index.html lines",
+      "ceiling": 68371,
+      "target": 55000,
+      "wp": "WP-6"
+    },
+    {
+      "id": "ctm-silent-catches",
+      "metric": "CTM silent catches (direction only)",
+      "ceiling": 1668,
+      "target": 1669,
+      "wp": "direction-only"
+    },
+    {
+      "id": "memda-silent-catches",
+      "metric": "memda silent catches (direction only)",
+      "ceiling": 299,
+      "target": 592,
+      "wp": "direction-only"
+    }
+  ]
+}

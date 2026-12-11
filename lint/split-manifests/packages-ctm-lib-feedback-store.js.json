@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/feedback-store.js",
+  "kind": "cjs",
+  "planSha256": "dae0464643f08196009e09bd57c613f65529d185b6aea56eeba3822db1ce65c7",
+  "state": "packages/ctm/lib/feedback-store/state.js",
+  "files": [
+    "packages/ctm/lib/feedback-store.js",
+    "packages/ctm/lib/feedback-store/state.js",
+    "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "packages/ctm/lib/feedback-store/init/01.js"
+  ],
+  "names": {
+    "registerDbModule": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "_coreDb": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "nowIso": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "id": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "cleanText": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "cleanHtml": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "cleanEnum": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "normalizeConsent": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "json": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "stringify": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "hashText": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "ensureFeedbackSchema": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "addEvent": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "tableExists": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "resolveSessionIdentity": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "sessionConversationSourceIds": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "placeholders": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "pickSessionFacts": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "normalizeInput": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "createFeedbackDraft": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "updateFeedback": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "getFeedbackRow": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "parseItem": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "getFeedback": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "addAttachment": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "removeAttachment": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "summarizeMessages": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "messageContext": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "scrollbackContext": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "createContextCandidate": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "buildContextCandidates": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "refreshContextItems": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "updateContextItems": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "hasExpectedActual": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "hasReproWords": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "triageFeedback": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "appendClarification": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "includedContextItems": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "attachmentManifest": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "evidenceManifest": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "buildMemdaPayload": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "buildRemotePayload": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "submitFeedback": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "markMemdaResult": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+    "markRemoteResult": "packages/ctm/lib/feedback-store/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "registerDbModule",
+      "originalLine": 27
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "_coreDb",
+      "originalLine": 30
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "nowIso",
+      "originalLine": 38
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "id",
+      "originalLine": 42
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "cleanText",
+      "originalLine": 46
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "cleanHtml",
+      "originalLine": 50
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "cleanEnum",
+      "originalLine": 54
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "normalizeConsent",
+      "originalLine": 59
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "json",
+      "originalLine": 64
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "stringify",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "hashText",
+      "originalLine": 77
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "ensureFeedbackSchema",
+      "originalLine": 81
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "addEvent",
+      "originalLine": 181
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "tableExists",
+      "originalLine": 186
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "resolveSessionIdentity",
+      "originalLine": 190
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "sessionConversationSourceIds",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "placeholders",
+      "originalLine": 249
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "pickSessionFacts",
+      "originalLine": 253
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "normalizeInput",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "createFeedbackDraft",
+      "originalLine": 307
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "updateFeedback",
+      "originalLine": 327
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "getFeedbackRow",
+      "originalLine": 347
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "parseItem",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "getFeedback",
+      "originalLine": 363
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "addAttachment",
+      "originalLine": 375
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "removeAttachment",
+      "originalLine": 402
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "summarizeMessages",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "messageContext",
+      "originalLine": 417
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "scrollbackContext",
+      "originalLine": 450
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "createContextCandidate",
+      "originalLine": 464
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "buildContextCandidates",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "refreshContextItems",
+      "originalLine": 527
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "updateContextItems",
+      "originalLine": 563
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "hasExpectedActual",
+      "originalLine": 581
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "hasReproWords",
+      "originalLine": 586
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "triageFeedback",
+      "originalLine": 590
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "appendClarification",
+      "originalLine": 652
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "includedContextItems",
+      "originalLine": 664
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "attachmentManifest",
+      "originalLine": 668
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "evidenceManifest",
+      "originalLine": 679
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "buildMemdaPayload",
+      "originalLine": 698
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "buildRemotePayload",
+      "originalLine": 732
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "submitFeedback",
+      "originalLine": 766
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "markMemdaResult",
+      "originalLine": 780
+    },
+    {
+      "file": "packages/ctm/lib/feedback-store/parts/01-functions.js",
+      "name": "markRemoteResult",
+      "originalLine": 788
+    }
+  ],
+  "oversize": []
+}

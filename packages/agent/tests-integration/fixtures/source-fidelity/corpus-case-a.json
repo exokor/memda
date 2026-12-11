@@ -1,0 +1,43 @@
+{
+  "_synthetic": "Invented fixture for the source-fidelity replay test: made-up names, numbers and a made-up allotment ledger. It reproduces the read-model shape only; no real session, person or event is recorded.",
+  "ok": true,
+  "session_id": "sess-writer",
+  "passages": [
+    {
+      "id": "F1",
+      "at": "2026-11-17T09:00:02.000Z",
+      "tool": "Read /tmp/packet-a.md",
+      "text": "Packet A: allotment ledger for Alice Example, 2026 season. Prepared by the plot desk from the site log.\nPlot table, row 1: tomato seedlings planted by Alice Example in 2026 = 43; beds weeded = 12\nPlot table, row 2: seed packets sown by Alice Example in 2026 = 18; trays pricked out = 9\nPlot table, row 3: watering rounds made by Alice Example in 2026 = 27; notes filed = 21\nPlot table, row 4: volunteer shifts declined by Alice Example in 2026 = 4; handovers recorded = 6\nSeedlings planted in 2026: 43\nAlice Example note 1: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 2: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 3: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit."
+    },
+    {
+      "id": "F2",
+      "at": "2026-11-17T09:00:02.000Z",
+      "tool": "Read /tmp/packet-a.md",
+      "text": "Alice Example note 4: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 5: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 6: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 7: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 8: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 9: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 10: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit.\nAlice Example note 11: the allotment ran on a weekly rota through the 2026 season and the site log recorded every visit."
+    }
+  ],
+  "quantities": {
+    "draft": [
+      "2026",
+      "43",
+      "12",
+      "5804"
+    ],
+    "not_in_sources": [
+      "5804"
+    ]
+  },
+  "stats": {
+    "files": 3,
+    "bytes": 42180,
+    "tool_results": 3,
+    "candidates": 9,
+    "kept": 2,
+    "authored_excluded": 1,
+    "provenance_files": 3,
+    "scan_ms": 17,
+    "provenance_ms": 4
+  },
+  "gaps": [],
+  "remote": []
+}

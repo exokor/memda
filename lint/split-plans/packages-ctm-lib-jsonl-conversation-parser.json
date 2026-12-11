@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/jsonl-conversation-parser.js",
+  "kind": "cjs",
+  "sourceSha256": "9b2e5868a8edb23495e02350a1ab719c76c76da5feea60a5602944fc082b8c93",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/jsonl-conversation-parser",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "claudeFileSessionId",
+        "_jsonlContentText",
+        "_isClaudeSubagentJsonlPath",
+        "_readSubagentFileInfo",
+        "_parseJsonlIntoMessages",
+        "_parseJsonlTailIntoMessages",
+        "parseSessionFiles"
+      ],
+      "ranges": [
+        [
+          47,
+          55
+        ],
+        [
+          63,
+          79
+        ],
+        [
+          79,
+          83
+        ],
+        [
+          89,
+          108
+        ],
+        [
+          108,
+          411
+        ],
+        [
+          411,
+          431
+        ],
+        [
+          431,
+          568
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          41
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          83,
+          89
+        ],
+        [
+          568,
+          582
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "parseCodexJsonlIntoMessages",
+      "parseCodexJsonlFileIntoMessages",
+      "createCodexUserDeduper",
+      "codexRolloutIdFromPath",
+      "transcriptSource",
+      "claudeQueuedPromptEntry",
+      "sortTimelineMessagesInPlace",
+      "claudeUserRowShape",
+      "MemdaReasoningFold",
+      "turnTerminalNoticeMessage",
+      "structuredCaptureEnabled",
+      "compactBoundaryMessage",
+      "compactSummaryMessage",
+      "reasoningMessage",
+      "toolCallMessage",
+      "toolResultMessage",
+      "_usageMetadata",
+      "_normalizeExplicitSubagentInfo",
+      "LARGE_SESSION_TAIL_THRESHOLD_BYTES",
+      "LARGE_SESSION_TAIL_READ_BYTES",
+      "LATENCY_SENSITIVE_SYNC_BUDGET_BYTES",
+      "PARSE_MAX_SYNC_SIZE",
+      "PARSE_SMALL_FILE_THRESHOLD",
+      "_subagentFileInfoCache"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "_SESSION_FILE_UUID_RE"
+    ],
+    "kinds": {
+      "fs": "const",
+      "path": "const",
+      "parseCodexJsonlIntoMessages": "const",
+      "parseCodexJsonlFileIntoMessages": "const",
+      "createCodexUserDeduper": "const",
+      "codexRolloutIdFromPath": "const",
+      "transcriptSource": "const",
+      "claudeQueuedPromptEntry": "const",
+      "sortTimelineMessagesInPlace": "const",
+      "claudeUserRowShape": "const",
+      "MemdaReasoningFold": "const",
+      "turnTerminalNoticeMessage": "const",
+      "structuredCaptureEnabled": "const",
+      "compactBoundaryMessage": "const",
+      "compactSummaryMessage": "const",
+      "reasoningMessage": "const",
+      "toolCallMessage": "const",
+      "toolResultMessage": "const",
+      "_usageMetadata": "const",
+      "_normalizeExplicitSubagentInfo": "const",
+      "_SESSION_FILE_UUID_RE": "const",
+      "LARGE_SESSION_TAIL_THRESHOLD_BYTES": "const",
+      "LARGE_SESSION_TAIL_READ_BYTES": "const",
+      "LATENCY_SENSITIVE_SYNC_BUDGET_BYTES": "const",
+      "PARSE_MAX_SYNC_SIZE": "const",
+      "PARSE_SMALL_FILE_THRESHOLD": "const",
+      "_subagentFileInfoCache": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

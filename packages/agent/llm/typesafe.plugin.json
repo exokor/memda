@@ -1,0 +1,18 @@
+{
+  "id": "typesafe",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "TypeSafe AI System One (jev) decide-only API; no chat",
+  "entry": "./typesafe.js",
+  "factoryExport": "createTypesafeProvider",
+  "label": "TypeSafe AI",
+  "defaultModel": "jev-latest",
+  "modelPrefixes": ["jev"],
+  "capabilities": {
+    "decide": true
+  },
+  "requires": {
+    "envOneOf": ["TYPESAFE_API_KEY"]
+  }
+}

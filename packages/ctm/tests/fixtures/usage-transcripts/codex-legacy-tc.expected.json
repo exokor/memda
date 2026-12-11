@@ -1,0 +1,20 @@
+{
+  "fixture": "codex-legacy-tc.jsonl",
+  "provider": "codex",
+  "cli_version": "0.155.1",
+  "thread_id": "0190aaaa-0000-7000-8000-000000000003",
+  "line_count": 12,
+  "token_usage_record_lines": 0,
+  "token_count_lines": 6,
+  "expected_attempts": 4,
+  "attempt_lines": [4, 6, 11, 12],
+  "delta_source": ["last", "last", "last", "component_difference"],
+  "by_model": {
+    "gpt-6-sol": { "attempts": 2, "input_tokens": 3000, "cached_input_tokens": 2600, "cache_write_input_tokens": 0, "output_tokens": 250, "reasoning_output_tokens": 30, "total_tokens": 3250 },
+    "gpt-6.1-sol": { "attempts": 2, "input_tokens": 1500, "cached_input_tokens": 1200, "cache_write_input_tokens": 0, "output_tokens": 140, "reasoning_output_tokens": 20, "total_tokens": 1640 }
+  },
+  "diagnostics": { "foreign_thread_skipped": 0, "duplicate_token_count": 1, "recompute_skipped": 0, "counter_resets": 1 },
+  "reset_line": 7,
+  "epochs": 2,
+  "last_total_token_usage": { "input_tokens": 2700, "cached_input_tokens": 2100, "cache_write_input_tokens": 0, "output_tokens": 260, "reasoning_output_tokens": 30, "total_tokens": 2960 }
+}

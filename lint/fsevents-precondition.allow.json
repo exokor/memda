@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "files": {
+    "packages/ctm/tests-integration/sqlite-write-lock-churn.test.js": "retried sentinel per poll: awaitWatcherBarrier (:72) writes a fresh <prefix><n> sentinel file on every waitFor poll, so a silently dropped FSEvents delivery is followed by the next probe and the barrier still settles",
+    "packages/agent/tests-integration/mcp-gateway-config-reload.test.js": "poll fallback: the tests (:334, :363) replace fs.watch with t.mock.method(fs, 'watch', …) so it never emits, and the reload is driven by the fs.watchFile stat-poll backstop — the delivery loss is the test's premise, not a host fault",
+    "tests/test-process-launcher.test.js": "poll is the real detector: the progress reporter (:1090-1132) honors its stop file through the poll timer, and the preload installs/replaces fs.watch (mode 'real' keeps the real one as a secondary path), so the assertion holds with or without FSEvents"
+  }
+}

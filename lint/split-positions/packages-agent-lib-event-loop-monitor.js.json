@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/event-loop-monitor.js",
+  "planSha256": "8f9f179bc14086832cb8920b24c9ce7d42c3943c504a9302df8ecd37ffbdfdbb",
+  "files": {
+    "packages/agent/lib/event-loop-monitor/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:errorSink",
+          "lines": 2
+        },
+        {
+          "key": "const:monitorEventLoopDelay,performance,PerformanceObserver",
+          "lines": 17
+        },
+        {
+          "key": "const:isMainThread,threadId",
+          "lines": 1
+        },
+        {
+          "key": "const:eventLoopMonitorEnabled",
+          "lines": 1
+        },
+        {
+          "key": "const:PerformanceIncidentStore,classifyIncident",
+          "lines": 1
+        },
+        {
+          "key": "let:_histogram",
+          "lines": 2
+        },
+        {
+          "key": "let:_timer,_clearTimer",
+          "lines": 1
+        },
+        {
+          "key": "let:_peakMs",
+          "lines": 1
+        },
+        {
+          "key": "let:_lastWarn",
+          "lines": 1
+        },
+        {
+          "key": "let:_onWarn",
+          "lines": 1
+        },
+        {
+          "key": "let:_getContext",
+          "lines": 1
+        },
+        {
+          "key": "let:_profileRecorder",
+          "lines": 1
+        },
+        {
+          "key": "let:_resourceSampler",
+          "lines": 1
+        },
+        {
+          "key": "let:_gcObserver",
+          "lines": 1
+        },
+        {
+          "key": "let:_gcWindow",
+          "lines": 1
+        },
+        {
+          "key": "let:_previousCpu",
+          "lines": 1
+        },
+        {
+          "key": "let:_previousWallNs",
+          "lines": 1
+        },
+        {
+          "key": "let:_previousElu",
+          "lines": 1
+        },
+        {
+          "key": "let:_sampleMs",
+          "lines": 1
+        },
+        {
+          "key": "let:_samples",
+          "lines": 1
+        },
+        {
+          "key": "const:_incidents",
+          "lines": 4
+        },
+        {
+          "key": "const:_ms",
+          "lines": 3
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 21
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 24
+        }
+      ]
+    },
+    "packages/agent/lib/event-loop-monitor/parts/01-safe-string.js": {
+      "blocks": [
+        {
+          "key": "fn:_safeString",
+          "lines": 9
+        },
+        {
+          "key": "fn:_safeContext",
+          "lines": 16
+        },
+        {
+          "key": "fn:_freshRuntimeRecent",
+          "lines": 11
+        },
+        {
+          "key": "fn:_summarizeContext",
+          "lines": 43
+        },
+        {
+          "key": "fn:_processContext",
+          "lines": 13
+        },
+        {
+          "key": "fn:_resourceSample",
+          "lines": 44
+        },
+        {
+          "key": "fn:isRunning",
+          "lines": 4
+        },
+        {
+          "key": "fn:start",
+          "lines": 163
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        }
+      ]
+    },
+    "packages/agent/lib/event-loop-monitor/parts/02-stats.js": {
+      "blocks": [
+        {
+          "key": "fn:stats",
+          "lines": 47
+        },
+        {
+          "key": "fn:recordExternalIncident",
+          "lines": 26
+        },
+        {
+          "key": "fn:stop",
+          "lines": 30
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        }
+      ]
+    }
+  }
+}

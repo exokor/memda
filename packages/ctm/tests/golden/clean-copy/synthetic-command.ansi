@@ -1,0 +1,23 @@
+[0m[48;5;237m  [0m[38;5;231;48;5;237msync complete: 2 hosts[0m[48;5;237m                                                                                                                                                                                            [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mok  /srv/app/instance-id.json[0m[48;5;237m                                                                                                                                                                                     [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mok  /srv/app/host-identity.json[0m[48;5;237m                                                                                                                                                                                   [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mcanonical      /etc/app/config.json[0m[48;5;237m                                                                                                                                                                               [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mcanonical      /home/example/.config/app/mcp.json[0m[48;5;237m                                                                                                                                                                 [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mabsent         /home/example/.config/other/mcp_config.json[0m[48;5;237m                                                                                                                                                        [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237mcanonical      Library/Application Support/App/app_config.json[0m[48;5;237m                                                                                                                                                    [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237m01-02 13:59:26 previous service stopped; running the switch[0m[48;5;237m                                                                                                                                                       [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237m01-02 14:04:27 switch still running (300s)[0m[48;5;237m                                                                                                                                                                        [0m[0m
+[0m[48;5;237m  [0m[38;5;231;48;5;237m01-02 14:09:29 switch still running (600s)[0m[48;5;237m                                                                                                                                                                        [0m[0m
+[0m
+[0m[38;5;231m●[0m The service only logs a heartbeat while the switch runs, and it says too little.[0m
+  The migrator itself writes no progress line until it finishes. You can still watch what it's working on from the files it writes in your terminal; this refreshes every 10 seconds:[0m
+[0m
+  [0m[38;5;153mcd /srv/app; while :; do clear; date; ps -o pid,etime,%cpu,rss,command -p "$(pgrep -f 'run-server.js serve' | paste -sd, -)" 2>/dev/null | cut -c1-110; echo; ls -lhT /var/log/app/current/*/*.log [0m[0m
+  [0m[38;5;153m/srv/app/state/*.json /srv/app/archive/2026/*/*.gz /srv/app/exports/*.csv 2>/dev/null | awk '{print $5, $8, $10}'; [ -f /var/log/app/server.err ] && tail -3 /var/log/app/server.err | cut -c1-150; [0m[0m
+  [0m[38;5;153msleep 10; done[0m[0m
+[0m
+  How to read it, in order:[0m
+[0m
+  ┌─────────────────────────────────────────────┬─────────────────────────────────────────────┐[0m
+  │            What you see                     │                              Phase                              │[0m
+  └─────────────────────────────────────────────┴─────────────────────────────────────────────┘[0m

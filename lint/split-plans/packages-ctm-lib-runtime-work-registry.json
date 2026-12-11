@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/runtime-work-registry.js",
+  "kind": "cjs",
+  "sourceSha256": "392d1d1e94e0b7bb424ecfca85a4c21218d78b55c9e72738c937af78048e3378",
+  "cap": 1340,
+  "target": 950,
+  "layout": {
+    "dir": "packages/ctm/lib/runtime-work-registry",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-tool-event",
+      "alias": "toolEvent",
+      "names": [
+        "nowDefault",
+        "cleanText",
+        "stableJsonPreview",
+        "toolEventName",
+        "toolEventId",
+        "kindForTool",
+        "taskPublicShape",
+        "normalizeDbTask",
+        "publicTaskWithStaleActiveGuard",
+        "buildRuntimeWorkSnapshot",
+        "createRuntimeWorkRegistry"
+      ],
+      "ranges": [
+        [
+          20,
+          24
+        ],
+        [
+          24,
+          31
+        ],
+        [
+          31,
+          41
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          49,
+          57
+        ],
+        [
+          57,
+          84
+        ],
+        [
+          84,
+          112
+        ],
+        [
+          112,
+          132
+        ],
+        [
+          132,
+          185
+        ],
+        [
+          725,
+          729
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          185,
+          725
+        ],
+        [
+          729,
+          738
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "TS",
+      "dispatchOwnerMutation",
+      "ACTIVE_STATUSES",
+      "TERMINAL_STATUSES",
+      "RECENT_COMPLETED_MS",
+      "ACTIVE_TASK_STALE_MS",
+      "STOPPING_STALE_MS",
+      "RuntimeWorkRegistry"
+    ],
+    "pure": [
+      "MAX_SNAPSHOT_TASKS"
+    ],
+    "kinds": {
+      "TS": "const",
+      "dispatchOwnerMutation": "const",
+      "ACTIVE_STATUSES": "const",
+      "TERMINAL_STATUSES": "const",
+      "RECENT_COMPLETED_MS": "const",
+      "MAX_SNAPSHOT_TASKS": "const",
+      "ACTIVE_TASK_STALE_MS": "const",
+      "STOPPING_STALE_MS": "const",
+      "RuntimeWorkRegistry": "class"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": []
+}

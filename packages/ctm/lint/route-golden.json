@@ -1,0 +1,4333 @@
+{
+  "chain": [],
+  "table": [
+    {
+      "group": "access-methods",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/access-methods"
+    },
+    {
+      "group": "access-methods",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/access-methods/preview"
+    },
+    {
+      "group": "access-methods",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/access-methods/apply"
+    },
+    {
+      "group": "access-methods",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/access-methods/confirm"
+    },
+    {
+      "group": "access-methods",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/access-methods/rollback"
+    },
+    {
+      "group": "access-status",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/access/status"
+    },
+    {
+      "group": "storage-shadow",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/storage/shadow-stats"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/domain-split"
+    },
+    {
+      "group": "access",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/auth/ws-ticket"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/me"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/identity"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/phone/health"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/phone/admin-health"
+    },
+    {
+      "group": "access",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/phone/return-receipt"
+    },
+    {
+      "group": "access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/rules"
+    },
+    {
+      "group": "access",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/auth/"
+    },
+    {
+      "group": "access",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/push/"
+    },
+    {
+      "group": "access",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/remote/"
+    },
+    {
+      "group": "admin-settings",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/admin\\/settings\\/(?<key>[^/]+)$"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/agent-bundles/missing"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/agent-bundles/blobs"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/agent-bundles\\/blobs\\/([0-9a-f]{64})$"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/agent-bundles\\/manifests\\/([^/]+)$"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/agent-bundles\\/have-tree\\/([^/]+)$"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-bundles/capabilities"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-skills/inventory"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-skills/export"
+    },
+    {
+      "group": "agent-bundles",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/agent-skills/retire"
+    },
+    {
+      "group": "agent-memory-injections",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-memory/injections"
+    },
+    {
+      "group": "agent-memory-injections",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/agent-memory\\/injections\\/[^/]+\\/turn$"
+    },
+    {
+      "group": "agent-memory",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/agent-memory/context"
+    },
+    {
+      "group": "agent-memory",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-memory/scope"
+    },
+    {
+      "group": "agent-memory",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/agent-memory/repositories"
+    },
+    {
+      "group": "agent-memory",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session/source-corpus"
+    },
+    {
+      "group": "approval-delivery-action",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/approvals\\/([^/]+)\\/action$"
+    },
+    {
+      "group": "approver",
+      "method": "GET",
+      "kind": "prefix",
+      "spec": "/api/approver/debug/"
+    },
+    {
+      "group": "approver",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/approver/status"
+    },
+    {
+      "group": "backup-retention",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/storage/backup-retention"
+    },
+    {
+      "group": "backup-retention",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/storage/backup-retention"
+    },
+    {
+      "group": "box-replica",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/replica/v1/begin"
+    },
+    {
+      "group": "box-replica",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/replica/v1/groups"
+    },
+    {
+      "group": "box-replica",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/replica/v1/pages"
+    },
+    {
+      "group": "box-replica",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/replica/v1/commit"
+    },
+    {
+      "group": "box-replica",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/box-replica/pause"
+    },
+    {
+      "group": "box-replica",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/box-replica/pause"
+    },
+    {
+      "group": "brand-window",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/brand-window/open"
+    },
+    {
+      "group": "brand-window",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/brand-window/close"
+    },
+    {
+      "group": "brand-window",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/brand-window"
+    },
+    {
+      "group": "chrome-door",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/chrome-door/tools"
+    },
+    {
+      "group": "chrome-door",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/chrome-door/call"
+    },
+    {
+      "group": "chrome-door",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/chrome-door/status"
+    },
+    {
+      "group": "chrome-door",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/chrome-door/need"
+    },
+    {
+      "group": "codex-store",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/codex/session-store"
+    },
+    {
+      "group": "codex-store",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/codex/session-store/prune"
+    },
+    {
+      "group": "conversation-sync",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/conversation/v2/vector"
+    },
+    {
+      "group": "conversation-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/conversation/v2/changes"
+    },
+    {
+      "group": "conversation-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/conversation/v2/apply"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/claim"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/coordinator-switch\\/claim\\/([^/]+)$"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/fence"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/capacity"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/rehome"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/facts"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch/preflight"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/coordinator-switch"
+    },
+    {
+      "group": "coordinator-switch",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/coordinator-switch\\/([^/]+)$"
+    },
+    {
+      "group": "dev-fault",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/dev/fault/terminal"
+    },
+    {
+      "group": "dev-fault",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/dev/fault/terminal"
+    },
+    {
+      "group": "dev-fault",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/dev/fault/force-launch-plan-timeout"
+    },
+    {
+      "group": "dev-fault",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/dev/fault/force-launch-plan-timeout"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/client-freeze"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/client-health/ping"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/lifecycle"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/session-resources"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/session-diagnostics"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/client-health/recent"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/resume-metrics"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/restart-outcomes"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/block-main"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/pairable-origins"
+    },
+    {
+      "group": "diagnostics",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/pairable-origins"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/codex-burst"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/client-health"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/write-lock"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/version"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/db-owner"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/conversation-freshness"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/conversation-import"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/db-census"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/main-db-top"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/uploads"
+    },
+    {
+      "group": "diagnostics",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/db-owner-wedge"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/perf-summary"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/main-db-budget"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/fs-census"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/event-loop"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/restore-admission"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/main-watchdog"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/watcher"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/render-churn"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/session-viewers"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/submissions"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/restarts"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/receipt-exits"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/context-budget"
+    },
+    {
+      "group": "diagnostics",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/self-restart"
+    },
+    {
+      "group": "disk-reaper",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/disk-reaper/ownership"
+    },
+    {
+      "group": "disk-reaper",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/disk-reaper/status"
+    },
+    {
+      "group": "disk-reaper",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/disk-reaper/run"
+    },
+    {
+      "group": "disk-reaper",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/disk-reaper/alarm-check"
+    },
+    {
+      "group": "egress",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/egress/status"
+    },
+    {
+      "group": "egress",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/egress/check"
+    },
+    {
+      "group": "egress",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/egress/detect"
+    },
+    {
+      "group": "egress",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/egress/proxy"
+    },
+    {
+      "group": "fleet",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/fleet/status"
+    },
+    {
+      "group": "fleet",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/fleet/bundle"
+    },
+    {
+      "group": "github-account-sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/github-account"
+    },
+    {
+      "group": "github-account-sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/github-account$"
+    },
+    {
+      "group": "health",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/health"
+    },
+    {
+      "group": "host-stats",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/host/stats"
+    },
+    {
+      "group": "host-stats",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/host/fsevents-health"
+    },
+    {
+      "group": "hub-bridge-demand",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/demand"
+    },
+    {
+      "group": "hub-bridge-peer",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/peer"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/status"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/call"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/put"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/relay"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/hub-bridge\\/members\\/(?<machine>[^/]+)\\/relay-setup$"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/hub-bridge\\/members\\/(?<machine>[^/]+)\\/relay-setup-state$"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/grants"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/grants"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/grants"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/hub-bridge\\/pending\\/(?<id>[^/]+)\\/deny$"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/chrome-status"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/machine-sessions"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/trust"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/trust"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/audit"
+    },
+    {
+      "group": "hub-bridge",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/hub-bridge/audit"
+    },
+    {
+      "group": "lane-probe",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/lane-probe/run"
+    },
+    {
+      "group": "lane-probe",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/lane-probe/related"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hub-role"
+    },
+    {
+      "group": "hub-role",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hub-role/preflight"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/hub-role"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/hub-role\\/operations\\/([^/]+)$"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machine-responsibilities"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-responsibilities\\/([^/]+)$"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-responsibilities\\/([^/]+)\\/move$"
+    },
+    {
+      "group": "hub-role",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-identity/successor"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/population-assignment"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/population-assignment"
+    },
+    {
+      "group": "hub-role",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/population-assignment/auto"
+    },
+    {
+      "group": "hub-role",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/hub-role\\/preflight$"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/hub-role$"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/hub-role\\/operations\\/([^/]+)$"
+    },
+    {
+      "group": "hub-role",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/population-assignment$"
+    },
+    {
+      "group": "hub-role",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/population-assignment$"
+    },
+    {
+      "group": "liveness",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/livez"
+    },
+    {
+      "group": "liveness",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/readyz"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/v1/logs"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/otlp/v1/logs"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "prefix",
+      "spec": "/hook/"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "prefix",
+      "spec": "/hook/claude/"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/hook/codex/stop"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/hook/codex/pre-tool-use"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "prefix",
+      "spec": "/hook/gemini/"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "prefix",
+      "spec": "/hook/opencode/"
+    },
+    {
+      "group": "agent-ingest",
+      "method": "POST",
+      "kind": "prefix",
+      "spec": "/hook/cursor/"
+    },
+    {
+      "group": "landing-caller",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/landing/caller-verify"
+    },
+    {
+      "group": "landing",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/landing/status"
+    },
+    {
+      "group": "landing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/landing/run"
+    },
+    {
+      "group": "landing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/landing/submit"
+    },
+    {
+      "group": "landing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/landing/owner-merge"
+    },
+    {
+      "group": "lead-policy-cell-moves",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/lead-policy/cell-moves"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/requests"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/poll$"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/requests"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/approve$"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/deny$"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/dismiss$"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/join-outbound"
+    },
+    {
+      "group": "machine-pairing-requests",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/join-outbound"
+    },
+    {
+      "group": "machine-pairing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/offers"
+    },
+    {
+      "group": "machine-pairing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/join"
+    },
+    {
+      "group": "machine-pairing",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/identity"
+    },
+    {
+      "group": "machine-pairing",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-pairing/lan-key-proof"
+    },
+    {
+      "group": "machine-pool",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/roster"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/roster"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/rotate"
+    },
+    {
+      "group": "machine-pool",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/rotation"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/rotate-start"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/leave"
+    },
+    {
+      "group": "machine-pool",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/status"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/create"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/adopt-legacy"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/adopt-invite"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/reset-local"
+    },
+    {
+      "group": "machine-pool",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machine-self"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-self"
+    },
+    {
+      "group": "machine-pool",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machine-self/uplink"
+    },
+    {
+      "group": "population-directory",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/directory/member"
+    },
+    {
+      "group": "population-directory",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/directory/changed"
+    },
+    {
+      "group": "population-directory",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/directory"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machines"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machines"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machines/pair"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/machines/ssh-add"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machines/pair/attempt"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/machines/nearby"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/remove$"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/lan-repin$"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/health-history$"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/skills\\/import$"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/skills\\/retire$"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/skills\\/preview$"
+    },
+    {
+      "group": "machines",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/skills\\/exclude-plugins$"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/models/availability"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/models/remove"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/models/import"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/models\\/remove$"
+    },
+    {
+      "group": "machines",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/models\\/copyable$"
+    },
+    {
+      "group": "machines",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/machines\\/([^/]+)\\/models\\/copy$"
+    },
+    {
+      "group": "mdm-pppc",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/mdm/pppc/profile"
+    },
+    {
+      "group": "mdm-pppc",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/mdm/pppc/push"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/memda/conversations/orphans"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/memda/history-repair/metrics"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/storage/conversation-migration/status"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/memda/prompt-purge/legacy-migration"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/memda/prompt-purge/legacy-migration-intents"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/mcp"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/memda/"
+    },
+    {
+      "group": "memda-bridge",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/models"
+    },
+    {
+      "group": "memda-repair",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/memda/repair/status"
+    },
+    {
+      "group": "memda-repair",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/memda/repair/start"
+    },
+    {
+      "group": "memda-repair",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/memda/repair/dismiss"
+    },
+    {
+      "group": "memory-sync",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/vector"
+    },
+    {
+      "group": "memory-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/changes"
+    },
+    {
+      "group": "memory-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/apply"
+    },
+    {
+      "group": "memory-sync",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/digest"
+    },
+    {
+      "group": "memory-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/join/chunk"
+    },
+    {
+      "group": "memory-sync",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/join/transfer"
+    },
+    {
+      "group": "memory-sync",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/join/import"
+    },
+    {
+      "group": "memory-sync",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/brain/v2/join/status"
+    },
+    {
+      "group": "microsoft-owner-public",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/owner/status"
+    },
+    {
+      "group": "microsoft-owner-public",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/microsoft/start"
+    },
+    {
+      "group": "microsoft-owner-public",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/microsoft/callback"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/auth/owner/session"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/auth/owner/activity"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/auth/microsoft/logout"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/microsoft-owner/enrollment"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/microsoft-owner/candidates"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/microsoft-owner/bind"
+    },
+    {
+      "group": "microsoft-owner",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/setup/microsoft-owner/binding"
+    },
+    {
+      "group": "restart",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/restart/ctm/preflight"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/ctm/coop-jobs-status"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/ctm/session-rows-status"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/ctm/retire-legacy-stores"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/ctm/vacuum"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/hooks"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/hooks"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/otel/status"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/otel/plan-install"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/otel/prompt-dismiss"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/otel/install"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/otel/uninstall"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/projects"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/path-suggest"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/path-status"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/rules"
+    },
+    {
+      "group": "misc-ops",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/rules"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/rules/list"
+    },
+    {
+      "group": "misc-ops",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/debug/clients"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/debug/screen-probe"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/conversation/debt/redrive"
+    },
+    {
+      "group": "misc-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/restart/ctm"
+    },
+    {
+      "group": "misc-ops",
+      "method": "DELETE",
+      "kind": "prefix",
+      "spec": "/api/hooks/"
+    },
+    {
+      "group": "models",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/models/available-agents"
+    },
+    {
+      "group": "models",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/models/available-agents/enabled"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/check"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/plan"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/upgrade-jobs"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/upgrade-job"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/auto-update"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/agent-versions/upgrade"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/health"
+    },
+    {
+      "group": "models",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/models/overview"
+    },
+    {
+      "group": "models",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/models/lead-default"
+    },
+    {
+      "group": "models",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/models/lead-default"
+    },
+    {
+      "group": "models",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/internal/model-registry/changed"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/task-grouping/status"
+    },
+    {
+      "group": "usage",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/tasks$"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/prompt$"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/calls$"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage$"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/attempts"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/health"
+    },
+    {
+      "group": "usage",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/analytics"
+    },
+    {
+      "group": "usage",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/usage/backfill"
+    },
+    {
+      "group": "usage-reporting",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/usage/reporting"
+    },
+    {
+      "group": "usage-reporting",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/budget-report"
+    },
+    {
+      "group": "usage-reporting",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage/billing-comparison"
+    },
+    {
+      "group": "usage-reporting",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/usage\\/export\\/[^/]+\\/download$"
+    },
+    {
+      "group": "usage-reporting",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/[^/]+\\/usage\\/export$"
+    },
+    {
+      "group": "outcome-facts",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/outcome-facts$"
+    },
+    {
+      "group": "outcome-facts",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/workers\\/([^/]+)\\/outcome-facts$"
+    },
+    {
+      "group": "owner-asks",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-asks"
+    },
+    {
+      "group": "owner-asks",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-asks/status"
+    },
+    {
+      "group": "owner-asks",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-asks/ledger-summary"
+    },
+    {
+      "group": "owner-asks",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/owner-asks/decide"
+    },
+    {
+      "group": "owner-asks",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/owner-asks/seen"
+    },
+    {
+      "group": "owner-presence",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-presence"
+    },
+    {
+      "group": "peer-traffic-ledger",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/traffic/peer-ledger"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/programs/grants/queued"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/queue$"
+    },
+    {
+      "group": "permissions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/permissions/doctor"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/permissions/check"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/permissions/decline"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/permissions/memda-check"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/permissions/memda-register"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/approval/hook"
+    },
+    {
+      "group": "permissions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/permissions/memda-record"
+    },
+    {
+      "group": "permissions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/approval-ai-refinement/warnings"
+    },
+    {
+      "group": "permissions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/approval-ai-refinement/rules"
+    },
+    {
+      "group": "permissions",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/"
+    },
+    {
+      "group": "phone-access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/phone-access/plan"
+    },
+    {
+      "group": "phone-access",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/phone-access/approve"
+    },
+    {
+      "group": "phone-access",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/phone-access/reject"
+    },
+    {
+      "group": "phone-access",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/phone-access/anchor-facts"
+    },
+    {
+      "group": "phone-auth",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/phone-auth/export"
+    },
+    {
+      "group": "phone-auth",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/phone-auth/import"
+    },
+    {
+      "group": "plugin-inventory",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/plugins/inventory"
+    },
+    {
+      "group": "plugin-ops",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/plugins/ops"
+    },
+    {
+      "group": "plugin-parity",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/plugins"
+    },
+    {
+      "group": "plugin-parity",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/pool/plugins/expected"
+    },
+    {
+      "group": "plugin-parity",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/plugins/expected/adopt"
+    },
+    {
+      "group": "plugin-parity",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/plugins/fix"
+    },
+    {
+      "group": "pool-config",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/config"
+    },
+    {
+      "group": "pool-config",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/pool/config"
+    },
+    {
+      "group": "pool-config",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/pool\\/config\\/([^/]+)\\/override$"
+    },
+    {
+      "group": "pool-config",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/pool\\/config\\/([^/]+)\\/override$"
+    },
+    {
+      "group": "pool-credentials",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/credentials"
+    },
+    {
+      "group": "pool-credentials",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/pool/credentials"
+    },
+    {
+      "group": "pool-credentials",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/credentials/status"
+    },
+    {
+      "group": "pool-credentials",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/pool/credentials/share"
+    },
+    {
+      "group": "pool-credentials",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/pool/credentials/forget"
+    },
+    {
+      "group": "pool-replica-sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/pool\\/replica-sessions\\/([^/]+)\\/([^/]+)$"
+    },
+    {
+      "group": "pool-replicas",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/pool/replicas"
+    },
+    {
+      "group": "population-history",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/population/history"
+    },
+    {
+      "group": "population-read",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/population/read"
+    },
+    {
+      "group": "population",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/population/interest"
+    },
+    {
+      "group": "population",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/population/status"
+    },
+    {
+      "group": "population",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/population/history/rearm-transcripts"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/publication-hold$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/publication-hold$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/programs/staffing"
+    },
+    {
+      "group": "programs",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/programs/staffing"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/board$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/lanes/report"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/rulings\\/([^/]+)\\/revoke$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/rulings$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/card$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/(approve|deny)$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/check$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/consume$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/grants\\/([^/]+)\\/revoke$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/grants$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/programs/grants/pending"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-questions/mine"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/owner-questions"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/owner-questions"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/owner-questions\\/([^/]+)\\/close$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/lanes$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/programs/mine/board"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/end"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/lane-answer"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/lane-approval"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/lane-denial"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/lane-hub-access"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/followups"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/lane-key"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs"
+    },
+    {
+      "group": "programs",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/lane-suggestion$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/message$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/end$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/resume$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/model$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/adopt$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/em\\/resume$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/trial$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/lane-trials/checkpoint"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/handin$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/batch\\/close$"
+    },
+    {
+      "group": "programs",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/([^/]+)\\/batch$"
+    },
+    {
+      "group": "prompt-provenance",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/prompt-provenance\\/([^/]+)$"
+    },
+    {
+      "group": "providers",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/providers/login-state"
+    },
+    {
+      "group": "providers",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/providers\\/([^/]+)\\/login$"
+    },
+    {
+      "group": "providers",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/providers\\/([^/]+)\\/login\\/code$"
+    },
+    {
+      "group": "reach",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/reach/grants"
+    },
+    {
+      "group": "reach",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/reach/grants"
+    },
+    {
+      "group": "reach",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/reach\\/grants\\/([^/]+)$"
+    },
+    {
+      "group": "reach",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/reach/hello"
+    },
+    {
+      "group": "reach",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/reach/links"
+    },
+    {
+      "group": "reach",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/reach/links"
+    },
+    {
+      "group": "reach",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/reach\\/links\\/([^/]+)$"
+    },
+    {
+      "group": "reach",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/reach/offers"
+    },
+    {
+      "group": "reach",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/reach/join"
+    },
+    {
+      "group": "relay-traffic-alert",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/traffic/alert-dismiss"
+    },
+    {
+      "group": "repo-trust-card",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/admin/repo-trust/candidates"
+    },
+    {
+      "group": "resume-from-store",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session/resume-from-store"
+    },
+    {
+      "group": "resume-from-store",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/resume-rung"
+    },
+    {
+      "group": "resume-from-store",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session/restore-transcript"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/approvals"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/registry"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/context"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/lineage"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/dev/approvals"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/runtime/dev/events"
+    },
+    {
+      "group": "runtime-approvals",
+      "method": "*",
+      "kind": "regex",
+      "spec": "^\\/api\\/runtime\\/approvals\\/([^/]+)\\/resolve$"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/services/status"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/manifest"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/sync-status"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/source-ledger"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/hosted-readiness"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/workspace-bindings"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/local-edge/status"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/security-status"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/deployment-plan"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/terminal/remote-ux"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/update-gate"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/restart/intent"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/restart/intent"
+    },
+    {
+      "group": "services",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/restart/intent"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/restart/intent/expired"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/instance/migrate/export"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/instance/migrate/import"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/instance\\/sessions\\/([^/]+)\\/export-pack$"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/instance/sessions/import-pack"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/outbox"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sync/manifest"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/outbox/ack"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/apply"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/purge"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sync/resync"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sync\\/handoff\\/([^/]+)\\/(offer|accept|cancel)$"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/capabilities"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/capabilities/open-fda"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/permissions"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/permissions\\/([^/]+)\\/open$"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/permissions\\/([^/]+)\\/reveal$"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/permissions\\/([^/]+)\\/request$"
+    },
+    {
+      "group": "services",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/app/version"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/stop/memda"
+    },
+    {
+      "group": "services",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/start/memda"
+    },
+    {
+      "group": "session-asks",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session-asks"
+    },
+    {
+      "group": "session-asks",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session-asks"
+    },
+    {
+      "group": "session-asks",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-asks\\/([^/]+)\\/reply$"
+    },
+    {
+      "group": "session-asks",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-asks\\/([^/]+)\\/wait$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/lanes\\/([^/]+)\\/release$"
+    },
+    {
+      "group": "programs",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/programs/mine/watches"
+    },
+    {
+      "group": "programs",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/programs\\/mine\\/watches\\/([^/]+)$"
+    },
+    {
+      "group": "session-cleanup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/cleanup/preview"
+    },
+    {
+      "group": "session-cleanup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/cleanup/close"
+    },
+    {
+      "group": "session-images",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/images$"
+    },
+    {
+      "group": "session-images",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/images\\/([^/]+)$"
+    },
+    {
+      "group": "session-images",
+      "method": "HEAD",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/images\\/([^/]+)$"
+    },
+    {
+      "group": "session-links",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/links$"
+    },
+    {
+      "group": "session-queue-send",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/queue-send$"
+    },
+    {
+      "group": "session-stream",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/session-stream-progress"
+    },
+    {
+      "group": "session-stream",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/session-stream-progress"
+    },
+    {
+      "group": "session-stream",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/diagnostics/test/session-stream-progress"
+    },
+    {
+      "group": "session-stream",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/stream/status"
+    },
+    {
+      "group": "session-stream",
+      "method": "GET",
+      "kind": "prefix",
+      "spec": "/api/sessions/"
+    },
+    {
+      "group": "session-wait-clear",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/wait-clear$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/recent-sessions"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/smart-routing/sessions"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/smart-routing/route"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/attention-dismiss$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/standup"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/standup/search"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/git-status"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/prompt-version"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/prompts"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/message-content"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/messages"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/runtime-diagnostics"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/session\\/([^/]+)\\/scrollback$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/session\\/([^/]+)\\/history-window$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/session\\/([^/]+)\\/painted-rows$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session/export"
+    },
+    {
+      "group": "sessions",
+      "method": "DELETE",
+      "kind": "exact",
+      "spec": "/api/session"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session/truncate"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session/star"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/clean-empty"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/integrity"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/integrity/fix"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/relink-audit"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/search"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/search-status"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/ai-search"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/analyze"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/analysis"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/generate-titles"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/rename"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/workers/retire"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/native-subagents\\/clear$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/native-subagents\\/([^/]+)\\/messages$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/worker-transcript\\/messages$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/resume-cwd"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/best-of$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/best-of$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/best-of\\/([^/]+)(?:\\/(refresh|pick))?$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/best-of\\/([^/]+)(?:\\/(refresh|pick))?$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/workspace$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/resume"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/resume-deferred"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/(park|revive|pin|wake)$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/background\\/([^/]+)\\/stop$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/attach"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/repoint"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/interrupt$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/workflow-(match|route|outcome)$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/submit-prompt$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/worker-resume$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/worker-stop$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/lead-model$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/lead-model\\/options$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/lead-model\\/request$"
+    },
+    {
+      "group": "sessions",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/lead-model\\/request$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/delegate"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/sessions/delegate/probe"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/delegate/admission"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/delegate/parent"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/sessions/workers/wait"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/worker-status$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/sessions\\/([^/]+)\\/transcripts$"
+    },
+    {
+      "group": "sessions",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/session-groups"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session-groups"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/session-groups/leave"
+    },
+    {
+      "group": "sessions",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-groups\\/([^/]+)$"
+    },
+    {
+      "group": "sessions",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-groups\\/([^/]+)$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-groups\\/([^/]+)\\/members$"
+    },
+    {
+      "group": "sessions",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/session-groups\\/([^/]+)\\/close$"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network/relay/enroll"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network/relay/rotate-secret"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network/relay/usage"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/connection-health"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network/tailscale-auto"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/setup/network/tailscale-certificate"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/network/cloudflare-auto"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "prefix",
+      "spec": "/api/setup/network/microsoft-dev-tunnel/"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/golive"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/golive/step"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/golive/skip"
+    },
+    {
+      "group": "setup-network",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/api/setup/golive/reset"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/status"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/test-key"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/detect-codex-cli"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/detect-key"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/detect-gemini-cli"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/detect-claude-cli"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/plugins"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/inspect"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/install"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/update"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/remove"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/enabled"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/settings"
+    },
+    {
+      "group": "setup",
+      "method": "PUT",
+      "kind": "exact",
+      "spec": "/api/setup/plugins/settings"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/detected-credentials"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/oauth-proxy/start"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/oauth-proxy/stop"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/oauth-proxy/status"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/save"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/providers"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/save-provider"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/test-provider"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/set-default"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/check-dir"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/embeddings"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/embeddings/switch"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/embeddings/policy"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/embeddings/delete"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/save-dirs"
+    },
+    {
+      "group": "setup",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/setup/list-models"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/setup/list-models"
+    },
+    {
+      "group": "setup",
+      "method": "DELETE",
+      "kind": "regex",
+      "spec": "^\\/api\\/setup\\/provider\\/([a-z]+)$"
+    },
+    {
+      "group": "setup",
+      "method": "GET",
+      "kind": "regex",
+      "spec": "^\\/api\\/setup\\/models\\/([a-z]+)$"
+    },
+    {
+      "group": "skills",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/skills/install-cli/status"
+    },
+    {
+      "group": "skills",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/skills/install-cli"
+    },
+    {
+      "group": "skills",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/skills/ctm-plugin/status"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/index.html"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m/"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m/index.html"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m/claim"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m/claim.html"
+    },
+    {
+      "group": "static",
+      "method": "*",
+      "kind": "exact",
+      "spec": "/m/sw.js"
+    },
+    {
+      "group": "usage-limit",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/usage-limit/episodes"
+    },
+    {
+      "group": "usage-limit",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/usage-limit\\/episodes\\/([^/]+)\\/resume$"
+    },
+    {
+      "group": "usage-limit",
+      "method": "PUT",
+      "kind": "regex",
+      "spec": "^\\/api\\/usage-limit\\/accounts\\/([^/]+)\\/label$"
+    },
+    {
+      "group": "worktrees",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/updates/check"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/updates/apply"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/updates/telemetry"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/restart/memda"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/merge"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/finish"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/prune"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/create-pr"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/recover-detached"
+    },
+    {
+      "group": "worktrees",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/worktrees"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/create"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "regex",
+      "spec": "^\\/api\\/worktrees\\/create-jobs\\/([^/]+)\\/cancel$"
+    },
+    {
+      "group": "worktrees",
+      "method": "GET",
+      "kind": "prefix",
+      "spec": "/api/worktrees/create-jobs/"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/sync"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/sync-all"
+    },
+    {
+      "group": "worktrees",
+      "method": "GET",
+      "kind": "exact",
+      "spec": "/api/worktrees/inventory"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/branches/delete"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/cleanup"
+    },
+    {
+      "group": "worktrees",
+      "method": "POST",
+      "kind": "exact",
+      "spec": "/api/worktrees/adopt"
+    },
+    {
+      "group": "worktrees",
+      "method": "DELETE",
+      "kind": "prefix",
+      "spec": "/api/worktrees/"
+    }
+  ],
+  "union": [
+    "/",
+    "/api/",
+    "/api/access-methods",
+    "/api/access-methods/apply",
+    "/api/access-methods/confirm",
+    "/api/access-methods/preview",
+    "/api/access-methods/rollback",
+    "/api/access/status",
+    "/api/admin/repo-trust/candidates",
+    "/api/agent-bundles/blobs",
+    "/api/agent-bundles/capabilities",
+    "/api/agent-bundles/missing",
+    "/api/agent-memory/context",
+    "/api/agent-memory/injections",
+    "/api/agent-memory/repositories",
+    "/api/agent-memory/scope",
+    "/api/agent-skills/export",
+    "/api/agent-skills/inventory",
+    "/api/agent-skills/retire",
+    "/api/app/version",
+    "/api/approval-ai-refinement/rules",
+    "/api/approval-ai-refinement/warnings",
+    "/api/approval/hook",
+    "/api/approver/debug/",
+    "/api/approver/status",
+    "/api/auth/",
+    "/api/auth/identity",
+    "/api/auth/me",
+    "/api/auth/microsoft/callback",
+    "/api/auth/microsoft/logout",
+    "/api/auth/microsoft/start",
+    "/api/auth/owner/activity",
+    "/api/auth/owner/session",
+    "/api/auth/owner/status",
+    "/api/auth/rules",
+    "/api/auth/ws-ticket",
+    "/api/box-replica/pause",
+    "/api/brand-window",
+    "/api/brand-window/close",
+    "/api/brand-window/open",
+    "/api/capabilities",
+    "/api/capabilities/open-fda",
+    "/api/chrome-door/call",
+    "/api/chrome-door/need",
+    "/api/chrome-door/status",
+    "/api/chrome-door/tools",
+    "/api/codex/session-store",
+    "/api/codex/session-store/prune",
+    "/api/context-budget",
+    "/api/conversation/debt/redrive",
+    "/api/coordinator-switch",
+    "/api/coordinator-switch/capacity",
+    "/api/coordinator-switch/claim",
+    "/api/coordinator-switch/facts",
+    "/api/coordinator-switch/fence",
+    "/api/coordinator-switch/preflight",
+    "/api/coordinator-switch/rehome",
+    "/api/ctm/coop-jobs-status",
+    "/api/ctm/retire-legacy-stores",
+    "/api/ctm/session-rows-status",
+    "/api/ctm/vacuum",
+    "/api/debug/clients",
+    "/api/debug/screen-probe",
+    "/api/dev/fault/force-launch-plan-timeout",
+    "/api/dev/fault/terminal",
+    "/api/diagnostics/client-freeze",
+    "/api/diagnostics/client-health",
+    "/api/diagnostics/client-health/ping",
+    "/api/diagnostics/client-health/recent",
+    "/api/diagnostics/conversation-freshness",
+    "/api/diagnostics/conversation-import",
+    "/api/diagnostics/db-census",
+    "/api/diagnostics/db-owner",
+    "/api/diagnostics/domain-split",
+    "/api/diagnostics/event-loop",
+    "/api/diagnostics/fs-census",
+    "/api/diagnostics/lifecycle",
+    "/api/diagnostics/main-db-budget",
+    "/api/diagnostics/main-db-top",
+    "/api/diagnostics/main-watchdog",
+    "/api/diagnostics/perf-summary",
+    "/api/diagnostics/receipt-exits",
+    "/api/diagnostics/render-churn",
+    "/api/diagnostics/restart-outcomes",
+    "/api/diagnostics/restarts",
+    "/api/diagnostics/restore-admission",
+    "/api/diagnostics/resume-metrics",
+    "/api/diagnostics/self-restart",
+    "/api/diagnostics/session-diagnostics",
+    "/api/diagnostics/session-resources",
+    "/api/diagnostics/session-viewers",
+    "/api/diagnostics/submissions",
+    "/api/diagnostics/test/block-main",
+    "/api/diagnostics/test/codex-burst",
+    "/api/diagnostics/test/db-owner-wedge",
+    "/api/diagnostics/test/pairable-origins",
+    "/api/diagnostics/test/session-stream-progress",
+    "/api/diagnostics/uploads",
+    "/api/diagnostics/version",
+    "/api/diagnostics/watcher",
+    "/api/diagnostics/write-lock",
+    "/api/disk-reaper/alarm-check",
+    "/api/disk-reaper/ownership",
+    "/api/disk-reaper/run",
+    "/api/disk-reaper/status",
+    "/api/egress/check",
+    "/api/egress/detect",
+    "/api/egress/proxy",
+    "/api/egress/status",
+    "/api/fleet/bundle",
+    "/api/fleet/status",
+    "/api/health",
+    "/api/hooks",
+    "/api/hooks/",
+    "/api/host/fsevents-health",
+    "/api/host/stats",
+    "/api/hub-bridge/audit",
+    "/api/hub-bridge/call",
+    "/api/hub-bridge/chrome-status",
+    "/api/hub-bridge/demand",
+    "/api/hub-bridge/grants",
+    "/api/hub-bridge/machine-sessions",
+    "/api/hub-bridge/peer",
+    "/api/hub-bridge/put",
+    "/api/hub-bridge/relay",
+    "/api/hub-bridge/status",
+    "/api/hub-bridge/trust",
+    "/api/hub-role",
+    "/api/hub-role/preflight",
+    "/api/instance/deployment-plan",
+    "/api/instance/hosted-readiness",
+    "/api/instance/local-edge/status",
+    "/api/instance/manifest",
+    "/api/instance/migrate/export",
+    "/api/instance/migrate/import",
+    "/api/instance/security-status",
+    "/api/instance/sessions/import-pack",
+    "/api/instance/source-ledger",
+    "/api/instance/sync-status",
+    "/api/instance/update-gate",
+    "/api/instance/workspace-bindings",
+    "/api/internal/model-registry/changed",
+    "/api/landing/caller-verify",
+    "/api/landing/owner-merge",
+    "/api/landing/run",
+    "/api/landing/status",
+    "/api/landing/submit",
+    "/api/lane-probe/related",
+    "/api/lane-probe/run",
+    "/api/lane-trials/checkpoint",
+    "/api/machine-identity/successor",
+    "/api/machine-pairing/identity",
+    "/api/machine-pairing/join",
+    "/api/machine-pairing/join-outbound",
+    "/api/machine-pairing/lan-key-proof",
+    "/api/machine-pairing/offers",
+    "/api/machine-pairing/requests",
+    "/api/machine-responsibilities",
+    "/api/machine-self",
+    "/api/machine-self/uplink",
+    "/api/machines",
+    "/api/machines/nearby",
+    "/api/machines/pair",
+    "/api/machines/pair/attempt",
+    "/api/machines/ssh-add",
+    "/api/mdm/pppc/profile",
+    "/api/mdm/pppc/push",
+    "/api/memda/",
+    "/api/memda/conversations/orphans",
+    "/api/memda/history-repair/metrics",
+    "/api/memda/prompt-purge/legacy-migration",
+    "/api/memda/prompt-purge/legacy-migration-intents",
+    "/api/memda/repair/dismiss",
+    "/api/memda/repair/start",
+    "/api/memda/repair/status",
+    "/api/models",
+    "/api/models/agent-versions",
+    "/api/models/agent-versions/auto-update",
+    "/api/models/agent-versions/check",
+    "/api/models/agent-versions/plan",
+    "/api/models/agent-versions/upgrade",
+    "/api/models/agent-versions/upgrade-job",
+    "/api/models/agent-versions/upgrade-jobs",
+    "/api/models/availability",
+    "/api/models/available-agents",
+    "/api/models/available-agents/enabled",
+    "/api/models/health",
+    "/api/models/import",
+    "/api/models/lead-default",
+    "/api/models/overview",
+    "/api/models/remove",
+    "/api/otel/install",
+    "/api/otel/plan-install",
+    "/api/otel/prompt-dismiss",
+    "/api/otel/status",
+    "/api/otel/uninstall",
+    "/api/otlp/v1/logs",
+    "/api/owner-asks",
+    "/api/owner-asks/decide",
+    "/api/owner-asks/ledger-summary",
+    "/api/owner-asks/seen",
+    "/api/owner-asks/status",
+    "/api/owner-presence",
+    "/api/owner-questions",
+    "/api/owner-questions/mine",
+    "/api/path-status",
+    "/api/path-suggest",
+    "/api/permissions",
+    "/api/permissions/check",
+    "/api/permissions/decline",
+    "/api/permissions/doctor",
+    "/api/permissions/memda-check",
+    "/api/permissions/memda-record",
+    "/api/permissions/memda-register",
+    "/api/phone-access/anchor-facts",
+    "/api/phone-access/approve",
+    "/api/phone-access/plan",
+    "/api/phone-access/reject",
+    "/api/phone-auth/export",
+    "/api/phone-auth/import",
+    "/api/phone/admin-health",
+    "/api/phone/health",
+    "/api/phone/return-receipt",
+    "/api/plugins/inventory",
+    "/api/plugins/ops",
+    "/api/pool/adopt-invite",
+    "/api/pool/adopt-legacy",
+    "/api/pool/config",
+    "/api/pool/create",
+    "/api/pool/credentials",
+    "/api/pool/credentials/forget",
+    "/api/pool/credentials/share",
+    "/api/pool/credentials/status",
+    "/api/pool/directory",
+    "/api/pool/directory/changed",
+    "/api/pool/directory/member",
+    "/api/pool/leave",
+    "/api/pool/plugins",
+    "/api/pool/plugins/expected",
+    "/api/pool/plugins/expected/adopt",
+    "/api/pool/plugins/fix",
+    "/api/pool/replica/v1/begin",
+    "/api/pool/replica/v1/commit",
+    "/api/pool/replica/v1/groups",
+    "/api/pool/replica/v1/pages",
+    "/api/pool/replicas",
+    "/api/pool/reset-local",
+    "/api/pool/roster",
+    "/api/pool/rotate",
+    "/api/pool/rotate-start",
+    "/api/pool/rotation",
+    "/api/pool/status",
+    "/api/population-assignment",
+    "/api/population-assignment/auto",
+    "/api/population/history",
+    "/api/population/history/rearm-transcripts",
+    "/api/population/interest",
+    "/api/population/read",
+    "/api/population/status",
+    "/api/programs",
+    "/api/programs/grants/pending",
+    "/api/programs/grants/queued",
+    "/api/programs/lanes/report",
+    "/api/programs/lead-policy/cell-moves",
+    "/api/programs/mine/board",
+    "/api/programs/mine/end",
+    "/api/programs/mine/followups",
+    "/api/programs/mine/lane-answer",
+    "/api/programs/mine/lane-approval",
+    "/api/programs/mine/lane-denial",
+    "/api/programs/mine/lane-hub-access",
+    "/api/programs/mine/lane-key",
+    "/api/programs/mine/watches",
+    "/api/programs/staffing",
+    "/api/projects",
+    "/api/providers/login-state",
+    "/api/push/",
+    "/api/reach/grants",
+    "/api/reach/hello",
+    "/api/reach/join",
+    "/api/reach/links",
+    "/api/reach/offers",
+    "/api/recent-sessions",
+    "/api/remote/",
+    "/api/restart/ctm",
+    "/api/restart/ctm/preflight",
+    "/api/restart/intent",
+    "/api/restart/intent/expired",
+    "/api/restart/memda",
+    "/api/rules",
+    "/api/rules/list",
+    "/api/runtime/approvals",
+    "/api/runtime/context",
+    "/api/runtime/dev/approvals",
+    "/api/runtime/dev/events",
+    "/api/runtime/lineage",
+    "/api/runtime/registry",
+    "/api/services/status",
+    "/api/session",
+    "/api/session-asks",
+    "/api/session-groups",
+    "/api/session-groups/leave",
+    "/api/session/export",
+    "/api/session/message-content",
+    "/api/session/messages",
+    "/api/session/prompt-version",
+    "/api/session/prompts",
+    "/api/session/restore-transcript",
+    "/api/session/resume-from-store",
+    "/api/session/resume-rung",
+    "/api/session/runtime-diagnostics",
+    "/api/session/source-corpus",
+    "/api/session/star",
+    "/api/session/truncate",
+    "/api/sessions/",
+    "/api/sessions/ai-search",
+    "/api/sessions/analysis",
+    "/api/sessions/analyze",
+    "/api/sessions/attach",
+    "/api/sessions/clean-empty",
+    "/api/sessions/cleanup/close",
+    "/api/sessions/cleanup/preview",
+    "/api/sessions/delegate",
+    "/api/sessions/delegate/admission",
+    "/api/sessions/delegate/parent",
+    "/api/sessions/delegate/probe",
+    "/api/sessions/generate-titles",
+    "/api/sessions/git-status",
+    "/api/sessions/github-account",
+    "/api/sessions/integrity",
+    "/api/sessions/integrity/fix",
+    "/api/sessions/relink-audit",
+    "/api/sessions/rename",
+    "/api/sessions/repoint",
+    "/api/sessions/resume",
+    "/api/sessions/resume-cwd",
+    "/api/sessions/resume-deferred",
+    "/api/sessions/search",
+    "/api/sessions/search-status",
+    "/api/sessions/standup",
+    "/api/sessions/standup/search",
+    "/api/sessions/workers/retire",
+    "/api/sessions/workers/wait",
+    "/api/setup/check-dir",
+    "/api/setup/connection-health",
+    "/api/setup/detect-claude-cli",
+    "/api/setup/detect-codex-cli",
+    "/api/setup/detect-gemini-cli",
+    "/api/setup/detect-key",
+    "/api/setup/detected-credentials",
+    "/api/setup/embeddings",
+    "/api/setup/embeddings/delete",
+    "/api/setup/embeddings/policy",
+    "/api/setup/embeddings/switch",
+    "/api/setup/golive",
+    "/api/setup/golive/reset",
+    "/api/setup/golive/skip",
+    "/api/setup/golive/step",
+    "/api/setup/list-models",
+    "/api/setup/microsoft-owner/bind",
+    "/api/setup/microsoft-owner/binding",
+    "/api/setup/microsoft-owner/candidates",
+    "/api/setup/microsoft-owner/enrollment",
+    "/api/setup/network",
+    "/api/setup/network/cloudflare-auto",
+    "/api/setup/network/microsoft-dev-tunnel/",
+    "/api/setup/network/relay/enroll",
+    "/api/setup/network/relay/rotate-secret",
+    "/api/setup/network/relay/usage",
+    "/api/setup/network/tailscale-auto",
+    "/api/setup/network/tailscale-certificate",
+    "/api/setup/oauth-proxy/start",
+    "/api/setup/oauth-proxy/status",
+    "/api/setup/oauth-proxy/stop",
+    "/api/setup/plugins",
+    "/api/setup/plugins/enabled",
+    "/api/setup/plugins/inspect",
+    "/api/setup/plugins/install",
+    "/api/setup/plugins/remove",
+    "/api/setup/plugins/settings",
+    "/api/setup/plugins/update",
+    "/api/setup/providers",
+    "/api/setup/save",
+    "/api/setup/save-dirs",
+    "/api/setup/save-provider",
+    "/api/setup/set-default",
+    "/api/setup/status",
+    "/api/setup/test-key",
+    "/api/setup/test-provider",
+    "/api/skills/ctm-plugin/status",
+    "/api/skills/install-cli",
+    "/api/skills/install-cli/status",
+    "/api/smart-routing/route",
+    "/api/smart-routing/sessions",
+    "/api/start/memda",
+    "/api/stop/memda",
+    "/api/storage/backup-retention",
+    "/api/storage/conversation-migration/status",
+    "/api/storage/shadow-stats",
+    "/api/stream/status",
+    "/api/sync/apply",
+    "/api/sync/brain/v2/apply",
+    "/api/sync/brain/v2/changes",
+    "/api/sync/brain/v2/digest",
+    "/api/sync/brain/v2/join/chunk",
+    "/api/sync/brain/v2/join/import",
+    "/api/sync/brain/v2/join/status",
+    "/api/sync/brain/v2/join/transfer",
+    "/api/sync/brain/v2/vector",
+    "/api/sync/conversation/v2/apply",
+    "/api/sync/conversation/v2/changes",
+    "/api/sync/conversation/v2/vector",
+    "/api/sync/manifest",
+    "/api/sync/outbox",
+    "/api/sync/outbox/ack",
+    "/api/sync/purge",
+    "/api/sync/resync",
+    "/api/terminal/remote-ux",
+    "/api/traffic/alert-dismiss",
+    "/api/traffic/peer-ledger",
+    "/api/updates/apply",
+    "/api/updates/check",
+    "/api/updates/telemetry",
+    "/api/usage-limit/episodes",
+    "/api/usage/analytics",
+    "/api/usage/attempts",
+    "/api/usage/backfill",
+    "/api/usage/billing-comparison",
+    "/api/usage/budget-report",
+    "/api/usage/health",
+    "/api/usage/reporting",
+    "/api/usage/task-grouping/status",
+    "/api/worktrees",
+    "/api/worktrees/",
+    "/api/worktrees/adopt",
+    "/api/worktrees/branches/delete",
+    "/api/worktrees/cleanup",
+    "/api/worktrees/create",
+    "/api/worktrees/create-jobs/",
+    "/api/worktrees/create-pr",
+    "/api/worktrees/finish",
+    "/api/worktrees/inventory",
+    "/api/worktrees/merge",
+    "/api/worktrees/prune",
+    "/api/worktrees/recover-detached",
+    "/api/worktrees/sync",
+    "/api/worktrees/sync-all",
+    "/hook/",
+    "/hook/claude/",
+    "/hook/codex/pre-tool-use",
+    "/hook/codex/stop",
+    "/hook/cursor/",
+    "/hook/gemini/",
+    "/hook/opencode/",
+    "/index.html",
+    "/livez",
+    "/m",
+    "/m/",
+    "/m/claim",
+    "/m/claim.html",
+    "/m/index.html",
+    "/m/sw.js",
+    "/mcp",
+    "/readyz",
+    "/v1/logs",
+    "^\\/api\\/admin\\/settings\\/(?<key>[^/]+)$",
+    "^\\/api\\/agent-bundles\\/blobs\\/([0-9a-f]{64})$",
+    "^\\/api\\/agent-bundles\\/have-tree\\/([^/]+)$",
+    "^\\/api\\/agent-bundles\\/manifests\\/([^/]+)$",
+    "^\\/api\\/agent-memory\\/injections\\/[^/]+\\/turn$",
+    "^\\/api\\/approvals\\/([^/]+)\\/action$",
+    "^\\/api\\/best-of\\/([^/]+)(?:\\/(refresh|pick))?$",
+    "^\\/api\\/coordinator-switch\\/([^/]+)$",
+    "^\\/api\\/coordinator-switch\\/claim\\/([^/]+)$",
+    "^\\/api\\/hub-bridge\\/members\\/(?<machine>[^/]+)\\/relay-setup$",
+    "^\\/api\\/hub-bridge\\/members\\/(?<machine>[^/]+)\\/relay-setup-state$",
+    "^\\/api\\/hub-bridge\\/pending\\/(?<id>[^/]+)\\/deny$",
+    "^\\/api\\/hub-role\\/operations\\/([^/]+)$",
+    "^\\/api\\/instance\\/sessions\\/([^/]+)\\/export-pack$",
+    "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/approve$",
+    "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/deny$",
+    "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/dismiss$",
+    "^\\/api\\/machine-pairing\\/requests\\/([^/]+)\\/poll$",
+    "^\\/api\\/machine-responsibilities\\/([^/]+)$",
+    "^\\/api\\/machine-responsibilities\\/([^/]+)\\/move$",
+    "^\\/api\\/machines\\/([^/]+)\\/health-history$",
+    "^\\/api\\/machines\\/([^/]+)\\/hub-role$",
+    "^\\/api\\/machines\\/([^/]+)\\/hub-role\\/operations\\/([^/]+)$",
+    "^\\/api\\/machines\\/([^/]+)\\/hub-role\\/preflight$",
+    "^\\/api\\/machines\\/([^/]+)\\/lan-repin$",
+    "^\\/api\\/machines\\/([^/]+)\\/models\\/copy$",
+    "^\\/api\\/machines\\/([^/]+)\\/models\\/copyable$",
+    "^\\/api\\/machines\\/([^/]+)\\/models\\/remove$",
+    "^\\/api\\/machines\\/([^/]+)\\/population-assignment$",
+    "^\\/api\\/machines\\/([^/]+)\\/remove$",
+    "^\\/api\\/machines\\/([^/]+)\\/skills\\/exclude-plugins$",
+    "^\\/api\\/machines\\/([^/]+)\\/skills\\/import$",
+    "^\\/api\\/machines\\/([^/]+)\\/skills\\/preview$",
+    "^\\/api\\/machines\\/([^/]+)\\/skills\\/retire$",
+    "^\\/api\\/owner-questions\\/([^/]+)\\/close$",
+    "^\\/api\\/permissions\\/([^/]+)\\/open$",
+    "^\\/api\\/permissions\\/([^/]+)\\/request$",
+    "^\\/api\\/permissions\\/([^/]+)\\/reveal$",
+    "^\\/api\\/pool\\/config\\/([^/]+)\\/override$",
+    "^\\/api\\/pool\\/replica-sessions\\/([^/]+)\\/([^/]+)$",
+    "^\\/api\\/programs\\/([^/]+)\\/adopt$",
+    "^\\/api\\/programs\\/([^/]+)\\/batch$",
+    "^\\/api\\/programs\\/([^/]+)\\/batch\\/close$",
+    "^\\/api\\/programs\\/([^/]+)\\/board$",
+    "^\\/api\\/programs\\/([^/]+)\\/em\\/resume$",
+    "^\\/api\\/programs\\/([^/]+)\\/grants$",
+    "^\\/api\\/programs\\/([^/]+)\\/lane-suggestion$",
+    "^\\/api\\/programs\\/([^/]+)\\/lanes$",
+    "^\\/api\\/programs\\/([^/]+)\\/publication-hold$",
+    "^\\/api\\/programs\\/([^/]+)\\/rulings$",
+    "^\\/api\\/programs\\/([^/]+)\\/trial$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/(approve|deny)$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/card$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/check$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/consume$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/queue$",
+    "^\\/api\\/programs\\/grants\\/([^/]+)\\/revoke$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/end$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/handin$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/message$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/model$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/release$",
+    "^\\/api\\/programs\\/lanes\\/([^/]+)\\/resume$",
+    "^\\/api\\/programs\\/mine\\/watches\\/([^/]+)$",
+    "^\\/api\\/programs\\/rulings\\/([^/]+)\\/revoke$",
+    "^\\/api\\/prompt-provenance\\/([^/]+)$",
+    "^\\/api\\/providers\\/([^/]+)\\/login$",
+    "^\\/api\\/providers\\/([^/]+)\\/login\\/code$",
+    "^\\/api\\/reach\\/grants\\/([^/]+)$",
+    "^\\/api\\/reach\\/links\\/([^/]+)$",
+    "^\\/api\\/runtime\\/approvals\\/([^/]+)\\/resolve$",
+    "^\\/api\\/session-asks\\/([^/]+)\\/reply$",
+    "^\\/api\\/session-asks\\/([^/]+)\\/wait$",
+    "^\\/api\\/session-groups\\/([^/]+)$",
+    "^\\/api\\/session-groups\\/([^/]+)\\/close$",
+    "^\\/api\\/session-groups\\/([^/]+)\\/members$",
+    "^\\/api\\/session\\/([^/]+)\\/history-window$",
+    "^\\/api\\/session\\/([^/]+)\\/painted-rows$",
+    "^\\/api\\/session\\/([^/]+)\\/scrollback$",
+    "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage$",
+    "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/calls$",
+    "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/prompt$",
+    "^\\/api\\/sessions\\/(?<id>[^/]+)\\/usage\\/tasks$",
+    "^\\/api\\/sessions\\/([^/]+)\\/(park|revive|pin|wake)$",
+    "^\\/api\\/sessions\\/([^/]+)\\/attention-dismiss$",
+    "^\\/api\\/sessions\\/([^/]+)\\/background\\/([^/]+)\\/stop$",
+    "^\\/api\\/sessions\\/([^/]+)\\/best-of$",
+    "^\\/api\\/sessions\\/([^/]+)\\/github-account$",
+    "^\\/api\\/sessions\\/([^/]+)\\/images$",
+    "^\\/api\\/sessions\\/([^/]+)\\/images\\/([^/]+)$",
+    "^\\/api\\/sessions\\/([^/]+)\\/interrupt$",
+    "^\\/api\\/sessions\\/([^/]+)\\/lead-model$",
+    "^\\/api\\/sessions\\/([^/]+)\\/lead-model\\/options$",
+    "^\\/api\\/sessions\\/([^/]+)\\/lead-model\\/request$",
+    "^\\/api\\/sessions\\/([^/]+)\\/links$",
+    "^\\/api\\/sessions\\/([^/]+)\\/native-subagents\\/([^/]+)\\/messages$",
+    "^\\/api\\/sessions\\/([^/]+)\\/native-subagents\\/clear$",
+    "^\\/api\\/sessions\\/([^/]+)\\/outcome-facts$",
+    "^\\/api\\/sessions\\/([^/]+)\\/queue-send$",
+    "^\\/api\\/sessions\\/([^/]+)\\/submit-prompt$",
+    "^\\/api\\/sessions\\/([^/]+)\\/transcripts$",
+    "^\\/api\\/sessions\\/([^/]+)\\/wait-clear$",
+    "^\\/api\\/sessions\\/([^/]+)\\/worker-resume$",
+    "^\\/api\\/sessions\\/([^/]+)\\/worker-status$",
+    "^\\/api\\/sessions\\/([^/]+)\\/worker-stop$",
+    "^\\/api\\/sessions\\/([^/]+)\\/worker-transcript\\/messages$",
+    "^\\/api\\/sessions\\/([^/]+)\\/workflow-(match|route|outcome)$",
+    "^\\/api\\/sessions\\/([^/]+)\\/workspace$",
+    "^\\/api\\/sessions\\/[^/]+\\/usage\\/export$",
+    "^\\/api\\/setup\\/models\\/([a-z]+)$",
+    "^\\/api\\/setup\\/provider\\/([a-z]+)$",
+    "^\\/api\\/sync\\/handoff\\/([^/]+)\\/(offer|accept|cancel)$",
+    "^\\/api\\/usage-limit\\/accounts\\/([^/]+)\\/label$",
+    "^\\/api\\/usage-limit\\/episodes\\/([^/]+)\\/resume$",
+    "^\\/api\\/usage\\/export\\/[^/]+\\/download$",
+    "^\\/api\\/workers\\/([^/]+)\\/outcome-facts$",
+    "^\\/api\\/worktrees\\/create-jobs\\/([^/]+)\\/cancel$"
+  ]
+}

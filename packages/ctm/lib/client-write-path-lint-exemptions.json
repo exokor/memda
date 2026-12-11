@@ -1,0 +1,325 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "key": "public/js/pe-private-content-loaders.js\tterminal-write\tloadPrompts\tif (prunedGroups.size) preferenceOwner.write('pe_expanded_groups', JSON.stringify([...groups]));",
+      "justification": "Reviewed PE scoped-preference write only: loadPrompts writes the allowlisted pe_expanded_groups key through the genuine Root storageFor/setItem lease handle after captured prompt and preference-owner currentness checks. This is not xterm output or direct terminal storage. tests/prompt-editor-modes.test.js covers scoped preference owner isolation and retirement; the exact key allowlist and owner.write gate are in pe-private-preferences.js."
+    },
+    {
+      "key": "public/js/pe-private-preferences.js\tterminal-write\twritePreference\treturn !!preferenceOwner && preferenceOwner.write(name, value) === true;",
+      "justification": "Reviewed PE scoped-preference handle only: writePreference delegates to a genuine Root preference owner whose storageFor/setItem path accepts only the explicit PE preference key allowlist and checks the captured lease before and after writing. This is not xterm output or direct terminal storage. tests/prompt-editor-modes.test.js covers owner isolation and retirement; the exact key allowlist and owner.current check are in pe-private-preferences.js."
+    },
+    {
+      "key": "public/js/terminal/history-identity.js\tterminal-scan\t_readBufferContext\tconst count = _elisionMarkerCount(_stripAnsi(line.translateToString(true)));",
+      "justification": "locateSeamByContent's context read. Bounded scan -- at most (k + 8) lines from the TOP of the live buffer (k=3), only when prefetchNewestPage is warming the archive seam page (throttled to once per 5s / on an explicit force), never on a hot path or per-frame."
+    },
+    {
+      "key": "public/js/terminal/history-identity.js\tterminal-scan\t_readBufferContext\tlines.push(_trimTrailingWs(_stripAnsi(line.translateToString(true))));",
+      "justification": "Same bounded _readBufferContext scan as the entry above (the marker-count read and the kept-context read are the same loop's two passes)."
+    },
+    {
+      "key": "public/js/terminal/runtime-16.js\tterminal-scan\t_stateSyncViewportFingerprint\tout += (line && typeof line.translateToString === 'function' ? line.translateToString(true) : '') + '\\n';",
+      "justification": "Bounded before/after viewport-content sample used only to decide whether a state-sync frame actually changed the buffer, so the liveness watchdog isn't disarmed by a no-op write. Called at most twice per frame (before applyFrame, after onRendered), and only when the frame is a forced full keyframe or its source ansiPatch was empty -- never on an ordinary incremental diff frame -- see onStateSyncFrame's _seamAnchorSampleFingerprint gate."
+    },
+    {
+      "key": "public/js/terminal/runtime-03.js\tterminal-scan\t_terminalVisibleViewportHasContent\tif (line && String(line.translateToString(true) || '').trim()) return true;",
+      "justification": "Existing reviewed terminal scan in _terminalVisibleViewportHasContent; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_codexNativeSkillLineHasSelectionBg\tconst text = line.translateToString ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _codexNativeSkillLineHasSelectionBg; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_codexNativeSkillPickerSelectionCarryPrefix\tconst text = line ? line.translateToString(true).replace(/\\s+$/g, '') : '';",
+      "justification": "Existing reviewed terminal scan in _codexNativeSkillPickerSelectionCarryPrefix; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_claudeVisibleViewportResizeHoldActive\tif (line) lines.push(line.translateToString(true));",
+      "justification": "Existing reviewed terminal scan in _claudeVisibleViewportResizeHoldActive; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_ctmBufferLineText\treturn _ctmPromptDraftText(line.translateToString(!!trimRight, startColumn, endColumn));",
+      "justification": "Existing reviewed terminal scan in _ctmBufferLineText; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_ctmCodexNativeVisibleSkillCompletionName\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _ctmCodexNativeVisibleSkillCompletionName; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_ctmCodexNativeVisibleSkillCompletionCandidates\tconst name = _ctmCodexNativeSkillNameFromOptionRow(line ? line.translateToString(true) : '');",
+      "justification": "Existing reviewed terminal scan in _ctmCodexNativeVisibleSkillCompletionCandidates; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-07.js\tterminal-scan\t_codexNativeComposerVisibleSkillPicker\tconst text = line ? line.translateToString(true).replace(/\\u00a0/g, ' ').trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexNativeComposerVisibleSkillPicker; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-08.js\tterminal-scan\t_ctmCodexNativePromptHasSemanticTokenColors\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _ctmCodexNativePromptHasSemanticTokenColors; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_terminalBufferShowsCodexBusyStatus\tif (_translatedTerminalTextHasCodexBusyStatus(line.translateToString(true))) {",
+      "justification": "Existing reviewed terminal scan in _terminalBufferShowsCodexBusyStatus; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_terminalViewportHasCodexBusyStatus\t_translatedTerminalTextHasCodexBusyStatus(line.translateToString(true))) {",
+      "justification": "Existing reviewed terminal scan in _terminalViewportHasCodexBusyStatus; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_codexVisiblePromptCue\tconst text = line ? String(line.translateToString(true) || '').replace(/\\u00a0/g, ' ').trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexVisiblePromptCue; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_codexPromptCueBottomAbs\tconst text = line ? String(line.translateToString(true) || '').replace(/\\u00a0/g, ' ').trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexPromptCueBottomAbs; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_claudeViewportHasStrandedRightFragment\tif (_lineHasStrandedRightFragment(line.translateToString(true), cols)) return true;",
+      "justification": "Existing reviewed terminal scan in _claudeViewportHasStrandedRightFragment; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_claudeScrollbackHasStrandedRightFragment\tif (_lineLooksWidthBakedFragment(line.translateToString(true), cols)) return true;",
+      "justification": "Existing reviewed terminal scan in _claudeScrollbackHasStrandedRightFragment; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-10-b.js\tterminal-scan\t_codexVisibleBusyRowsOnActiveScreen\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _codexVisibleBusyRowsOnActiveScreen; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_findCodexStaleSubmittedPromptRows\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _findCodexStaleSubmittedPromptRows; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_codexBusyPromptMaskVerdict\t? (original ? original(true) : candidate.translateToString(true))",
+      "justification": "Existing reviewed terminal scan in _codexBusyPromptMaskVerdict; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_reconcileCodexStaleSubmittedPromptRows\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _reconcileCodexStaleSubmittedPromptRows; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_reconcileCodexStaleSubmittedPromptRows\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _reconcileCodexStaleSubmittedPromptRows; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_terminalBufferHasMeaningfulContent\tif (line && line.translateToString(true).trim()) return true;",
+      "justification": "Existing reviewed terminal scan in _terminalBufferHasMeaningfulContent; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_terminalVisibleViewportContentStats\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _terminalVisibleViewportContentStats; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_terminalBufferLooksLikeRestorePlaceholder\tif (line) lines.push(line.translateToString(true));",
+      "justification": "Existing reviewed terminal scan in _terminalBufferLooksLikeRestorePlaceholder; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_codexTerminalHasPromptFooterCue\tif (line) lines.push(line.translateToString(true));",
+      "justification": "Existing reviewed terminal scan in _codexTerminalHasPromptFooterCue; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-12.js\tterminal-scan\t_codexViewportHasPromptMarker\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexViewportHasPromptMarker; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-12.js\tterminal-scan\t_terminalBufferLineText\ttry { return String(buffer?.getLine(Number(row))?.translateToString(true) || ''); } catch { return ''; }",
+      "justification": "Existing reviewed terminal scan in _terminalBufferLineText; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-12.js\tterminal-scan\t_captureTerminalScrollbackForRestore\tif (line) lines.push(line.translateToString(true));",
+      "justification": "Existing reviewed terminal scan in _captureTerminalScrollbackForRestore; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-13.js\tterminal-scan\t_terminalPromptPreviewFromBufferLine\tconst raw = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _terminalPromptPreviewFromBufferLine; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_runPromptAnchorRebuildSlice\tconst text = bufferLine.translateToString(true);",
+      "justification": "Existing reviewed terminal scan in _runPromptAnchorRebuildSlice; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_rebuildPromptAnchorsNow\tconst text = bufferLine.translateToString(true);",
+      "justification": "Existing reviewed terminal scan in _rebuildPromptAnchorsNow; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_findPromptAnchorLineNearCursor\tconst text = bufferLine ? bufferLine.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _findPromptAnchorLineNearCursor; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_findPendingPromptAnchorLine\tconst text = bufferLine ? bufferLine.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _findPendingPromptAnchorLine; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-13.js\tterminal-scan\t_latestTerminalCurrentPromptTarget\tconst text = row.translateToString(true);",
+      "justification": "Existing reviewed terminal scan in _latestTerminalCurrentPromptTarget; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-13-b.js\tterminal-scan\t_scanPromptLinesFromTerminal\tconst text = line.translateToString(true);",
+      "justification": "Existing reviewed terminal scan in _scanPromptLinesFromTerminal; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-13-b.js\tterminal-scan\t_latestPromptPreviewForCodexAffordance\tconst text = line ? line.translateToString(true).replace(/^(?:›|❯|>)[ \\u00a0]*/, '').trim() : '';",
+      "justification": "Existing reviewed terminal scan in _latestPromptPreviewForCodexAffordance; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\tappendBatch\ttext = line.translateToString(true).trim();",
+      "justification": "Existing reviewed terminal scan in appendBatch; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-15-b.js\tterminal-scan\t_captureTerminalViewportRowText\tlines[i] = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _captureTerminalViewportRowText; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-16.js\tterminal-write\t_maybeReassertStateSyncDims\t() => window.TerminalProjectionWriter.write(s.term, '\\x1b[?2026h' + clr + '\\x1b[?2026l'));",
+      "justification": "Existing reviewed terminal writer in _maybeReassertStateSyncDims; changes require latency and atomicity review."
+    },
+    {
+      "key": "public/js/terminal/runtime-21.js\tterminal-write\t_fitTerminalPreservingViewport\t() => window.TerminalProjectionWriter.write(s.term, '\\x1b[?2026h' + clr + '\\x1b[?2026l'));",
+      "justification": "image-paste-partial-repaint: fit-time twin of the _maybeReassertStateSyncDims orphan-clear write above -- same per-row CUP+EL(2) shape, same sync-update wrap, never ED (xterm.js#1727). Fires only when growExposedRowsClear's gridSource-gated 'clear' verdict authorises it (a MEASURED mirror grid + a genuine rows grow past it), so a rows-only fit can clear newly-exposed stale rows immediately instead of waiting for the next state-sync frame."
+    },
+    {
+      "key": "public/js/terminal/runtime-16.js\tterminal-scan\t_codexMcpViewportText\tif (line) lines.push(String(line.translateToString(true) || ''));",
+      "justification": "Existing reviewed terminal scan in _codexMcpViewportText; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_terminalFollowViewportTarget\tif (line && line.translateToString(true).trim()) {",
+      "justification": "Existing reviewed terminal scan in _terminalFollowViewportTarget; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_codexViewportHasPromptGaps\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _codexViewportHasPromptGaps; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_findCodexIdlePromptFooter\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _findCodexIdlePromptFooter; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_codexCursorIsStrandedBelowFooter\tconst cursorText = cursorLine ? cursorLine.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexCursorIsStrandedBelowFooter; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_codexNativeComposerHasVisibleSkillPickerAfterPrompt\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexNativeComposerHasVisibleSkillPickerAfterPrompt; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_repairCodexNativeComposerCursor\tconst cursorText = cursorLine ? cursorLine.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _repairCodexNativeComposerCursor; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_findCodexInternalBlankGap\tconst text = line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _findCodexInternalBlankGap; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_findCodexInternalBlankGap\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _findCodexInternalBlankGap; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\tterminal-scan\t_codexHasActiveSkillPickerAfterPrompt\tconst text = line ? line.translateToString(true).trim() : '';",
+      "justification": "Existing reviewed terminal scan in _codexHasActiveSkillPickerAfterPrompt; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-18-b.js\tterminal-scan\t_terminalBufferRestoreSignature\tlines.push(line ? line.translateToString(true).replace(/\\s+$/g, '') : '');",
+      "justification": "Existing reviewed terminal scan in _terminalBufferRestoreSignature; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-18-b.js\tterminal-scan\t_terminalBufferPlainSignature\tlines.push(line ? line.translateToString(true).replace(/\\s+$/g, '') : '');",
+      "justification": "Existing reviewed terminal scan in _terminalBufferPlainSignature; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-18-b.js\tterminal-scan\t_terminalBufferPlainStats\tlines.push(line ? line.translateToString(true).replace(/\\s+$/g, '') : '');",
+      "justification": "Existing reviewed terminal scan in _terminalBufferPlainStats; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_getScrollAnchor\tconst text = line.translateToString(true).trim();",
+      "justification": "Existing reviewed terminal scan in _getScrollAnchor; changes require bounded-scan review."
+    },
+    {
+      "key": "public/index.html\tterminal-scan\t_restoreScrollAnchor\tconst text = line.translateToString(true).trim();",
+      "justification": "Existing reviewed terminal scan in _restoreScrollAnchor; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/document-review-links.js\tterminal-scan\t_bufferLineText\treturn line ? line.translateToString(true) : '';",
+      "justification": "Existing reviewed terminal scan in _bufferLineText; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/image-composer-scan.js\tterminal-scan\tcomposerSnapshotFromTerm\tvar value = line ? line.translateToString(false) : '';",
+      "justification": "Existing reviewed terminal scan in composerSnapshotFromTerm; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/image-composer-scan.js\tterminal-scan\tcomposerSnapshotFromTerm\tflattened += l ? l.translateToString(false) : ' '.repeat(cols);",
+      "justification": "Existing reviewed terminal scan in composerSnapshotFromTerm; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/image-composer-scan.js\tterminal-scan\tcomposerSnapshotFromTerm\tvar atext = aline.translateToString(false);",
+      "justification": "Composer-active rule: reads one row's text inside the SAME bounded marker-row..cursor-row window the two reviewed sites above already scan, to end the composer block at the first blank row or second marker row (stale-marker detection). Never touches rows below the cursor; no provider-specific text matching."
+    },
+    {
+      "key": "public/js/image-composer-scan.js\tterminal-scan\tboundedBufferTokens\ttext += line.translateToString(false);",
+      "justification": "Existing reviewed terminal scan in boundedBufferTokens; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/index/init-01.js\tterminal-write\tcopyToClipboard\tawait navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);",
+      "justification": "False positive: browser Clipboard API image write, not a terminal or xterm output write."
+    },
+    {
+      "key": "public/js/prompts.js\tterminal-write\tinitEditor\tawait navigator.clipboard.write([",
+      "justification": "False positive: browser Clipboard API prompt-editor image write, not terminal output."
+    },
+    {
+      "key": "public/js/memda/chat-conversation.js\tterminal-write\t_copyAsImage\tnavigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {",
+      "justification": "False positive: browser Clipboard API conversation image write, not terminal output."
+    },
+    {
+      "key": "public/js/terminal-reconciler.js\tterminal-scan\tclientVisibleRows\trowStrings.push(line ? line.translateToString(true) : '');",
+      "justification": "Existing reviewed terminal scan in clientVisibleRows; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal-reconciler.js\tterminal-scan\tclientVisibleRows\ttail.push(tl ? tl.translateToString(true) : '');",
+      "justification": "Existing reviewed terminal scan in clientVisibleRows; changes require bounded-scan review."
+    },
+    {
+      "key": "public/js/terminal/runtime-15.js\tterminal-write\twrite\twindow.TerminalProjectionWriter.write(s.term, data, () => {",
+      "justification": "Tracked raw writer runs through TerminalRenderController.scheduleTerminalMutation with an async callback lease; FIFO payloads are preserved and queued writes cancel on projection retirement."
+    },
+    {
+      "key": "public/js/terminal-history-viewport.js\tterminal-write\t_buildHistoryTerm\twriter.write(this.term, '\\x1b[?25l');",
+      "justification": "One-shot cursor-hide written into the EPHEMERAL, read-only history Terminal at construction. It is not the live pane and has no PTY -- the live Terminal is never written to by history browsing. Cost is a single 6-byte write per history-pane creation. TerminalProjectionWriter is now resolved at call time instead of a module-eval-time const; the write itself is unchanged."
+    },
+    {
+      "key": "public/js/terminal-history-viewport.js\tterminal-write\t_queueAcknowledgedPaint\twriter.write(targetTerm, payload, function () {",
+      "justification": "Shared, reviewed paint boundary for the EPHEMERAL read-only history Terminal. Archive payloads remain window-bounded; transcript payloads are accumulated only by explicit user paging and are released with the ephemeral terminal on exit. Both paths commit _painted only from xterm's public write callback and retry at most once per 150ms timer tick while active, preventing a dropped asynchronous write from leaving session history blank. This never targets the live provider terminal. TerminalProjectionWriter is now resolved at call time instead of a module-eval-time const; the write itself is unchanged."
+    },
+    {
+      "key": "public/js/terminal-history-viewport.js\tterminal-scan\tcopyVisible\tout.push(line ? line.translateToString(true) : '');",
+      "justification": "The \"copy visible history\" affordance that mitigates the accepted v1 limitation that selection cannot span the history/live seam. Scans only the EPHEMERAL history Terminal's visible rows (<= CTM_HISTORY_WINDOW_ROWS + margin), and only on an explicit user click."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\tterminal-scan\t_terminalHasAnyViewportRowContent\tif (line && line.translateToString(true).trim()) return true;",
+      "justification": "Bounded scan of exactly the current viewport (at most term.rows lines, anchored at buf.viewportY/baseY), used only by the CTM_SWITCH_IDENTITY_SNAPSHOT-gated hot-reuse eligibility check to decide whether the currently-visible content is non-empty. Same shape and cost as the existing _terminalBufferHasMeaningfulContent scan it complements."
+    },
+    {
+      "key": "public/js/terminal-projection-writer.js\tterminal-write\twrite\tterm.write(data, guardedCallback);",
+      "justification": "Sole audited physical xterm projection adapter; all higher-level writers delegate here. guardedCallback wraps the caller's callback so a throw inside it is caught and reported instead of wedging the WriteBuffer."
+    },
+    {
+      "key": "public/js/state-sync-client/parts/02-note-episode.js\tterminal-write\t_writeAndComplete\telse S.terminalProjectionWriter.write(term, out, rendered);",
+      "justification": "The one state-sync frame write when no browser writeFrame dep is supplied (tests, chaos harness): one write, one callback running rendered bookkeeping; the ack itself fires synchronously at write issue, not from this callback (0.9.33 timing)."
+    },
+    {
+      "key": "public/index.html\tterminal-write\t_writeStateSyncFrame\t? controller.withOwnedTerminalMutation('state-sync-frame-write', () => window.TerminalProjectionWriter.write(s.term, out, complete, opts))",
+      "justification": "The one browser state-sync frame write, routed through TerminalRenderController.withOwnedTerminalMutation after the output-mutation mark. opts carries the session id so a throwing write/callback can be attributed."
+    },
+    {
+      "key": "public/index.html\tterminal-write\t_writeStateSyncFrame\t: window.TerminalProjectionWriter.write(s.term, out, complete, opts);",
+      "justification": "Fallback for the same single frame write when the controller adapter is unavailable."
+    },
+    {
+      "key": "public/js/terminal/composer-row-divergence.js\tterminal-scan\tcursorRowText\tconst text = String(line.translateToString(true) || '');",
+      "justification": "Report-only Codex composer-row divergence probe (the tab can render a composer row the server mirror does not hold). Reads ONE line -- the cursor row -- and only after verifyFrameContent reported a content/cursor mismatch for that row on a Codex delta in the visible active tab; the row text is the diagnostic payload itself. Never per-frame on the happy path, never a heal."
+    },
+    {
+      "key": "public/js/state-sync-client/parts/01-verify-frame.js\tterminal-scan\t_surfaceRowText\treturn String(line.translateToString(true) || '').slice(0, SURFACE_MISMATCH_TEXT_MAX);",
+      "justification": "Whole-surface convergence: reads at most 3 rows (cursor row, first and last non-empty), each capped at 120 chars, ONLY after verifySurfaceDigest has already reported a whole-surface mismatch on a quiet session, and at most once per 5 s per session. The row text is the diagnostic payload that names the diverged rows. Never per-frame, never a heal."
+    }
+  ]
+}

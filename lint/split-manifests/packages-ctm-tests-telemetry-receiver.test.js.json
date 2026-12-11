@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests/telemetry-receiver.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "a133df70a382a225c5a47ab32a64570e21eb34757436753798b2a2c05f0b09c3",
+  "state": "packages/ctm/tests/telemetry-receiver.test/state.js",
+  "files": [
+    "packages/ctm/tests/telemetry-receiver.test.js",
+    "packages/ctm/tests/telemetry-receiver.test/state.js",
+    "packages/ctm/tests/telemetry-receiver.test/parts/01-make-harness.js",
+    "packages/ctm/tests/telemetry-receiver.test/init/01.js",
+    "packages/ctm/tests/telemetry-receiver.test/init/02.js"
+  ],
+  "names": {
+    "makeHarness": "packages/ctm/tests/telemetry-receiver.test/parts/01-make-harness.js",
+    "addNativeHarness": "packages/ctm/tests/telemetry-receiver.test/parts/01-make-harness.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests/telemetry-receiver.test/parts/01-make-harness.js",
+      "name": "makeHarness",
+      "originalLine": 8
+    },
+    {
+      "file": "packages/ctm/tests/telemetry-receiver.test/parts/01-make-harness.js",
+      "name": "addNativeHarness",
+      "originalLine": 845
+    }
+  ],
+  "oversize": []
+}

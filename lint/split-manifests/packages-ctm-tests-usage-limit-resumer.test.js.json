@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests/usage-limit-resumer.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "db608ea4996a7d2a000fed5e9e4307f8e0d7d2449473eb269d5c01a3dfc8d185",
+  "state": "packages/ctm/tests/usage-limit-resumer.test/state.js",
+  "files": [
+    "packages/ctm/tests/usage-limit-resumer.test.js",
+    "packages/ctm/tests/usage-limit-resumer.test/state.js",
+    "packages/ctm/tests/usage-limit-resumer.test/parts/01-make-world.js",
+    "packages/ctm/tests/usage-limit-resumer.test/init/01.js",
+    "packages/ctm/tests/usage-limit-resumer.test/init/02.js"
+  ],
+  "names": {
+    "makeWorld": "packages/ctm/tests/usage-limit-resumer.test/parts/01-make-world.js",
+    "makeResumer": "packages/ctm/tests/usage-limit-resumer.test/parts/01-make-world.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests/usage-limit-resumer.test/parts/01-make-world.js",
+      "name": "makeWorld",
+      "originalLine": 77
+    },
+    {
+      "file": "packages/ctm/tests/usage-limit-resumer.test/parts/01-make-world.js",
+      "name": "makeResumer",
+      "originalLine": 127
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,87 @@
+{
+  "roots": [
+    "server.js",
+    "db.js",
+    "api-*.js",
+    "lib",
+    "server",
+    "workers",
+    "public/index.html",
+    "public/js",
+    "public/m"
+  ],
+  "exclude": [
+    "tests",
+    "docs",
+    "node_modules",
+    "lint",
+    "public/js/vendor",
+    "public/js/vendor/xterm-6.0.0-ctm.js"
+  ],
+  "ledgerFiles": [
+    "lib/session-status-ledger.js"
+  ],
+  "verdictStatuses": [
+    "running",
+    "needs_you",
+    "waiting_input",
+    "stalled",
+    "idle",
+    "unknown",
+    "resuming",
+    "exited"
+  ],
+  "allowedReasonPrefixes": [
+    "memda:"
+  ],
+  "spineFunctionPattern": "status|verdict|standup|phase|readiness",
+  "spineReadPatterns": [
+    "_activeTurnOpen",
+    "_turnStalledAt",
+    "_startupRunningUntil",
+    "statusHooks._bus.getState",
+    "lastPtyActivity",
+    "lastActivity"
+  ],
+  "clientRoots": [
+    "public/js",
+    "public/index.html",
+    "public/m"
+  ],
+  "clientPatterns": [
+    "_lastOutputAt",
+    "RECENT_OUTPUT_TTL_MS",
+    "CODEX_RUNNING_HOLD_MS"
+  ],
+  "phoneRoots": [
+    "public/m"
+  ],
+  "phoneLaneFunction": "applyVerdictToCard",
+  "phoneRetiredIdentifiers": [
+    "applyLiveStatus",
+    "laneForLiveStatus",
+    "reconcileMobileStandupCard",
+    "TERMINAL_PROMPT_PLACEHOLDERS",
+    "extractNumberedLiveChoice",
+    "extractInlineLiveChoice",
+    "mobileChoiceFingerprint",
+    "isApprovalWaitingSession",
+    "isChoiceWaitingSession",
+    "approvalAttentionState",
+    "keepNewerHeartbeats",
+    "heartbeatVerdicts"
+  ],
+  "standupRoots": ["lib/session-standup.js"],
+  "standupRetiredIdentifiers": ["statusForSession", "isStaleNonBlockingWaiting", "hasUnsubmittedWaitingInput", "WAITING_INPUT_STALE_MS"],
+  "baselinePath": "status-verdict-baseline.json",
+  "waitWritePatterns": [
+    "_waitingForInput = "
+  ],
+  "waitEvalPatterns": [
+    "reconcileSessionWaitState("
+  ],
+  "backgroundEvidencePatterns": [
+    "AGENT_BACKGROUND_WORK",
+    "_codexBackgroundTerminalActive("
+  ]
+}

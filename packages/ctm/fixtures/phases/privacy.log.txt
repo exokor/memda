@@ -1,0 +1,12 @@
+[test-gate] failing: phase=privacy rc=1 at=2026-11-14T00:00:00Z
+[test-gate] >>> privacy
+[privacy] paths clean scanned=1230 findings=0 review=0
+[privacy] names clean scanned=1230 findings=0 review=0
+[privacy] terms clean scanned=1230 findings=0 review=0
+[privacy] pii clean scanned=1230 findings=0 review=0
+[privacy] secrets leak scanned=1230 findings=5 review=0
+[privacy] binaries clean scanned=1180 findings=0 review=0
+[privacy] gitleaks clean scanned=1230 findings=0 review=0
+packages/ctm/tests/agent-cli-update-wait.test.js:106 secrets labelled-secret
+[privacy] verdict leak
+[test-gate] FAIL  privacy (exit 1, 9s wall, 13.0 cpu-s, 1.44 cores, idle@start 0.1, foreign-test-procs 55)

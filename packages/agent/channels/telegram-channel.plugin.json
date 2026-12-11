@@ -1,0 +1,20 @@
+{
+  "id": "telegram",
+  "kind": "channel",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Telegram bot DM channel via long-polling getUpdates",
+  "entry": "./telegram-channel.js",
+  "configKey": "telegram",
+  "label": "Telegram",
+  "selectionLabel": "Telegram (Bot, getUpdates)",
+  "capabilities": {
+    "markdownCapable": true,
+    "attachmentsCapable": false,
+    "threadsCapable": false,
+    "outboundOnly": false
+  },
+  "requires": {
+    "config": ["channels.telegram.bot_token"]
+  }
+}

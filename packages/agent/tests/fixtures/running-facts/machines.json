@@ -1,0 +1,69 @@
+{
+  "_source": "The `recorded_body` reproduces the JSON body the GET /api/machines route writes when no machines are paired (an empty roster); every top-level key the route writes is shown.",
+  "_sanitized": "The `selfHub.instanceId` is the placeholder `box-a`. No real machine id, hostname or session id appears: the roster is empty and there are no sessions.",
+  "_shape_citation": "Route: packages/ctm/lib/api/machines/parts/02-handle-machine.js:775 registers GET /api/machines; the row shape is built in packages/ctm/lib/api/machines/parts/01-self-hub.js:832-898 (`machines: machines.map((machine) => ({ instanceId, displayName, ..., health: machine.health, healthDetail, ..., pickerState, visible, ... }))`).",
+  "_mapping_citation": "The row `health` vocabulary is packages/ctm/lib/machine-registry/init/01.js:104 `HEALTH_STATES = ['reachable','unknown','unreachable','unhealthy','restarting']`; packages/ctm/lib/machine-registry/parts/01-probe-agent.js:673 `const health = S._string(row.health, 40) || 'unknown'` and :756 `pickerState: !enabled ? 'unknown' : health`.",
+  "_why_variant_rows": "An empty roster cannot exercise the state-mapping cases on its own. `rows` below are the SAME row shape (the fields api/machines/parts/01-self-hub.js emits that the adapter reads: `instanceId` + `health`) with each registry health word, plus the words/absences that must map to no observation. The values are derived from the route source, not from a live run.",
+  "_adapter_mapping": "memory/fact-adapters.js#mapMachineHealth: reachable->up, unhealthy->degraded, restarting->degraded, unreachable->down, everything else -> null (unknown: no observation).",
+
+  "recorded_body": {
+    "machines": [],
+    "hubNetworkSuspect": false,
+    "fleetTarget": "0000000000000000000000000000000000000000",
+    "selfHub": {
+      "instanceId": "box-a",
+      "displayName": "",
+      "hub": {
+        "configured": false,
+        "enabled": false,
+        "revision": 0,
+        "state": "unconfigured",
+        "historyMode": "existing",
+        "capabilities": ["hub-role-v1", "catalog-interest-v1"],
+        "coordinatorIds": [],
+        "observed": { "state": "unconfigured", "ready": false, "reason": "setup_required", "observedAt": 1795490933663 },
+        "data": { "ready": false, "reason": "data_setup_required", "mode": "unconfigured", "observedAt": null },
+        "effectiveHistoryMode": "existing"
+      },
+      "population": { "configured": false, "revision": 0, "poolId": "", "assignment": null },
+      "responsibilities": { "memory-home": null, "fleet-updates": null },
+      "traffic": {
+        "scope": "this-process",
+        "coverage": "partial",
+        "partial": true,
+        "basis": "application-bytes-submitted-and-read",
+        "observedAt": 1795490935854,
+        "applicationBytes": 0,
+        "peerCount": 0,
+        "maxPeers": 64,
+        "peers": [],
+        "measuredDomains": [],
+        "transportBytes": null,
+        "wireBytes": null,
+        "appBytes": { "active": 0, "queued": 0 }
+      },
+      "bulk": {
+        "maxBytes": 1048576,
+        "maxQueued": 64,
+        "active": { "operations": 0, "bytes": 0, "oversized": 0 },
+        "queued": { "operations": 0, "bytes": 0 },
+        "queueLength": 0,
+        "diskBytes": null
+      },
+      "switch": null,
+      "uplink": { "state": "no_coordinator", "coordinatorId": "", "coordinatorName": "", "linked": false, "openUrl": "" },
+      "phoneOrigin": null,
+      "phoneOriginReadiness": { "ready": false, "reason": "relay_not_enrolled", "checkedAt": "2030-01-01T00:00:00.000Z" }
+    }
+  },
+
+  "rows": [
+    { "health": "reachable", "expected_state": "up" },
+    { "health": "unhealthy", "expected_state": "degraded" },
+    { "health": "restarting", "expected_state": "degraded" },
+    { "health": "unreachable", "expected_state": "down" },
+    { "health": "unknown", "expected_state": null },
+    { "health": "", "expected_state": null },
+    { "health": "wat", "expected_state": null }
+  ]
+}

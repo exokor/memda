@@ -1,0 +1,21 @@
+{
+  "id": "imessage",
+  "kind": "channel",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "iMessage channel via osascript Messages.app integration (macOS only)",
+  "entry": "./imessage-channel.js",
+  "configKey": "imessage",
+  "label": "iMessage",
+  "selectionLabel": "iMessage (Messages.app, macOS)",
+  "platforms": ["darwin"],
+  "capabilities": {
+    "markdownCapable": false,
+    "attachmentsCapable": false,
+    "threadsCapable": false,
+    "outboundOnly": false
+  },
+  "requires": {
+    "config": ["channels.imessage.buddy_id"]
+  }
+}

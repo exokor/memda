@@ -1,0 +1,532 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/mcp-gateway-migrate.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          38,
+          62
+        ],
+        [
+          62,
+          70
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          71,
+          72
+        ],
+        [
+          402,
+          407
+        ],
+        [
+          407,
+          408
+        ],
+        [
+          685,
+          687
+        ],
+        [
+          848,
+          863
+        ],
+        [
+          863,
+          864
+        ],
+        [
+          1808,
+          1831
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/mcp-gateway-migrate",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "isGateway",
+      "id": "01-is-gateway",
+      "names": [
+        "managedServers",
+        "serverClassDefaults",
+        "_home",
+        "_claudeJsonPath",
+        "_codexTomlPath",
+        "_gatewayUrl",
+        "_readTextSafe",
+        "_parseJsonSpans",
+        "_navigateJson",
+        "_objectKeys",
+        "_spanText",
+        "_applySplices",
+        "_isStdioCommandValue",
+        "_claudeEntryKeyPaths",
+        "_discoverClaudeJsonStrict",
+        "_discoverClaudeJson",
+        "_claudeScopes",
+        "_discoverCodexTomlStrict",
+        "_discoverCodexToml",
+        "discoverMigratableServers",
+        "_buildServerEntry",
+        "_admitAffectedEntryControls",
+        "buildGatewayConfig",
+        "_atomicWriteFile",
+        "_atomicWriteJson",
+        "writeGatewayConfig",
+        "readGatewayConfig",
+        "_hashText",
+        "_writeSnapshot",
+        "_newestManifest",
+        "_planClaudeMigration",
+        "_planCodexMigration",
+        "_isGatewayRouteUrl",
+        "_isGatewayRoutedInClaudeText",
+        "_isGatewayRoutedInCodexText",
+        "_detectGatewayRoutedManagedServers",
+        "_mergedGatewayConfig",
+        "_parseGatewayConfigText",
+        "_pushCleanupIssue",
+        "_mergeCleanupIssues"
+      ],
+      "ranges": [
+        [
+          72,
+          73
+        ],
+        [
+          73,
+          74
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          82,
+          86
+        ],
+        [
+          86,
+          90
+        ],
+        [
+          90,
+          98
+        ],
+        [
+          98,
+          182
+        ],
+        [
+          182,
+          193
+        ],
+        [
+          193,
+          197
+        ],
+        [
+          197,
+          201
+        ],
+        [
+          201,
+          213
+        ],
+        [
+          213,
+          225
+        ],
+        [
+          225,
+          236
+        ],
+        [
+          236,
+          287
+        ],
+        [
+          287,
+          296
+        ],
+        [
+          296,
+          306
+        ],
+        [
+          306,
+          364
+        ],
+        [
+          364,
+          370
+        ],
+        [
+          370,
+          374
+        ],
+        [
+          374,
+          402
+        ],
+        [
+          408,
+          427
+        ],
+        [
+          427,
+          470
+        ],
+        [
+          470,
+          480
+        ],
+        [
+          480,
+          484
+        ],
+        [
+          484,
+          491
+        ],
+        [
+          491,
+          501
+        ],
+        [
+          501,
+          509
+        ],
+        [
+          509,
+          545
+        ],
+        [
+          545,
+          578
+        ],
+        [
+          578,
+          625
+        ],
+        [
+          625,
+          685
+        ],
+        [
+          687,
+          701
+        ],
+        [
+          701,
+          717
+        ],
+        [
+          717,
+          729
+        ],
+        [
+          729,
+          734
+        ],
+        [
+          734,
+          836
+        ],
+        [
+          836,
+          848
+        ],
+        [
+          864,
+          874
+        ],
+        [
+          874,
+          888
+        ]
+      ]
+    },
+    {
+      "alias": "settleAcquired",
+      "id": "02-settle-acquired",
+      "names": [
+        "_settleAcquiredSources",
+        "_migrationBodyFailure",
+        "_writeProgress",
+        "_absorbSourceOutcome",
+        "_businessWrite",
+        "_cleanupRequired",
+        "enableGateway",
+        "_timestamp",
+        "_planRestoreWithProof",
+        "disableGateway",
+        "_pluginServerEntries",
+        "_claudeSettingsPath",
+        "_installedPluginsPath",
+        "discoverPluginProvidedServers",
+        "_managedQualifiedNamePattern",
+        "_looksLikePluginGatewayUrl",
+        "_elementRemovalSplice",
+        "_pluginSnapshotRoot",
+        "_writePluginOverrideSnapshot",
+        "_newestPluginManifest",
+        "_planPluginRevertEdits",
+        "applyPluginOverrides",
+        "_buildPluginOwnershipRows",
+        "revertPluginOverrides",
+        "gatewayStatus",
+        "bootAutoMigrate"
+      ],
+      "ranges": [
+        [
+          888,
+          916
+        ],
+        [
+          916,
+          961
+        ],
+        [
+          961,
+          978
+        ],
+        [
+          978,
+          989
+        ],
+        [
+          989,
+          1003
+        ],
+        [
+          1003,
+          1013
+        ],
+        [
+          1013,
+          1138
+        ],
+        [
+          1138,
+          1142
+        ],
+        [
+          1142,
+          1179
+        ],
+        [
+          1179,
+          1290
+        ],
+        [
+          1290,
+          1315
+        ],
+        [
+          1315,
+          1319
+        ],
+        [
+          1319,
+          1323
+        ],
+        [
+          1323,
+          1387
+        ],
+        [
+          1387,
+          1397
+        ],
+        [
+          1397,
+          1405
+        ],
+        [
+          1405,
+          1448
+        ],
+        [
+          1448,
+          1463
+        ],
+        [
+          1463,
+          1486
+        ],
+        [
+          1486,
+          1514
+        ],
+        [
+          1514,
+          1529
+        ],
+        [
+          1529,
+          1674
+        ],
+        [
+          1674,
+          1708
+        ],
+        [
+          1708,
+          1742
+        ],
+        [
+          1742,
+          1775
+        ],
+        [
+          1775,
+          1808
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "874acbfab3c414fe0d1a27b2094ca8284af947cdde4c4371e87fad9d19f8d666",
+  "state": {
+    "bound": [
+      "getMcpAutoConfigSkipReason",
+      "withClientConfigLock",
+      "captureClientConfigFile",
+      "writeGatewayConfigFile",
+      "_gatewayConfigPath",
+      "_liveDataRoot",
+      "_snapshotRoot",
+      "ClientConfigError",
+      "OPERATIONS",
+      "SECONDARY_CODES",
+      "SECONDARY_PHASES",
+      "admitThirdPartyMigrationTuple",
+      "applySourceEdits",
+      "asClient",
+      "attributionOptions",
+      "buildOwnershipManifest",
+      "deepEqualJson",
+      "creationBoundaryEvidence",
+      "entryEvidence",
+      "isClientConfigError",
+      "isPlainObject",
+      "isSupportedClaudeControl",
+      "isSupportedCodexControl",
+      "parseClientConfig",
+      "planEntryRestore",
+      "validateOwnershipManifest",
+      "BUILTIN_MANAGED_SERVERS",
+      "BUILTIN_SERVER_CLASS_DEFAULTS",
+      "CLAUDE_MIGRATION_TRANSPORT_FIELDS",
+      "CODEX_MIGRATION_TRANSPORT_FIELDS",
+      "CODEX_TRANSPORT_FIELDS",
+      "_CLEANUP_PHASE_SET",
+      "_CLEANUP_CODE_SET"
+    ],
+    "kinds": {
+      "BUILTIN_MANAGED_SERVERS": "const",
+      "BUILTIN_SERVER_CLASS_DEFAULTS": "const",
+      "CLAUDE_MIGRATION_TRANSPORT_FIELDS": "const",
+      "CODEX_MIGRATION_TRANSPORT_FIELDS": "const",
+      "CODEX_TRANSPORT_FIELDS": "const",
+      "ClientConfigError": "const",
+      "DEFAULT_GATEWAY_PORT": "const",
+      "OPERATIONS": "const",
+      "SECONDARY_CODES": "const",
+      "SECONDARY_PHASES": "const",
+      "_CLEANUP_CODE_SET": "const",
+      "_CLEANUP_PHASE_SET": "const",
+      "_gatewayConfigPath": "const",
+      "_liveDataRoot": "const",
+      "_snapshotRoot": "const",
+      "admitThirdPartyMigrationTuple": "const",
+      "applySourceEdits": "const",
+      "asClient": "const",
+      "attributionOptions": "const",
+      "buildOwnershipManifest": "const",
+      "captureClientConfigFile": "const",
+      "creationBoundaryEvidence": "const",
+      "crypto": "const",
+      "deepEqualJson": "const",
+      "entryEvidence": "const",
+      "fs": "const",
+      "getMcpAutoConfigSkipReason": "const",
+      "isClientConfigError": "const",
+      "isPlainObject": "const",
+      "isSupportedClaudeControl": "const",
+      "isSupportedCodexControl": "const",
+      "parseClientConfig": "const",
+      "path": "const",
+      "planEntryRestore": "const",
+      "validateOwnershipManifest": "const",
+      "withClientConfigLock": "const",
+      "writeGatewayConfigFile": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "crypto",
+      "DEFAULT_GATEWAY_PORT"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,27 @@
+{
+  "roots": [
+    "tools",
+    "packages/shared",
+    "packages/installer",
+    "tests",
+    "tests-integration"
+  ],
+  "include": [
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.html"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "docs",
+    "test-fixtures",
+    "*.min.js"
+  ],
+  "maxFileLines": 1500,
+  "baselinePath": "file-size-baseline.json",
+  "freezePath": "file-size-freeze.json"
+}

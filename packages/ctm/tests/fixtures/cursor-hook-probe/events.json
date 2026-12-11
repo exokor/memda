@@ -1,0 +1,1099 @@
+{
+  "cliVersion": "2026.09.28-64d2043",
+  "date": "2026-01-05",
+  "note": "Interactive cursor-agent in a PTY, project level .cursor/hooks.json, hook printed {} and exited 0. Prompt text, file contents and user email are not recorded.",
+  "events": [
+    {
+      "event": "sessionStart",
+      "time": "2026-01-05T00:00:08.701Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "is_background_agent",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 446,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "beforeSubmitPrompt",
+      "time": "2026-01-05T00:00:23.870Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "prompt",
+        "attachments",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 461,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:26.904Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 464,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:26.929Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "model_id",
+        "model_params",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 544,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "preToolUse",
+      "time": "2026-01-05T00:00:26.944Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 698,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "beforeShellExecution",
+      "time": "2026-01-05T00:00:27.793Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "cwd",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 736,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterShellExecution",
+      "time": "2026-01-05T00:00:28.651Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "output",
+        "duration",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 684,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "postToolUse",
+      "time": "2026-01-05T00:00:29.031Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_output",
+        "duration",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 965,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "preToolUse",
+      "time": "2026-01-05T00:00:31.105Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 892,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:31.165Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 681,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:31.170Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "model_id",
+        "model_params",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 761,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "beforeShellExecution",
+      "time": "2026-01-05T00:00:31.731Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "cwd",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 732,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterShellExecution",
+      "time": "2026-01-05T00:00:32.097Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "output",
+        "duration",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 680,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "postToolUse",
+      "time": "2026-01-05T00:00:32.360Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_output",
+        "duration",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 961,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:34.769Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "model_id",
+        "model_params",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 761,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:00:34.769Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 681,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "stop",
+      "time": "2026-01-05T00:00:35.141Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "status",
+        "loop_count",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 734,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "afterAgentResponse",
+      "time": "2026-01-05T00:00:35.177Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "text",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 906,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "sessionEnd",
+      "time": "2026-01-05T00:01:54.712Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "reason",
+        "duration_ms",
+        "is_background_agent",
+        "final_status",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 711,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 1
+    },
+    {
+      "event": "sessionStart",
+      "time": "2026-01-05T00:02:16.621Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "is_background_agent",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 446,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "beforeSubmitPrompt",
+      "time": "2026-01-05T00:02:32.010Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "prompt",
+        "attachments",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 497,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:02:35.376Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 533,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "preToolUse",
+      "time": "2026-01-05T00:02:35.432Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 584,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "afterAgentThought",
+      "time": "2026-01-05T00:02:35.513Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "model_id",
+        "model_params",
+        "text",
+        "duration_ms",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 613,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": false,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "beforeShellExecution",
+      "time": "2026-01-05T00:02:36.444Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "cwd",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 695,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "afterShellExecution",
+      "time": "2026-01-05T00:03:02.428Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "command",
+        "output",
+        "duration",
+        "sandbox",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 814,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "postToolUse",
+      "time": "2026-01-05T00:03:02.599Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "tool_name",
+        "tool_input",
+        "tool_output",
+        "duration",
+        "tool_use_id",
+        "cwd",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 955,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "stop",
+      "time": "2026-01-05T00:03:26.490Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "status",
+        "loop_count",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 642,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "stop",
+      "time": "2026-01-05T00:03:26.497Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "status",
+        "loop_count",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 640,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    },
+    {
+      "event": "sessionEnd",
+      "time": "2026-01-05T00:03:27.201Z",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "reason",
+        "duration_ms",
+        "is_background_agent",
+        "final_status",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ],
+      "stdinBytes": 710,
+      "env": {
+        "CTM_SESSION_ID": "probe-1",
+        "CTM_PORT": "1",
+        "CURSOR_PROJECT_DIR": true,
+        "CURSOR_TRANSCRIPT_PATH": true,
+        "cursorKeys": [
+          "CURSOR_INVOKED_AS",
+          "CURSOR_PROJECT_DIR",
+          "CURSOR_VERSION",
+          "CURSOR_USER_EMAIL",
+          "CURSOR_TRANSCRIPT_PATH",
+          "CURSOR_RIPGREP_PATH",
+          "CURSOR_PLUGIN_ROOT"
+        ]
+      },
+      "run": 2
+    }
+  ],
+  "dryRun": [
+    {
+      "event": "sessionStart",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "is_background_agent",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ]
+    },
+    {
+      "event": "sessionEnd",
+      "stdinKeys": [
+        "conversation_id",
+        "generation_id",
+        "model",
+        "reason",
+        "duration_ms",
+        "is_background_agent",
+        "final_status",
+        "session_id",
+        "hook_event_name",
+        "cursor_version",
+        "workspace_roots",
+        "user_email",
+        "transcript_path"
+      ]
+    }
+  ],
+  "runs": {
+    "1": "prompt \"Run: <example command>\" (sandbox auto-ran it, no approval prompt)",
+    "2": "prompt \"Run: <example command>\" (Cursor asked \"Run this command?\", approved once with y)"
+  },
+  "dryRunNote": "Launch, trust prompt accepted, Ctrl+C twice, no prompt sent: sessionStart then sessionEnd fired."
+}

@@ -1,0 +1,61 @@
+{
+ "name": "I-1-window-A",
+ "description": "Turn ends at the Stop hook; everything afterwards is viewer replay. Ledger must be idle from the AGENT_TURN_END tick onward.",
+ "sessionId": "00000000-0000-4000-8000-000000000000",
+ "provider": "claude-code",
+ "windowStartUtc": "2026-01-01 00:00:00",
+ "windowEndUtc": "2026-01-01 00:01:40",
+ "events": [
+  {
+   "t": 1000,
+   "kind": "agent:tool-activity",
+   "source": "approval-hook",
+   "raw": "approval-hook"
+  },
+  {
+   "t": 3000,
+   "kind": "agent:busy-line",
+   "source": "pty",
+   "raw": "provider-busy-evidence"
+  },
+  {
+   "t": 7000,
+   "kind": "agent:turn-end",
+   "source": "stop-hook",
+   "raw": "queue-autosend"
+  },
+  {
+   "t": 67000,
+   "kind": "agent:turn-end",
+   "source": "stop-hook",
+   "raw": "queue-autosend"
+  },
+  {
+   "t": 74000,
+   "kind": "viewer:output",
+   "source": "idle-final-render",
+   "raw": "ui-refresh-suppressed-replay"
+  }
+ ],
+ "legacyVerdicts": [
+  {
+   "t": 22000,
+   "event": "turn-settle-output-quiet-fired",
+   "reason": "output-quiet"
+  },
+  {
+   "t": 22000,
+   "event": "terminal-lifecycle-changed",
+   "reason": "status-bus:idle"
+  },
+  {
+   "t": 82000,
+   "event": "turn-settle-output-quiet-fired",
+   "reason": "output-quiet:ui-refresh-suppressed"
+  }
+ ],
+ "expect": {
+  "idleFromKind": "agent:turn-end",
+  "idleFromT": 7000
+ }
+}

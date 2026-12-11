@@ -1,0 +1,30 @@
+# SYNTHETIC FIXTURE: every hash, job id, timing and count below is invented, not a real run.
+[refresh] committed 1111111111111111111111111111111111111111 (tree 2222222222222222222222222222222222222222)
+[gate] job=b-01m0000000000001 train=1111111111111111111111111111111111111111 base=3333333333333333333333333333333333333333 tip=1111111111111111111111111111111111111111 tree=2222222222222222222222222222222222222222
+[cachePaths] node_modules packages/ctm/node_modules memda/node_modules create-memda/node_modules
+$ bash bin/test-gate.sh --commit --staged-snapshot --fail-fast --root "$LAND_TRAIN" --evidence-root "$(git rev-parse --path-format=absolute --git-common-dir)/landing/evidence/$LAND_JOB" --selection-out "$LAND_SELECTION_OUT" --plan-base "$LAND_BASE"
+[test-gate] plan base: 3333333333 (--plan-base)
+[test-gate] deps OK (5 package dirs, 50 ms)
+
+[test-gate] >>> ctm-lint
+
+> @memda/ctm@1.0.0 lint
+> node ../bin/lint-parallel.js --config lint/lint-chain.json
+[lint-parallel] using 4 workers
+[lint-parallel] PASS node ../bin/file-size-lint.js --config lint/file-size.config.json (4000ms)
+[lint-parallel] PASS node ../bin/test-file-count-lint.js --config lint/test-file-count-baseline.json (40ms)
+[lint-parallel] PASS node ../bin/source-pin-lint.js --config lint/source-pins.json (1800ms)
+[lint-parallel] PASS node bin/session-access-lint.js --config lint/session-access.config.json (600ms)
+[lint-parallel] 80 scripts, 0 failed, wall 20000ms, slowest: node ../bin/layout-literal-lint.js (8000ms)
+[test-gate] PASS  ctm-lint (30s wall, 50.0 cpu-s, 4.00 cores, idle@start 10.0, foreign-test-procs 0)
+
+[test-gate] >>> ctm-unit
+
+> @memda/ctm@1.0.0 test:unit
+> node bin/run-test-suite.js --tier unit
+# tests 1000
+# pass 1000
+# fail 0
+[test-gate] PASS  ctm-unit (300s wall, 500.0 cpu-s, 1.00 cores, idle@start 5.0, foreign-test-procs 0)
+
+[test-gate] VERDICT: PASS (all phases green)

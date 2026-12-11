@@ -1,0 +1,195 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/message-guard.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          34
+        ],
+        [
+          459,
+          469
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/message-guard",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "isNon",
+      "id": "01-is-non",
+      "names": [
+        "_isNonEmptyString",
+        "_wireContent",
+        "toWireMessages",
+        "_messageHasPayload",
+        "_emptyMessagesError",
+        "_invalidMessagesError",
+        "_assertBlockPayload",
+        "assertProviderMessages",
+        "assertWireMessages"
+      ],
+      "ranges": [
+        [
+          34,
+          38
+        ],
+        [
+          38,
+          55
+        ],
+        [
+          55,
+          97
+        ],
+        [
+          97,
+          111
+        ],
+        [
+          111,
+          138
+        ],
+        [
+          138,
+          165
+        ],
+        [
+          165,
+          251
+        ],
+        [
+          251,
+          279
+        ],
+        [
+          279,
+          302
+        ]
+      ]
+    },
+    {
+      "alias": "isTool",
+      "id": "02-is-tool",
+      "names": [
+        "_isToolUseBlock",
+        "_isToolResultBlock",
+        "_unpairedToolBlocksError",
+        "_toolPairingIssue",
+        "_pairRepairEnabled",
+        "assertToolPairing",
+        "guardProviderFactory",
+        "_prepareProviderRequest",
+        "withProviderMessageGuard"
+      ],
+      "ranges": [
+        [
+          302,
+          306
+        ],
+        [
+          306,
+          310
+        ],
+        [
+          310,
+          337
+        ],
+        [
+          337,
+          381
+        ],
+        [
+          381,
+          386
+        ],
+        [
+          386,
+          402
+        ],
+        [
+          402,
+          416
+        ],
+        [
+          416,
+          441
+        ],
+        [
+          441,
+          459
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a82497242414cf4aebc68bdf8e86a29eb83e0acb6944ce533dbedf9b8976f598",
+  "state": {
+    "bound": [
+      "repairToolPairing",
+      "prepareReplayArtifact",
+      "replayRequestInvariantError",
+      "WIRE_MESSAGE_FIELDS",
+      "WIRE_BLOCK_FIELDS",
+      "KNOWN_MESSAGE_ROLES",
+      "KNOWN_BLOCK_TYPES"
+    ],
+    "kinds": {
+      "KNOWN_BLOCK_TYPES": "const",
+      "KNOWN_MESSAGE_ROLES": "const",
+      "WIRE_BLOCK_FIELDS": "const",
+      "WIRE_MESSAGE_FIELDS": "const",
+      "prepareReplayArtifact": "const",
+      "repairToolPairing": "const",
+      "replayRequestInvariantError": "const"
+    },
+    "mutable": [],
+    "pure": []
+  },
+  "target": 375,
+  "version": 1
+}

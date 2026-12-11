@@ -1,0 +1,82 @@
+{
+  "entries": [
+    {
+      "file": "tests-integration/shell-sandbox-runner.test.js",
+      "test": "runShell: an unlisted command runs inside the sandbox",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/shell-sandbox-runner.test.js",
+      "test": "runShell: under the sandbox, writes are contained to the workspace",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/shell-sandbox-runner.test.js",
+      "test": "runShell: a denylisted command is refused even with the sandbox on",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/shell-sandbox.test.js",
+      "test": "REAL Seatbelt containment: write inside cwd succeeds, write to $HOME is blocked",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/shell-sandbox.test.js",
+      "test": "REAL Seatbelt rejects two-stage victim-worktree backlink pivot",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/shell-sandbox.test.js",
+      "test": "REAL Seatbelt linked worktree: add/commit/checkout/merge succeed while hooks and config stay protected",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: asserts macOS Seatbelt (sandbox-exec) behaviour",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/llm/claude-cli.test.js",
+      "test": "a real one-shot bills under 2,000 input-side tokens",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "reason": "requires a live Claude CLI login, which the hermetic release suite cannot provide on any host",
+      "owner": "maintainer",
+      "created": "2026-11-23"
+    }
+  ]
+}

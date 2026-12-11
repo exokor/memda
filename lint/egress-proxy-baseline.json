@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "egress-proxy-lint ratchet. One row per file+rule: the count of sites that may stay. Counts may only FALL; `keep` is the one-line reason a row is allowed (a no-change row, or a site another work package owns). Raising a count is a deliberate, isolated commit editing this file alone.",
+  "sites": [
+    {
+      "file": "packages/ctm/lib/agent-memory-hook-client.js",
+      "rule": "agent-false",
+      "count": 1,
+      "lines": [
+        327
+      ],
+      "keep": "loopback: dials hostname 'localhost' (one-shot hook process; agent:false deliberately avoids a pooled socket outliving the call). NO_PROXY covers loopback — no change."
+    },
+    {
+      "file": "packages/ctm/lib/phone-access.js",
+      "rule": "agent-false",
+      "count": 1,
+      "lines": [
+        194
+      ],
+      "keep": "loopback: CONNECT_HOST = '127.0.0.1' (the one-socket function); agent:false = one fresh connection, never a pooled one. NO_PROXY covers loopback — no change."
+    },
+    {
+      "file": "packages/ctm/lib/tailscale-cert-lifecycle.js",
+      "rule": "agent-false",
+      "count": 1,
+      "lines": [
+        317
+      ],
+      "keep": "tailnet dial: strictTailscaleTlsProbe dials a dns_name (Tailscale MagicDNS) over pinned TLS; agent:false pins it direct by construction — a mesh dial, no change."
+    },
+    {
+      "file": "packages/agent/lib/derivation-home.js",
+      "rule": "fetch-mesh",
+      "count": 1,
+      "lines": [
+        106
+      ],
+      "keep": "False positive: a LOCAL `const fetch` shadows the global (fetchStatus ?? hubBridgeClient.fetchStatus) — not a global fetch( dial. Recorded so the ratchet count stays honest; nothing to fix."
+    }
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/lane-probe-door.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          97,
+          100
+        ],
+        [
+          114,
+          141
+        ],
+        [
+          141,
+          153
+        ],
+        [
+          153,
+          170
+        ],
+        [
+          170,
+          177
+        ],
+        [
+          177,
+          196
+        ],
+        [
+          196,
+          208
+        ],
+        [
+          208,
+          220
+        ],
+        [
+          220,
+          247
+        ],
+        [
+          247,
+          255
+        ],
+        [
+          255,
+          272
+        ],
+        [
+          272,
+          280
+        ],
+        [
+          280,
+          294
+        ],
+        [
+          294,
+          318
+        ],
+        [
+          318,
+          336
+        ],
+        [
+          336,
+          349
+        ],
+        [
+          349,
+          365
+        ],
+        [
+          365,
+          372
+        ],
+        [
+          372,
+          392
+        ],
+        [
+          392,
+          426
+        ],
+        [
+          426,
+          437
+        ],
+        [
+          437,
+          443
+        ],
+        [
+          443,
+          460
+        ],
+        [
+          460,
+          473
+        ],
+        [
+          473,
+          488
+        ],
+        [
+          488,
+          496
+        ],
+        [
+          496,
+          504
+        ],
+        [
+          504,
+          518
+        ],
+        [
+          518,
+          537
+        ],
+        [
+          537,
+          547
+        ],
+        [
+          547,
+          553
+        ],
+        [
+          553,
+          560
+        ],
+        [
+          560,
+          572
+        ],
+        [
+          572,
+          580
+        ],
+        [
+          580,
+          586
+        ],
+        [
+          586,
+          606
+        ],
+        [
+          606,
+          619
+        ],
+        [
+          619,
+          638
+        ],
+        [
+          638,
+          639
+        ],
+        [
+          639,
+          641
+        ],
+        [
+          641,
+          642
+        ],
+        [
+          642,
+          643
+        ],
+        [
+          665,
+          672
+        ],
+        [
+          672,
+          677
+        ],
+        [
+          749,
+          752
+        ],
+        [
+          752,
+          753
+        ],
+        [
+          753,
+          851
+        ],
+        [
+          851,
+          1063
+        ],
+        [
+          1063,
+          1075
+        ],
+        [
+          1075,
+          1076
+        ],
+        [
+          1076,
+          1080
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1080,
+          1222
+        ],
+        [
+          1222,
+          1317
+        ],
+        [
+          1317,
+          1338
+        ],
+        [
+          1338,
+          1339
+        ],
+        [
+          1374,
+          1376
+        ],
+        [
+          1376,
+          1379
+        ],
+        [
+          1415,
+          1430
+        ],
+        [
+          1430,
+          1438
+        ],
+        [
+          1438,
+          1453
+        ],
+        [
+          1479,
+          1536
+        ],
+        [
+          1562,
+          1633
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/lane-probe-door.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pdriveShim",
+      "id": "01-drive-shim",
+      "names": [
+        "receiptDb",
+        "makeCtx",
+        "rowsFor",
+        "tempWorktreeCtx",
+        "routeStubCtx",
+        "syntheticReq",
+        "syntheticRes",
+        "callRoute",
+        "fakeLauncher",
+        "startWriteLockHolder",
+        "runReceiptUnderContention",
+        "doorReply",
+        "driveShim",
+        "driveShimTool"
+      ],
+      "ranges": [
+        [
+          37,
+          45
+        ],
+        [
+          48,
+          87
+        ],
+        [
+          87,
+          92
+        ],
+        [
+          100,
+          114
+        ],
+        [
+          643,
+          665
+        ],
+        [
+          677,
+          690
+        ],
+        [
+          690,
+          701
+        ],
+        [
+          701,
+          710
+        ],
+        [
+          710,
+          749
+        ],
+        [
+          1339,
+          1374
+        ],
+        [
+          1379,
+          1415
+        ],
+        [
+          1453,
+          1459
+        ],
+        [
+          1459,
+          1479
+        ],
+        [
+          1536,
+          1562
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "9aff2710fd6f643c7000f50bbc6e25f142373910cafb1515578d0e0a520e3288",
+  "state": {
+    "bound": [
+      "Worker",
+      "describe",
+      "it",
+      "readLogicalSource",
+      "maskStringsAndComments",
+      "makeRepoTracker",
+      "installSqliteWriteLock",
+      "closeSqliteWriteLocksForTests",
+      "api",
+      "door",
+      "probeTokens",
+      "insertReceipt",
+      "lookupReceipts",
+      "ensureProbeReceiptsSchema",
+      "OPEN_DBS",
+      "HEAD",
+      "BASE",
+      "TMP_DIRS",
+      "ROUTE_HEAD",
+      "relatedRepos",
+      "relatedScratch",
+      "LOCK_MODULE_PATH",
+      "DATABASE_MODULE_PATH",
+      "LOCK_TEST_DIRS",
+      "shim"
+    ],
+    "kinds": {
+      "BASE": "const",
+      "DATABASE_MODULE_PATH": "const",
+      "Database": "const",
+      "ESCALATION_DEADLINE_MS": "const",
+      "ESCALATION_GRACE_MS": "const",
+      "HEAD": "const",
+      "LOCK_MODULE_PATH": "const",
+      "LOCK_TEST_DIRS": "const",
+      "OPEN_DBS": "const",
+      "ROUTE_HEAD": "const",
+      "ROUTE_SESSION": "const",
+      "TMP_DIRS": "const",
+      "Worker": "const",
+      "api": "const",
+      "assert": "const",
+      "closeSqliteWriteLocksForTests": "const",
+      "describe": "const",
+      "door": "const",
+      "ensureProbeReceiptsSchema": "const",
+      "fs": "const",
+      "insertReceipt": "const",
+      "installSqliteWriteLock": "const",
+      "it": "const",
+      "lookupReceipts": "const",
+      "makeRepoTracker": "const",
+      "maskStringsAndComments": "const",
+      "os": "const",
+      "path": "const",
+      "probeTokens": "const",
+      "readLogicalSource": "const",
+      "relatedRepos": "const",
+      "relatedScratch": "const",
+      "routeStore": "let",
+      "routeToken": "let",
+      "routeTokenDir": "let",
+      "shim": "const",
+      "test": "const"
+    },
+    "mutable": [
+      "routeTokenDir",
+      "routeStore",
+      "routeToken"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "test",
+      "Database",
+      "ROUTE_SESSION",
+      "ESCALATION_DEADLINE_MS",
+      "ESCALATION_GRACE_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

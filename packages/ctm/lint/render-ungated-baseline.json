@@ -1,0 +1,4 @@
+{
+  "ungatedSpecFiles": 230,
+  "note": "how to lower: run bin/render-ungated-lint.js --print to list files; change only in an isolated commit. History: each new spec file that is deliberately kept out of a gated Playwright project raises this count by one. A same-branch addition raises it by one in its own isolated commit; a merge that unions two independent additions raises it by two in the merge commit (the merge-commit exception). Recent additions include the identity-model, queue-builder-reorder, windows-terminal-paste, mobile-status-count-filter, phone-reopen-fresh, mobile-private-pause, fleet-role-rekey and access-methods scenarios; each stubs its API routes via page.route() or is env-gated, so it stays out of the curated/smoke lanes like its siblings."
+}

@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "entry": "packages/agent/tests-integration/brain-sync-v2-feed.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "13a1bc4b635f80b5b58864608cada92b7ccade3511887443d6624c2ea2e837bd",
+  "state": "packages/agent/tests-integration/brain-sync-v2-feed.test/state.js",
+  "files": [
+    "packages/agent/tests-integration/brain-sync-v2-feed.test.js",
+    "packages/agent/tests-integration/brain-sync-v2-feed.test/state.js",
+    "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "packages/agent/tests-integration/brain-sync-v2-feed.test/init/01.js",
+    "packages/agent/tests-integration/brain-sync-v2-feed.test/init/02.js"
+  ],
+  "names": {
+    "settle": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "openBrain": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "withBrains": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "insertEntity": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "insertPerson": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "insertKnowledge": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "insertMemory": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "clockOf": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "counts": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "writeAll": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "pumpFeed": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "fakeReq": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "fakeRes": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "callRoute": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "wp2aEnsureTemplate": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "setLocalIdentity": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "clearReplicatedRows": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "seedClocks": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "wp2aBrain": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "wp2aJoinPair": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "startJoinImport": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "setMembershipRaw": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "writeMembershipRecord": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "remoteEntityEntry": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "scopedFixture": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "assertInvalidSelectorRefusal": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "assertHomeConflictRefusal": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "preparedSql": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "mutationFingerprint": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+    "membershipHome": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "settle",
+      "originalLine": 42
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "openBrain",
+      "originalLine": 48
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "withBrains",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "insertEntity",
+      "originalLine": 81
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "insertPerson",
+      "originalLine": 85
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "insertKnowledge",
+      "originalLine": 88
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "insertMemory",
+      "originalLine": 92
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "clockOf",
+      "originalLine": 97
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "counts",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "writeAll",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "pumpFeed",
+      "originalLine": 115
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "fakeReq",
+      "originalLine": 139
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "fakeRes",
+      "originalLine": 155
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "callRoute",
+      "originalLine": 175
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "wp2aEnsureTemplate",
+      "originalLine": 554
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "setLocalIdentity",
+      "originalLine": 563
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "clearReplicatedRows",
+      "originalLine": 573
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "seedClocks",
+      "originalLine": 581
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "wp2aBrain",
+      "originalLine": 590
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "wp2aJoinPair",
+      "originalLine": 601
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "startJoinImport",
+      "originalLine": 636
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "setMembershipRaw",
+      "originalLine": 642
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "writeMembershipRecord",
+      "originalLine": 648
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "remoteEntityEntry",
+      "originalLine": 659
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "scopedFixture",
+      "originalLine": 666
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "assertInvalidSelectorRefusal",
+      "originalLine": 680
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "assertHomeConflictRefusal",
+      "originalLine": 690
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "preparedSql",
+      "originalLine": 699
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "mutationFingerprint",
+      "originalLine": 711
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-sync-v2-feed.test/parts/01-settle.js",
+      "name": "membershipHome",
+      "originalLine": 721
+    }
+  ],
+  "oversize": []
+}

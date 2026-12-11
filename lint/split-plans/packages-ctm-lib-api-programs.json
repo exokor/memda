@@ -1,0 +1,637 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/api/programs.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          77
+        ],
+        [
+          77,
+          78
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          79,
+          82
+        ],
+        [
+          82,
+          83
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          84,
+          87
+        ],
+        [
+          87,
+          90
+        ],
+        [
+          90,
+          94
+        ],
+        [
+          94,
+          98
+        ],
+        [
+          98,
+          102
+        ],
+        [
+          102,
+          105
+        ],
+        [
+          105,
+          108
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          112,
+          115
+        ],
+        [
+          115,
+          116
+        ],
+        [
+          116,
+          121
+        ],
+        [
+          121,
+          123
+        ],
+        [
+          123,
+          124
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          125,
+          127
+        ],
+        [
+          127,
+          130
+        ],
+        [
+          130,
+          131
+        ],
+        [
+          131,
+          135
+        ],
+        [
+          135,
+          136
+        ],
+        [
+          136,
+          138
+        ],
+        [
+          530,
+          535
+        ],
+        [
+          535,
+          536
+        ],
+        [
+          842,
+          848
+        ],
+        [
+          848,
+          850
+        ],
+        [
+          1231,
+          1236
+        ],
+        [
+          1236,
+          1254
+        ],
+        [
+          1254,
+          1271
+        ],
+        [
+          1271,
+          1309
+        ],
+        [
+          1309,
+          1318
+        ],
+        [
+          1318,
+          1330
+        ],
+        [
+          1330,
+          1363
+        ],
+        [
+          1509,
+          1518
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/api/programs",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "superAgent",
+      "id": "01-super-agent",
+      "names": [
+        "superAgentEnabled",
+        "grantsEnabled",
+        "defaultRequestMemdaData",
+        "defaultLoadCatalogItems",
+        "catalogItemsToOptions",
+        "defaultListModelOptions",
+        "listOptionsFor",
+        "writeJson"
+      ],
+      "ranges": [
+        [
+          138,
+          142
+        ],
+        [
+          142,
+          148
+        ],
+        [
+          148,
+          181
+        ],
+        [
+          181,
+          187
+        ],
+        [
+          187,
+          210
+        ],
+        [
+          210,
+          228
+        ],
+        [
+          228,
+          234
+        ],
+        [
+          234,
+          242
+        ]
+      ]
+    },
+    {
+      "alias": "handlePost",
+      "id": "02-handle-post",
+      "names": [
+        "readBody",
+        "respond",
+        "coreHandle",
+        "programMutate",
+        "requireRuntimeBearer",
+        "handleGetBoard",
+        "handlePostReport",
+        "routeStageChange",
+        "inboxFor",
+        "applyBoundarySafely",
+        "programRulings",
+        "handlePostRuling",
+        "handlePostRulingRevoke",
+        "programGrants",
+        "readGrantForEvent",
+        "callerSessionIdOf",
+        "mintCardNonce",
+        "claimCardNonce",
+        "ownerAuthOf",
+        "readJsonOr400",
+        "decodeParam",
+        "grantsDoorOpen",
+        "routeGrantIssued",
+        "grantRefusal",
+        "handlePostGrantRequest",
+        "handleGetGrantCheck",
+        "handlePostGrantConsume",
+        "handlePostGrantRevoke",
+        "handleGetGrantCard",
+        "handleGetPendingGrants",
+        "handlePostGrantDecision",
+        "handleGetStaffing",
+        "handlePutStaffing",
+        "isLocalRepo",
+        "localLaneMachine",
+        "laneMachines",
+        "laneLaunchDeps",
+        "laneRefusalStatus",
+        "handlePostLaneCreate",
+        "opsRefusalStatus",
+        "programOpsDeps",
+        "respondOpsRefusal",
+        "handleGetMyBoard",
+        "handlePostProgramStart",
+        "handlePostLaneMessage",
+        "handlePostLaneEnd",
+        "handlePostLaneModel",
+        "handlePostAdopt",
+        "batchDoorDeps"
+      ],
+      "ranges": [
+        [
+          242,
+          259
+        ],
+        [
+          259,
+          264
+        ],
+        [
+          264,
+          276
+        ],
+        [
+          276,
+          288
+        ],
+        [
+          288,
+          303
+        ],
+        [
+          303,
+          322
+        ],
+        [
+          322,
+          392
+        ],
+        [
+          392,
+          408
+        ],
+        [
+          408,
+          424
+        ],
+        [
+          424,
+          436
+        ],
+        [
+          436,
+          445
+        ],
+        [
+          445,
+          482
+        ],
+        [
+          482,
+          506
+        ],
+        [
+          506,
+          515
+        ],
+        [
+          515,
+          522
+        ],
+        [
+          522,
+          530
+        ],
+        [
+          536,
+          547
+        ],
+        [
+          547,
+          563
+        ],
+        [
+          563,
+          582
+        ],
+        [
+          582,
+          593
+        ],
+        [
+          593,
+          603
+        ],
+        [
+          603,
+          613
+        ],
+        [
+          613,
+          633
+        ],
+        [
+          633,
+          638
+        ],
+        [
+          638,
+          672
+        ],
+        [
+          672,
+          696
+        ],
+        [
+          696,
+          711
+        ],
+        [
+          711,
+          732
+        ],
+        [
+          732,
+          743
+        ],
+        [
+          743,
+          760
+        ],
+        [
+          760,
+          786
+        ],
+        [
+          786,
+          807
+        ],
+        [
+          807,
+          842
+        ],
+        [
+          850,
+          875
+        ],
+        [
+          875,
+          934
+        ],
+        [
+          934,
+          943
+        ],
+        [
+          943,
+          955
+        ],
+        [
+          955,
+          975
+        ],
+        [
+          975,
+          1035
+        ],
+        [
+          1035,
+          1059
+        ],
+        [
+          1059,
+          1085
+        ],
+        [
+          1085,
+          1089
+        ],
+        [
+          1089,
+          1110
+        ],
+        [
+          1110,
+          1137
+        ],
+        [
+          1137,
+          1159
+        ],
+        [
+          1159,
+          1178
+        ],
+        [
+          1178,
+          1197
+        ],
+        [
+          1197,
+          1231
+        ],
+        [
+          1363,
+          1381
+        ]
+      ]
+    },
+    {
+      "alias": "pregister",
+      "id": "03-register",
+      "names": [
+        "register",
+        "productionOwnerEvidence",
+        "configure",
+        "_handlers",
+        "setEventRouter"
+      ],
+      "ranges": [
+        [
+          1381,
+          1395
+        ],
+        [
+          1395,
+          1406
+        ],
+        [
+          1406,
+          1489
+        ],
+        [
+          1489,
+          1502
+        ],
+        [
+          1502,
+          1509
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "3de8ea47f0b66dcc8a1a3de84dc5984251e4bf5b651e75fabc83869b75863cd1",
+  "state": {
+    "bound": [
+      "registerApiRoutes",
+      "boolFlag",
+      "resolveRuntimeGoalToken",
+      "equalToken",
+      "resolveStaffing",
+      "setStaffing",
+      "readStaffing",
+      "listHealthyOptions",
+      "listAllHealthyOptions",
+      "resolvePick",
+      "rankOptions",
+      "ProgramError",
+      "ROLES",
+      "HARNESSES",
+      "buildBoard",
+      "recordReport",
+      "stageBeforeReport",
+      "createRulings",
+      "createGrants",
+      "createLane",
+      "startProgram",
+      "laneMessage",
+      "laneEnd",
+      "adoptSession",
+      "laneModel",
+      "sessionExistsIn",
+      "productionPeerDeps",
+      "createBatchRoutes",
+      "applyReportBoundary",
+      "getMember",
+      "latestReports",
+      "createProgramStore",
+      "readProductionOwnerEvidence",
+      "MAX_STAFFING_BODY_BYTES",
+      "MAX_RULING_BODY_BYTES",
+      "CARD_NONCE_TTL_MS",
+      "CARD_NONCES",
+      "LANE_HARNESS_IDS",
+      "LANE_PROBE_AGENTS",
+      "STAFFING_ROUTES",
+      "PROGRAM_ROUTES",
+      "RULING_ROUTES",
+      "GRANT_ROUTES",
+      "GRANT_PENDING_ROUTES",
+      "LANE_ROUTES",
+      "OPS_ROUTES"
+    ],
+    "kinds": {
+      "CARD_NONCES": "const",
+      "CARD_NONCE_TTL_MS": "const",
+      "DEFAULT_CATALOG_TIMEOUT_MS": "const",
+      "FLAG_NAME": "const",
+      "GRANTS_FLAG_NAME": "const",
+      "GRANT_PENDING_ROUTES": "const",
+      "GRANT_ROUTES": "const",
+      "HARNESSES": "const",
+      "LANE_HARNESS_IDS": "const",
+      "LANE_PROBE_AGENTS": "const",
+      "LANE_ROUTES": "const",
+      "MAX_RULING_BODY_BYTES": "const",
+      "MAX_STAFFING_BODY_BYTES": "const",
+      "OPS_ROUTES": "const",
+      "PROGRAM_ROUTES": "const",
+      "ProgramError": "const",
+      "ROLES": "const",
+      "RULING_ROUTES": "const",
+      "STAFFING_ROUTES": "const",
+      "_deps": "let",
+      "adoptSession": "const",
+      "applyReportBoundary": "const",
+      "boolFlag": "const",
+      "buildBoard": "const",
+      "createBatchRoutes": "const",
+      "createGrants": "const",
+      "createLane": "const",
+      "createProgramStore": "const",
+      "createRulings": "const",
+      "crypto": "const",
+      "equalToken": "const",
+      "fs": "const",
+      "getMember": "const",
+      "laneEnd": "const",
+      "laneMessage": "const",
+      "laneModel": "const",
+      "latestReports": "const",
+      "listAllHealthyOptions": "const",
+      "listHealthyOptions": "const",
+      "path": "const",
+      "productionPeerDeps": "const",
+      "rankOptions": "const",
+      "readProductionOwnerEvidence": "const",
+      "readStaffing": "const",
+      "recordReport": "const",
+      "registerApiRoutes": "const",
+      "resolvePick": "const",
+      "resolveRuntimeGoalToken": "const",
+      "resolveStaffing": "const",
+      "sessionExistsIn": "const",
+      "setStaffing": "const",
+      "stageBeforeReport": "const",
+      "startProgram": "const"
+    },
+    "mutable": [
+      "_deps"
+    ],
+    "pure": [
+      "crypto",
+      "fs",
+      "path",
+      "FLAG_NAME",
+      "GRANTS_FLAG_NAME",
+      "DEFAULT_CATALOG_TIMEOUT_MS"
+    ]
+  },
+  "target": 1100,
+  "version": 1
+}

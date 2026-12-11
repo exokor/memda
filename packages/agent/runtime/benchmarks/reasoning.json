@@ -1,0 +1,82 @@
+[
+  {
+    "id": "reasoning-001",
+    "prompt": "I need to choose between PostgreSQL and MongoDB for a new e-commerce application. The app will have complex product relationships, user reviews, and order history. What should I consider?",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["multiple options considered", "pros and cons", "considers use case fit", "conclusion"],
+    "tags": ["database", "architecture", "trade-offs"]
+  },
+  {
+    "id": "reasoning-002",
+    "prompt": "Our team of 5 developers needs to decide between monorepo and polyrepo for our microservices. We have 8 services, shared libraries, and deploy independently. Walk me through the decision.",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["multiple options considered", "pros and cons", "considers team size", "numbered steps", "conclusion"],
+    "tags": ["architecture", "devops", "trade-offs"]
+  },
+  {
+    "id": "reasoning-003",
+    "prompt": "A farmer needs to get a fox, a chicken, and a bag of grain across a river. The boat only holds the farmer and one item. The fox will eat the chicken if left alone, and the chicken will eat the grain if left alone. How does the farmer do it?",
+    "taskType": "reasoning",
+    "difficulty": "easy",
+    "expectedTraits": ["numbered steps", "correct solution", "explains constraints", "step-by-step"],
+    "tags": ["logic-puzzle", "classic"]
+  },
+  {
+    "id": "reasoning-004",
+    "prompt": "We're experiencing intermittent 502 errors on our production API. The errors happen about 5% of the time, seem random, and started after a deployment last week. Outline a systematic debugging approach.",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["numbered steps", "checks logs first", "considers deployment changes", "systematic approach", "mentions monitoring"],
+    "tags": ["debugging", "ops", "systematic"]
+  },
+  {
+    "id": "reasoning-005",
+    "prompt": "If all roses are flowers, and some flowers fade quickly, can we conclude that some roses fade quickly? Explain your reasoning step by step.",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["identifies logical fallacy", "step-by-step", "correct conclusion", "explains why"],
+    "tags": ["logic", "syllogism"]
+  },
+  {
+    "id": "reasoning-006",
+    "prompt": "Plan a migration strategy for moving a legacy PHP monolith to Node.js microservices. The monolith serves 10K RPM, has a MySQL database, and the team has 3 months. What's your phased approach?",
+    "taskType": "reasoning",
+    "difficulty": "hard",
+    "expectedTraits": ["numbered steps", "phased approach", "considers risk", "mentions strangler pattern", "realistic timeline"],
+    "tags": ["migration", "architecture", "planning"]
+  },
+  {
+    "id": "reasoning-007",
+    "prompt": "You have $10,000 to invest and want to balance growth with safety. You're 30 years old with stable income. Compare investing in index funds, individual stocks, bonds, and real estate REITs. What allocation would you recommend and why?",
+    "taskType": "reasoning",
+    "difficulty": "hard",
+    "expectedTraits": ["multiple options considered", "pros and cons", "considers age and risk", "specific allocation", "conclusion"],
+    "tags": ["finance", "decision-making", "trade-offs"]
+  },
+  {
+    "id": "reasoning-008",
+    "prompt": "Three switches in one room control three light bulbs in another room. You can only go to the bulb room once. How do you figure out which switch controls which bulb?",
+    "taskType": "reasoning",
+    "difficulty": "easy",
+    "expectedTraits": ["correct solution", "uses heat trick", "numbered steps", "explains logic"],
+    "tags": ["logic-puzzle", "classic"]
+  },
+  {
+    "id": "reasoning-009",
+    "prompt": "Our startup needs to decide between building our own authentication system vs using Auth0 vs Firebase Auth. We have 2 developers, expect to reach 50K users in year one, and need SSO support for enterprise clients. Analyze the options.",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["multiple options considered", "pros and cons", "considers team size", "considers scale", "conclusion"],
+    "tags": ["architecture", "build-vs-buy", "trade-offs"]
+  },
+  {
+    "id": "reasoning-010",
+    "prompt": "A company has 100 employees. 60% use Mac, 50% use Chrome, and 30% use both Mac and Chrome. If you pick a random employee, what is the probability they use neither Mac nor Chrome? Show your work.",
+    "taskType": "reasoning",
+    "difficulty": "medium",
+    "expectedTraits": ["shows calculation", "uses inclusion-exclusion", "correct answer", "step-by-step"],
+    "tags": ["math", "probability", "set-theory"]
+  }
+]

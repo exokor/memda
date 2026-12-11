@@ -1,0 +1,562 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/domain-split-migration.js",
+  "planSha256": "9394e036888932bf78fcadcc9dbd3a8febaef655c5b10373464c914a52ed0e56",
+  "files": {
+    "packages/ctm/lib/domain-split-migration/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:createErrorSink",
+          "lines": 102
+        },
+        {
+          "key": "const:TABLE_DOMAINS,BASE_RESIDENT_TABLES,FTS_REBUILD_SQL",
+          "lines": 2
+        },
+        {
+          "key": "const:resolveDomainDbPath",
+          "lines": 1
+        },
+        {
+          "key": "const:sweepBaseResidentStrays",
+          "lines": 1
+        },
+        {
+          "key": "let:errorSink",
+          "lines": 3
+        },
+        {
+          "key": "const:NEVER_SPLIT_TABLES",
+          "lines": 8
+        },
+        {
+          "key": "const:EXTRACTABLE_DOMAINS",
+          "lines": 3
+        },
+        {
+          "key": "const:PHASES",
+          "lines": 2
+        },
+        {
+          "key": "const:LEGACY_RECREATED_SHELL_TABLES",
+          "lines": 23
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 54
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 100
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 5,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 14
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 6,
+          "surplus": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 16
+        }
+      ]
+    },
+    "packages/ctm/lib/domain-split-migration/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:setErrorSink",
+          "lines": 3
+        },
+        {
+          "key": "fn:ensureSplitStateSchema",
+          "lines": 41
+        },
+        {
+          "key": "fn:getDomainSplitState",
+          "lines": 11
+        },
+        {
+          "key": "fn:getAllDomainSplitStates",
+          "lines": 6
+        },
+        {
+          "key": "fn:_upsertSplitState",
+          "lines": 40
+        },
+        {
+          "key": "fn:currentClassificationHash",
+          "lines": 10
+        },
+        {
+          "key": "fn:_persistedTableOwners",
+          "lines": 11
+        },
+        {
+          "key": "fn:_classificationError",
+          "lines": 11
+        },
+        {
+          "key": "fn:_setRoutingFlag",
+          "lines": 8
+        },
+        {
+          "key": "fn:isDomainFlipped",
+          "lines": 11
+        },
+        {
+          "key": "fn:listFlippedDomains",
+          "lines": 15
+        },
+        {
+          "key": "fn:_ifNotExistsify",
+          "lines": 17
+        },
+        {
+          "key": "fn:_tableCreateSql",
+          "lines": 9
+        },
+        {
+          "key": "fn:isFtsTable",
+          "lines": 3
+        },
+        {
+          "key": "fn:rebuildFtsIndex",
+          "lines": 26
+        },
+        {
+          "key": "fn:cloneTableSchema",
+          "lines": 12
+        },
+        {
+          "key": "fn:extractableTablesForDomain",
+          "lines": 15
+        },
+        {
+          "key": "fn:_domainHasNoData",
+          "lines": 13
+        },
+        {
+          "key": "fn:_reconciledTablesForState",
+          "lines": 26
+        },
+        {
+          "key": "fn:computeClassificationDelta",
+          "lines": 42
+        },
+        {
+          "key": "fn:reconcileEnrolledDomain",
+          "lines": 96
+        },
+        {
+          "key": "fn:_tableRowCountInHandle",
+          "lines": 14
+        },
+        {
+          "key": "fn:_tableExistsInHandle",
+          "lines": 10
+        },
+        {
+          "key": "fn:_postReclaimAuthoritativeAddition",
+          "lines": 14
+        },
+        {
+          "key": "fn:computeUnparkPlan",
+          "lines": 61
+        },
+        {
+          "key": "fn:applyUnpark",
+          "lines": 14
+        },
+        {
+          "key": "fn:enrollOrFastForwardDomain",
+          "lines": 37
+        },
+        {
+          "key": "fn:runBootEnroll",
+          "lines": 20
+        },
+        {
+          "key": "fn:runClassificationReconcile",
+          "lines": 25
+        },
+        {
+          "key": "fn:readClassificationBlocks",
+          "lines": 25
+        },
+        {
+          "key": "fn:preSplitBackupPath",
+          "lines": 8
+        },
+        {
+          "key": "fn:ensurePreSplitBackup",
+          "lines": 18
+        },
+        {
+          "key": "fn:restorePreSplitBackup",
+          "lines": 9
+        },
+        {
+          "key": "fn:_copyTableBatch",
+          "lines": 47
+        },
+        {
+          "key": "fn:copyDomainStep",
+          "lines": 51
+        },
+        {
+          "key": "fn:runCopyToCompletion",
+          "lines": 16
+        },
+        {
+          "key": "fn:_hashTable",
+          "lines": 35
+        },
+        {
+          "key": "fn:verifyDomain",
+          "lines": 49
+        },
+        {
+          "key": "fn:flipDomain",
+          "lines": 33
+        },
+        {
+          "key": "fn:_pagedRowidReader",
+          "lines": 38
+        },
+        {
+          "key": "fn:syncTableDelta",
+          "lines": 51
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        }
+      ]
+    },
+    "packages/ctm/lib/domain-split-migration/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:finalizeConvergingCutover",
+          "lines": 119
+        },
+        {
+          "key": "fn:rollbackFlip",
+          "lines": 23
+        },
+        {
+          "key": "fn:reclaimDomain",
+          "lines": 23
+        },
+        {
+          "key": "fn:reclaimTimerDelayMs",
+          "lines": 4
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        }
+      ]
+    }
+  }
+}

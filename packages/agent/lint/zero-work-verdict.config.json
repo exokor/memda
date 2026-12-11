@@ -1,0 +1,13 @@
+{
+  "ceiling": 2,
+  "allow": [
+    {
+      "function": "buildCommandResponse",
+      "reason": "slash-command dispatch response — no agent tool loop ran for this turn, so there is no ledger to consult"
+    },
+    {
+      "function": "_runDurableGoal",
+      "reason": "delegates completion to GoalController, which evaluates the persisted requirement, evidence, and verification ledger; provider output cannot set goal status"
+    }
+  ]
+}

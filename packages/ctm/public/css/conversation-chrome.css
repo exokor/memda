@@ -1,0 +1,216 @@
+/* Conv view chrome: Jump to latest, the Updating… pill, the syncing chip and the outline row.
+
+   Desktop only: public/index.html links this sheet; the phone page (public/m/) never does. */
+
+/* ── The older-history loading shimmer (stream-view.js _ensureConversationWindowStructure: the
+   `.conversation-older-placeholder` after the sentinel) is TRANSIENT chrome and obeys the same law as
+   it must never resize the scroller. In flow its fixed 72 px height (app.css:3969-3975) sat
+   above every turn, so while the lane loaded it pushed the whole transcript down 72 px; the reading
+   anchor captured during the loading state (the lane shows the shimmer before it captures the anchor)
+   then jumped 72 px when the shimmer was hidden again — the older-lane anchor contract is the
+   owner's reading position, which must not move. Take it out of flow so it only paints over the top
+   of the turn list, and give the list the containing block it needs. The list stays `position:static`
+   in the Review tab (app.css owns that path), and the phone never loads this sheet. ── */
+.conversation-view .conversation-turn-list {
+  position: relative;
+}
+.conversation-view .conversation-older-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* ── floating "Jump to latest" (conversation-jump-latest.js). Absolutely positioned in the
+   scroller's .term-container, bottom-right of the scroller: it never takes layout space. ── */
+.conversation-jump-latest {
+  position: absolute;
+  z-index: 13;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid rgba(122, 162, 247, 0.45);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-panel, #1a1b26) 88%, var(--accent, #7aa2f7) 12%);
+  color: var(--fg, #c0caf5);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+.conversation-jump-latest:hover {
+  border-color: var(--accent, #7aa2f7);
+  background: color-mix(in srgb, var(--bg-panel, #1a1b26) 78%, var(--accent, #7aa2f7) 22%);
+}
+.conversation-jump-latest:focus-visible {
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: 2px;
+}
+.conversation-jump-latest[hidden] {
+  display: none;
+}
+html[data-theme="light"] .conversation-jump-latest {
+  border-color: rgba(59, 102, 224, 0.40);
+  background: #ffffff;
+  color: #1e3a8a;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+html[data-theme="light"] .conversation-jump-latest:hover {
+  border-color: rgba(59, 102, 224, 0.70);
+  background: #f3f6ff;
+}
+
+/* ── "Updating…" (conversation-update-pill.js). Top-centre of the scroller, over the content,
+   shown only after 1 s; the scroller's size never changes. ── */
+.conversation-update-pill {
+  position: absolute;
+  z-index: 13;
+  transform: translateX(-50%);
+  padding: 3px 10px;
+  border: 1px solid rgba(122, 162, 247, 0.35);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-panel, #1a1b26) 90%, var(--accent, #7aa2f7) 10%);
+  color: var(--fg, #c0caf5);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.conversation-update-pill[hidden] {
+  display: none;
+}
+html[data-theme="light"] .conversation-update-pill {
+  border-color: rgba(59, 102, 224, 0.28);
+  background: #ffffff;
+  color: #2c54c8;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* ── the syncing chip's look, moved out of stream-view.js inline style (theme-aware now). ── */
+.conversation-syncing-chip {
+  align-self: flex-end;
+  margin: 0 10px 6px auto;
+  padding: 3px 8px;
+  border: 1px solid rgba(122, 162, 247, 0.35);
+  background: rgba(35, 43, 76, 0.92);
+  color: #c8d4ff;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+}
+html[data-theme="light"] .conversation-syncing-chip {
+  border-color: rgba(59, 102, 224, 0.28);
+  background: #eef2ff;
+  color: #2c54c8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* ── the resume `awaiting_user` notice.
+   In the chrome (a flex sibling ABOVE the scroller), so it never shifts the reader's position, and
+   gone the moment the phase leaves `awaiting_user`. It carries its own action, so unlike the syncing
+   chip it keeps pointer events. ── */
+.conversation-resume-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid rgba(122, 162, 247, 0.45);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--bg-panel, #1a1b26) 88%, var(--accent, #7aa2f7) 12%);
+  color: var(--fg, #c0caf5);
+  font-size: 12px;
+  line-height: 18px;
+}
+.conversation-resume-notice-text {
+  flex: 1 1 auto;
+}
+.conversation-resume-notice-action {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+html[data-theme="light"] .conversation-resume-notice {
+  border-color: rgba(59, 102, 224, 0.40);
+  background: #ffffff;
+  color: #1e3a8a;
+}
+
+/* ── the outline summary reads as a control; Expand all / Collapse all beside it. ── */
+.conversation-outline > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  color: var(--accent, #7aa2f7);
+  font-weight: 600;
+  list-style: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.conversation-outline > summary::-webkit-details-marker {
+  display: none;
+}
+.conversation-outline > summary:hover {
+  background: var(--accent-soft, rgba(122, 162, 247, 0.13));
+}
+.conversation-outline > summary:focus-visible {
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: -2px;
+}
+.conversation-outline-label::before {
+  content: "\25B8";
+  display: inline-block;
+  width: 1em;
+}
+.conversation-outline[open] .conversation-outline-label::before {
+  content: "\25BE";
+}
+.conversation-outline-actions {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.conversation-outline-action {
+  padding: 1px 8px;
+  border: 1px solid var(--border, #3b4261);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg-muted, #8b94bd);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+}
+.conversation-outline-action::before {
+  content: attr(data-label);
+}
+.conversation-outline-action:hover {
+  border-color: var(--accent, #7aa2f7);
+  color: var(--fg, #c0caf5);
+}
+.conversation-outline-action:focus-visible {
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: 1px;
+}
+.conversation-outline-row[aria-current="true"] {
+  background: var(--accent-soft, rgba(122, 162, 247, 0.13));
+  box-shadow: inset 3px 0 0 var(--accent, #7aa2f7);
+}
+.conversation-outline-row[aria-current="true"] .outline-preview {
+  font-weight: 600;
+}
+html[data-theme="light"] .conversation-outline > summary {
+  color: #2c54c8;
+}
+html[data-theme="light"] .conversation-outline-action {
+  color: #475569;
+}

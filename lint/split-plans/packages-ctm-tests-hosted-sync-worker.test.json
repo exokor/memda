@@ -1,0 +1,562 @@
+{
+  "cap": 1500,
+  "date": "2026-11-11",
+  "entry": "packages/ctm/tests/hosted-sync-worker.test.js",
+  "fragments": [
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/hosted-sync-worker.01.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19"
+      ],
+      "units": [
+        {
+          "range": [
+            37,
+            45
+          ]
+        },
+        {
+          "range": [
+            47,
+            96
+          ]
+        },
+        {
+          "range": [
+            98,
+            133
+          ]
+        },
+        {
+          "range": [
+            135,
+            175
+          ]
+        },
+        {
+          "range": [
+            177,
+            203
+          ]
+        },
+        {
+          "range": [
+            205,
+            235
+          ]
+        },
+        {
+          "range": [
+            237,
+            285
+          ]
+        },
+        {
+          "range": [
+            287,
+            297
+          ]
+        },
+        {
+          "range": [
+            319,
+            331
+          ]
+        },
+        {
+          "range": [
+            333,
+            356
+          ]
+        },
+        {
+          "range": [
+            358,
+            397
+          ]
+        },
+        {
+          "range": [
+            399,
+            421
+          ]
+        },
+        {
+          "range": [
+            423,
+            460
+          ]
+        },
+        {
+          "range": [
+            462,
+            495
+          ]
+        },
+        {
+          "range": [
+            497,
+            537
+          ]
+        },
+        {
+          "range": [
+            585,
+            595
+          ]
+        },
+        {
+          "range": [
+            597,
+            639
+          ]
+        },
+        {
+          "range": [
+            641,
+            681
+          ]
+        },
+        {
+          "range": [
+            683,
+            695
+          ]
+        },
+        {
+          "range": [
+            697,
+            710
+          ]
+        },
+        {
+          "range": [
+            778,
+            805
+          ]
+        },
+        {
+          "range": [
+            807,
+            829
+          ]
+        },
+        {
+          "range": [
+            874,
+            892
+          ]
+        },
+        {
+          "range": [
+            894,
+            908
+          ]
+        },
+        {
+          "range": [
+            910,
+            927
+          ]
+        },
+        {
+          "range": [
+            995,
+            1009
+          ]
+        },
+        {
+          "range": [
+            1011,
+            1027
+          ]
+        },
+        {
+          "range": [
+            1029,
+            1043
+          ]
+        }
+      ]
+    },
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/hosted-sync-worker.02.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p7",
+        "p8",
+        "p10",
+        "p11",
+        "p12",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24"
+      ],
+      "units": [
+        {
+          "range": [
+            1045,
+            1065
+          ]
+        },
+        {
+          "range": [
+            1067,
+            1126
+          ]
+        },
+        {
+          "range": [
+            1128,
+            1164
+          ]
+        },
+        {
+          "range": [
+            1166,
+            1195
+          ]
+        },
+        {
+          "range": [
+            1261,
+            1291
+          ]
+        },
+        {
+          "range": [
+            1293,
+            1318
+          ]
+        },
+        {
+          "range": [
+            1324,
+            1365
+          ]
+        },
+        {
+          "range": [
+            1367,
+            1384
+          ]
+        },
+        {
+          "range": [
+            1386,
+            1393
+          ]
+        },
+        {
+          "range": [
+            1398,
+            1421
+          ]
+        },
+        {
+          "range": [
+            1423,
+            1456
+          ]
+        },
+        {
+          "range": [
+            1458,
+            1486
+          ]
+        }
+      ]
+    }
+  ],
+  "header": [
+    1,
+    0
+  ],
+  "kind": "node-test",
+  "preamble": [
+    {
+      "id": "p1",
+      "names": [
+        "test"
+      ],
+      "range": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "p2",
+      "names": [
+        "assert"
+      ],
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "p3",
+      "names": [
+        "waitFor",
+        "hangGuardMsFor"
+      ],
+      "range": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p4",
+      "names": [
+        "storageBrandHeaders"
+      ],
+      "range": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "p5",
+      "names": [
+        "parseSyncPeers",
+        "pollSyncPeerOnce",
+        "pushSyncPeerOnce",
+        "startHostedSyncWorker"
+      ],
+      "range": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "p6",
+      "names": [
+        "PEER_ENV"
+      ],
+      "range": [
+        19,
+        19
+      ]
+    },
+    {
+      "id": "p7",
+      "names": [
+        "fakePopulation"
+      ],
+      "range": [
+        26,
+        35
+      ]
+    },
+    {
+      "id": "p8",
+      "names": [
+        "_pushDb"
+      ],
+      "range": [
+        306,
+        317
+      ]
+    },
+    {
+      "id": "p9",
+      "names": [
+        "_machineWorker"
+      ],
+      "range": [
+        544,
+        583
+      ]
+    },
+    {
+      "id": "p10",
+      "names": [
+        "_brainSweepWorker"
+      ],
+      "range": [
+        717,
+        759
+      ]
+    },
+    {
+      "id": "p11",
+      "names": [
+        "fakeMemdaClient"
+      ],
+      "range": [
+        763,
+        776
+      ]
+    },
+    {
+      "id": "p12",
+      "names": [
+        "machineRegistry"
+      ],
+      "range": [
+        837,
+        837
+      ]
+    },
+    {
+      "id": "p13",
+      "names": [
+        "RESTART_BOX"
+      ],
+      "range": [
+        839,
+        839
+      ]
+    },
+    {
+      "id": "p14",
+      "names": [
+        "RESTART_T0"
+      ],
+      "range": [
+        840,
+        840
+      ]
+    },
+    {
+      "id": "p15",
+      "names": [
+        "restartDb"
+      ],
+      "range": [
+        843,
+        861
+      ]
+    },
+    {
+      "id": "p16",
+      "names": [
+        "boxFetch"
+      ],
+      "range": [
+        864,
+        868
+      ]
+    },
+    {
+      "id": "p17",
+      "names": [
+        "restartDeps"
+      ],
+      "range": [
+        870,
+        872
+      ]
+    },
+    {
+      "id": "p18",
+      "names": [
+        "_scopedWorker"
+      ],
+      "range": [
+        939,
+        986
+      ]
+    },
+    {
+      "id": "p19",
+      "names": [
+        "scopedRow"
+      ],
+      "range": [
+        988,
+        993
+      ]
+    },
+    {
+      "id": "p20",
+      "names": [
+        "POPULATION_PROTOCOL_SUPERSEDED",
+        "POPULATION_NOT_ADMITTED",
+        "resolvePopulationData",
+        "resolvePopulationHistory",
+        "resolveLegacySyncAllowance"
+      ],
+      "range": [
+        1205,
+        1205
+      ]
+    },
+    {
+      "id": "p21",
+      "names": [
+        "fakeConfiguredPopulation"
+      ],
+      "range": [
+        1207,
+        1219
+      ]
+    },
+    {
+      "id": "p22",
+      "names": [
+        "fakeNativeProducer"
+      ],
+      "range": [
+        1221,
+        1231
+      ]
+    },
+    {
+      "id": "p23",
+      "names": [
+        "fakeHistoryProducer"
+      ],
+      "range": [
+        1235,
+        1245
+      ]
+    },
+    {
+      "id": "p24",
+      "names": [
+        "_configuredSweepWorker"
+      ],
+      "range": [
+        1247,
+        1259
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ff91d650c1f1bd358392db0370745dcf20ee2d1d055540476b9b7aaa0d3eb461",
+  "target": 1000,
+  "titles": {
+    "count": 40,
+    "sha256": "583e08cbc4ba01820cb450d601c2a0e89520aad4b98d579863a474cfea039881"
+  },
+  "version": 1
+}

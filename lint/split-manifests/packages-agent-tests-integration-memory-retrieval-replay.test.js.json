@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "entry": "packages/agent/tests-integration/memory-retrieval-replay.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "8e661faa48767070622213ce53c0d8244381feec052c22eb7b31cde31f18eaba",
+  "state": "packages/agent/tests-integration/memory-retrieval-replay.test/state.js",
+  "files": [
+    "packages/agent/tests-integration/memory-retrieval-replay.test.js",
+    "packages/agent/tests-integration/memory-retrieval-replay.test/state.js",
+    "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+    "packages/agent/tests-integration/memory-retrieval-replay.test/init/01.js",
+    "packages/agent/tests-integration/memory-retrieval-replay.test/init/02.js",
+    "packages/agent/tests-integration/memory-retrieval-replay.test/init/03.js"
+  ],
+  "names": {
+    "searchStub": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+    "fakeComplete": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+    "judgeStub": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+      "name": "searchStub",
+      "originalLine": 20
+    },
+    {
+      "file": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+      "name": "fakeComplete",
+      "originalLine": 30
+    },
+    {
+      "file": "packages/agent/tests-integration/memory-retrieval-replay.test/parts/01-search-stub.js",
+      "name": "judgeStub",
+      "originalLine": 410
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/provider-detector.js",
+  "planSha256": "aaefb478fea4343299ed9b63a6c22b919fe37e6658f70d68f30c061f7d115738",
+  "files": {
+    "packages/agent/llm/provider-detector/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:execFile",
+          "lines": 6
+        },
+        {
+          "key": "const:ENV_MAP",
+          "lines": 11
+        },
+        {
+          "key": "const:GATEWAY_ENV_MAP",
+          "lines": 4
+        },
+        {
+          "key": "const:DETECT_ALL_TTL_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:MLX_DETECT_TTL_MS",
+          "lines": 1
+        },
+        {
+          "key": "let:_detectAllCache",
+          "lines": 2
+        },
+        {
+          "key": "let:_detectAllInFlight",
+          "lines": 1
+        },
+        {
+          "key": "let:_mlxStatusCache",
+          "lines": 1
+        },
+        {
+          "key": "let:_mlxStatusInFlight",
+          "lines": 1
+        },
+        {
+          "key": "const:_cacheMetrics",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 17
+        },
+        {
+          "key": "stmt:require('../lib/memory-inventory').registerCache('llm.provider-detection', {",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 16
+        }
+      ]
+    },
+    "packages/agent/llm/provider-detector/parts/01-detect-from.js": {
+      "blocks": [
+        {
+          "key": "fn:maskKey",
+          "lines": 7
+        },
+        {
+          "key": "fn:execFileAsync",
+          "lines": 9
+        },
+        {
+          "key": "fn:parsePositiveInt",
+          "lines": 5
+        },
+        {
+          "key": "fn:pathExists",
+          "lines": 4
+        },
+        {
+          "key": "fn:clonePlain",
+          "lines": 4
+        },
+        {
+          "key": "fn:cacheFresh",
+          "lines": 4
+        },
+        {
+          "key": "fn:hashValue",
+          "lines": 5
+        },
+        {
+          "key": "fn:resolveMlxPythonPath",
+          "lines": 6
+        },
+        {
+          "key": "fn:detectionCacheKey",
+          "lines": 10
+        },
+        {
+          "key": "fn:detectFromEnv",
+          "lines": 22
+        },
+        {
+          "key": "fn:detectGatewaysFromEnv",
+          "lines": 16
+        },
+        {
+          "key": "fn:detectFromConfigFiles",
+          "lines": 27
+        },
+        {
+          "key": "fn:detectOllamaStatus",
+          "lines": 52
+        },
+        {
+          "key": "fn:recommendOllamaModel",
+          "lines": 32
+        },
+        {
+          "key": "fn:detectMLXStatus",
+          "lines": 52
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        }
+      ]
+    },
+    "packages/agent/llm/provider-detector/parts/02-detect-all.js": {
+      "blocks": [
+        {
+          "key": "fn:detectAll",
+          "lines": 25
+        },
+        {
+          "key": "fn:detectAllUncached",
+          "lines": 65
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/knowledge-write-contract.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          18,
+          70
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/knowledge-write-contract.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 12 alone holds 53 lines, more than target 45"
+  ],
+  "parts": [
+    {
+      "alias": "pk",
+      "id": "01-k",
+      "names": [
+        "k"
+      ],
+      "ranges": [
+        [
+          14,
+          18
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "54ef3f460eeb6510d5a3f357e43d90fb58cd73fcf92bd03435faec7423a83e74",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "brain",
+      "cloneDb",
+      "normalizeKnowledgeCategory",
+      "VALID_CATEGORIES",
+      "extractor"
+    ],
+    "kinds": {
+      "VALID_CATEGORIES": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "brain": "const",
+      "cloneDb": "const",
+      "describe": "const",
+      "extractor": "const",
+      "fs": "const",
+      "it": "const",
+      "normalizeKnowledgeCategory": "const",
+      "os": "const",
+      "path": "const",
+      "testDir": "let"
+    },
+    "mutable": [
+      "testDir"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 45,
+  "version": 1
+}

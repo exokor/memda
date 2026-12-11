@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "files": {
+    "api-prompts.js": [
+      "CTM_APPROVAL_NETWORK_SCOPED_LEARN",
+      "CTM_BACKGROUND_TRANSCRIPT_IMPORT_MAX_BYTES",
+      "CTM_BACKUP_DIR",
+      "CTM_CAUGHTUP_INGEST_MEMBERS_ONLY",
+      "CTM_CODEX_PROMPT_AUDIT",
+      "CTM_CONVERSATION_CONVERGENCE_FULL_REBUILD_LIMIT",
+      "CTM_CONVERSATION_CONVERGENCE_WINDOW_MS",
+      "CTM_CONVERSATION_DISCOVERY_AUDIT_INTERVAL_MS",
+      "CTM_CONVERSATION_DISCOVERY_TTL_MS",
+      "CTM_CONVERSATION_IMPORT_BUDGET_MS",
+      "CTM_CONVERSATION_IMPORT_EVENT_DRIVEN",
+      "CTM_CONVERSATION_IMPORT_EVENT_DRIVEN_MIN_INTERVAL_MS",
+      "CTM_CONVERSATION_IMPORT_FAILURE_COOLDOWN_MAX_MS",
+      "CTM_CONVERSATION_IMPORT_FAILURE_COOLDOWN_MS",
+      "CTM_CONVERSATION_IMPORT_FORCE_BYTES",
+      "CTM_CONVERSATION_IMPORT_LIVELOCK_COOLDOWN_MS",
+      "CTM_CONVERSATION_IMPORT_LIVELOCK_LIMIT",
+      "CTM_CONVERSATION_IMPORT_LIVELOCK_WINDOW_MS",
+      "CTM_CONVERSATION_IMPORT_MAX_PER_RUN",
+      "CTM_CONVERSATION_IMPORT_MAX_PROCESSED_PER_RUN",
+      "CTM_CONVERSATION_IMPORT_MIN_INTERVAL_MS",
+      "CTM_CONVERSATION_IMPORT_RESERVE_FIRST",
+      "CTM_CONVERSATION_IMPORT_RETRY_AFTER_MS",
+      "CTM_CONVERSATION_IMPORT_SLICE_BUDGET_MS",
+      "CTM_CONVERSATION_IMPORT_SLOW_CANDIDATE_MS",
+      "CTM_CONVERSATION_INDEX_ROW_CAP",
+      "CTM_CONVERSATION_SOURCE_AUDIT",
+      "CTM_CONVERSATION_SOURCE_AUDIT_BATCH",
+      "CTM_CONVERSATION_SOURCE_DEBT",
+      "CTM_CONVERSATION_SOURCE_PERMANENT_STALE_MS",
+      "CTM_COOP_LOG",
+      "CTM_DISCOVERY_BUDGET_MS",
+      "CTM_DISCOVERY_MAX_FILES",
+      "CTM_DRAIN_BYTECOMPLETE_SHORTCIRCUIT",
+      "CTM_IMAGE_SERVE_DRAFT_FALLBACK",
+      "CTM_IMPORT_FULL_REBUILD_DEFER_MAX_MS",
+      "CTM_IMPORT_IDLE_GIANT_DRAIN",
+      "CTM_PORT",
+      "CTM_TRANSCRIPT_ARCHIVE_BYTES",
+      "CTM_TRANSCRIPT_ARCHIVE_IDLE_MS",
+      "CTM_TRANSCRIPT_BACKGROUND_HARD_DEFER_BYTES",
+      "CTM_TRANSCRIPT_BACKGROUND_IDLE_MS",
+      "CTM_TRANSCRIPT_BACKGROUND_MAX_BACKLOG_BYTES",
+      "CTM_TRANSCRIPT_GIANT_WATCH_WARN_BYTES",
+      "CTM_TRANSCRIPT_IMPORT_MAX_BYTES",
+      "CTM_TRANSCRIPT_INGEST_COOLDOWN_MAX_MS",
+      "CTM_TRANSCRIPT_INGEST_COOLDOWN_MS",
+      "CTM_MEMDA_CHECKPOINT_CONVERGE",
+      "CTM_MEMDA_CHECKPOINT_MAX_ATTEMPTS",
+      "CTM_MEMDA_DELTA_PROJECTION"
+    ],
+    "bin/claude-hook.js": [
+      "CTM_PORT",
+      "CTM_SESSION_ID"
+    ],
+    "bin/client-write-path-lint.js": [
+      "CTM_CLIENT_WRITE_PATH_LINT_ROOT"
+    ],
+    "bin/codex-notify.js": [
+      "CTM_PORT",
+      "CTM_SESSION_ID"
+    ],
+    "bin/conversation-storage-auto-migration.js": [
+      "CTM_SKIP_DOTENV"
+    ],
+    "bin/ctm-service-entry.js": [
+      "CTM_SKIP_DOTENV"
+    ],
+    "bin/flip-read-census-preload.js": [
+      "CTM_FLIP_CENSUS_OUT"
+    ],
+    "bin/main-thread-lint.js": [
+      "CTM_MAIN_THREAD_LINT_ROOT"
+    ],
+    "bin/mainloop-sync-io-lint.js": [
+      "CTM_MAINLOOP_SYNC_IO_LINT_ROOT"
+    ],
+    "bin/overlay-mount-lint.js": [
+      "CTM_OVERLAY_MOUNT_LINT_ROOT"
+    ],
+    "bin/repair-session-image-refs.js": [
+      "CTM_PROCESS_ROLE"
+    ],
+    "bin/session-access-lint.js": [
+      "CTM_SESSION_ACCESS_LINT_ROOT"
+    ],
+    "bin/storage-migration-supervisor.js": [
+      "CTM_LAUNCHD_LABEL",
+      "CTM_MANAGED_BY_LAUNCHD",
+      "CTM_PORT"
+    ],
+    "bin/terminal-write-lint.js": [
+      "CTM_TERMINAL_WRITE_LINT_ROOT"
+    ],
+    "bin/typing-latency-canary.js": [
+      "CTM_CANARY_APPLIED_P95_MS",
+      "CTM_CANARY_MIN_APPLIED_SAMPLES",
+      "CTM_CANARY_MIN_PAINTED_SAMPLES",
+      "CTM_CANARY_PAINTED_MAX_MS",
+      "CTM_CANARY_PAINTED_P50_MS",
+      "CTM_CANARY_PAINTED_P95_MS",
+      "CTM_CANARY_PAINTED_P99_MS",
+      "CTM_CANARY_REQUIRED_PROVIDERS",
+      "CTM_CANARY_URL"
+    ],
+    "bin/worktree-worker-scale-test.js": [
+      "CTM_GIT_TEST_SPAWN_DELAY_MS",
+      "CTM_SCALE_WORKTREES",
+      "CTM_TEST_DIAGNOSTICS",
+      "CTM_WORKTREE_GIT_CONCURRENCY"
+    ],
+    "lib/agent-session-kernel/init/01.js": [
+      "CTM_AGENT_WEB_SESSION_CACHE_CAP"
+    ],
+    "lib/api/session-messages/parts/01-functions.js": [
+      "CTM_CONVERSATION_V3"
+    ],
+    "lib/api/session-messages/parts/02-functions.js": [
+      "CTM_FTS_LAG_ALERT_ROWS"
+    ],
+    "lib/approval-admission/init/01.js": [
+      "CTM_APPROVAL_DURABLE_ANSWER",
+      "CTM_APPROVAL_DURABLE_COMMAND"
+    ],
+    "lib/approval-breaker.js": [
+      "CTM_APPROVAL_BREAKER_TTL_MS"
+    ],
+    "lib/auth-context.js": [
+      "CTM_AUTH_TEST_TOKENS",
+      "CTM_AUTH_TRUST_TEST_REMOTE_HEADER"
+    ],
+    "lib/bulk-read-service-client.js": [
+      "CTM_BULK_IDLE_MS",
+      "CTM_BULK_QUEUE_MAX",
+      "CTM_BULK_QUEUE_MAX_BYTES",
+      "CTM_BULK_READ_OLD_MB",
+      "CTM_BULK_READ_YOUNG_MB"
+    ],
+    "lib/claude-desktop-index-client.js": [
+      "CTM_PROVIDER_INDEX_SNAPSHOT"
+    ],
+    "lib/codex-launch-health/parts/01-parse-toml.js": [
+      "CTM_CODEX_MCP_AUTO_DISABLE",
+      "CTM_CODEX_SKILL_REPAIR"
+    ],
+    "lib/codex-paths.js": [
+      "CTM_CODEX_ARCHIVED_SESSIONS_DIR",
+      "CTM_CODEX_SESSIONS_DIR"
+    ],
+    "lib/codex-session-prune.js": [
+      "CTM_CODEX_CLI_BIN"
+    ],
+    "lib/coding-agent-models/init/01.js": [
+      "CTM_CLAUDE_MODEL_JSONL_TAIL_BYTES",
+      "CTM_CODEX_MODEL_JSONL_TAIL_BYTES",
+      "CTM_MODEL_SYNC_SIGNATURE_TTL_MS"
+    ],
+    "lib/coding-agent-models/parts/01-functions.js": [
+      "CTM_OPENCODE_DB_PATH"
+    ],
+    "lib/connection-health.js": [
+      "CTM_PHONE_REACH_TTL_MS"
+    ],
+    "lib/conversation-commit-kernel/parts/01-functions.js": [
+      "CTM_CHRONOLOGICAL_ORDER_KEY",
+      "CTM_IMPORT_CURSOR_DECOUPLE",
+      "CTM_ORDER_KEY_MIGRATION",
+      "CTM_PROJECTION_SOURCE_HWM",
+      "CTM_REINDEX_ATOMIC_DRAIN",
+      "CTM_REINDEX_BOUNDED_LOAD",
+      "CTM_REINDEX_GIANT_SESSION_IDLE_MS",
+      "CTM_REINDEX_GIANT_SESSION_ROW_CAP",
+      "CTM_REINDEX_INLINE_MAX_ROWS",
+      "CTM_REINDEX_QUARANTINE_THRESHOLD"
+    ],
+    "lib/conversation-import-priority.js": [
+      "CTM_DELTA_INTERACTIVE_PRIORITY"
+    ],
+    "lib/conversation-integrity-audit/parts/01-functions.js": [
+      "CTM_MEMDA_ACTIVITY_RECENCY",
+      "CTM_MEMDA_EVENT_TIME_FIDELITY"
+    ],
+    "lib/conversation-provider-adapters/parts/01-functions.js": [
+      "CTM_PROJECTION_SOURCE_HWM",
+      "CTM_PROVIDER_APPEND_BUDGET_MS",
+      "CTM_PROVIDER_APPEND_CHUNK_ROWS"
+    ],
+    "lib/conversation-publication-backoff.js": [
+      "CTM_CONVERSATION_PUBLICATION_BACKOFF_MAX_MS"
+    ],
+    "lib/conversation-source-registry/init/01.js": [
+      "CTM_CONV_DEBT_ATTEMPT_CEILING"
+    ],
+    "lib/ctm-usage-report.js": [
+      "CTM_USAGE_REPORT_TIMEOUT_MS"
+    ],
+    "lib/dal.js": [
+      "CTM_DAL_CONSOLIDATED"
+    ],
+    "lib/db-owner-cooperative-scheduler.js": [
+      "CTM_COOP_BREACH_BREAKER_N",
+      "CTM_COOP_GATE_LOG_INTERVAL_MS",
+      "CTM_COOP_IDENTICAL_FAILURE_QUARANTINE",
+      "CTM_COOP_LOG",
+      "CTM_COOP_MAX_BREACHES",
+      "CTM_COOP_PROGRESS_BREAKER",
+      "CTM_COOP_SOFT_QUARANTINE_BASE_MS",
+      "CTM_COOP_SOFT_QUARANTINE_MAX_MS"
+    ],
+    "lib/db-owner-oom-backoff.js": [
+      "CTM_DBWORKER_OOM_BACKOFF",
+      "CTM_DBWORKER_OOM_THRESHOLD"
+    ],
+    "lib/db-owner-op-deadline.js": [
+      "CTM_DB_OWNER_BULK_DEADLINE_MS"
+    ],
+    "lib/db-owner-op-quarantine.js": [
+      "CTM_DB_OWNER_WEDGE_LIMIT",
+      "CTM_DB_OWNER_WEDGE_WINDOW_MS"
+    ],
+    "lib/db-owner-op-registry.js": [
+      "CTM_ADMISSION_BOOT_EXEMPT"
+    ],
+    "lib/db-owner-work-signal.js": [
+      "CTM_BULK_MIN_SLICE_MS",
+      "CTM_YIELD_TO_INTERACTIVE"
+    ],
+    "lib/db-owner-worker-client.js": [
+      "CTM_DB_OWNER_AUTO_RECYCLE",
+      "CTM_DB_OWNER_OLD_MB",
+      "CTM_DB_OWNER_PARENT_WATCHDOG",
+      "CTM_DB_OWNER_PARENT_WATCHDOG_HOG_MS",
+      "CTM_DB_OWNER_PARENT_WATCHDOG_POLL_MS",
+      "CTM_DB_OWNER_PARENT_WATCHDOG_WEDGE_MS",
+      "CTM_DB_OWNER_STACK_MB",
+      "CTM_DB_OWNER_WORKER_DEGRADE_AFTER",
+      "CTM_DB_OWNER_WORKER_DEGRADE_COOLDOWN_CEIL_MS",
+      "CTM_DB_OWNER_WORKER_DEGRADE_COOLDOWN_MS",
+      "CTM_DB_OWNER_WORKER_WRITE_LOCK_TIMEOUT_MS",
+      "CTM_DB_OWNER_YOUNG_MB"
+    ],
+    "lib/domain-split-migration/parts/01-functions.js": [
+      "CTM_DOMAIN_SPLIT_AUTO_UNPARK"
+    ],
+    "lib/domain-split-migration/parts/02-functions.js": [
+      "CTM_DB_DOMAIN_SPLIT_FAST_CUTOVER"
+    ],
+    "lib/fs-watcher/init/01.js": [
+      "CTM_JSONL_RESCAN_DIRS_PER_TICK"
+    ],
+    "lib/headless-term-service/init/01.js": [
+      "CTM_STATE_SYNC_CLEAR_SNAPSHOT_MS",
+      "CTM_STATE_SYNC_FRAME_INTERVAL_MS",
+      "CTM_STATE_SYNC_FRAME_MAX_MS",
+      "CTM_STATE_SYNC_INFLIGHT_STALL_MS",
+      "CTM_STATE_SYNC_INPUT_MAX_WAIT_MS",
+      "CTM_STATE_SYNC_INPUT_SETTLE_MS",
+      "CTM_STATE_SYNC_SCROLLBACK_ROWS",
+      "CTM_STATE_SYNC_SCROLL_OUT_MAX",
+      "CTM_STATE_SYNC_SETTLE_MS",
+      "CTM_STATE_SYNC_SYNC_HOLD_MAX_MS",
+      "CTM_STATE_SYNC_SYNC_SETTLE_MS"
+    ],
+    "lib/headless-term-service/parts/01-functions.js": [
+      "CTM_SCROLLBACK_ARCHIVE"
+    ],
+    "lib/image-delivery-canary-v3.js": [
+      "CTM_CANARY_FAULT"
+    ],
+    "lib/image-delivery-reconciler/parts/01-functions.js": [
+      "CTM_IMAGE_ACK_EVIDENCE"
+    ],
+    "lib/ingest-admission.js": [
+      "CTM_INGEST_HARD_WAL_BYTES",
+      "CTM_INGEST_SOFT_DELAY_MS",
+      "CTM_INGEST_SOFT_WAL_BYTES",
+      "CTM_INGEST_SOJOURN_HARD_MS",
+      "CTM_INGEST_SOJOURN_SOFT_MS",
+      "CTM_INGEST_SOJOURN_SOFT_SUSTAIN_MS"
+    ],
+    "lib/launch-plan-worker.js": [
+      "CTM_CODEX_RESUME_CWD_GUARD"
+    ],
+    "lib/load-pressure.js": [
+      "CTM_LOAD_SWAP_THRESHOLD",
+      "CTM_PRIMARY_RSS_HARD_BYTES",
+      "CTM_PROCESS_FOOTPRINT_BUDGET_MB"
+    ],
+    "lib/main-db-census.js": [
+      "CTM_DATA_DIR",
+      "CTM_DB_CENSUS",
+      "CTM_DB_CENSUS_BUDGET_MS",
+      "CTM_DB_CENSUS_MAX_KEYS",
+      "CTM_DB_CENSUS_STACK_MS",
+      "CTM_MAIN_DB_REQUEST_MODE",
+      "CTM_MAIN_DB_REQUEST_PERSIST_DELAY_MS",
+      "CTM_MAIN_DB_REQUEST_RING",
+      "CTM_MAIN_DB_REQUEST_VIOLATIONS_FILE",
+      "CTM_MAIN_DB_REQUEST_WARN_INTERVAL_MS",
+      "CTM_MAIN_DB_TRIPWIRE",
+      "CTM_MAIN_DB_TRIPWIRE_RECENT_OPS",
+      "CTM_MAIN_DB_TRIPWIRE_RING",
+      "CTM_MAIN_DB_TRIPWIRE_SLOW_MS",
+      "CTM_MAIN_DB_TRIPWIRE_TOP_MAX",
+      "CTM_MAIN_DB_TRIPWIRE_WARN_INTERVAL_MS"
+    ],
+    "lib/media-journal.js": [
+      "CTM_MEDIA_JOURNAL_GC_KEEP",
+      "CTM_MEDIA_JOURNAL_RESCAN"
+    ],
+    "lib/media-store.js": [
+      "CTM_DATA_DIR",
+      "CTM_INSTANCE_TAG",
+      "CTM_MEDIA_DEBUG",
+      "CTM_MEDIA_DRAIN_DEFER_RETRY_MS",
+      "CTM_MEDIA_DRAIN_ESCALATE",
+      "CTM_MEDIA_DRAIN_ESCALATE_MS",
+      "CTM_MEDIA_JOURNAL_GC"
+    ],
+    "lib/microsoft-dev-tunnel-setup.js": [
+      "CTM_MS_TUNNEL_ACCESS_MODE",
+      "CTM_MS_TUNNEL_PROBE_RETRIES",
+      "CTM_MS_TUNNEL_PROBE_RETRY_DELAY_MS",
+      "CTM_MS_TUNNEL_PROBE_TIMEOUT_MS"
+    ],
+    "lib/migrations/dc-memda-identity-rekey.js": [
+      "CTM_MEMDA_IDENTITY_BACKFILL"
+    ],
+    "lib/migrations/v14-conversation-source-kernel.js": [
+      "CTM_INGEST_DEADLETTER"
+    ],
+    "lib/migrations/v16-memda-submit-order.js": [
+      "CTM_CONVERSATION_ORDER_REPAIR"
+    ],
+    "lib/mobile-auth-api.js": [
+      "CTM_AUTH_TEST_WEBAUTHN"
+    ],
+    "lib/mobile-notification-dispatcher.js": [
+      "CTM_VAPID_SUBJECT"
+    ],
+    "lib/opencode-v1-plugin/model-carrier.mjs": [
+      "CTM_OPENCODE_SWITCH_MODEL",
+      "CTM_OPENCODE_SWITCH_SESSION"
+    ],
+    "lib/perf-tracker.js": [
+      "CTM_ALS_ATTRIBUTION",
+      "CTM_EVENT_LOOP_DELAY_MONITOR",
+      "CTM_EVENT_LOOP_DELAY_RESOLUTION_MS",
+      "CTM_FREEZE_PROBE_MS",
+      "CTM_MAINLOOP_DESCHED_INVOLCTX",
+      "CTM_MAINLOOP_DESCHED_LOAD",
+      "CTM_OVERSUBSCRIBED_LOAD_PER_CORE",
+      "CTM_PERF_CPU_ATTRIBUTION",
+      "CTM_PERF_CRITICAL_MS",
+      "CTM_PERF_DEBUG",
+      "CTM_PERF_LOGS",
+      "CTM_PERF_SPAN_MIN_MS",
+      "CTM_SLEEP_BLOCK_MS",
+      "CTM_TRACK_GC"
+    ],
+    "lib/permission-bridge-doctor.js": [
+      "MEMDA_PERMISSION_REPLY_V1_ACCEPT"
+    ],
+    "lib/permission-intent-schema.js": [
+      "CTM_PERMISSION_INTENT_ALIASES"
+    ],
+    "lib/prompt-purge-store.js": [
+      "CTM_PROMPT_PURGE_MASTER_KEY"
+    ],
+    "lib/prompt-purge-transcript-client.js": [
+      "CTM_PURGE_WORKER_OLD_MB"
+    ],
+    "lib/provider-exit.js": [
+      "CTM_SHUTDOWN_CLEAN_PROVIDER_EXIT",
+      "CTM_SHUTDOWN_PROVIDER_EXIT_GRACE_MS"
+    ],
+    "lib/pty-approval-scheduler.js": [
+      "CTM_APPROVAL_STABILITY_GAP_MS"
+    ],
+    "lib/read-pool-output-bound.js": [
+      "CTM_READPOOL_STREAM_BOUNDS"
+    ],
+    "lib/real-node.js": [
+      "CTM_REAL_NODE"
+    ],
+    "lib/recovery-scheduling-policy.js": [
+      "CTM_RECOVERY_PACED_DEGRADATION",
+      "CTM_RECOVERY_STARVATION_ALARM_MS"
+    ],
+    "lib/regex-scan-bound.js": [
+      "CTM_BOUND_TEXT_REGEX_SCAN",
+      "CTM_TEXT_REGEX_SCAN_CAP_BYTES"
+    ],
+    "lib/remote-feedback-client.js": [
+      "CTM_FEEDBACK",
+      "CTM_FEEDBACK_URL",
+      "CTM_TELEMETRY",
+      "CTM_TELEMETRY_URL",
+      "MEMDA_FEEDBACK_URL",
+      "MEMDA_TELEMETRY_URL"
+    ],
+    "lib/remote-relay-store.js": [
+      "CTM_REMOTE_HOSTED_PAIRING",
+      "MEMDA_MOBILE_URL",
+      "MEMDA_RELAY_ACCOUNT_ID",
+      "MEMDA_RELAY_CONNECTED",
+      "MEMDA_RELAY_HOSTED_PAIRING",
+      "MEMDA_RELAY_URL"
+    ],
+    "lib/resume-preflight.js": [
+      "CTM_LAUNCH_PLAN_CACHE"
+    ],
+    "lib/row-cursor-registry.js": [
+      "CTM_ROW_CURSOR_REGISTRY_MAX_ENTRIES"
+    ],
+    "lib/runtime-event-buffer.js": [
+      "CTM_RUNTIME_EVENT_BUFFER_MAX",
+      "CTM_RUNTIME_EVENT_FLUSH_MS"
+    ],
+    "lib/runtime-work-registry/init/01.js": [
+      "CTM_RUNTIME_WORK_ACTIVE_STALE_MS"
+    ],
+    "lib/sanitize-anthropic-auth.js": [
+      "CTM_KEEP_ANTHROPIC_ENV_FOR_CLAUDE"
+    ],
+    "lib/sanitize-openai-auth.js": [
+      "CTM_KEEP_OPENAI_ENV_FOR_CODEX"
+    ],
+    "lib/scrollback-archive-store.js": [
+      "CTM_ARCHIVE_FLUSH_MS",
+      "CTM_ARCHIVE_MAX_AGE_MS",
+      "CTM_ARCHIVE_MAX_BYTES",
+      "CTM_ARCHIVE_PENDING_MAX_ROWS",
+      "CTM_ARCHIVE_SHARD_MS",
+      "CTM_SCROLLBACK_ARCHIVE"
+    ],
+    "lib/scrollback-snapshot-store.js": [
+      "CTM_SCROLLBACK_DIR"
+    ],
+    "lib/server-config.js": [
+      "CTM_HOST",
+      "CTM_PORT"
+    ],
+    "lib/session-history.js": [
+      "CTM_CODEX_ROLLOUT_INDEX_TTL_MS"
+    ],
+    "lib/session-host-adapters.js": [
+      "CTM_HEADLESS_STATUS_REFRESH_MS"
+    ],
+    "lib/session-messages-page.js": [
+      "CTM_CONV_TAIL_TRUTH",
+      "CTM_MSG_CONTENT_INLINE_MAX"
+    ],
+    "lib/session-messages-projection.js": [
+      "CTM_MSG_STABLE_ID"
+    ],
+    "lib/session-prompt-index.js": [
+      "CTM_PROMPT_INDEX_MAX_ROWS",
+      "CTM_PROMPT_INDEX_SCAN_LIMIT",
+      "CTM_PROMPT_PREVIEW_MAX_CHARS"
+    ],
+    "lib/session-resource-sampler.js": [
+      "CTM_FOOTPRINT_SAMPLE_TTL_MS"
+    ],
+    "lib/session-standup.js": [
+      "CTM_SIDEBAR_ACTIVITY_TRUTH"
+    ],
+    "lib/session-stream.js": [
+      "CTM_INPUT_LATENCY_TELEMETRY",
+      "CTM_SESSION_STREAM_SLICE",
+      "CTM_SUMMARY_RECENT_SCAN"
+    ],
+    "lib/session-timeline-summary.js": [
+      "CTM_TIMELINE_SUMMARY_WINDOW"
+    ],
+    "lib/session-token-usage.js": [
+      "CTM_CHIP_HEADLINE",
+      "CTM_CODEX_FULL_SCAN_CHUNK_BYTES",
+      "CTM_OPENCODE_EXACT_TOKENS"
+    ],
+    "lib/session-workspace-binding.js": [
+      "CTM_REALPATH_CACHE_TTL_MS"
+    ],
+    "lib/size-cap.js": [
+      "CTM_MAX_PARSE_BYTES"
+    ],
+    "lib/sqlite-driver.js": [
+      "CTM_SQLITE_ALLOW_MAJOR_UPGRADE",
+      "CTM_SQLITE_AUTO_REPAIR",
+      "CTM_SQLITE_DRIVER_REPAIR_IN_PROGRESS",
+      "CTM_SQLITE_REPAIR_TIMEOUT_MS"
+    ],
+    "lib/state-sync/frame-emitter.js": [
+      "CTM_STATE_SYNC_BURST_SCROLLOUT",
+      "CTM_STATE_SYNC_SCROLL_OUT_MAX"
+    ],
+    "lib/storage/prompt-harvest.js": [
+      "CTM_HARVEST_MAX_FILES_PER_RUN",
+      "CTM_HARVEST_MSG_BATCH",
+      "CTM_HARVEST_TIMER_BUDGET_MS",
+      "CTM_HARVEST_YIELD_LINES",
+      "CTM_LIFECYCLE_REFRESH_BUDGET_MS",
+      "CTM_LIFECYCLE_REFRESH_INTERVAL_MS"
+    ],
+    "lib/structured-capture.js": [
+      "CTM_STRUCTURED_CAPTURE"
+    ],
+    "lib/submission-ack.js": [
+      "CTM_CONV_TAIL_TRUTH",
+      "CTM_SUBMIT_ACK_TRUTH"
+    ],
+    "lib/sync-io-census.js": [
+      "CTM_FS_CENSUS",
+      "CTM_FS_CENSUS_BUDGET_MS",
+      "CTM_FS_CENSUS_MAX_KEYS",
+      "CTM_FS_CENSUS_STACK_MS",
+      "CTM_SYNC_IO_SPANS",
+      "CTM_SYNC_IO_SPAN_MAX_PER_MIN",
+      "CTM_SYNC_IO_SPAN_MIN_MS",
+      "CTM_SYNC_IO_TRIPWIRE",
+      "CTM_SYNC_IO_TRIPWIRE_MAX_KEYS"
+    ],
+    "lib/terminal-archive-topup.js": [
+      "CTM_ARCHIVE_TOPUP_MAX_BYTES"
+    ],
+    "lib/terminal-draft-owner.js": [
+      "CTM_DRAFT_OWNER_ASSERT_MODE",
+      "CTM_INSTANCE_ID",
+      "CTM_INSTANCE_TAG"
+    ],
+    "lib/terminal-output-flush.js": [
+      "CTM_CODEX_BULK_INPUT_MIN_BYTES"
+    ],
+    "lib/terminal-snapshot-options.js": [
+      "CTM_MIRROR_BACKGROUND_ROWS",
+      "CTM_MIRROR_FOREGROUND_ROWS",
+      "CTM_MIRROR_RIGHTSIZE",
+      "CTM_MIRROR_TRIM_MAX_ROWS_PER_SWEEP",
+      "CTM_MIRROR_TRIM_STEP_ROWS"
+    ],
+    "lib/timestamped-output.js": [
+      "CTM_LOG_TIMESTAMPS"
+    ],
+    "lib/token-reconciliation.js": [
+      "CTM_SESSION_TOKEN_BACKFILL"
+    ],
+    "lib/tombstone-orphan-reconciler.js": [
+      "CTM_TOMBSTONE_GRACE_MS"
+    ],
+    "lib/transcript-cursor.js": [
+      "CTM_COMPACT_BAK_STAT_TTL_MS"
+    ],
+    "lib/transcript-store/parts/01-ensure-transcript.js": [
+      "CTM_FTS_DRAIN_SLICE_ROWS",
+      "CTM_INGEST_DEADLETTER",
+      "CTM_TRANSCRIPT_FTS_BUDGET_MS",
+      "CTM_TRANSCRIPT_FTS_CHUNK_IDS",
+      "CTM_TRANSCRIPT_FTS_MAX_HOLD_MS"
+    ],
+    "lib/transcript-store/parts/03-source-row.js": [
+      "CTM_CONVERSATION_V2_TRANSCRIPT_INGEST",
+      "CTM_TRANSCRIPT_RESET_TAIL_BYTES",
+      "CTM_TRANSCRIPT_TAIL_FIRST_THRESHOLD"
+    ],
+    "lib/transcript-store/parts/04-ingest-jsonl.js": [
+      "CTM_FTS_DEFERRED_INDEX",
+      "CTM_INGEST_ADVANCES_ROW_CURSOR",
+      "CTM_INSERTCHUNK_LEAN_TX",
+      "CTM_ROW_COVERAGE_PROBE_INTERVAL_MS",
+      "CTM_TRANSCRIPT_INGEST_BUDGET_MS",
+      "CTM_TRANSCRIPT_INGEST_CHUNK",
+      "CTM_TRANSCRIPT_INGEST_MAX_CHUNK_BYTES",
+      "CTM_TRANSCRIPT_INGEST_MAX_HOLD_MS",
+      "CTM_TRANSCRIPT_INGEST_MAX_HOLD_STATEMENTS"
+    ],
+    "lib/transcript-store/parts/06-mark-transcript.js": [
+      "CTM_ROW_CURSOR_RECONCILE_SWEEP",
+      "CTM_TRANSCRIPT_CATCHUP_BACKFILL_LIMIT",
+      "CTM_TRANSCRIPT_CATCHUP_BUDGET_MS",
+      "CTM_TRANSCRIPT_CATCHUP_MAX_FILES_PER_RUN",
+      "CTM_TRANSCRIPT_ROWS_BACKFILL_LIMIT"
+    ],
+    "lib/wal-checkpoint-policy.js": [
+      "CTM_WAL_RESTART_BYTES",
+      "CTM_WAL_TRUNCATE_BYTES"
+    ],
+    "lib/memda-action-plan-policy.js": [
+      "CTM_ARTIFACT_CAPABILITY_V1_ACCEPT",
+      "CTM_ARTIFACT_CAPABILITY_V1_SECRET",
+      "CTM_ARTIFACT_CAPABILITY_V2_ACCEPT"
+    ],
+    "lib/memda-client.js": [
+      "CTM_MEMDA_PROXY_TIMEOUT_MS",
+      "CTM_MEMDA_SKILL_RUN_PROXY_TIMEOUT_MS",
+      "CTM_MEMDA_SSE_MAX_FRAME_BYTES"
+    ],
+    "lib/memda-ctm-history.js": [
+      "CTM_CONVERSATION_V2_HISTORY",
+      "CTM_MEMDA_EVENT_TIME_FIDELITY",
+      "CTM_MEMDA_HISTORY_CACHE_BUDGET_BYTES",
+      "CTM_MEMDA_HISTORY_CACHE_MIN_BYTES",
+      "CTM_MEMDA_IMPORT_LIVENESS",
+      "CTM_MEMDA_NARRATION_ROWS",
+      "CTM_MEMDA_NARRATION_SINGLE_SOURCE",
+      "MEMDA_CONTEXT_PROVENANCE",
+      "MEMDA_HISTORY_REPAIR",
+      "MEMDA_PROVIDER_ATTEMPT_SUPERSEDE"
+    ],
+    "lib/memda-default-model.js": [
+      "CTM_DEBUG_MEMDA_DEFAULTS"
+    ],
+    "lib/memda-external-actions.js": [
+      "CTM_MEMDA_ACTION_AUDIT_APPEND"
+    ],
+    "lib/memda-history-migration-supervisor.js": [
+      "CTM_MEMDA_HISTORY_PRESSURE_ESCAPE"
+    ],
+    "lib/memda-history-migrator-v2.js": [
+      "CTM_MEMDA_IMPORT_LIVENESS"
+    ],
+    "lib/memda-history-projection.js": [
+      "CTM_PROJECTION_SOURCE_HWM",
+      "CTM_MEMDA_PARENT_ADOPTION"
+    ],
+    "lib/memda-history-repair-policy.js": [
+      "CTM_REPAIR_AGING"
+    ],
+    "lib/memda-history-serve.js": [
+      "MEMDA_HISTORY_REPAIR"
+    ],
+    "lib/memda-incremental-import.js": [
+      "CTM_IMPORT_HEAP_BUDGET_MB",
+      "CTM_IMPORT_HEAP_GUARD"
+    ],
+    "lib/memda-repair.js": [
+      "CTM_INCIDENT_DEDUP_WINDOW_MS",
+      "MEMDA_DOWN_ESCALATION_MS",
+      "MEMDA_REPAIR_DISABLED"
+    ],
+    "lib/memda-row-kind.js": [
+      "CTM_MEMDA_SIDECAR_ROWS"
+    ],
+    "lib/memda-supervisor.js": [
+      "CTM_PORT",
+      "MEMDA_BUNDLE_DIR",
+      "MEMDA_CHILD_EXIT_WAIT_MS",
+      "MEMDA_CRASH_LOG_MAX_BYTES",
+      "MEMDA_CRASH_LOG_MAX_FILES",
+      "MEMDA_DEPS_REPAIR",
+      "MEMDA_DISABLED",
+      "MEMDA_LIVENESS_STALE_MS",
+      "MEMDA_MCP_MONITOR_FAILURE_THRESHOLD",
+      "MEMDA_MCP_MONITOR_INTERVAL_MS",
+      "MEMDA_MCP_MONITOR_PROBE_TIMEOUT_MS",
+      "MEMDA_MCP_MONITOR_RESTART_COOLDOWN_MS",
+      "MEMDA_MCP_MONITOR_STARTUP_GRACE_MS",
+      "MEMDA_ORPHAN_REAP",
+      "MEMDA_ORPHAN_REAP_GRACE_MS",
+      "MEMDA_RESTART_BACKOFF_BASE_MS",
+      "MEMDA_RESTART_BACKOFF_CAP_MS",
+      "MEMDA_RESTART_STREAK_RESET_MS"
+    ],
+    "lib/memda-transcript.js": [
+      "CTM_TRANSCRIPT_ASYNC_APPEND"
+    ],
+    "lib/memda-turn-terminal.js": [
+      "MEMDA_TERMINAL_MESSAGE_TRUTH"
+    ],
+    "lib/worktree-cwd.js": [
+      "CTM_WORKTREE_REPO_ROOT_CACHE_TTL_MS"
+    ],
+    "lib/ws-send-admission.js": [
+      "CTM_MEMDA_WS_CLASS_SPLIT",
+      "CTM_WS_SOLICITED_REPLY_INTERACTIVE"
+    ],
+    "lib/ws/state-sync.js": [
+      "CTM_FRAME_NACK"
+    ],
+    "scripts/check-main-thread-contract.js": [
+      "CTM_MAIN_THREAD_CONTRACT_ROOT"
+    ],
+    "scripts/perf-smoke.js": [
+      "CTM_PERF_SMOKE_SYNTHETIC_BLOCK_MS",
+      "CTM_PERF_SMOKE_URL"
+    ],
+    "workers/bulk-read-service-process.js": [
+      "CTM_BULK_READ_OLD_MB",
+      "CTM_BULK_READ_YOUNG_MB",
+      "CTM_BULK_RESOURCE_LIMITS"
+    ],
+    "workers/claude-desktop-index-process.js": [
+      "CTM_DESKTOP_INDEX_IDLE_EXIT_MS",
+      "CTM_PROVIDER_INDEX_MAX_EXPORT_BYTES",
+      "CTM_PROVIDER_INDEX_MAX_MESSAGE_BYTES",
+      "CTM_PROVIDER_INDEX_RECONCILE_MS",
+      "CTM_PROVIDER_INDEX_SCAN_WALL_MS",
+      "CTM_PROVIDER_INDEX_SLICE_FILES",
+      "CTM_PROVIDER_INDEX_SLICE_MS"
+    ],
+    "workers/db-owner-worker/init/01.js": [
+      "CTM_ADMISSION_BOOT_EXEMPT",
+      "CTM_DB_OWNER_AUTO_RECYCLE",
+      "CTM_DB_OWNER_AUTO_RECYCLE_AFTER",
+      "CTM_DB_OWNER_HIGH_LANE_LIMIT",
+      "CTM_DB_OWNER_LOW_LANE_LIMIT",
+      "CTM_DB_OWNER_LOW_LANE_QUOTA",
+      "CTM_DB_OWNER_PRIORITY_QUEUE",
+      "CTM_DB_OWNER_QUARANTINE_MS",
+      "CTM_DB_OWNER_SLOW_OP_WARN_MS",
+      "CTM_DB_OWNER_URGENT_LANE_LIMIT",
+      "CTM_DB_OWNER_URGENT_LANE_QUOTA",
+      "CTM_DB_OWNER_WEDGE_MS",
+      "CTM_DB_OWNER_WEDGE_PROFILE_MS",
+      "CTM_DB_OWNER_WORKER_BUSY_RETRIES",
+      "CTM_INGEST_ADMISSION",
+      "CTM_INGEST_WAL_REPAIR",
+      "CTM_INGEST_WAL_REPAIR_INTERVAL_MS"
+    ],
+    "workers/db-owner-worker/parts/02-run-op.js": [
+      "CTM_TEST_ANALYSIS_UPSERT_PAUSE",
+      "CTM_TEST_DB_OWNER_SYNC_WEDGE",
+      "CTM_TEST_DB_OWNER_WEDGE"
+    ],
+    "workers/read-pool-environment.js": [
+      "CTM_CANONICAL_AGENT_EVENTS_LIMIT",
+      "CTM_CONVERSATION_V2_HISTORY",
+      "CTM_READPOOL_TEST_HOOKS",
+      "CTM_READ_CONN_MAX_AGE_MS",
+      "CTM_READ_CONN_RECYCLE",
+      "CTM_RO_CONN_MAX_AGE_MS",
+      "CTM_RO_CONN_MAX_OPS"
+    ],
+    "workers/session-host-pool-process.js": [
+      "CTM_DEBUG_MIRROR_FEED",
+      "CTM_HOST_CONTROL_SOCKET",
+      "CTM_HOST_POOL_EMPTY_EXIT_CHECK_MS",
+      "CTM_HOST_POOL_EMPTY_EXIT_MS",
+      "CTM_HOST_SNAPSHOT_DIR",
+      "CTM_PROCESS_ROLE"
+    ],
+    "workers/session-host-process.js": [
+      "CTM_HOST_CONTROL_SOCKET",
+      "CTM_HOST_OUTPUT_BATCH",
+      "CTM_HOST_OUTPUT_BATCH_BYTES",
+      "CTM_HOST_OUTPUT_BATCH_MS",
+      "CTM_HOST_SNAPSHOT_DIR",
+      "CTM_MIRROR_CONTROL_FLUSH_GUARD",
+      "CTM_PROCESS_ROLE"
+    ],
+    "workers/state-detectors/base.js": [
+      "CTM_CLASSIFY_TAIL_BOUND"
+    ],
+    "workers/state-detectors/claude-code.js": [
+      "CTM_CLAUDE_READY_DETECTOR_V2"
+    ]
+  }
+}

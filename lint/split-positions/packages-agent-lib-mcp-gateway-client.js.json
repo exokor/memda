@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-gateway-client.js",
+  "planSha256": "aacac00b324c13137275f236dc00f41d35e6c24d0bfaf64f29772378b2aab999",
+  "files": {
+    "packages/agent/lib/mcp-gateway-client/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:fork",
+          "lines": 18
+        },
+        {
+          "key": "const:expectedGenerationFor,resolveConfigPathFor",
+          "lines": 1
+        },
+        {
+          "key": "const:moveToOwnScope",
+          "lines": 4
+        },
+        {
+          "key": "const:logProbeOutcome,noteFork,noteReady,logAdoptedHeartbeatMiss,logRestartScheduled,logScopeMove",
+          "lines": 3
+        },
+        {
+          "key": "const:defaultAdminTokenFile,readAdminToken,probeHealthz,postAdmin",
+          "lines": 4
+        },
+        {
+          "key": "const:isGatewayDisabled,resolvePort,isSurviveEnabled,extractStderrExcerpt",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_STARTUP_TIMEOUT_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_BACKOFF_MAX_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:HEALTHY_RESET_AFTER_MS",
+          "lines": 1
+        },
+        {
+          "key": "assign:McpGatewayClient",
+          "lines": 540
+        },
+        {
+          "key": "let:shared",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 16
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 5,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 18,
+          "di": 9,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 10,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 20,
+          "di": 11,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 23
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-gateway-client/parts/01-get-mcp.js": {
+      "blocks": [
+        {
+          "key": "fn:getMcpGatewayClient",
+          "lines": 4
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    }
+  }
+}

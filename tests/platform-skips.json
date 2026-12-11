@@ -1,0 +1,191 @@
+{
+  "entries": [
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "--print renders a plutil-valid plist with the tick contract",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "the rendered PATH is exactly as specified, with /opt/homebrew/bin before /usr/local/bin",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "--print resolves @ROOT@ from the checkout, not from the caller cwd",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "--no-load installs the plist and log dir, never calls launchctl, and is byte-identical on rerun",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "installer load path: launchctl is touched for this one label only, in the documented order",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "installer load path: a launchctl print failure exits nonzero",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "render: a HOME containing XML/sed metacharacters still yields a valid plist",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "an explicit --label for the fixed nightly label is accepted",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "meta: a template regaining StartCalendarInterval, or hard-coding an owner home path, fails the checks",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "an unrenderable placeholder is refused, not installed",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: the launchd installer path (Linux installs a systemd user timer)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "linux: --print renders the tick service and its 30-minute timer, touching nothing",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: the systemd user timer installer path",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "linux: --no-load installs both units 0644, never calls systemctl, and is byte-identical on rerun",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: the systemd user timer installer path",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "linux: the load path is daemon-reload, enable --now <label>.timer, is-active -- for this label only",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: the systemd user timer installer path",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "test": "linux: a timer that does not become active exits nonzero",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: the systemd user timer installer path",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests/durable-job.test.js",
+      "test": "systemd: transient unit, receipt appears, exitCode 0",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: needs a systemd --user manager",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests/durable-job.test.js",
+      "test": "systemd: the job runs in its own service cgroup and survives the launching process group being killed",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: needs a systemd --user manager",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests/durable-job.test.js",
+      "test": "systemd: a RuntimeMaxSec kill writes a deadline receipt and the job reports done",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: needs a systemd --user manager",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    }
+  ]
+}

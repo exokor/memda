@@ -1,0 +1,529 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/program-lane-create.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          39
+        ],
+        [
+          39,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          69
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          153,
+          164
+        ],
+        [
+          180,
+          202
+        ],
+        [
+          202,
+          210
+        ],
+        [
+          210,
+          223
+        ],
+        [
+          223,
+          253
+        ],
+        [
+          253,
+          262
+        ],
+        [
+          262,
+          274
+        ],
+        [
+          274,
+          304
+        ],
+        [
+          304,
+          327
+        ],
+        [
+          327,
+          421
+        ],
+        [
+          421,
+          457
+        ],
+        [
+          457,
+          485
+        ],
+        [
+          485,
+          509
+        ],
+        [
+          509,
+          521
+        ],
+        [
+          521,
+          538
+        ],
+        [
+          538,
+          587
+        ],
+        [
+          587,
+          608
+        ],
+        [
+          608,
+          625
+        ],
+        [
+          625,
+          649
+        ],
+        [
+          649,
+          675
+        ],
+        [
+          675,
+          690
+        ],
+        [
+          690,
+          700
+        ],
+        [
+          745,
+          761
+        ],
+        [
+          761,
+          787
+        ],
+        [
+          787,
+          818
+        ],
+        [
+          818,
+          835
+        ],
+        [
+          835,
+          855
+        ],
+        [
+          855,
+          875
+        ],
+        [
+          875,
+          915
+        ],
+        [
+          915,
+          919
+        ],
+        [
+          919,
+          920
+        ],
+        [
+          920,
+          921
+        ],
+        [
+          921,
+          927
+        ],
+        [
+          927,
+          958
+        ],
+        [
+          958,
+          976
+        ],
+        [
+          976,
+          1010
+        ],
+        [
+          1010,
+          1027
+        ],
+        [
+          1045,
+          1047
+        ],
+        [
+          1047,
+          1050
+        ],
+        [
+          1050,
+          1054
+        ],
+        [
+          1054,
+          1086
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1086,
+          1101
+        ],
+        [
+          1101,
+          1128
+        ],
+        [
+          1128,
+          1142
+        ],
+        [
+          1163,
+          1182
+        ],
+        [
+          1182,
+          1223
+        ],
+        [
+          1223,
+          1292
+        ],
+        [
+          1332,
+          1381
+        ],
+        [
+          1381,
+          1402
+        ],
+        [
+          1402,
+          1419
+        ],
+        [
+          1419,
+          1449
+        ],
+        [
+          1449,
+          1469
+        ],
+        [
+          1469,
+          1498
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/program-lane-create.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmachine",
+      "id": "01-machine",
+      "names": [
+        "machine",
+        "world",
+        "defaultStaffing",
+        "launchSpies",
+        "argsFor",
+        "depsFor",
+        "responseRecorder",
+        "jsonReq",
+        "withRuntimeToken",
+        "configureRoute",
+        "mirrorStore",
+        "promisedStore",
+        "flakyLaunch",
+        "worktreeSpy"
+      ],
+      "ranges": [
+        [
+          73,
+          87
+        ],
+        [
+          87,
+          129
+        ],
+        [
+          129,
+          139
+        ],
+        [
+          139,
+          153
+        ],
+        [
+          164,
+          168
+        ],
+        [
+          168,
+          180
+        ],
+        [
+          700,
+          712
+        ],
+        [
+          712,
+          721
+        ],
+        [
+          721,
+          732
+        ],
+        [
+          732,
+          745
+        ],
+        [
+          1027,
+          1045
+        ],
+        [
+          1142,
+          1163
+        ],
+        [
+          1292,
+          1320
+        ],
+        [
+          1320,
+          1332
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ee83acda9c6352e67010cbfe790e82c48179adae452bd9bf048bda21c757d101",
+  "state": {
+    "bound": [
+      "Readable",
+      "gitUtils",
+      "sanitizedGitEnv",
+      "createProgramStore",
+      "programsApi",
+      "laneCreate",
+      "placementModule",
+      "harnessPick",
+      "laneModel",
+      "buildEconomyDeps",
+      "createDelegatePrefMirrorStore",
+      "ensureDelegatePrefMirrorSchema",
+      "ProgramError",
+      "CTM_DIR",
+      "OPEN_DBS",
+      "TEMP_DIRS",
+      "REPO",
+      "HARNESS_BOTH",
+      "ARGS",
+      "ECONOMY_DELEGATE",
+      "HEALTHY",
+      "UNHEALTHY",
+      "routedLaunch",
+      "HEALTHY_ADMISSION",
+      "ROUTED_ROW",
+      "ECONOMY_PAYLOAD"
+    ],
+    "kinds": {
+      "ARGS": "const",
+      "AT": "const",
+      "CTM_DIR": "const",
+      "Database": "const",
+      "ECONOMY_DELEGATE": "const",
+      "ECONOMY_PAYLOAD": "const",
+      "EM": "const",
+      "HARNESS_BOTH": "const",
+      "HEALTHY": "const",
+      "HEALTHY_ADMISSION": "const",
+      "OPEN_DBS": "const",
+      "ProgramError": "const",
+      "REPO": "const",
+      "ROUTED_ROW": "const",
+      "Readable": "const",
+      "TEMP_DIRS": "const",
+      "TL": "const",
+      "UNHEALTHY": "const",
+      "assert": "const",
+      "buildEconomyDeps": "const",
+      "createDelegatePrefMirrorStore": "const",
+      "createProgramStore": "const",
+      "ensureDelegatePrefMirrorSchema": "const",
+      "fs": "const",
+      "gitUtils": "const",
+      "harnessPick": "const",
+      "laneCreate": "const",
+      "laneModel": "const",
+      "os": "const",
+      "path": "const",
+      "placementModule": "const",
+      "programsApi": "const",
+      "routedLaunch": "const",
+      "sanitizedGitEnv": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "test",
+      "Database",
+      "EM",
+      "TL",
+      "AT"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

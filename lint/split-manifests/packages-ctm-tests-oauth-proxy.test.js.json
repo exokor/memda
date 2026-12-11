@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests/oauth-proxy.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "d03073585fb9a5eb8be22c14b95af9d1aa5e00ff7aaa88e053b766ecc54d05d5",
+  "state": "packages/ctm/tests/oauth-proxy.test/state.js",
+  "files": [
+    "packages/ctm/tests/oauth-proxy.test.js",
+    "packages/ctm/tests/oauth-proxy.test/state.js",
+    "packages/ctm/tests/oauth-proxy.test/parts/01-create-durable.js",
+    "packages/ctm/tests/oauth-proxy.test/init/01.js",
+    "packages/ctm/tests/oauth-proxy.test/init/02.js",
+    "packages/ctm/tests/oauth-proxy.test/init/03.js",
+    "packages/ctm/tests/oauth-proxy.test/init/04.js"
+  ],
+  "names": {
+    "createDurableBudget": "packages/ctm/tests/oauth-proxy.test/parts/01-create-durable.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests/oauth-proxy.test/parts/01-create-durable.js",
+      "name": "createDurableBudget",
+      "originalLine": 18
+    }
+  ],
+  "oversize": []
+}

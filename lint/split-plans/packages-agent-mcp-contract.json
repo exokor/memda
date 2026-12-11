@@ -1,0 +1,361 @@
+{
+  "cap": 1040,
+  "entry": "packages/agent/mcp-contract.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          33
+        ],
+        [
+          45,
+          60
+        ],
+        [
+          60,
+          81
+        ],
+        [
+          81,
+          101
+        ],
+        [
+          101,
+          103
+        ],
+        [
+          103,
+          116
+        ],
+        [
+          116,
+          132
+        ],
+        [
+          132,
+          143
+        ],
+        [
+          143,
+          159
+        ],
+        [
+          159,
+          177
+        ],
+        [
+          177,
+          189
+        ],
+        [
+          189,
+          203
+        ],
+        [
+          203,
+          245
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          245,
+          960
+        ],
+        [
+          981,
+          985
+        ],
+        [
+          985,
+          986
+        ],
+        [
+          986,
+          987
+        ],
+        [
+          987,
+          989
+        ],
+        [
+          989,
+          992
+        ],
+        [
+          992,
+          993
+        ],
+        [
+          993,
+          995
+        ],
+        [
+          995,
+          996
+        ],
+        [
+          996,
+          997
+        ],
+        [
+          997,
+          1010
+        ],
+        [
+          1010,
+          1019
+        ],
+        [
+          1019,
+          1020
+        ],
+        [
+          1051,
+          1074
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/mcp-contract",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pdeepFreeze",
+      "id": "01-deep-freeze",
+      "names": [
+        "deepFreeze",
+        "stableValue",
+        "toolTitle",
+        "applyMcpToolMetadata",
+        "_visibleTools",
+        "handleControlMessage"
+      ],
+      "ranges": [
+        [
+          33,
+          39
+        ],
+        [
+          39,
+          45
+        ],
+        [
+          960,
+          968
+        ],
+        [
+          968,
+          981
+        ],
+        [
+          1020,
+          1030
+        ],
+        [
+          1030,
+          1051
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "635b65b30984cc95c83c18719688ac5b25a07e4d2a6c9579210cc25c44b8b5f2",
+  "state": {
+    "bound": [
+      "CAPABILITIES",
+      "PROTOCOL_VERSION",
+      "SERVER_INFO",
+      "SERVER_INSTRUCTIONS",
+      "SUPPORTED_PROTOCOL_VERSIONS",
+      "handleProtocolMessage",
+      "mcpError",
+      "mcpResponse",
+      "selectProtocolVersion",
+      "buildMcpToolRegistry",
+      "PROGRAM_GRANT_TOOLS",
+      "PROGRAM_TOOLS",
+      "SESSION_ASK_TOOLS",
+      "AGENT_MEMORY_TOOLS",
+      "LANDING_TOOLS",
+      "GITHUB_MCP_TOOLS",
+      "withCoverageSchema",
+      "LINKED_SOURCE_READ_TOOLS",
+      "COVERAGE_PENDING",
+      "ROUTE_THROTTLED_ERROR_SCHEMA",
+      "DEFAULT_ROUTE_NOT_SERVABLE_ERROR_SCHEMA",
+      "LANDING_WAIT_OUTPUT_SCHEMA",
+      "LIST_WORKER_ROUTES_OUTPUT_SCHEMA",
+      "DELEGATE_IMPLEMENTATION_OUTPUT_SCHEMA",
+      "WORKER_STATUS_OUTPUT_SCHEMA",
+      "RESUME_WORKER_OUTPUT_SCHEMA",
+      "WORKER_STOP_OUTPUT_SCHEMA",
+      "WORKER_WAIT_OUTPUT_SCHEMA",
+      "WORKER_WAIT_TOOL",
+      "VOICE_PACK_OUTPUT_SCHEMA",
+      "VOICE_RECORD_OUTPUT_SCHEMA",
+      "VOICE_CHECK_OUTPUT_SCHEMA",
+      "WRITING_TOOLS",
+      "ADDITIVE_WRITE_TOOL_ANNOTATION",
+      "IDEMPOTENT_WRITE_TOOL_ANNOTATION",
+      "READ_ONLY_TOOL_ANNOTATION",
+      "TOOL_ANNOTATIONS",
+      "toolAnnotationsFor",
+      "MCP_RESOURCES",
+      "MCP_RESOURCE_TEMPLATES",
+      "MCP_PROMPTS",
+      "ANY_OBJECT_SCHEMA",
+      "MEMORY_RESULT_SCHEMA",
+      "ROUTE_OUTPUT_SCHEMA",
+      "SEARCH_MEMORIES_OUTPUT_SCHEMA",
+      "LOOKUP_CONTEXT_OUTPUT_SCHEMA",
+      "CONTEXT_HINT_OUTPUT_SCHEMA",
+      "USER_PROFILE_OUTPUT_SCHEMA",
+      "POSTFLIGHT_OUTPUT_SCHEMA",
+      "TOOL_OUTPUT_SCHEMAS",
+      "BASE_MCP_TOOLS",
+      "_pluginTools",
+      "MCP_TOOLS",
+      "CONTRACT_HASH",
+      "CONTROL_METHODS",
+      "CONTROL_METHOD_SET"
+    ],
+    "kinds": {
+      "ADDITIVE_WRITE_TOOL_ANNOTATION": "const",
+      "AGENT_MEMORY_TOOLS": "const",
+      "ANY_OBJECT_SCHEMA": "const",
+      "BASE_MCP_TOOLS": "const",
+      "CAPABILITIES": "const",
+      "CONTEXT_HINT_OUTPUT_SCHEMA": "const",
+      "CONTRACT_HASH": "const",
+      "CONTROL_METHODS": "const",
+      "CONTROL_METHOD_SET": "const",
+      "COVERAGE_PENDING": "const",
+      "DEFAULT_ROUTE_NOT_SERVABLE_ERROR_SCHEMA": "const",
+      "DELEGATE_IMPLEMENTATION_OUTPUT_SCHEMA": "const",
+      "GITHUB_MCP_TOOLS": "const",
+      "IDEMPOTENT_WRITE_TOOL_ANNOTATION": "const",
+      "LANDING_TOOLS": "const",
+      "LANDING_WAIT_OUTPUT_SCHEMA": "const",
+      "LINKED_SOURCE_READ_TOOLS": "const",
+      "LIST_WORKER_ROUTES_OUTPUT_SCHEMA": "const",
+      "LOOKUP_CONTEXT_OUTPUT_SCHEMA": "const",
+      "MCP_PROMPTS": "const",
+      "MCP_RESOURCES": "const",
+      "MCP_RESOURCE_TEMPLATES": "const",
+      "MCP_TOOLS": "const",
+      "MEMORY_RESULT_SCHEMA": "const",
+      "POSTFLIGHT_OUTPUT_SCHEMA": "const",
+      "PROGRAM_GRANT_TOOLS": "const",
+      "PROGRAM_TOOLS": "const",
+      "PROTOCOL_VERSION": "const",
+      "READ_ONLY_TOOL_ANNOTATION": "const",
+      "RESUME_WORKER_OUTPUT_SCHEMA": "const",
+      "ROUTE_OUTPUT_SCHEMA": "const",
+      "ROUTE_THROTTLED_ERROR_SCHEMA": "const",
+      "SEARCH_MEMORIES_OUTPUT_SCHEMA": "const",
+      "SERVER_INFO": "const",
+      "SERVER_INSTRUCTIONS": "const",
+      "SESSION_ASK_TOOLS": "const",
+      "SUPPORTED_PROTOCOL_VERSIONS": "const",
+      "TOOL_ANNOTATIONS": "const",
+      "TOOL_OUTPUT_SCHEMAS": "const",
+      "USER_PROFILE_OUTPUT_SCHEMA": "const",
+      "VOICE_CHECK_OUTPUT_SCHEMA": "const",
+      "VOICE_PACK_OUTPUT_SCHEMA": "const",
+      "VOICE_RECORD_OUTPUT_SCHEMA": "const",
+      "WORKER_STATUS_OUTPUT_SCHEMA": "const",
+      "WORKER_STOP_OUTPUT_SCHEMA": "const",
+      "WORKER_WAIT_OUTPUT_SCHEMA": "const",
+      "WORKER_WAIT_TOOL": "const",
+      "WRITING_TOOLS": "const",
+      "_pluginTools": "const",
+      "buildMcpToolRegistry": "const",
+      "crypto": "const",
+      "handleProtocolMessage": "const",
+      "mcpError": "const",
+      "mcpResponse": "const",
+      "selectProtocolVersion": "const",
+      "toolAnnotationsFor": "const",
+      "withCoverageSchema": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto"
+    ]
+  },
+  "target": 900,
+  "version": 1
+}

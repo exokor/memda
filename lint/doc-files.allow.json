@@ -1,0 +1,101 @@
+{
+  "_comment": "Globs exempted from tools/doc-file-lint.js: runtime assets, prompts and test fixtures that live in the source. Each reason names the code that reads the file (file:line) or says it is a test fixture. Seeded from the tree; a new design note or evidence file still belongs in the maintainers' private docs repository.",
+  "globs": [
+    {
+      "glob": "lint/platform-seam-fixtures/**",
+      "reason": "fixture patterns read by tools/platform-seam-lint.js"
+    },
+    {
+      "glob": "tools/real-life-lint/places-stop.txt",
+      "reason": "stop digests read by tools/real-life-lint.js:52 (PLACES_STOP_FILE)"
+    },
+    {
+      "glob": "packages/agent/_workspace-templates/**",
+      "reason": "runtime workspace templates the daemon seeds into a workspace"
+    },
+    {
+      "glob": "packages/agent/lib/helper-rules/**",
+      "reason": "runtime helper-rules rubrics read by packages/agent/lib"
+    },
+    {
+      "glob": "packages/agent/prompts/**",
+      "reason": "runtime prompt text loaded by the Memda agent at run time"
+    },
+    {
+      "glob": "packages/agent/qa/**",
+      "reason": "QA scenario docs and format read by the agent QA harness"
+    },
+    {
+      "glob": "packages/agent/runtime/fixtures/**",
+      "reason": "test fixture (synthetic input)"
+    },
+    {
+      "glob": "packages/agent/skills/**",
+      "reason": "bundled skill definitions and templates loaded by the skill host"
+    },
+    {
+      "glob": "packages/agent/tests-integration/fixtures/**",
+      "reason": "test fixture (synthetic input)"
+    },
+    {
+      "glob": "packages/ctm/fixtures/**",
+      "reason": "test fixture (synthetic input)"
+    },
+    {
+      "glob": "packages/ctm/lib/codex-worker-base-instructions.md",
+      "reason": "runtime base instructions embedded for the codex worker"
+    },
+    {
+      "glob": "packages/ctm/lib/host-sandbox/stock-bwrap-userns-restrict.txt",
+      "reason": "runtime sandbox fragment read by the host-sandbox launcher"
+    },
+    {
+      "glob": "packages/ctm/lib/landing/agent-rule.txt",
+      "reason": "runtime landing rule text read by the landing agent"
+    },
+    {
+      "glob": "packages/ctm/lib/predictor/weight-space-arm.md",
+      "reason": "runtime predictor note read by the weight-space arm"
+    },
+    {
+      "glob": "packages/ctm/protocol/ws-schema.md",
+      "reason": "runtime websocket protocol schema (single file)"
+    },
+    {
+      "glob": "packages/ctm/public/**",
+      "reason": "the CTM web app's public assets served to the browser"
+    },
+    {
+      "glob": "packages/ctm/tests/fixtures/**",
+      "reason": "test fixture (synthetic input) read by packages/ctm/tests"
+    },
+    {
+      "glob": "packages/ctm/tests/golden/**",
+      "reason": "golden fixture read by packages/ctm/tests"
+    },
+    {
+      "glob": "packages/ctm/tests/rendering/fixtures/**",
+      "reason": "rendering test fixtures read by packages/ctm/tests/rendering"
+    },
+    {
+      "glob": "packages/ctm/tests-slow/stall-recall/README.md",
+      "reason": "how to run the opt-in stall-recall soak (single file)"
+    },
+    {
+      "glob": "packages/ctm/vendor/**",
+      "reason": "vendored third-party notices kept beside the vendored code"
+    },
+    {
+      "glob": "tests/fixtures/**",
+      "reason": "test fixture (synthetic input) read by tests/"
+    },
+    {
+      "glob": "tools/a4-known-lint-failures.txt",
+      "reason": "tooling data read by the split-section tooling"
+    },
+    {
+      "glob": "tools/person-name-lint/**",
+      "reason": "name word lists read by tools/person-name-lint.js"
+    }
+  ]
+}

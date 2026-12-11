@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "entry": "tools/test-slot-delegation.js",
+  "planSha256": "17e1b6785b2951b852e3117ab8e2afebba14aa1f98643b9bcb7fa554ce89d50e",
+  "files": {
+    "tools/test-slot-delegation/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:performance",
+          "lines": 32
+        },
+        {
+          "key": "const:isDeepStrictEqual",
+          "lines": 1
+        },
+        {
+          "key": "const:PORT_BASE,PORT_BLOCK_SIZE,decodeBrokerRecord",
+          "lines": 1
+        },
+        {
+          "key": "const:NATIVE_REMOVE_EVENT_LISTENER",
+          "lines": 3
+        },
+        {
+          "key": "const:CODE",
+          "lines": 18
+        },
+        {
+          "key": "const:PRIVATE",
+          "lines": 8
+        },
+        {
+          "key": "const:LOGICAL_RELEASE_WAITERS",
+          "lines": 1
+        },
+        {
+          "key": "assign:DelegatedSlotBroker",
+          "lines": 190
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 28
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 9,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 10,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 15
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 11,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 12,
+          "surplus": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 20,
+          "di": 13,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 21,
+          "di": 14,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 15,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 24
+        }
+      ]
+    },
+    "tools/test-slot-delegation/parts/01-validate-descriptor.js": {
+      "blocks": [
+        {
+          "key": "fn:admissionError",
+          "lines": 7
+        },
+        {
+          "key": "fn:isCoded",
+          "lines": 4
+        },
+        {
+          "key": "fn:abortError",
+          "lines": 6
+        },
+        {
+          "key": "fn:ownerIdentity",
+          "lines": 9
+        },
+        {
+          "key": "fn:sameIdentity",
+          "lines": 8
+        },
+        {
+          "key": "fn:isValidIdentity",
+          "lines": 7
+        },
+        {
+          "key": "fn:normalizeRequester",
+          "lines": 7
+        },
+        {
+          "key": "fn:sameRequester",
+          "lines": 4
+        },
+        {
+          "key": "fn:safeReadJson",
+          "lines": 4
+        },
+        {
+          "key": "fn:isAlive",
+          "lines": 5
+        },
+        {
+          "key": "fn:isStale",
+          "lines": 4
+        },
+        {
+          "key": "fn:markerPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:portsForSlot",
+          "lines": 5
+        },
+        {
+          "key": "fn:sleep",
+          "lines": 68
+        },
+        {
+          "key": "fn:parentPidOf",
+          "lines": 6
+        },
+        {
+          "key": "fn:isDescendantOf",
+          "lines": 11
+        },
+        {
+          "key": "fn:invalidDescriptor",
+          "lines": 6
+        },
+        {
+          "key": "fn:unusableDescriptor",
+          "lines": 4
+        },
+        {
+          "key": "fn:isPort",
+          "lines": 4
+        },
+        {
+          "key": "fn:validateDescriptorShape",
+          "lines": 67
+        },
+        {
+          "key": "fn:isOwnV2Stamp",
+          "lines": 6
+        },
+        {
+          "key": "fn:requireStampVersion",
+          "lines": 6
+        },
+        {
+          "key": "fn:validateDescriptor",
+          "lines": 44
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        }
+      ]
+    },
+    "tools/test-slot-delegation/parts/02-release-loan.js": {
+      "blocks": [
+        {
+          "key": "fn:identityCopy",
+          "lines": 6
+        },
+        {
+          "key": "fn:coverageCopy",
+          "lines": 6
+        },
+        {
+          "key": "fn:slotsCopy",
+          "lines": 4
+        },
+        {
+          "key": "fn:cloneOwnedValue",
+          "lines": 11
+        },
+        {
+          "key": "fn:freezeOwnedValue",
+          "lines": 15
+        },
+        {
+          "key": "fn:authorityCopy",
+          "lines": 7
+        },
+        {
+          "key": "fn:declaredAuthorityValue",
+          "lines": 23
+        },
+        {
+          "key": "fn:sameAuthorityValue",
+          "lines": 9
+        },
+        {
+          "key": "fn:observeGuardProof",
+          "lines": 20
+        },
+        {
+          "key": "fn:recordGuardObservation",
+          "lines": 10
+        },
+        {
+          "key": "fn:proofIsClean",
+          "lines": 13
+        },
+        {
+          "key": "fn:safeRetryTeardown",
+          "lines": 6
+        },
+        {
+          "key": "fn:safeGuardClose",
+          "lines": 6
+        },
+        {
+          "key": "fn:emitExitDiagnostic",
+          "lines": 11
+        },
+        {
+          "key": "fn:releaseExitListener",
+          "lines": 17
+        },
+        {
+          "key": "fn:installExitListener",
+          "lines": 49
+        },
+        {
+          "key": "fn:outstandingRequestedLoans",
+          "lines": 11
+        },
+        {
+          "key": "fn:hasEligibleDebt",
+          "lines": 6
+        },
+        {
+          "key": "fn:syncExitListener",
+          "lines": 18
+        },
+        {
+          "key": "fn:claimOwnClaim",
+          "lines": 19
+        },
+        {
+          "key": "fn:releaseOwnClaim",
+          "lines": 29
+        },
+        {
+          "key": "fn:markFailed",
+          "lines": 7
+        },
+        {
+          "key": "fn:drainIfClean",
+          "lines": 5
+        },
+        {
+          "key": "fn:runCleanupPass",
+          "lines": 15
+        },
+        {
+          "key": "fn:cleanupFailedOnce",
+          "lines": 35
+        },
+        {
+          "key": "fn:retryFailedBorrowsOf",
+          "lines": 12
+        },
+        {
+          "key": "fn:recoverySnapshot",
+          "lines": 14
+        },
+        {
+          "key": "fn:buildLoan",
+          "lines": 51
+        },
+        {
+          "key": "fn:completeLoan",
+          "lines": 6
+        },
+        {
+          "key": "fn:releaseFailure",
+          "lines": 9
+        },
+        {
+          "key": "fn:unverifiedReleasePass",
+          "lines": 5
+        },
+        {
+          "key": "fn:unchangedRemainingClaims",
+          "lines": 8
+        },
+        {
+          "key": "fn:releaseLoanPass",
+          "lines": 81
+        },
+        {
+          "key": "fn:releaseLoan",
+          "lines": 8
+        },
+        {
+          "key": "fn:waiterPollInterval",
+          "lines": 6
+        },
+        {
+          "key": "fn:readReleaseWaitPolicy",
+          "lines": 11
+        },
+        {
+          "key": "fn:finishReleaseWaitFailure",
+          "lines": 5
+        },
+        {
+          "key": "fn:driveLogicalReleaseWait",
+          "lines": 57
+        },
+        {
+          "key": "fn:logicalReleaseWaiter",
+          "lines": 29
+        },
+        {
+          "key": "fn:registerLogicalReleaseGrant",
+          "lines": 6
+        },
+        {
+          "key": "fn:getLogicalReleaseWaiter",
+          "lines": 4
+        },
+        {
+          "key": "fn:attemptBorrow",
+          "lines": 114
+        },
+        {
+          "key": "fn:guardedBorrow",
+          "lines": 24
+        },
+        {
+          "key": "fn:privateState",
+          "lines": 6
+        },
+        {
+          "key": "fn:defaultGuardFactory",
+          "lines": 6
+        },
+        {
+          "key": "fn:normalizeCount",
+          "lines": 6
+        },
+        {
+          "key": "fn:normalizeMemory",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        }
+      ]
+    },
+    "tools/test-slot-delegation/parts/03-acquire-exact.js": {
+      "blocks": [
+        {
+          "key": "fn:observedRecordOpenFlags",
+          "lines": 15
+        },
+        {
+          "key": "fn:requireObservedCounter",
+          "lines": 11
+        },
+        {
+          "key": "fn:effectiveAuthoritySlots",
+          "lines": 29
+        },
+        {
+          "key": "fn:unobservedSlotRow",
+          "lines": 4
+        },
+        {
+          "key": "fn:readObservedOwnerRecord",
+          "lines": 41
+        },
+        {
+          "key": "fn:observedOwnerMetadata",
+          "lines": 16
+        },
+        {
+          "key": "fn:observedSlotRow",
+          "lines": 21
+        },
+        {
+          "key": "fn:logicalAdmissionFacts",
+          "lines": 27
+        },
+        {
+          "key": "fn:assembleLogicalAdmissionDetails",
+          "lines": 28
+        },
+        {
+          "key": "fn:buildLogicalAdmissionDetails",
+          "lines": 9
+        },
+        {
+          "key": "fn:mintLogicalAdmissionTimeout",
+          "lines": 20
+        },
+        {
+          "key": "fn:acquireExactOf",
+          "lines": 12
+        },
+        {
+          "key": "fn:runExactAcquisition",
+          "lines": 40
+        },
+        {
+          "key": "fn:requireOwnerBinding",
+          "lines": 33
+        },
+        {
+          "key": "fn:borrowReservation",
+          "lines": 12
+        },
+        {
+          "key": "fn:acquireExactReservation",
+          "lines": 13
+        },
+        {
+          "key": "fn:descriptorFromGrant",
+          "lines": 35
+        },
+        {
+          "key": "fn:withExcludedPorts",
+          "lines": 6
+        },
+        {
+          "key": "fn:encodeDescriptor",
+          "lines": 9
+        },
+        {
+          "key": "fn:decodeDescriptor",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        }
+      ]
+    }
+  }
+}

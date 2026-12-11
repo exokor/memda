@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests-integration/api-ingress-route.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "576c8f2e42586d681a92803987724509e3175bc52f53a1067dff38ebd466965a",
+  "state": "packages/ctm/tests-integration/api-ingress-route.test/state.js",
+  "files": [
+    "packages/ctm/tests-integration/api-ingress-route.test.js",
+    "packages/ctm/tests-integration/api-ingress-route.test/state.js",
+    "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+    "packages/ctm/tests-integration/api-ingress-route.test/init/01.js",
+    "packages/ctm/tests-integration/api-ingress-route.test/init/02.js"
+  ],
+  "names": {
+    "responseRecorder": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+    "request": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+    "baseDeps": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+      "name": "responseRecorder",
+      "originalLine": 11
+    },
+    {
+      "file": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+      "name": "request",
+      "originalLine": 32
+    },
+    {
+      "file": "packages/ctm/tests-integration/api-ingress-route.test/parts/01-response-recorder.js",
+      "name": "baseDeps",
+      "originalLine": 40
+    }
+  ],
+  "oversize": []
+}

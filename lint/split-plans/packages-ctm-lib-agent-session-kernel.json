@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/agent-session-kernel.js",
+  "kind": "cjs",
+  "sourceSha256": "5aab9d904f18d4dd060121b20c04c3bc1a43bfa505ef1922637887946f6ad017",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/agent-session-kernel",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "configureDegradedDiagnostics",
+        "_hash",
+        "_cleanType",
+        "normalizeClientMessageId",
+        "_boundedProviderData",
+        "_fallbackIdentityValue",
+        "_eventId",
+        "canonicalizeStreamEvent",
+        "buildStreamInitPayload",
+        "canonicalizeProviderRecords",
+        "canonicalizeRuntimeEvent",
+        "_canonicalRows",
+        "_rememberEvent",
+        "_sessionEventCache",
+        "_lastSequence",
+        "_isNativeFidelityUpgrade",
+        "_clearSessionRetryState",
+        "_rememberReportedGap",
+        "_reportSequenceGap",
+        "_applyStoredCanonicalEvent",
+        "_retryCanonicalWrite",
+        "hydrateCanonicalEventCache",
+        "recordCanonicalEvent",
+        "replayCanonicalEvents",
+        "resetSequenceCache",
+        "forgetSession",
+        "hasSessionCache",
+        "getCacheStats"
+      ],
+      "ranges": [
+        [
+          38,
+          43
+        ],
+        [
+          43,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          55,
+          60
+        ],
+        [
+          60,
+          71
+        ],
+        [
+          71,
+          80
+        ],
+        [
+          80,
+          96
+        ],
+        [
+          96,
+          154
+        ],
+        [
+          154,
+          173
+        ],
+        [
+          173,
+          214
+        ],
+        [
+          214,
+          254
+        ],
+        [
+          254,
+          282
+        ],
+        [
+          282,
+          290
+        ],
+        [
+          290,
+          311
+        ],
+        [
+          311,
+          316
+        ],
+        [
+          316,
+          320
+        ],
+        [
+          320,
+          330
+        ],
+        [
+          330,
+          337
+        ],
+        [
+          337,
+          369
+        ],
+        [
+          369,
+          376
+        ],
+        [
+          376,
+          405
+        ],
+        [
+          405,
+          422
+        ],
+        [
+          422,
+          504
+        ],
+        [
+          504,
+          531
+        ],
+        [
+          531,
+          538
+        ],
+        [
+          538,
+          547
+        ],
+        [
+          547,
+          551
+        ],
+        [
+          551,
+          561
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          561,
+          579
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_isOwnerDegraded",
+      "_diagnosticFallback"
+    ],
+    "bound": [
+      "translateProviderRecord",
+      "dispatchOwnerMutation",
+      "isPromiseLike",
+      "configuredSessionCacheCap",
+      "MAX_CACHED_SESSIONS",
+      "_sequenceBySession",
+      "_eventBySession",
+      "_pendingCanonicalRetries",
+      "_reportedSequenceGaps",
+      "_CANONICAL_EVENT_TYPE_CLEANED",
+      "_INPUT_STATUS_TYPES"
+    ],
+    "pure": [
+      "crypto",
+      "CANONICAL_EVENT_TYPE",
+      "SCHEMA_VERSION",
+      "MAX_EVENT_IDENTITIES_PER_SESSION",
+      "MAX_PENDING_CANONICAL_RETRIES",
+      "MAX_GAP_DIAGNOSTIC_IDENTITIES",
+      "CLIENT_MESSAGE_ID_RE",
+      "_INPUT_STATUS_TYPE_RE"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "translateProviderRecord": "const",
+      "dispatchOwnerMutation": "const",
+      "isPromiseLike": "const",
+      "CANONICAL_EVENT_TYPE": "const",
+      "SCHEMA_VERSION": "const",
+      "MAX_EVENT_IDENTITIES_PER_SESSION": "const",
+      "MAX_PENDING_CANONICAL_RETRIES": "const",
+      "MAX_GAP_DIAGNOSTIC_IDENTITIES": "const",
+      "configuredSessionCacheCap": "const",
+      "MAX_CACHED_SESSIONS": "const",
+      "CLIENT_MESSAGE_ID_RE": "const",
+      "_sequenceBySession": "const",
+      "_eventBySession": "const",
+      "_pendingCanonicalRetries": "const",
+      "_reportedSequenceGaps": "const",
+      "_isOwnerDegraded": "let",
+      "_diagnosticFallback": "let",
+      "_CANONICAL_EVENT_TYPE_CLEANED": "const",
+      "_INPUT_STATUS_TYPE_RE": "const",
+      "_INPUT_STATUS_TYPES": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

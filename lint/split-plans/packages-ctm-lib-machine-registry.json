@@ -1,0 +1,575 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/machine-registry.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          43
+        ],
+        [
+          43,
+          48
+        ],
+        [
+          48,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          64,
+          75
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          80,
+          82
+        ],
+        [
+          82,
+          84
+        ],
+        [
+          84,
+          89
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          94,
+          104
+        ],
+        [
+          104,
+          107
+        ],
+        [
+          107,
+          112
+        ],
+        [
+          112,
+          117
+        ],
+        [
+          117,
+          125
+        ],
+        [
+          125,
+          130
+        ],
+        [
+          130,
+          137
+        ],
+        [
+          137,
+          144
+        ],
+        [
+          144,
+          151
+        ],
+        [
+          151,
+          158
+        ],
+        [
+          158,
+          161
+        ],
+        [
+          161,
+          166
+        ],
+        [
+          166,
+          169
+        ],
+        [
+          169,
+          173
+        ],
+        [
+          173,
+          178
+        ],
+        [
+          1448,
+          1497
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/machine-registry",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "probeAgent",
+      "id": "01-probe-agent",
+      "names": [
+        "registryRevision",
+        "noteRegistryChanged",
+        "_now",
+        "manifestHostFor",
+        "_peerHeadersFor",
+        "_dialUrls",
+        "_isLocalOnlyHost",
+        "machineAwayReason",
+        "_getJsonBox",
+        "_probeManifest",
+        "_probeMachineManifest",
+        "_probeHostStats",
+        "_machinePool",
+        "_selfInstanceId",
+        "_agentLoginState",
+        "_probeAgentAuth",
+        "_probeAgentAvailability",
+        "_dshPresenceFromBody",
+        "_setAgentPresence",
+        "recordAgentAuthObservation",
+        "_probeSkillInventory",
+        "_probeModelsAvailability",
+        "_modelsBlockFrom",
+        "_setMachineModels",
+        "modelsFor",
+        "_hubItemsForPlatform",
+        "_classifyInventory",
+        "_setSkillInventory",
+        "_rows",
+        "_machineView",
+        "listMachines",
+        "notePlannedRestart",
+        "notePlannedRestartEnded",
+        "registerMachine",
+        "probeMachinesOnce",
+        "seedMachinesFromSyncPeers",
+        "summarizeMachines",
+        "agentAuthFor",
+        "agentAvailabilityFor",
+        "_excludePluginsFor",
+        "_pluginNamesFromItems",
+        "_pluginsFromResult",
+        "_pushTimingsOf",
+        "_skillsView",
+        "_skillsViewFrom",
+        "_skillsChanged",
+        "agentBundlePushFor",
+        "recordAgentBundlePush",
+        "hostStatsFor",
+        "invalidateHubItemCache",
+        "markSkillInventoryStale",
+        "forgetMachineModelRoutes",
+        "markMachineModelsStale",
+        "_resetMachineRegistryStateForTests"
+      ],
+      "ranges": [
+        [
+          178,
+          183
+        ],
+        [
+          183,
+          192
+        ],
+        [
+          192,
+          196
+        ],
+        [
+          196,
+          205
+        ],
+        [
+          205,
+          230
+        ],
+        [
+          230,
+          242
+        ],
+        [
+          242,
+          267
+        ],
+        [
+          267,
+          293
+        ],
+        [
+          293,
+          328
+        ],
+        [
+          328,
+          342
+        ],
+        [
+          342,
+          373
+        ],
+        [
+          373,
+          383
+        ],
+        [
+          383,
+          393
+        ],
+        [
+          393,
+          414
+        ],
+        [
+          414,
+          421
+        ],
+        [
+          421,
+          441
+        ],
+        [
+          441,
+          464
+        ],
+        [
+          464,
+          482
+        ],
+        [
+          482,
+          497
+        ],
+        [
+          497,
+          509
+        ],
+        [
+          509,
+          524
+        ],
+        [
+          524,
+          548
+        ],
+        [
+          548,
+          600
+        ],
+        [
+          600,
+          615
+        ],
+        [
+          615,
+          621
+        ],
+        [
+          621,
+          656
+        ],
+        [
+          656,
+          676
+        ],
+        [
+          676,
+          691
+        ],
+        [
+          691,
+          697
+        ],
+        [
+          697,
+          766
+        ],
+        [
+          766,
+          772
+        ],
+        [
+          772,
+          787
+        ],
+        [
+          787,
+          806
+        ],
+        [
+          806,
+          868
+        ],
+        [
+          868,
+          1109
+        ],
+        [
+          1109,
+          1158
+        ],
+        [
+          1158,
+          1164
+        ],
+        [
+          1164,
+          1169
+        ],
+        [
+          1169,
+          1181
+        ],
+        [
+          1181,
+          1210
+        ],
+        [
+          1210,
+          1232
+        ],
+        [
+          1232,
+          1247
+        ],
+        [
+          1247,
+          1267
+        ],
+        [
+          1267,
+          1272
+        ],
+        [
+          1272,
+          1299
+        ],
+        [
+          1299,
+          1305
+        ],
+        [
+          1305,
+          1310
+        ],
+        [
+          1310,
+          1367
+        ],
+        [
+          1367,
+          1377
+        ],
+        [
+          1377,
+          1388
+        ],
+        [
+          1388,
+          1403
+        ],
+        [
+          1403,
+          1421
+        ],
+        [
+          1421,
+          1429
+        ],
+        [
+          1429,
+          1448
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "fffb99c1f88fc480dcd2b856bca5e62226f0ac7bf965c0036a79eedef86f90e4",
+  "state": {
+    "bound": [
+      "dispatchOwnerMutation",
+      "createErrorSink",
+      "registryChangeListeners",
+      "resolveAmbientTargetIds",
+      "isAmbientTargetAllowed",
+      "healthTransitions",
+      "recordHealthTransition",
+      "plannedRestart",
+      "bundleInventory",
+      "ORIGIN_TTL_MS",
+      "manifestInstanceId",
+      "manifestHostBlock",
+      "manifestBuildBlock",
+      "manifestHubBlock",
+      "createMachineManifestCache",
+      "accessStatus",
+      "grace",
+      "_string",
+      "_trimUrl",
+      "_hostLabel",
+      "_isPinned",
+      "reach",
+      "rotation",
+      "errorSink",
+      "HEALTH_STATES",
+      "_missStreak",
+      "_agentAuth",
+      "_agentPresence",
+      "_hostStats",
+      "manifestCache",
+      "_agentBundlePush",
+      "_skillInventory",
+      "_machineModels",
+      "MODELS_REFRESH_MS",
+      "_hubItemCache"
+    ],
+    "kinds": {
+      "AGENT_AUTH_REFRESH_MS": "const",
+      "DEFAULT_TIMEOUT_MS": "const",
+      "HEALTH_STATES": "const",
+      "HOST_STATS_REFRESH_MS": "const",
+      "MODELS_REFRESH_MS": "const",
+      "ORIGIN_TTL_MS": "const",
+      "UNKNOWN_AFTER_MISSES": "const",
+      "UNREACHABLE_AFTER_MS": "const",
+      "_agentAuth": "const",
+      "_agentBundlePush": "const",
+      "_agentPresence": "const",
+      "_awayPathProxyExists": "let",
+      "_hostLabel": "const",
+      "_hostStats": "const",
+      "_hubItemCache": "const",
+      "_isPinned": "const",
+      "_lastSweep": "let",
+      "_machineModels": "const",
+      "_missStreak": "const",
+      "_revision": "let",
+      "_skillInventory": "const",
+      "_string": "const",
+      "_trimUrl": "const",
+      "accessStatus": "const",
+      "bundleInventory": "const",
+      "createErrorSink": "const",
+      "createMachineManifestCache": "const",
+      "dispatchOwnerMutation": "const",
+      "errorSink": "const",
+      "fs": "const",
+      "grace": "const",
+      "healthTransitions": "const",
+      "isAmbientTargetAllowed": "const",
+      "manifestBuildBlock": "const",
+      "manifestCache": "const",
+      "manifestHostBlock": "const",
+      "manifestHubBlock": "const",
+      "manifestInstanceId": "const",
+      "os": "const",
+      "path": "const",
+      "plannedRestart": "const",
+      "reach": "const",
+      "recordHealthTransition": "const",
+      "registryChangeListeners": "const",
+      "resolveAmbientTargetIds": "const",
+      "rotation": "const"
+    },
+    "mutable": [
+      "_lastSweep",
+      "_awayPathProxyExists",
+      "_revision"
+    ],
+    "pure": [
+      "fs",
+      "os",
+      "path",
+      "DEFAULT_TIMEOUT_MS",
+      "UNREACHABLE_AFTER_MS",
+      "UNKNOWN_AFTER_MISSES",
+      "AGENT_AUTH_REFRESH_MS",
+      "HOST_STATS_REFRESH_MS"
+    ]
+  },
+  "target": 1400,
+  "version": 1
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Memda NanoMDM (MDM server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The API key is read from the owner's 0600 EnvironmentFile; it is never written into this unit.
+EnvironmentFile={{apiKeyEnvFile}}
+# Flags verified against micromdm/nanomdm cmd/nanomdm/main.go:57-68 (-listen :9000, -ca, -storage,
+# -storage-dsn). The API key is not on the command line: -api reads NANOMDM_API, supplied by the
+# EnvironmentFile above (main.go:83 envflag.Parse("NANOMDM_")).
+ExecStart={{nanomdmBin}} -listen {{nanomdmListen}} -ca {{caCertPath}} -storage filekv -storage-dsn {{nanomdmStore}}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+Gemini-family adaptation:
+- Emit tool calls ONLY through the function-calling API. Never print a function call, JSON blob, or code fence describing a call instead of making it.
+- Do not wrap tool arguments in markdown fences; pass raw values.
+- Re-read a file with read_file before editing if its content may have changed; copy old_string EXACTLY (whitespace included) from the latest read.
+- Make one surgical edit per edit_file call; for sweeping changes use apply_patch.
+- Verify with run_shell before claiming completion; report the actual command output.

@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/resource-governor.js",
+  "planSha256": "3bcb8aad13b007f8fdc82a87553c7f33d36624610fe8626c721590741f9f0777",
+  "files": {
+    "packages/agent/lib/resource-governor/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:brainOwnerWorkerClient",
+          "lines": 2
+        },
+        {
+          "key": "const:brainReadPoolClient",
+          "lines": 1
+        },
+        {
+          "key": "const:eventLoopMonitor",
+          "lines": 1
+        },
+        {
+          "key": "const:getHostPressureSampler",
+          "lines": 1
+        },
+        {
+          "key": "const:memoryInventory",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_STARVATION_MS",
+          "lines": 5
+        },
+        {
+          "key": "const:LEVEL_ORDER",
+          "lines": 1
+        },
+        {
+          "key": "const:CRITICALITIES",
+          "lines": 1
+        },
+        {
+          "key": "assign:ResourceGovernor",
+          "lines": 451
+        },
+        {
+          "key": "let:shared",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 13
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 4,
+          "surplus": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        }
+      ]
+    },
+    "packages/agent/lib/resource-governor/parts/01-resolve-foreground.js": {
+      "blocks": [
+        {
+          "key": "fn:resolveForegroundSignalEnabled",
+          "lines": 10
+        },
+        {
+          "key": "fn:_envBytes",
+          "lines": 5
+        },
+        {
+          "key": "fn:_level",
+          "lines": 4
+        },
+        {
+          "key": "fn:_maxLevel",
+          "lines": 6
+        },
+        {
+          "key": "fn:_defaultPressure",
+          "lines": 50
+        },
+        {
+          "key": "fn:_deferred",
+          "lines": 9
+        },
+        {
+          "key": "fn:getResourceGovernor",
+          "lines": 4
+        },
+        {
+          "key": "fn:resetResourceGovernorForTests",
+          "lines": 1
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        }
+      ]
+    }
+  }
+}

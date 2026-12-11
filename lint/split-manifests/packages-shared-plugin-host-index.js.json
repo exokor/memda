@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "entry": "packages/shared/plugin-host/index.js",
+  "kind": "cjs",
+  "planSha256": "73daf2cfc23fac8d6f3003d8e8597862064c418d12c0723c6f249dfbb6889701",
+  "state": "packages/shared/plugin-host/index/state.js",
+  "files": [
+    "packages/shared/plugin-host/index.js",
+    "packages/shared/plugin-host/index/state.js",
+    "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "packages/shared/plugin-host/index/init/01.js"
+  ],
+  "names": {
+    "pluginError": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "supportedHostFeatures": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "requireHostAdapter": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "validatePluginOrigin": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "emptyRegistries": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "validateIngressTrust": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "requireHttpsOrigin": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "validateFsPolicy": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "resolveAccessPreviewRoute": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "readAccessMethodSnapshot": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "normalizePluginRoutePath": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "addDiagnostic": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "reportSettingDiagnostic": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "defaultConfigPath": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "splitPluginList": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "readConfiguredPlugins": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "currentConfigPath": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "currentDataRoot": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "deepFreeze": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "readPluginConfig": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "resolvePluginDataDir": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "discoverInTreePlugins": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "expandHome": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "pluginSearchPaths": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "requireString": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "createApi": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "inTreePluginDirs": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+    "readPluginPackage": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "checkApiVersion": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "checkRequiredFeatures": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "reportFailure": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "setRemoteCaller": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "setHostAdapters": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "clearHostAdapters": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getHostAdapters": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "resolvePluginSpec": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "activateOne": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "loadPlugins": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "resetPluginHost": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "activateCorePlugin": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "registerCorePlugin": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listCorePluginIds": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getStatus": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getDiagnostics": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "ensureLoaded": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listCredentialDetectors": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getCredentialDetector": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "runCredentialDetector": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "runCredentialDetectors": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "maskSecret": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "describeCredentialDetectors": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "serializeHeaders": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "applyDetectedCredentialEnv": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listAuthMethods": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getAuthMethod": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getValidAuthMethods": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "isValidAuthMethod": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getKeylessPluginAuthMethods": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listManagedMcpServers": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listRestrictedHosts": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listDevAllowlist": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listTools": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getTool": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listToolDefinitions": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listContextFragments": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listSkillDirs": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listMcpSuggestions": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listToolRiskOverrides": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listCliWrapperDenyPatterns": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listHelperProfilePatterns": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listIngressListeners": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getIngressListener": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listManagedTunnelSuffixes": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "managedTunnelProviderFor": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "defaultManagedTunnelOrigin": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listHttpRoutes": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "matchHttpRoute": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listAccessMethods": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listHealthProbes": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getPluginConfig": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "pluginDataDir": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listJobs": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listSearchProviders": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listRouteRules": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "getRemoteOp": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+    "listMcpTools": "packages/shared/plugin-host/index/parts/02-run-credential.js"
+  },
+  "splices": [
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "pluginError",
+      "originalLine": 54
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "supportedHostFeatures",
+      "originalLine": 68
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "requireHostAdapter",
+      "originalLine": 78
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "validatePluginOrigin",
+      "originalLine": 87
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "emptyRegistries",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "validateIngressTrust",
+      "originalLine": 143
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "requireHttpsOrigin",
+      "originalLine": 153
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "validateFsPolicy",
+      "originalLine": 169
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "resolveAccessPreviewRoute",
+      "originalLine": 192
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "readAccessMethodSnapshot",
+      "originalLine": 204
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "normalizePluginRoutePath",
+      "originalLine": 211
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "addDiagnostic",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "reportSettingDiagnostic",
+      "originalLine": 243
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "defaultConfigPath",
+      "originalLine": 246
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "splitPluginList",
+      "originalLine": 254
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "readConfiguredPlugins",
+      "originalLine": 263
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "currentConfigPath",
+      "originalLine": 292
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "currentDataRoot",
+      "originalLine": 299
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "deepFreeze",
+      "originalLine": 308
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "readPluginConfig",
+      "originalLine": 317
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "resolvePluginDataDir",
+      "originalLine": 344
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "discoverInTreePlugins",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "expandHome",
+      "originalLine": 363
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "pluginSearchPaths",
+      "originalLine": 369
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "requireString",
+      "originalLine": 378
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "createApi",
+      "originalLine": 385
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/01-plugin-error.js",
+      "name": "inTreePluginDirs",
+      "originalLine": 831
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "readPluginPackage",
+      "originalLine": 861
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "checkApiVersion",
+      "originalLine": 879
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "checkRequiredFeatures",
+      "originalLine": 893
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "reportFailure",
+      "originalLine": 903
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "setRemoteCaller",
+      "originalLine": 910
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "setHostAdapters",
+      "originalLine": 920
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "clearHostAdapters",
+      "originalLine": 933
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getHostAdapters",
+      "originalLine": 938
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "resolvePluginSpec",
+      "originalLine": 943
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "activateOne",
+      "originalLine": 952
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "loadPlugins",
+      "originalLine": 1011
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "resetPluginHost",
+      "originalLine": 1054
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "activateCorePlugin",
+      "originalLine": 1072
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "registerCorePlugin",
+      "originalLine": 1085
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listCorePluginIds",
+      "originalLine": 1095
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getStatus",
+      "originalLine": 1099
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getDiagnostics",
+      "originalLine": 1113
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "ensureLoaded",
+      "originalLine": 1117
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listCredentialDetectors",
+      "originalLine": 1123
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getCredentialDetector",
+      "originalLine": 1130
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "runCredentialDetector",
+      "originalLine": 1135
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "runCredentialDetectors",
+      "originalLine": 1160
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "maskSecret",
+      "originalLine": 1170
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "describeCredentialDetectors",
+      "originalLine": 1177
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "serializeHeaders",
+      "originalLine": 1195
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "applyDetectedCredentialEnv",
+      "originalLine": 1199
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listAuthMethods",
+      "originalLine": 1224
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getAuthMethod",
+      "originalLine": 1231
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getValidAuthMethods",
+      "originalLine": 1236
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "isValidAuthMethod",
+      "originalLine": 1241
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getKeylessPluginAuthMethods",
+      "originalLine": 1246
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listManagedMcpServers",
+      "originalLine": 1253
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listRestrictedHosts",
+      "originalLine": 1260
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listDevAllowlist",
+      "originalLine": 1265
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listTools",
+      "originalLine": 1270
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getTool",
+      "originalLine": 1275
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listToolDefinitions",
+      "originalLine": 1280
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listContextFragments",
+      "originalLine": 1285
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listSkillDirs",
+      "originalLine": 1290
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listMcpSuggestions",
+      "originalLine": 1295
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listToolRiskOverrides",
+      "originalLine": 1300
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listCliWrapperDenyPatterns",
+      "originalLine": 1305
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listHelperProfilePatterns",
+      "originalLine": 1310
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listIngressListeners",
+      "originalLine": 1315
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getIngressListener",
+      "originalLine": 1323
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listManagedTunnelSuffixes",
+      "originalLine": 1328
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "managedTunnelProviderFor",
+      "originalLine": 1332
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "defaultManagedTunnelOrigin",
+      "originalLine": 1344
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listHttpRoutes",
+      "originalLine": 1352
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "matchHttpRoute",
+      "originalLine": 1356
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listAccessMethods",
+      "originalLine": 1365
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listHealthProbes",
+      "originalLine": 1369
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getPluginConfig",
+      "originalLine": 1373
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "pluginDataDir",
+      "originalLine": 1381
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listJobs",
+      "originalLine": 1387
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listSearchProviders",
+      "originalLine": 1392
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listRouteRules",
+      "originalLine": 1397
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "getRemoteOp",
+      "originalLine": 1402
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "name": "listMcpTools",
+      "originalLine": 1407
+    }
+  ],
+  "oversize": []
+}

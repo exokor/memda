@@ -1,0 +1,438 @@
+{
+  "cap": 1500,
+  "entry": "tools/logical-source.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          57
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          68
+        ],
+        [
+          89,
+          93
+        ],
+        [
+          163,
+          167
+        ],
+        [
+          204,
+          209
+        ],
+        [
+          238,
+          242
+        ],
+        [
+          278,
+          289
+        ],
+        [
+          289,
+          290
+        ],
+        [
+          290,
+          291
+        ],
+        [
+          291,
+          296
+        ],
+        [
+          309,
+          316
+        ],
+        [
+          354,
+          367
+        ],
+        [
+          746,
+          748
+        ],
+        [
+          947,
+          949
+        ],
+        [
+          1179,
+          1189
+        ],
+        [
+          1272,
+          1277
+        ],
+        [
+          1352,
+          1372
+        ],
+        [
+          1372,
+          1378
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "tools/logical-source",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "collectHeader",
+      "id": "01-collect-header",
+      "names": [
+        "repoRoot",
+        "manifestDir",
+        "loadManifestIndex",
+        "manifestNameFor",
+        "manifestFor",
+        "planSlug",
+        "planPathFor",
+        "planFor",
+        "positionsPathFor",
+        "positionsFor",
+        "planDigestFor",
+        "applicablePositions",
+        "loadAcorn",
+        "restoreDestructures",
+        "collectHeaderPureDeclsParsed",
+        "collectHeaderPureDecls",
+        "restoreShorthandMembers",
+        "escapeRegExp",
+        "restoreDeclarationKeywords",
+        "restoreEntrySeams",
+        "restorePartAliases",
+        "restoreStateNames",
+        "rebaseRequiresToEntry",
+        "emittedHeaderEnd",
+        "generatedHeaderText",
+        "normalizeEmittedFile",
+        "postSplitStateNames",
+        "normalizationContext",
+        "containersByFile"
+      ],
+      "ranges": [
+        [
+          68,
+          85
+        ],
+        [
+          85,
+          89
+        ],
+        [
+          93,
+          135
+        ],
+        [
+          135,
+          143
+        ],
+        [
+          143,
+          148
+        ],
+        [
+          148,
+          156
+        ],
+        [
+          156,
+          163
+        ],
+        [
+          167,
+          194
+        ],
+        [
+          194,
+          204
+        ],
+        [
+          209,
+          238
+        ],
+        [
+          242,
+          269
+        ],
+        [
+          269,
+          278
+        ],
+        [
+          296,
+          309
+        ],
+        [
+          316,
+          354
+        ],
+        [
+          367,
+          383
+        ],
+        [
+          383,
+          398
+        ],
+        [
+          398,
+          432
+        ],
+        [
+          432,
+          436
+        ],
+        [
+          436,
+          477
+        ],
+        [
+          477,
+          489
+        ],
+        [
+          489,
+          508
+        ],
+        [
+          508,
+          520
+        ],
+        [
+          520,
+          547
+        ],
+        [
+          547,
+          569
+        ],
+        [
+          569,
+          580
+        ],
+        [
+          580,
+          630
+        ],
+        [
+          630,
+          654
+        ],
+        [
+          654,
+          705
+        ],
+        [
+          705,
+          723
+        ]
+      ]
+    },
+    {
+      "alias": "readLogical",
+      "id": "02-read-logical",
+      "names": [
+        "flattenBindingNames",
+        "blockKey",
+        "statementBlocks",
+        "lcsMatches",
+        "alignFromSidecar",
+        "pairContainer",
+        "noteFallback",
+        "positionExtras",
+        "directiveSlots",
+        "provedDirectiveFragment",
+        "reassembleSourceOrder",
+        "invalidateLogicalSourceInputs",
+        "readLogicalSource",
+        "readLogicalSourceMasked",
+        "entryDigests",
+        "writePositions"
+      ],
+      "ranges": [
+        [
+          723,
+          746
+        ],
+        [
+          748,
+          763
+        ],
+        [
+          763,
+          801
+        ],
+        [
+          801,
+          831
+        ],
+        [
+          831,
+          901
+        ],
+        [
+          901,
+          947
+        ],
+        [
+          949,
+          955
+        ],
+        [
+          955,
+          988
+        ],
+        [
+          988,
+          1003
+        ],
+        [
+          1003,
+          1015
+        ],
+        [
+          1015,
+          1179
+        ],
+        [
+          1189,
+          1202
+        ],
+        [
+          1202,
+          1263
+        ],
+        [
+          1263,
+          1272
+        ],
+        [
+          1277,
+          1305
+        ],
+        [
+          1305,
+          1352
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ca81626d3391c29367712494346d9d8ad128957ce6beed63580ff7a5af84418e",
+  "state": {
+    "bound": [
+      "maskNonCode",
+      "MANIFEST_DIR_SEGMENTS",
+      "PLAN_DIR_SEGMENTS",
+      "POSITIONS_DIR_SEGMENTS",
+      "manifestIndexCache",
+      "planCache",
+      "positionsCache",
+      "planDigestCache",
+      "collapseWhitespace",
+      "fallbackNoted",
+      "viewCache",
+      "entryDigestCache"
+    ],
+    "kinds": {
+      "DESTRUCTURE_BLOCK_RE": "const",
+      "DIRECTIVE_LINE_RE": "const",
+      "ENTRY_DIGEST_ALGORITHM": "const",
+      "EXPORT_LINE_RE": "const",
+      "HEADER_ENTRY_RE": "const",
+      "MANIFEST_DIR_SEGMENTS": "const",
+      "PART_MARKER": "const",
+      "PLAN_DIR_SEGMENTS": "const",
+      "POSITIONS_DIR_SEGMENTS": "const",
+      "STATE_HEADER_RE": "const",
+      "acornModule": "let",
+      "cachedRepoRoot": "let",
+      "collapseWhitespace": "const",
+      "crypto": "const",
+      "entryDigestCache": "const",
+      "fallbackNoted": "const",
+      "fs": "const",
+      "manifestIndexCache": "const",
+      "maskNonCode": "const",
+      "path": "const",
+      "planCache": "const",
+      "planDigestCache": "const",
+      "positionsCache": "const",
+      "viewCache": "const"
+    },
+    "mutable": [
+      "cachedRepoRoot",
+      "acornModule"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "crypto",
+      "PART_MARKER",
+      "ENTRY_DIGEST_ALGORITHM",
+      "STATE_HEADER_RE",
+      "DIRECTIVE_LINE_RE",
+      "EXPORT_LINE_RE",
+      "DESTRUCTURE_BLOCK_RE",
+      "HEADER_ENTRY_RE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

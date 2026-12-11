@@ -1,0 +1,21 @@
+{
+  "_comment": "Allowlist for tools/dangling-global-lint.js --client. Every entry is a real global: a browser builtin this lint's BROWSER_BUILTINS set doesn't already know, a vendor global loaded by a <script src> this lint doesn't parse (Terminal/FitAddon/WebglAddon/WebLinksAddon/SearchAddon are xterm.js and its addons; html2canvas is a vendored screenshot lib), a worker-global (importScripts/postMessage inside a Worker's own script, resolved against `self`), or the `require` half of a dual Node/browser UMD module (guarded at each call site with `typeof require === 'function'`, used so tests/CLI can run the same module under Node). Keep this minimal -- do not add an entry to silence a real dangling call. NOTE: request-time template placeholders (`__CTM_SOME_FLAG__`, substituted by lib/api/static.js before index.html is ever served) are handled separately in the lint's code via a `/^__CTM_[A-Z0-9_]+__$/` name-pattern exemption, not this list -- they're a closed, well-known naming CONVENTION, not enumerable one-by-one vendor globals. The browser splitter adds two INTERNAL globals created by its `core.js` for a split browser IIFE: `window.__MemdaSessionCore` (public/js/memda-session/*) and `window.__CtmMobileCore` (public/m/app/*), each `{ S, parts }`.",
+  "globals": [
+    "require",
+    "importScripts",
+    "postMessage",
+    "createImageBitmap",
+    "MediaRecorder",
+    "ClipboardItem",
+    "EventSource",
+    "Terminal",
+    "html2canvas",
+    "FitAddon",
+    "WebglAddon",
+    "WebLinksAddon",
+    "SearchAddon",
+    "__MemdaSessionCore",
+    "__CtmMobileCore"
+  ],
+  "loadOrderExceptions": {}
+}

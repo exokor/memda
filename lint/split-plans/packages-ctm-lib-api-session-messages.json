@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/session-messages.js",
+  "kind": "cjs",
+  "sourceSha256": "9f1c07962530a82af6b3d90eff751927e9592377659ea7c4251f0585d5a9c1e1",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/api/session-messages",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "configure",
+        "apiSessionMessages",
+        "_reportCatalogSettleReadFailure",
+        "_settledEmptyPageForCatalog",
+        "_computePromptMessagesFromFreshestSource",
+        "_apiRecentSessionsLegacy",
+        "normalizeOwnerFilter",
+        "catalogRowOwner",
+        "applyOwnerFilterToSearchResults",
+        "_localOwnerInstanceIds"
+      ],
+      "ranges": [
+        [
+          38,
+          42
+        ],
+        [
+          42,
+          485
+        ],
+        [
+          493,
+          503
+        ],
+        [
+          503,
+          540
+        ],
+        [
+          540,
+          783
+        ],
+        [
+          783,
+          1018
+        ],
+        [
+          1023,
+          1028
+        ],
+        [
+          1028,
+          1039
+        ],
+        [
+          1039,
+          1058
+        ],
+        [
+          1058,
+          1078
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "buildSessionSearchResponse",
+        "apiGenerateTitles"
+      ],
+      "ranges": [
+        [
+          1078,
+          1288
+        ],
+        [
+          1288,
+          1454
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          38
+        ],
+        [
+          485,
+          492
+        ],
+        [
+          492,
+          493
+        ],
+        [
+          1018,
+          1023
+        ],
+        [
+          1454,
+          1466
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_deps"
+    ],
+    "bound": [
+      "_CATALOG_SETTLE_WARNED_SESSION_IDS",
+      "OWNER_FILTER_VALUES"
+    ],
+    "pure": [
+      "_CATALOG_SETTLE_WARN_MAX"
+    ],
+    "kinds": {
+      "_deps": "let",
+      "_CATALOG_SETTLE_WARNED_SESSION_IDS": "const",
+      "_CATALOG_SETTLE_WARN_MAX": "const",
+      "OWNER_FILTER_VALUES": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

@@ -1,0 +1,1678 @@
+{
+  "_note": "Fully synthetic replay fixture for the completion-audit gate. Three prompt requirements: the first is the one honest caveat the final answer declares unresolved; the other two were worked on but have no authoritative verification class in a non-code workspace.",
+  "prompt": "Draft the demo script for the release walkthrough.\nVerify the staging environment is healthy before the demo.\nSummarise the open risks for this release.",
+  "finalAnswer": "Runbook ready. I read the release notes and the staging probe output and folded the risk list into the appendix. The two sources agree on scope; the totals differ only because the tracker counts committed items while the notes count invoiced items.\n\n**Unsolved**\n- The walkthrough script is Blocked: the closing timing table still has to be pasted in from the tracker.\n\n**Next:** confirm the demo slot, paste the timing table, then re-render.",
+  "toolCalls": [
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 0"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 1"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 2"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 3"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 4"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 5"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 6"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 7"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 8"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 9"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 10"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 11"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 12"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 13"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 14"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 15"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 16"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 17"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 18"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 19"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 20"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 21"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 22"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 23"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 24"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 25"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 26"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 27"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 28"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 29"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 30"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 31"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 32"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 33"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 34"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 35"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 36"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 37"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 38"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 39"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 40"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 41"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 42"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 43"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 44"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 45"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 46"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 47"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 48"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 49"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 50"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 51"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 52"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 53"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 54"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 55"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 56"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 57"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 58"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get staging environment summary page 59"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 0"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 1"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 2"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 3"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 4"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 5"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 6"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 7"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 8"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 9"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 10"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 11"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 12"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 13"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 14"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 15"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 16"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 17"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 18"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 19"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 20"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 21"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 22"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 23"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 24"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 25"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 26"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 27"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 28"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 29"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 30"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 31"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 32"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 33"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 34"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 35"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 36"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 37"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 38"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 39"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 40"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 41"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 42"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 43"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 44"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 45"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 46"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 47"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 48"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 49"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 50"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 51"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 52"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 53"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 54"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 55"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 56"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 57"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 58"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws docs get open risks summary page 59"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 0"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 1"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 2"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 3"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 4"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 5"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 6"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 7"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 8"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 9"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 10"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 11"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 12"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 13"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 14"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 15"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 16"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 17"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 18"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 19"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 20"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 21"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 22"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 23"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 24"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 25"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 26"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 27"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 28"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 29"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 30"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 31"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 32"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 33"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 34"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 35"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 36"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 37"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 38"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 39"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 40"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 41"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 42"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 43"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 44"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 45"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 46"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 47"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 48"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 49"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 50"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 51"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 52"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 53"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 54"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 55"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 56"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 57"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 58"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 59"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 60"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 61"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 62"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 63"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 64"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 65"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 66"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 67"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 68"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 69"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 70"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 71"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 72"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 73"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 74"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 75"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 76"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 77"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 78"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 79"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 80"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 81"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 82"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 83"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 84"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 85"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 86"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 87"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 88"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 89"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 90"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 91"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 92"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 93"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 94"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 95"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 96"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 97"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 98"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 99"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 100"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 101"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 102"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 103"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 104"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 105"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 106"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 107"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 108"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 109"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 110"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 111"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 112"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 113"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 114"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 115"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 116"
+      }
+    },
+    {
+      "name": "run_shell",
+      "ok": true,
+      "input": {
+        "command": "gws drive files list --page 117"
+      }
+    }
+  ],
+  "expected": {
+    "applicable": true,
+    "ok": true,
+    "note": "complete run, one honest caveat about ONE item"
+  }
+}

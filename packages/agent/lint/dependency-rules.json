@@ -1,0 +1,56 @@
+{
+  "projectRoot": "../../..",
+  "baselinePath": "dependency-baseline.json",
+  "roots": ["packages/shared", "packages/agent", "packages/ctm", "tools"],
+  "exclude": [
+    "packages/agent/node_modules",
+    "packages/agent/skills/_bundled",
+    "packages/ctm/node_modules",
+    "packages/ctm/public"
+  ],
+  "ladders": [
+    {
+      "name": "shared-memda",
+      "layers": ["packages/shared", "packages/agent/lib", "packages/agent"],
+      "allow": {
+        "packages/agent/lib": ["packages/shared", "packages/agent/lib"],
+        "packages/agent": ["*"]
+      }
+    }
+  ],
+  "forbid": [
+    {
+      "from": "packages/shared/**",
+      "to": "packages/agent/**",
+      "reason": "shared must not reach back into memda-only modules (the former memda/shared/** vendored-copy exception no longer applies -- that tree was removed)"
+    },
+    {
+      "from": "packages/agent/llm/**",
+      "to": "packages/agent/brain.js",
+      "reason": "llm/ must not require brain.js directly — go through packages/agent/lib/brain-events.js (getDb/getBrainCapabilities), the SCC cut"
+    },
+    {
+      "from": "packages/agent/skills/**",
+      "to": "packages/agent/brain.js",
+      "reason": "skills/ must not require brain.js directly — go through packages/agent/lib/brain-events.js (getDb/getBrainCapabilities), the SCC cut"
+    },
+    {
+      "from": "packages/agent/tools/**",
+      "to": "packages/agent/brain.js",
+      "reason": "tools/ must not require brain.js directly — go through packages/agent/lib/brain-events.js (getDb/getBrainCapabilities), the SCC cut"
+    }
+  ],
+  "cycleScope": ["packages/shared/**", "packages/agent/**"],
+  "orphanScope": ["packages/shared/**", "packages/agent/lib/**"],
+  "entrypoints": [
+    "packages/shared/platform/**",
+    "packages/shared/storage/dev/**",
+    "packages/shared/storage/tests/**",
+    "packages/shared/tests-integration/**",
+    "packages/shared/tests/**",
+    "packages/shared/conversation-stream-compare.js",
+    "packages/shared/plugin-host/cli.js",
+    "packages/shared/plugin-install/cli.js",
+    "packages/shared/live-data-shield.cjs"
+  ]
+}

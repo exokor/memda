@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-link.js",
+  "kind": "cjs",
+  "planSha256": "e27b8901f01d4675d5946dc5fd8f902e6b579907df06058fd92cd19e2d1da3ff",
+  "state": "packages/ctm/lib/remote-machine-link/state.js",
+  "files": [
+    "packages/ctm/lib/remote-machine-link.js",
+    "packages/ctm/lib/remote-machine-link/state.js",
+    "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "packages/ctm/lib/remote-machine-link/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "setDiagnosticsSink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_defaultMachineRow": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_productionDeps": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_d": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_onRouteChange": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_wireRouteChange": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_newLink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "linkFor": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "listLinks": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "openLink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_openKeyed": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_dial": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_onSocketGone": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_noteHealth": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_scheduleReconnect": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_startHeartbeat": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_stopHeartbeat": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "heartbeatTick": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_forceReconnect": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_onUpstreamFrame": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_isReachLink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_onHello": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_attachUpstream": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_sendUpstream": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_submitIo": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_failSubmit": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_routeAuthError": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_routeReplyToOrigin": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_deliverFrameDirect": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_fanout": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_hookSocketClose": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "viewSession": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "releaseViewer": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "releaseSocket": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_maybeScheduleIdleClose": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_clearIdleClose": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "holdPurpose": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "releaseLinkPurpose": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "heldPurposes": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "forward": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "interceptRelay": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_reconcileView": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_ensureViewerLink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "installIntercept": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "closeLink": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_report": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "hopRefusedCounters": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_noteHopRefused": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_refusePeerMirror": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_reportUnroutedOnce": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+    "_resetForTests": "packages/ctm/lib/remote-machine-link/parts/01-configure.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "configure",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "setDiagnosticsSink",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_defaultMachineRow",
+      "originalLine": 243
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_productionDeps",
+      "originalLine": 255
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_d",
+      "originalLine": 312
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_onRouteChange",
+      "originalLine": 344
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_wireRouteChange",
+      "originalLine": 345
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_newLink",
+      "originalLine": 347
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "linkFor",
+      "originalLine": 394
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "listLinks",
+      "originalLine": 404
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "openLink",
+      "originalLine": 408
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_openKeyed",
+      "originalLine": 423
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_dial",
+      "originalLine": 451
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_onSocketGone",
+      "originalLine": 506
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_noteHealth",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_scheduleReconnect",
+      "originalLine": 540
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_startHeartbeat",
+      "originalLine": 552
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_stopHeartbeat",
+      "originalLine": 560
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "heartbeatTick",
+      "originalLine": 567
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_forceReconnect",
+      "originalLine": 583
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_onUpstreamFrame",
+      "originalLine": 598
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_isReachLink",
+      "originalLine": 685
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_onHello",
+      "originalLine": 706
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_attachUpstream",
+      "originalLine": 795
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_sendUpstream",
+      "originalLine": 802
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_submitIo",
+      "originalLine": 821
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_failSubmit",
+      "originalLine": 824
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_routeAuthError",
+      "originalLine": 831
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_routeReplyToOrigin",
+      "originalLine": 858
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_deliverFrameDirect",
+      "originalLine": 900
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_fanout",
+      "originalLine": 948
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_hookSocketClose",
+      "originalLine": 971
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "viewSession",
+      "originalLine": 989
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "releaseViewer",
+      "originalLine": 1017
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "releaseSocket",
+      "originalLine": 1027
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_maybeScheduleIdleClose",
+      "originalLine": 1046
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_clearIdleClose",
+      "originalLine": 1052
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "holdPurpose",
+      "originalLine": 1056
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "releaseLinkPurpose",
+      "originalLine": 1067
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "heldPurposes",
+      "originalLine": 1072
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "forward",
+      "originalLine": 1077
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "interceptRelay",
+      "originalLine": 1125
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_reconcileView",
+      "originalLine": 1217
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_ensureViewerLink",
+      "originalLine": 1270
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "installIntercept",
+      "originalLine": 1293
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "closeLink",
+      "originalLine": 1299
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_report",
+      "originalLine": 1329
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "hopRefusedCounters",
+      "originalLine": 1349
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_noteHopRefused",
+      "originalLine": 1354
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_refusePeerMirror",
+      "originalLine": 1370
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_reportUnroutedOnce",
+      "originalLine": 1389
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-link/parts/01-configure.js",
+      "name": "_resetForTests",
+      "originalLine": 1402
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "codex-memory",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Codex memory files (~/.codex/memories) as Memda memories; the builder journal is split per entry",
+  "entry": "./codex-memory.js",
+  "label": "Codex memory",
+  "mode": "poll",
+  "intervalMs": 300000,
+  "configKey": "codex-memory",
+  "network": "local",
+  "enabledByDefault": true,
+  "classExport": true,
+  "capabilities": {
+    "live": false,
+    "incremental": true,
+    "memoryTypes": ["codex-memory"]
+  },
+  "requires": {}
+}

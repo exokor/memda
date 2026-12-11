@@ -1,0 +1,817 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-client-config.js",
+  "planSha256": "b030d15d7db5b4b599f8d716c3519c1f242af2bef0e0244d47d4b949432bf40b",
+  "files": {
+    "packages/agent/lib/mcp-client-config/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:ERROR_MESSAGES",
+          "lines": 39
+        },
+        {
+          "key": "const:ERROR_CODES",
+          "lines": 2
+        },
+        {
+          "key": "const:SECONDARY_PHASES",
+          "lines": 3
+        },
+        {
+          "key": "const:SECONDARY_CODES",
+          "lines": 1
+        },
+        {
+          "key": "const:CLIENT_CONFIG_CLIENTS",
+          "lines": 31
+        },
+        {
+          "key": "const:CLIENT_CONFIG_REFUSALS",
+          "lines": 15
+        },
+        {
+          "key": "const:_ERROR_CODE_SET",
+          "lines": 2
+        },
+        {
+          "key": "const:_SECONDARY_PHASE_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:_SECONDARY_CODE_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:_CLIENT_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:_REFUSAL_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:_OPTION_NAMES",
+          "lines": 3
+        },
+        {
+          "key": "assign:ClientConfigError",
+          "lines": 83
+        },
+        {
+          "key": "const:JSON_PARSE_OPTIONS",
+          "lines": 17
+        },
+        {
+          "key": "assign:ClientConfigDocument",
+          "lines": 280
+        },
+        {
+          "key": "const:CODEX_SHARED_CONTROLS",
+          "lines": 23
+        },
+        {
+          "key": "const:CLAUDE_SHARED_CONTROLS",
+          "lines": 3
+        },
+        {
+          "key": "const:TRANSPORT_FIELDS",
+          "lines": 4
+        },
+        {
+          "key": "const:UNSUPPORTED_CONVERSION_FIELDS",
+          "lines": 11
+        },
+        {
+          "key": "const:APPROVAL_MODES",
+          "lines": 2
+        },
+        {
+          "key": "const:STARTUP_READINESS_VALUES",
+          "lines": 1
+        },
+        {
+          "key": "const:OPERATIONS",
+          "lines": 9
+        },
+        {
+          "key": "const:_OPERATION_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:BOUNDARY_VALUES",
+          "lines": 3
+        },
+        {
+          "key": "const:_BOUNDARY_SET",
+          "lines": 1
+        },
+        {
+          "key": "const:PRESENCE_TRANSITIONS",
+          "lines": 1
+        },
+        {
+          "key": "const:_PRESENCE_TRANSITION_SET",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 50
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 21
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 1,
+          "surplus": 8
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 29
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js": {
+      "blocks": [
+        {
+          "key": "fn:_freezeSecondaryIssues",
+          "lines": 14
+        },
+        {
+          "key": "fn:_readOwnDataOption",
+          "lines": 23
+        },
+        {
+          "key": "fn:_fixedOwnData",
+          "lines": 10
+        },
+        {
+          "key": "fn:_boundedSecondaryIssues",
+          "lines": 15
+        },
+        {
+          "key": "fn:isClientConfigError",
+          "lines": 36
+        },
+        {
+          "key": "fn:configError",
+          "lines": 5
+        },
+        {
+          "key": "fn:_readFixedField",
+          "lines": 26
+        },
+        {
+          "key": "fn:attributeClient",
+          "lines": 12
+        },
+        {
+          "key": "fn:attributionOptions",
+          "lines": 18
+        },
+        {
+          "key": "fn:asClient",
+          "lines": 9
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-client-config/parts/02-is-supported.js": {
+      "blocks": [
+        {
+          "key": "fn:defineOwn",
+          "lines": 16
+        },
+        {
+          "key": "fn:isPlainObject",
+          "lines": 6
+        },
+        {
+          "key": "fn:ownKeys",
+          "lines": 4
+        },
+        {
+          "key": "fn:hasOwn",
+          "lines": 4
+        },
+        {
+          "key": "fn:tomlPathKey",
+          "lines": 8
+        },
+        {
+          "key": "fn:deepEqualJson",
+          "lines": 16
+        },
+        {
+          "key": "fn:refuse",
+          "lines": 7
+        },
+        {
+          "key": "fn:_jsoncParser",
+          "lines": 5
+        },
+        {
+          "key": "fn:_normalizeJsonNode",
+          "lines": 49
+        },
+        {
+          "key": "fn:parseJsonDocument",
+          "lines": 17
+        },
+        {
+          "key": "fn:_tomlParser",
+          "lines": 28
+        },
+        {
+          "key": "fn:_nodeRange",
+          "lines": 11
+        },
+        {
+          "key": "fn:_tomlKeySegments",
+          "lines": 18
+        },
+        {
+          "key": "fn:_decodeTomlNative",
+          "lines": 39
+        },
+        {
+          "key": "fn:_tomlMakeNode",
+          "lines": 15
+        },
+        {
+          "key": "fn:_tomlChildContainer",
+          "lines": 18
+        },
+        {
+          "key": "fn:_insertTomlKeyValue",
+          "lines": 36
+        },
+        {
+          "key": "fn:_absorbTomlArrayTableEntry",
+          "lines": 15
+        },
+        {
+          "key": "fn:_insertTomlTable",
+          "lines": 59
+        },
+        {
+          "key": "fn:_collectTomlItems",
+          "lines": 19
+        },
+        {
+          "key": "fn:_tomlPathIsUnder",
+          "lines": 6
+        },
+        {
+          "key": "fn:_tomlNodeExtent",
+          "lines": 26
+        },
+        {
+          "key": "fn:_computeTomlTableRegion",
+          "lines": 22
+        },
+        {
+          "key": "fn:parseTomlDocument",
+          "lines": 46
+        },
+        {
+          "key": "fn:_tomlNodeValue",
+          "lines": 17
+        },
+        {
+          "key": "fn:_tomlLazyValue",
+          "lines": 24
+        },
+        {
+          "key": "fn:_jsonValueOf",
+          "lines": 22
+        },
+        {
+          "key": "fn:parseClientConfig",
+          "lines": 9
+        },
+        {
+          "key": "fn:emptyJsonDocumentText",
+          "lines": 6
+        },
+        {
+          "key": "fn:applySourceEdits",
+          "lines": 32
+        },
+        {
+          "key": "fn:isNonNegativeFiniteNumber",
+          "lines": 4
+        },
+        {
+          "key": "fn:isNonNegativeSafeInteger",
+          "lines": 4
+        },
+        {
+          "key": "fn:isPositiveSafeInteger",
+          "lines": 4
+        },
+        {
+          "key": "fn:isLiteralStringList",
+          "lines": 4
+        },
+        {
+          "key": "fn:isSupportedCodexToolsMap",
+          "lines": 18
+        },
+        {
+          "key": "fn:isSupportedCodexControl",
+          "lines": 32
+        },
+        {
+          "key": "fn:isSupportedClaudeControl",
+          "lines": 11
+        },
+        {
+          "key": "fn:isAbsoluteCommand",
+          "lines": 9
+        },
+        {
+          "key": "fn:isAbsoluteCwd",
+          "lines": 4
+        },
+        {
+          "key": "fn:isLiteralStringMap",
+          "lines": 6
+        },
+        {
+          "key": "fn:admitThirdPartyMigrationTuple",
+          "lines": 28
+        },
+        {
+          "key": "fn:buildOwnershipManifest",
+          "lines": 11
+        },
+        {
+          "key": "fn:creationBoundaryEvidence",
+          "lines": 44
+        },
+        {
+          "key": "fn:entryEvidence",
+          "lines": 47
+        },
+        {
+          "key": "fn:validateOwnershipManifest",
+          "lines": 43
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js": {
+      "blocks": [
+        {
+          "key": "fn:planEntryRestore",
+          "lines": 54
+        },
+        {
+          "key": "fn:planValidatedEdit",
+          "lines": 14
+        },
+        {
+          "key": "fn:entryMatchesEmitted",
+          "lines": 32
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        }
+      ]
+    }
+  }
+}

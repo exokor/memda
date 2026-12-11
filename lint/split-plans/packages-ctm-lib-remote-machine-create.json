@@ -1,0 +1,442 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/remote-machine-create.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          18,
+          88
+        ],
+        [
+          88,
+          92
+        ],
+        [
+          92,
+          100
+        ],
+        [
+          100,
+          105
+        ],
+        [
+          105,
+          111
+        ],
+        [
+          111,
+          115
+        ],
+        [
+          115,
+          116
+        ],
+        [
+          116,
+          121
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          122,
+          123
+        ],
+        [
+          123,
+          127
+        ],
+        [
+          127,
+          128
+        ],
+        [
+          128,
+          134
+        ],
+        [
+          134,
+          136
+        ],
+        [
+          204,
+          207
+        ],
+        [
+          225,
+          240
+        ],
+        [
+          920,
+          932
+        ],
+        [
+          932,
+          935
+        ],
+        [
+          935,
+          936
+        ],
+        [
+          936,
+          937
+        ],
+        [
+          1453,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/remote-machine-create",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pconfigure",
+      "id": "01-configure",
+      "names": [
+        "configure"
+      ],
+      "ranges": [
+        [
+          136,
+          141
+        ]
+      ]
+    },
+    {
+      "alias": "peerCredential",
+      "id": "02-peer-credential",
+      "names": [
+        "_string",
+        "_trimUrl",
+        "_productionDeps",
+        "_deps",
+        "filterRemoteCreateForward",
+        "githubAccountForwardError",
+        "remoteCreateAgentKey",
+        "_localInstanceId",
+        "isRemoteMachineTarget",
+        "_findMachine",
+        "_boxAgentMissing",
+        "_parsePeerTokenMap",
+        "_envPeerToken",
+        "_ownForwardId",
+        "buildPeerControlHeaders",
+        "_liveReachLink",
+        "_isPoolMember",
+        "_poolToken",
+        "peerCredentialState",
+        "_credentialClassOf",
+        "forwardedByOf",
+        "peerCredentialMissingMessage",
+        "_wsUrlFor",
+        "_dialRow",
+        "preparePeerDial",
+        "peerClientInfoFrame",
+        "_noTimings",
+        "sendRemoteCreate",
+        "agentBundlePlatformFor",
+        "bundlePeerHeadersFor",
+        "_recordPushOutcome",
+        "pushAgentBundleForCreate"
+      ],
+      "ranges": [
+        [
+          141,
+          145
+        ],
+        [
+          145,
+          149
+        ],
+        [
+          149,
+          183
+        ],
+        [
+          183,
+          187
+        ],
+        [
+          187,
+          204
+        ],
+        [
+          207,
+          225
+        ],
+        [
+          240,
+          253
+        ],
+        [
+          253,
+          266
+        ],
+        [
+          266,
+          280
+        ],
+        [
+          280,
+          288
+        ],
+        [
+          288,
+          324
+        ],
+        [
+          324,
+          350
+        ],
+        [
+          350,
+          358
+        ],
+        [
+          358,
+          363
+        ],
+        [
+          363,
+          461
+        ],
+        [
+          461,
+          476
+        ],
+        [
+          476,
+          486
+        ],
+        [
+          486,
+          496
+        ],
+        [
+          496,
+          509
+        ],
+        [
+          509,
+          522
+        ],
+        [
+          522,
+          528
+        ],
+        [
+          528,
+          536
+        ],
+        [
+          536,
+          548
+        ],
+        [
+          548,
+          577
+        ],
+        [
+          577,
+          643
+        ],
+        [
+          643,
+          673
+        ],
+        [
+          673,
+          683
+        ],
+        [
+          683,
+          920
+        ],
+        [
+          937,
+          956
+        ],
+        [
+          956,
+          976
+        ],
+        [
+          976,
+          1001
+        ],
+        [
+          1001,
+          1093
+        ]
+      ]
+    },
+    {
+      "alias": "sendFrame",
+      "id": "03-send-frame",
+      "names": [
+        "_sendFrame",
+        "_fail",
+        "formatRemoteCreateLine",
+        "forwardRemoteCreate",
+        "_refreshCatalog",
+        "_pushMs",
+        "recordMirrorSession",
+        "getMirrorSessionMachine",
+        "forgetMirrorSession",
+        "getLocalMirrorSession",
+        "listMirrorSessions",
+        "_resetMirrorSessionsForTests"
+      ],
+      "ranges": [
+        [
+          1093,
+          1104
+        ],
+        [
+          1104,
+          1133
+        ],
+        [
+          1133,
+          1172
+        ],
+        [
+          1172,
+          1370
+        ],
+        [
+          1370,
+          1382
+        ],
+        [
+          1382,
+          1394
+        ],
+        [
+          1394,
+          1407
+        ],
+        [
+          1407,
+          1429
+        ],
+        [
+          1429,
+          1438
+        ],
+        [
+          1438,
+          1443
+        ],
+        [
+          1443,
+          1448
+        ],
+        [
+          1448,
+          1453
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "02352760b318cabcef3e97505c31c664c60b8cccc8b851d2710907f47035d947",
+  "state": {
+    "bound": [
+      "normalizeAgentType",
+      "isCanonicalAccountId",
+      "boundedPeerWsOptions",
+      "wsDirectAgentOption",
+      "REMOTE_CREATE_FORWARD_ALLOWLIST",
+      "_mirrorSessions",
+      "AGENT_BUNDLE_PLATFORMS"
+    ],
+    "kinds": {
+      "AGENT_BUNDLE_PLATFORMS": "const",
+      "BUNDLE_NO_CREDENTIAL": "const",
+      "BUNDLE_PLATFORM_UNKNOWN": "const",
+      "BUNDLE_PUSH_NETWORK": "const",
+      "CAPS_HEADER": "const",
+      "CREATE_ACCEPTED_CEILING_MS": "const",
+      "DEFAULT_TIMEOUT_MS": "const",
+      "DSH_AGENT_KEY": "const",
+      "GITHUB_ACCOUNT_FORWARD_FIELD": "const",
+      "MACHINE_CREATE_UNCONFIRMED": "const",
+      "MACHINE_FORWARD_LOOP": "const",
+      "PEER_CREDENTIAL_MISSING": "const",
+      "PEER_LINK_CONTROL": "const",
+      "PEER_LINK_HEADER": "const",
+      "PEER_LINK_VIEWER": "const",
+      "REMOTE_CREATE_FORWARD_ALLOWLIST": "const",
+      "SESSIONS_DELTA_CAP": "const",
+      "X_CTM_FORWARDED_BY": "const",
+      "_injected": "let",
+      "_mirrorSessions": "const",
+      "boundedPeerWsOptions": "const",
+      "isCanonicalAccountId": "const",
+      "normalizeAgentType": "const",
+      "wsDirectAgentOption": "const"
+    },
+    "mutable": [
+      "_injected"
+    ],
+    "pure": [
+      "DEFAULT_TIMEOUT_MS",
+      "CREATE_ACCEPTED_CEILING_MS",
+      "MACHINE_CREATE_UNCONFIRMED",
+      "PEER_CREDENTIAL_MISSING",
+      "X_CTM_FORWARDED_BY",
+      "MACHINE_FORWARD_LOOP",
+      "PEER_LINK_HEADER",
+      "PEER_LINK_CONTROL",
+      "PEER_LINK_VIEWER",
+      "CAPS_HEADER",
+      "SESSIONS_DELTA_CAP",
+      "GITHUB_ACCOUNT_FORWARD_FIELD",
+      "DSH_AGENT_KEY",
+      "BUNDLE_PLATFORM_UNKNOWN",
+      "BUNDLE_NO_CREDENTIAL",
+      "BUNDLE_PUSH_NETWORK"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

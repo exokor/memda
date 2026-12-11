@@ -1,0 +1,643 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-commit-kernel.js",
+  "planSha256": "c5aabd30d207e1d517f3e1fabc7edba27bad77e746cb7e5a25945b5688aedbc8",
+  "files": {
+    "packages/ctm/lib/conversation-commit-kernel/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:runBoundedImmediateTransaction",
+          "lines": 3
+        },
+        {
+          "key": "const:assertConversationIngestionEnabled,ensureConversationKernelTables,enrollConversationSource,getConversationSource,upsertConversationSourceMember",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveMaxInlineBytes,boundRecoverableMutation",
+          "lines": 1
+        },
+        {
+          "key": "const:classifyMemdaRowKind",
+          "lines": 1
+        },
+        {
+          "key": "const:MEMDA_HISTORY_PROJECTOR_VERSION,markProjectionSuspect,recordProjectionShrinkLegitimacy,readProjectionSourceHwm",
+          "lines": 1
+        },
+        {
+          "key": "const:hasActiveProjectionSource",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_INLINE_ROW_BYTES",
+          "lines": 3
+        },
+        {
+          "key": "const:PROJECTION_AUTHORITY",
+          "lines": 5
+        },
+        {
+          "key": "const:CHRONOLOGICAL_ORDER_COLUMNS",
+          "lines": 16
+        },
+        {
+          "key": "const:REINDEX_ORDER_BY",
+          "lines": 2
+        },
+        {
+          "key": "const:_laundryGuardWarnedSessions",
+          "lines": 14
+        },
+        {
+          "key": "let:_laundryGuardBlockedCount",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 19
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 2,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 4,
+          "surplus": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 18
+        }
+      ]
+    },
+    "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_projectionSourceHwmEnabled",
+          "lines": 5
+        },
+        {
+          "key": "fn:memdaLineageGroup",
+          "lines": 4
+        },
+        {
+          "key": "fn:_projectionAuthority",
+          "lines": 6
+        },
+        {
+          "key": "fn:isChronologicalOrderKeyEnabled",
+          "lines": 10
+        },
+        {
+          "key": "fn:chronologicalOrderBy",
+          "lines": 4
+        },
+        {
+          "key": "fn:_hash",
+          "lines": 4
+        },
+        {
+          "key": "fn:_stableRowUuid",
+          "lines": 10
+        },
+        {
+          "key": "fn:_contentHash",
+          "lines": 11
+        },
+        {
+          "key": "fn:_rowMeta",
+          "lines": 20
+        },
+        {
+          "key": "fn:classifyConversationRowKind",
+          "lines": 4
+        },
+        {
+          "key": "fn:_orderKey",
+          "lines": 14
+        },
+        {
+          "key": "fn:_validate",
+          "lines": 33
+        },
+        {
+          "key": "fn:_inject",
+          "lines": 4
+        },
+        {
+          "key": "fn:orderKeyMigrationEnabled",
+          "lines": 5
+        },
+        {
+          "key": "fn:_reindexBoundedLoadEnabled",
+          "lines": 9
+        },
+        {
+          "key": "fn:_cursorDecoupleEnabled",
+          "lines": 9
+        },
+        {
+          "key": "fn:_isCanonicalOrderKey",
+          "lines": 5
+        },
+        {
+          "key": "fn:_memdaOrdinalCeiling",
+          "lines": 12
+        },
+        {
+          "key": "fn:_orderKeyLaunderGuardBlockedCount",
+          "lines": 4
+        },
+        {
+          "key": "fn:_resetOrderKeyLaunderGuardBlockedCountForTest",
+          "lines": 5
+        },
+        {
+          "key": "fn:_normalizedOrderKey",
+          "lines": 24
+        },
+        {
+          "key": "fn:_legacyBackfillIdentityKey",
+          "lines": 4
+        },
+        {
+          "key": "fn:seedConversationOrderKeyMigrationDebt",
+          "lines": 63
+        },
+        {
+          "key": "fn:_loadReindexRows",
+          "lines": 22
+        },
+        {
+          "key": "fn:_reindexBoundary",
+          "lines": 7
+        },
+        {
+          "key": "fn:_reindexDense",
+          "lines": 95
+        },
+        {
+          "key": "fn:_recordReindexDebt",
+          "lines": 47
+        },
+        {
+          "key": "fn:_resolveInlineMaxRows",
+          "lines": 10
+        },
+        {
+          "key": "fn:_nextAppendIndex",
+          "lines": 13
+        },
+        {
+          "key": "fn:_maybeReindexDense",
+          "lines": 78
+        },
+        {
+          "key": "fn:_tableExists",
+          "lines": 4
+        },
+        {
+          "key": "fn:_hasOpenTranscriptGap",
+          "lines": 6
+        },
+        {
+          "key": "fn:_reindexAtomicDrainEnabled",
+          "lines": 7
+        },
+        {
+          "key": "fn:_giantSessionRowCap",
+          "lines": 5
+        },
+        {
+          "key": "fn:_giantSessionIdleMs",
+          "lines": 10
+        },
+        {
+          "key": "fn:_quarantineThreshold",
+          "lines": 5
+        },
+        {
+          "key": "fn:_rowCountForSession",
+          "lines": 5
+        },
+        {
+          "key": "fn:_recordReindexFailure",
+          "lines": 25
+        },
+        {
+          "key": "fn:_drainConversationReindexDebtAtomic",
+          "lines": 139
+        },
+        {
+          "key": "fn:_readReindexCompletionStats",
+          "lines": 7
+        },
+        {
+          "key": "fn:_completeReindexDebt",
+          "lines": 39
+        },
+        {
+          "key": "fn:_reindexDebtSnapshotMatches",
+          "lines": 13
+        },
+        {
+          "key": "fn:_readReindexPlanProgress",
+          "lines": 15
+        },
+        {
+          "key": "fn:_deletePreparedPlanRows",
+          "lines": 8
+        },
+        {
+          "key": "fn:_prepareReindexSlice",
+          "lines": 134
+        },
+        {
+          "key": "fn:_reindexDebtCounts",
+          "lines": 26
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        }
+      ]
+    },
+    "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:drainConversationReindexDebt",
+          "lines": 32
+        },
+        {
+          "key": "fn:_drainConversationReindexDebtStaged",
+          "lines": 316
+        },
+        {
+          "key": "fn:repairConversationOrderKeys",
+          "lines": 21
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        }
+      ]
+    },
+    "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:commitConversationDelta",
+          "lines": 739
+        },
+        {
+          "key": "fn:activateConversationSourceGeneration",
+          "lines": 228
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    }
+  }
+}

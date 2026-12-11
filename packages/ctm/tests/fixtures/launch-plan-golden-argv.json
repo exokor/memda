@@ -1,0 +1,81 @@
+{
+  "claude-cold": {
+    "cmd": "<ROOT>/claude",
+    "args": [
+      "--model",
+      "sonnet"
+    ]
+  },
+  "claude-resume": {
+    "cmd": "<ROOT>/claude",
+    "args": [
+      "--resume",
+      "abc123"
+    ]
+  },
+  "codex-cold": {
+    "cmd": "<ROOT>/codex",
+    "args": [
+      "-c",
+      "projects.\"<ROOT>\".trust_level=\"trusted\""
+    ]
+  },
+  "codex-resume": {
+    "cmd": "<ROOT>/codex",
+    "args": [
+      "-c",
+      "projects.\"<ROOT>\".trust_level=\"trusted\"",
+      "resume",
+      "rollout-1"
+    ]
+  },
+  "shell": {
+    "cmd": "/bin/sh",
+    "args": [
+      "-l"
+    ]
+  },
+  "cursor-cold": {
+    "cmd": "<ROOT>/cursor-agent",
+    "args": [
+      "--foo"
+    ]
+  },
+  "claude-dev-mcp-free": {
+    "cmd": "<ROOT>/claude",
+    "args": [
+      "--strict-mcp-config",
+      "--mcp-config",
+      "{}",
+      "--resume",
+      "abc"
+    ]
+  },
+  "codex-dev-mcp-free": {
+    "cmd": "<ROOT>/codex",
+    "args": [
+      "-c",
+      "mcp_servers.memda.enabled=false",
+      "-c",
+      "mcp_servers.\"codebase memory\".enabled=false",
+      "-c",
+      "projects.\"<ROOT>\".trust_level=\"trusted\"",
+      "resume",
+      "abc"
+    ]
+  },
+  "claude-dev-normal": {
+    "cmd": "<ROOT>/claude",
+    "args": [
+      "--resume",
+      "abc"
+    ]
+  },
+  "claude-nondev-mcp-free-arm": {
+    "cmd": "<ROOT>/claude",
+    "args": [
+      "--resume",
+      "abc"
+    ]
+  }
+}

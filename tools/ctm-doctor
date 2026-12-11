@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BASE="${CTM_DOCTOR_URL:-http://127.0.0.1:${CTM_PORT:-3456}}"
+FIX=0
+
+usage() {
+  cat <<'EOF'
+Usage: tools/ctm-doctor [--url http://host:port] [--fix]
+
+Prints hosted-primary readiness checks. --fix currently prints safe fix-it
+commands; it does not execute systemctl/loginctl without explicit operator action.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --url) BASE="${2:-}"; shift 2 ;;
+    --fix) FIX=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
+  esac
+done
+
+json="$(curl -fsS "$BASE/api/instance/hosted-readiness")"
+CTM_DOCTOR_FIX="$FIX" node -e '
+const payload = JSON.parse(process.argv[1]);
+console.log(`status: ${payload.status || "unknown"} ok=${payload.ok === true}`);
+for (const check of payload.checks || []) {
+  const status = String(check.status || "unknown").padEnd(8);
+  console.log(`${status} ${check.id}: ${check.detail || ""}`);
+  if (process.env.CTM_DOCTOR_FIX === "1" && check.fixit) console.log(`  fix: ${check.fixit}`);
+}
+' "$json"
+
+if command -v systemd-notify >/dev/null 2>&1; then
+  echo "ready    sd_notify: systemd-notify found"
+  if [[ -n "${NOTIFY_SOCKET:-}" ]]; then
+    if systemd-notify --pid=$$ STATUS=ctm-doctor-probe >/dev/null 2>&1; then
+      echo "ready    sd_notify.pid: systemd-notify --pid=\$\$ attribution accepted"
+    else
+      echo "warning  sd_notify.pid: systemd-notify --pid=\$\$ probe failed"
+      if [[ "$FIX" == "1" ]]; then
+        echo "  fix: update the service unit to NotifyAccess=all and restart it, then rerun ctm-doctor from the service environment"
+      fi
+    fi
+  else
+    echo "warning  sd_notify.pid: NOTIFY_SOCKET is not set; --pid attribution probe skipped"
+  fi
+else
+  echo "warning  sd_notify: systemd-notify not found; Type=notify readiness/watchdog cannot be verified"
+  if [[ "$FIX" == "1" ]]; then
+    echo "  fix: install systemd-notify/libsystemd tools and verify the ctm.service unit uses NotifyAccess=all"
+  fi
+fi
+
+if command -v systemctl >/dev/null 2>&1; then
+  unit="${CTM_SERVICE_NAME:-ctm.service}"
+  if systemctl --user status "$unit" >/dev/null 2>&1; then
+    notify_access="$(systemctl --user show "$unit" -p NotifyAccess --value 2>/dev/null || true)"
+    service_type="$(systemctl --user show "$unit" -p Type --value 2>/dev/null || true)"
+    watchdog_usec="$(systemctl --user show "$unit" -p WatchdogUSec --value 2>/dev/null || true)"
+    if [[ "$service_type" == "notify" && "$notify_access" == "all" ]]; then
+      echo "ready    sd_notify.unit: Type=notify NotifyAccess=all WatchdogUSec=${watchdog_usec:-0}"
+    else
+      echo "warning  sd_notify.unit: Type=${service_type:-unknown} NotifyAccess=${notify_access:-unknown}"
+      if [[ "$FIX" == "1" ]]; then
+        echo "  fix: run tools/provision-hosted.sh or update $unit to Type=notify, NotifyAccess=all, and WatchdogSec=30"
+      fi
+    fi
+  fi
+fi

@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/remote-sessions.js",
+  "kind": "cjs",
+  "sourceSha256": "72356b8752b56289e8df1fe4eb5e21293ceaacdf804e9b10faecfec7021a1dc2",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/api/remote-sessions",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_recordPhonePromptImageRefs",
+        "configure",
+        "handleRemoteApi",
+        "_sendRemoteTerminalSubmission"
+      ],
+      "ranges": [
+        [
+          51,
+          75
+        ],
+        [
+          75,
+          80
+        ],
+        [
+          80,
+          600
+        ],
+        [
+          600,
+          870
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "_selectRemoteTerminalChoiceBody",
+        "_observeRemoteSubmission"
+      ],
+      "ranges": [
+        [
+          870,
+          1129
+        ],
+        [
+          1129,
+          1371
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          1371,
+          1379
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_deps",
+      "handleInput"
+    ],
+    "bound": [
+      "extractHostImagePathRefs"
+    ],
+    "pure": [],
+    "kinds": {
+      "_deps": "let",
+      "handleInput": "let",
+      "extractHostImagePathRefs": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

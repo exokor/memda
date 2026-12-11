@@ -1,0 +1,501 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/program-watchdog.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          36,
+          39
+        ],
+        [
+          39,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          127,
+          154
+        ],
+        [
+          154,
+          162
+        ],
+        [
+          162,
+          169
+        ],
+        [
+          169,
+          178
+        ],
+        [
+          178,
+          195
+        ],
+        [
+          195,
+          203
+        ],
+        [
+          203,
+          217
+        ],
+        [
+          225,
+          250
+        ],
+        [
+          250,
+          275
+        ],
+        [
+          275,
+          305
+        ],
+        [
+          305,
+          314
+        ],
+        [
+          314,
+          350
+        ],
+        [
+          350,
+          385
+        ],
+        [
+          385,
+          399
+        ],
+        [
+          399,
+          418
+        ],
+        [
+          429,
+          447
+        ],
+        [
+          447,
+          467
+        ],
+        [
+          467,
+          486
+        ],
+        [
+          486,
+          512
+        ],
+        [
+          512,
+          543
+        ],
+        [
+          572,
+          619
+        ],
+        [
+          619,
+          640
+        ],
+        [
+          640,
+          669
+        ],
+        [
+          669,
+          689
+        ],
+        [
+          689,
+          728
+        ],
+        [
+          738,
+          777
+        ],
+        [
+          777,
+          796
+        ],
+        [
+          796,
+          805
+        ],
+        [
+          805,
+          858
+        ],
+        [
+          885,
+          925
+        ],
+        [
+          925,
+          941
+        ],
+        [
+          941,
+          981
+        ],
+        [
+          981,
+          1014
+        ],
+        [
+          1014,
+          1022
+        ],
+        [
+          1022,
+          1023
+        ],
+        [
+          1023,
+          1024
+        ],
+        [
+          1024,
+          1026
+        ],
+        [
+          1058,
+          1105
+        ],
+        [
+          1105,
+          1127
+        ],
+        [
+          1127,
+          1142
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1142,
+          1166
+        ],
+        [
+          1166,
+          1198
+        ],
+        [
+          1198,
+          1225
+        ],
+        [
+          1225,
+          1247
+        ],
+        [
+          1247,
+          1258
+        ],
+        [
+          1258,
+          1265
+        ],
+        [
+          1338,
+          1350
+        ],
+        [
+          1350,
+          1370
+        ],
+        [
+          1370,
+          1414
+        ],
+        [
+          1414,
+          1431
+        ],
+        [
+          1431,
+          1455
+        ],
+        [
+          1455,
+          1479
+        ],
+        [
+          1479,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/program-watchdog.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "piso",
+      "id": "01-iso",
+      "names": [
+        "iso",
+        "world",
+        "fakeClock",
+        "makeRouter",
+        "makeWatchdog",
+        "report",
+        "laneRow",
+        "landedJob",
+        "flush",
+        "jobRecord",
+        "multiWorld",
+        "divergenceWatchdog",
+        "loadedWatchdog",
+        "hysteresisRun",
+        "reminderWorld",
+        "remindCounts",
+        "escalationWorld",
+        "stallEscalationDeps",
+        "escalationEvents",
+        "objectLiteralAfter"
+      ],
+      "ranges": [
+        [
+          43,
+          47
+        ],
+        [
+          47,
+          72
+        ],
+        [
+          72,
+          80
+        ],
+        [
+          80,
+          89
+        ],
+        [
+          89,
+          110
+        ],
+        [
+          110,
+          117
+        ],
+        [
+          117,
+          121
+        ],
+        [
+          121,
+          127
+        ],
+        [
+          217,
+          225
+        ],
+        [
+          418,
+          429
+        ],
+        [
+          543,
+          563
+        ],
+        [
+          563,
+          572
+        ],
+        [
+          728,
+          738
+        ],
+        [
+          858,
+          885
+        ],
+        [
+          1026,
+          1054
+        ],
+        [
+          1054,
+          1058
+        ],
+        [
+          1265,
+          1272
+        ],
+        [
+          1272,
+          1292
+        ],
+        [
+          1292,
+          1299
+        ],
+        [
+          1299,
+          1338
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d1bfc917596424f4184c3f91c6317a462abf4f2ca8c24d555f90badf54c38d83",
+  "state": {
+    "bound": [
+      "createProgramStore",
+      "recordReport",
+      "createWatchdog",
+      "WATCHDOG",
+      "WAIT_RESOLVED_STATES",
+      "jobSettledAtMs",
+      "loadHysteresisEnabled",
+      "createOwnerQuestions",
+      "REMIND_MAX",
+      "createOwnerQuestionReminders",
+      "REMINDER_LABEL",
+      "ownerQuestionReminderDeps",
+      "startOwnerQuestionReminderLoop",
+      "createStallEscalation",
+      "getLane",
+      "readLogicalSource",
+      "extractFunctionSource",
+      "maskStringsAndComments",
+      "OPEN_DBS",
+      "T0",
+      "OQ_OFFSETS",
+      "ECONOMY_CHOICE",
+      "TL_STAFFING"
+    ],
+    "kinds": {
+      "Database": "const",
+      "ECONOMY_CHOICE": "const",
+      "EM": "const",
+      "HOUR": "const",
+      "MIN": "const",
+      "OPEN_DBS": "const",
+      "OQ_EM": "const",
+      "OQ_OFFSETS": "const",
+      "OQ_TEXT": "const",
+      "REMINDER_LABEL": "const",
+      "REMIND_MAX": "const",
+      "T0": "const",
+      "TL_STAFFING": "const",
+      "WAIT_RESOLVED_STATES": "const",
+      "WATCHDOG": "const",
+      "assert": "const",
+      "createOwnerQuestionReminders": "const",
+      "createOwnerQuestions": "const",
+      "createProgramStore": "const",
+      "createStallEscalation": "const",
+      "createWatchdog": "const",
+      "extractFunctionSource": "const",
+      "getLane": "const",
+      "jobSettledAtMs": "const",
+      "loadHysteresisEnabled": "const",
+      "maskStringsAndComments": "const",
+      "ownerQuestionReminderDeps": "const",
+      "path": "const",
+      "readLogicalSource": "const",
+      "recordReport": "const",
+      "startOwnerQuestionReminderLoop": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "test",
+      "path",
+      "Database",
+      "EM",
+      "MIN",
+      "OQ_TEXT",
+      "OQ_EM",
+      "HOUR"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

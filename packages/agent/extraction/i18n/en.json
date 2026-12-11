@@ -1,0 +1,18 @@
+{
+  "person_signals": {
+    "dialogue_verbs": ["said", "told", "asked", "replied", "mentioned", "explained", "suggested", "agreed", "argued", "noted"],
+    "person_verbs": ["works at", "lives in", "manages", "leads", "reports to", "married to", "graduated from"],
+    "pronouns": ["he", "she", "they", "him", "her", "them", "his", "hers", "their"],
+    "titles": ["Mr", "Mrs", "Ms", "Dr", "Prof", "CEO", "CTO", "VP", "Director", "Manager"]
+  },
+  "project_signals": {
+    "project_verbs": ["deployed", "shipped", "built", "launched", "released", "merged", "refactored", "migrated"],
+    "versioned_patterns": ["v\\d+", "\\d+\\.\\d+", "beta", "alpha", "rc\\d+"],
+    "code_refs": ["\\.js", "\\.py", "\\.ts", "\\.go", "\\.rs", "\\.java", "src/", "lib/", "pkg/"]
+  },
+  "entity_types": {
+    "tool": "\\b(vscode|vim|emacs|git|docker|kubernetes|k8s|terraform|jenkins|github|gitlab|jira|confluence|slack|notion|figma|linear|vercel|aws|gcp|azure|heroku|postgres|mysql|redis|sqlite|mongodb|react|vue|angular|svelte|nextjs|express|django|flask|spring|node|python|java|rust|go|typescript|javascript)\\b",
+    "org": "\\b(google|apple|microsoft|amazon|meta|facebook|anthropic|openai|netflix|uber|airbnb|stripe)\\b",
+    "concept": "\\b(tdd|ci/cd|devops|agile|scrum|kanban|microservices?|monolith|serverless|rest|graphql|oauth|jwt|websocket)\\b"
+  }
+}

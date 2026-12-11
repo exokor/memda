@@ -1,0 +1,212 @@
+{
+  "entry": "packages/ctm/tests-integration/landing-sync.test.js",
+  "files": [
+    "packages/ctm/tests-integration/landing-sync.test.js",
+    "packages/ctm/tests-integration/landing-sync.test/state.js",
+    "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "packages/ctm/tests-integration/landing-sync.test/init/00-setup.js",
+    "packages/ctm/tests-integration/landing-sync.test/init/01.js",
+    "packages/ctm/tests-integration/landing-sync.test/init/02.js"
+  ],
+  "kind": "node-test-shared",
+  "names": {
+    "assertLeaseFree": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "blockedSyncJob": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "claimCli": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "claimOpts": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "commitFile": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "configure": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "fastGateRuns": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "fencedControl": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "fencedProbe": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "gateRuns": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "git": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "installRaceHook": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "jobCount": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "jobLog": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "jobs": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "land": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "landEnv": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "landingRoot": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "mkTmp": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "mkWorld": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "originTip": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "resolverWorktree": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "runOk": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "runnerIdle": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "startLand": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "sync": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "syncAsync": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "syncClaimWorld": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "syncJobs": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "syncState": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "waitUntil": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+    "write": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js"
+  },
+  "oversize": [],
+  "planSha256": "799daa259b01d3a41d43a2df264904be8d4403572345013e24c8c1a641647ff7",
+  "splices": [
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "mkTmp",
+      "originalLine": 38
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "git",
+      "originalLine": 44
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "runOk",
+      "originalLine": 53
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "waitUntil",
+      "originalLine": 59
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "runnerIdle",
+      "originalLine": 63
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "configure",
+      "originalLine": 69
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "write",
+      "originalLine": 74
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "commitFile",
+      "originalLine": 79
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "mkWorld",
+      "originalLine": 86
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "originTip",
+      "originalLine": 136
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "gateRuns",
+      "originalLine": 140
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "fastGateRuns",
+      "originalLine": 144
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "jobLog",
+      "originalLine": 150
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "landingRoot",
+      "originalLine": 159
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "assertLeaseFree",
+      "originalLine": 163
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "jobs",
+      "originalLine": 168
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "syncJobs",
+      "originalLine": 180
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "syncState",
+      "originalLine": 184
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "landEnv",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "startLand",
+      "originalLine": 207
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "land",
+      "originalLine": 224
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "sync",
+      "originalLine": 243
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "syncAsync",
+      "originalLine": 247
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "installRaceHook",
+      "originalLine": 555
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "blockedSyncJob",
+      "originalLine": 970
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "resolverWorktree",
+      "originalLine": 990
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "jobCount",
+      "originalLine": 1007
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "claimCli",
+      "originalLine": 1199
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "claimOpts",
+      "originalLine": 1220
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "syncClaimWorld",
+      "originalLine": 1321
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "fencedProbe",
+      "originalLine": 1486
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test/parts/01-mk-tmp.js",
+      "name": "fencedControl",
+      "originalLine": 1500
+    }
+  ],
+  "state": "packages/ctm/tests-integration/landing-sync.test/state.js",
+  "version": 1
+}

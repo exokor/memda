@@ -1,0 +1,32 @@
+{
+  "model": "claude-example-1",
+  "system": [
+    { "type": "text", "text": "You are a helpful coding assistant working in the sample repository." }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        { "type": "text", "text": "Please summarize the sample module for me." },
+        { "type": "text", "text": "<system-reminder>Sample per-turn reminder text.</system-reminder>" }
+      ]
+    },
+    {
+      "role": "system",
+      "content": [
+        { "type": "text", "text": "Sample mid-conversation system notice, emitted in place." }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "Bash",
+      "description": "Run a shell command in the sample workspace.",
+      "input_schema": {
+        "type": "object",
+        "properties": { "command": { "type": "string" } },
+        "required": ["command"]
+      }
+    }
+  ]
+}

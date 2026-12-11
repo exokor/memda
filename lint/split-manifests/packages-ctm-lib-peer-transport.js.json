@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/peer-transport.js",
+  "kind": "cjs",
+  "planSha256": "91e34e67c3322ff86e0ed1f4d3522cd45088825e079a7bcd27e33d6b8cf33103",
+  "state": "packages/ctm/lib/peer-transport/state.js",
+  "files": [
+    "packages/ctm/lib/peer-transport.js",
+    "packages/ctm/lib/peer-transport/state.js",
+    "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "packages/ctm/lib/peer-transport/init/01.js"
+  ],
+  "names": {
+    "pinHandshakeCeilingMs": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "connectBudgetMs": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "transportError": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "certificateSpkiSha256": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinMismatchFields": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_parse": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_originOf": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_normalizeFingerprint": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_headerValue": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "carriesPeerCredential": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "isPrivateLanHost": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "pinFor": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "spkiPinFor": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinFields": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinMatches": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "rowForOrigin": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "createRowPinnedFetch": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "checkPinnedIdentity": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "setTunnelDialer": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_failureRank": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_mostSpecificFailure": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_destroyQuietly": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_startPinnedAttempt": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_racePinned": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinnedCreateConnection": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_isLanDial": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "pinnedDialOptions": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_fetchLikeResponse": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_webStreamOf": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_isWebStreamBody": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinnedDirectAgent": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_noteSocketPath": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_noteSocketConnect": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_purposeOf": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_setPeerRequestLogForTests": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_bodyByteLength": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "keepAliveEnabled": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_destroyAgentQuietly": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "pinnedKeepAliveAgent": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "dropPinnedAgents": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "dropPinnedAgentsForRow": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_keepAliveAgentForTests": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_resetKeepAliveForTests": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "_pinnedFetch": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "peerFetch": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "peerWsOptions": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "boundedPeerWsOptions": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+    "fetchLanKeyProof": "packages/ctm/lib/peer-transport/parts/01-note-socket.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "pinHandshakeCeilingMs",
+      "originalLine": 104
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "connectBudgetMs",
+      "originalLine": 110
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "transportError",
+      "originalLine": 170
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "certificateSpkiSha256",
+      "originalLine": 174
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinMismatchFields",
+      "originalLine": 197
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_parse",
+      "originalLine": 221
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_originOf",
+      "originalLine": 229
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_normalizeFingerprint",
+      "originalLine": 241
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_headerValue",
+      "originalLine": 246
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "carriesPeerCredential",
+      "originalLine": 275
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "isPrivateLanHost",
+      "originalLine": 281
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "pinFor",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "spkiPinFor",
+      "originalLine": 318
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinFields",
+      "originalLine": 339
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinMatches",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "rowForOrigin",
+      "originalLine": 362
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "createRowPinnedFetch",
+      "originalLine": 397
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "checkPinnedIdentity",
+      "originalLine": 424
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "setTunnelDialer",
+      "originalLine": 454
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_failureRank",
+      "originalLine": 474
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_mostSpecificFailure",
+      "originalLine": 480
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_destroyQuietly",
+      "originalLine": 493
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_startPinnedAttempt",
+      "originalLine": 501
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_racePinned",
+      "originalLine": 556
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinnedCreateConnection",
+      "originalLine": 647
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_isLanDial",
+      "originalLine": 717
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "pinnedDialOptions",
+      "originalLine": 727
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_fetchLikeResponse",
+      "originalLine": 763
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_webStreamOf",
+      "originalLine": 828
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_isWebStreamBody",
+      "originalLine": 843
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinnedDirectAgent",
+      "originalLine": 852
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_noteSocketPath",
+      "originalLine": 876
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_noteSocketConnect",
+      "originalLine": 885
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_purposeOf",
+      "originalLine": 895
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_setPeerRequestLogForTests",
+      "originalLine": 903
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_bodyByteLength",
+      "originalLine": 908
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "keepAliveEnabled",
+      "originalLine": 922
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_destroyAgentQuietly",
+      "originalLine": 927
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "pinnedKeepAliveAgent",
+      "originalLine": 935
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "dropPinnedAgents",
+      "originalLine": 1020
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "dropPinnedAgentsForRow",
+      "originalLine": 1044
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_keepAliveAgentForTests",
+      "originalLine": 1053
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_resetKeepAliveForTests",
+      "originalLine": 1059
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "_pinnedFetch",
+      "originalLine": 1065
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "peerFetch",
+      "originalLine": 1256
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "peerWsOptions",
+      "originalLine": 1297
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "boundedPeerWsOptions",
+      "originalLine": 1315
+    },
+    {
+      "file": "packages/ctm/lib/peer-transport/parts/01-note-socket.js",
+      "name": "fetchLanKeyProof",
+      "originalLine": 1341
+    }
+  ],
+  "oversize": []
+}

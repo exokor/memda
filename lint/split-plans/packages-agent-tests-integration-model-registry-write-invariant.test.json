@@ -1,0 +1,490 @@
+{
+  "cap": 1200,
+  "entry": "packages/agent/tests-integration/model-registry-write-invariant.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          45
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          137,
+          174
+        ],
+        [
+          174,
+          187
+        ],
+        [
+          187,
+          201
+        ],
+        [
+          201,
+          262
+        ],
+        [
+          262,
+          291
+        ],
+        [
+          291,
+          304
+        ],
+        [
+          304,
+          376
+        ],
+        [
+          376,
+          394
+        ],
+        [
+          394,
+          407
+        ],
+        [
+          407,
+          417
+        ],
+        [
+          469,
+          489
+        ],
+        [
+          489,
+          510
+        ],
+        [
+          510,
+          524
+        ],
+        [
+          524,
+          545
+        ],
+        [
+          545,
+          561
+        ],
+        [
+          561,
+          582
+        ],
+        [
+          582,
+          618
+        ],
+        [
+          618,
+          650
+        ],
+        [
+          650,
+          674
+        ],
+        [
+          674,
+          690
+        ],
+        [
+          690,
+          751
+        ],
+        [
+          751,
+          815
+        ],
+        [
+          815,
+          834
+        ],
+        [
+          834,
+          850
+        ],
+        [
+          850,
+          875
+        ],
+        [
+          875,
+          883
+        ],
+        [
+          883,
+          892
+        ],
+        [
+          892,
+          922
+        ],
+        [
+          922,
+          935
+        ],
+        [
+          935,
+          961
+        ],
+        [
+          1002,
+          1040
+        ],
+        [
+          1040,
+          1059
+        ],
+        [
+          1059,
+          1073
+        ],
+        [
+          1073,
+          1096
+        ],
+        [
+          1150,
+          1169
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1169,
+          1232
+        ],
+        [
+          1232,
+          1256
+        ],
+        [
+          1256,
+          1270
+        ],
+        [
+          1270,
+          1278
+        ],
+        [
+          1278,
+          1292
+        ],
+        [
+          1292,
+          1304
+        ],
+        [
+          1304,
+          1342
+        ],
+        [
+          1342,
+          1349
+        ],
+        [
+          1349,
+          1382
+        ],
+        [
+          1382,
+          1393
+        ],
+        [
+          1422,
+          1446
+        ],
+        [
+          1446,
+          1466
+        ],
+        [
+          1466,
+          1496
+        ],
+        [
+          1496,
+          1524
+        ],
+        [
+          1524,
+          1538
+        ],
+        [
+          1538,
+          1669
+        ],
+        [
+          1669,
+          1725
+        ],
+        [
+          1725,
+          1776
+        ],
+        [
+          1776,
+          1810
+        ],
+        [
+          1810,
+          1842
+        ],
+        [
+          1842,
+          1882
+        ],
+        [
+          1902,
+          1972
+        ],
+        [
+          1972,
+          2064
+        ],
+        [
+          2064,
+          2082
+        ],
+        [
+          2082,
+          2123
+        ],
+        [
+          2123,
+          2148
+        ],
+        [
+          2148,
+          2184
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          2200,
+          2220
+        ],
+        [
+          2220,
+          2241
+        ],
+        [
+          2241,
+          2255
+        ],
+        [
+          2255,
+          2268
+        ],
+        [
+          2268,
+          2306
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/model-registry-write-invariant.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "seedLive",
+      "id": "01-seed-live",
+      "names": [
+        "openFixtureDb",
+        "closeFixtureDb",
+        "insertProvider",
+        "insertModel",
+        "seedLiveTopology",
+        "idsIn",
+        "seedEnrichedRow",
+        "readValueColumns",
+        "makeJsonReq",
+        "makeRes",
+        "dispatchModelAdmin",
+        "walkWorkerProjection",
+        "seedLiveWorkerScaleFixture",
+        "buildFullPublicRegistryRows",
+        "buildDirectCodingCatalog",
+        "recordingPool",
+        "placeholdersOf"
+      ],
+      "ranges": [
+        [
+          49,
+          56
+        ],
+        [
+          56,
+          62
+        ],
+        [
+          62,
+          69
+        ],
+        [
+          69,
+          80
+        ],
+        [
+          80,
+          133
+        ],
+        [
+          133,
+          137
+        ],
+        [
+          417,
+          431
+        ],
+        [
+          431,
+          435
+        ],
+        [
+          435,
+          442
+        ],
+        [
+          442,
+          461
+        ],
+        [
+          461,
+          469
+        ],
+        [
+          961,
+          1002
+        ],
+        [
+          1096,
+          1150
+        ],
+        [
+          1393,
+          1422
+        ],
+        [
+          1882,
+          1902
+        ],
+        [
+          2184,
+          2196
+        ],
+        [
+          2196,
+          2200
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "e0c863af92cc55ee0a8a81aa3ca0f069c08c2d7c650225d8d80ceb9d92068401",
+  "state": {
+    "bound": [
+      "Readable",
+      "hangGuardMsFor",
+      "HANG_GUARD_MS",
+      "CANON_VALUES",
+      "ONE_MIB"
+    ],
+    "kinds": {
+      "CANON_VALUES": "const",
+      "HANG_GUARD_MS": "const",
+      "ONE_MIB": "const",
+      "Readable": "const",
+      "VALUE_COLUMNS_SQL": "const",
+      "assert": "const",
+      "brain": "let",
+      "fs": "const",
+      "hangGuardMsFor": "const",
+      "os": "const",
+      "path": "const",
+      "test": "const",
+      "testDir": "let"
+    },
+    "mutable": [
+      "brain",
+      "testDir"
+    ],
+    "pure": [
+      "test",
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "VALUE_COLUMNS_SQL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

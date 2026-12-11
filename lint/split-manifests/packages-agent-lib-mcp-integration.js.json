@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-integration.js",
+  "kind": "cjs",
+  "planSha256": "96818ed02bdba0a15e0ba83ad4bb17854bfb651293b54f7a7f07202815e6b033",
+  "state": "packages/agent/lib/mcp-integration/state.js",
+  "files": [
+    "packages/agent/lib/mcp-integration.js",
+    "packages/agent/lib/mcp-integration/state.js",
+    "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "packages/agent/lib/mcp-integration/init/01.js"
+  ],
+  "names": {
+    "_targetClient": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "ensureFailureMessage": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "memdaMcpUrl": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_stdioTransportForced": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_requestedMcpTransport": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "memdaMcpStdioConfig": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "memdaMcpConfig": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_entryTransport": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_argsEqual": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_expectedOwnConfig": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_ownStdioAuthority": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_isRecognizedOwnStdioJsonEntry": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_classifyOwnJsonEntry": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_copyWithCommand": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_ownCommandTransition": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_jsonEntryMatchesExpected": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_home": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "readMcpTombstones": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_captureTombstonesOnce": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_isTombstoned": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_projectDir": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_targetBase": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_targetPaths": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_legacyClaudeProjectPath": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_isDetected": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_isInstructionTargetDetected": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_readJsonConfig": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_planJsonInsertion": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_verifyJsonOwnEntry": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_planOwnJsonEntryEdits": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_jsonStatus": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_isOrphanTransportPath": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_hasUnownedMemdaFragments": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_tomlString": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_classifyOwnTomlEntry": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_codexStatus": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_codexOwnBlockText": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_codexConvertedBlockText": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_verifyTomlOwnEntry": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_planCodexTarget": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "memdaAgentMemoryInstructions": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_upsertMarkedBlock": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_instructionStatus": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_ensureInstructionTarget": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_readInstructionText": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "detectAgentMemoryInstructions": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_instructionWriteRefusal": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_ownEvidenceIdentity": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_settleUnusedHistorySource": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_admitHistoryDirectoryChain": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_historyManifestPaths": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_priorRecordedTuple": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_priorOwnRecordProof": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "_readPriorOwnEvidence": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+    "ensureAgentMemoryInstructions": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "detectMcpIntegrations": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_pluginRoutingFlagEnabled": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_planSessionPluginRouting": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_planSessionPluginEdits": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_verifySessionPluginEdits": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_planDisabledMcpServersMerge": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_ownershipRecordsForJob": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_writeEnsureSnapshot": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_ensurePrivateDirectory": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "ensureMcpIntegrations": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "injectMcpConfigs": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_postMcp": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "testMemdaMcpEndpoint": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "_requestStdio": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+    "testMemdaMcpStdio": "packages/agent/lib/mcp-integration/parts/02-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_targetClient",
+      "originalLine": 88
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "ensureFailureMessage",
+      "originalLine": 95
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "memdaMcpUrl",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_stdioTransportForced",
+      "originalLine": 122
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_requestedMcpTransport",
+      "originalLine": 132
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "memdaMcpStdioConfig",
+      "originalLine": 143
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "memdaMcpConfig",
+      "originalLine": 160
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_entryTransport",
+      "originalLine": 167
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_argsEqual",
+      "originalLine": 175
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_expectedOwnConfig",
+      "originalLine": 181
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_ownStdioAuthority",
+      "originalLine": 198
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_isRecognizedOwnStdioJsonEntry",
+      "originalLine": 205
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_classifyOwnJsonEntry",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_copyWithCommand",
+      "originalLine": 251
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_ownCommandTransition",
+      "originalLine": 273
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_jsonEntryMatchesExpected",
+      "originalLine": 291
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_home",
+      "originalLine": 303
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "readMcpTombstones",
+      "originalLine": 317
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_captureTombstonesOnce",
+      "originalLine": 336
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_isTombstoned",
+      "originalLine": 379
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_projectDir",
+      "originalLine": 390
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_targetBase",
+      "originalLine": 394
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_targetPaths",
+      "originalLine": 398
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_legacyClaudeProjectPath",
+      "originalLine": 407
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_isDetected",
+      "originalLine": 412
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_isInstructionTargetDetected",
+      "originalLine": 419
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_readJsonConfig",
+      "originalLine": 424
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_planJsonInsertion",
+      "originalLine": 433
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_verifyJsonOwnEntry",
+      "originalLine": 462
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_planOwnJsonEntryEdits",
+      "originalLine": 474
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_jsonStatus",
+      "originalLine": 547
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_isOrphanTransportPath",
+      "originalLine": 573
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_hasUnownedMemdaFragments",
+      "originalLine": 595
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_tomlString",
+      "originalLine": 621
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_classifyOwnTomlEntry",
+      "originalLine": 639
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_codexStatus",
+      "originalLine": 700
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_codexOwnBlockText",
+      "originalLine": 738
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_codexConvertedBlockText",
+      "originalLine": 744
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_verifyTomlOwnEntry",
+      "originalLine": 775
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_planCodexTarget",
+      "originalLine": 785
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "memdaAgentMemoryInstructions",
+      "originalLine": 890
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_upsertMarkedBlock",
+      "originalLine": 902
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_instructionStatus",
+      "originalLine": 915
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_ensureInstructionTarget",
+      "originalLine": 930
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_readInstructionText",
+      "originalLine": 950
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "detectAgentMemoryInstructions",
+      "originalLine": 964
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_instructionWriteRefusal",
+      "originalLine": 975
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_ownEvidenceIdentity",
+      "originalLine": 1202
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_settleUnusedHistorySource",
+      "originalLine": 1379
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_admitHistoryDirectoryChain",
+      "originalLine": 1389
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_historyManifestPaths",
+      "originalLine": 1425
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_priorRecordedTuple",
+      "originalLine": 1446
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_priorOwnRecordProof",
+      "originalLine": 1468
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/01-functions.js",
+      "name": "_readPriorOwnEvidence",
+      "originalLine": 1495
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "ensureAgentMemoryInstructions",
+      "originalLine": 989
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "detectMcpIntegrations",
+      "originalLine": 1003
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_pluginRoutingFlagEnabled",
+      "originalLine": 1027
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_planSessionPluginRouting",
+      "originalLine": 1034
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_planSessionPluginEdits",
+      "originalLine": 1081
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_verifySessionPluginEdits",
+      "originalLine": 1142
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_planDisabledMcpServersMerge",
+      "originalLine": 1160
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_ownershipRecordsForJob",
+      "originalLine": 1224
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_writeEnsureSnapshot",
+      "originalLine": 1269
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_ensurePrivateDirectory",
+      "originalLine": 1314
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "ensureMcpIntegrations",
+      "originalLine": 1543
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "injectMcpConfigs",
+      "originalLine": 1835
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_postMcp",
+      "originalLine": 1839
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "testMemdaMcpEndpoint",
+      "originalLine": 1875
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "_requestStdio",
+      "originalLine": 1905
+    },
+    {
+      "file": "packages/agent/lib/mcp-integration/parts/02-functions.js",
+      "name": "testMemdaMcpStdio",
+      "originalLine": 1926
+    }
+  ],
+  "oversize": []
+}

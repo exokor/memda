@@ -1,0 +1,664 @@
+{
+  "cap": 1500,
+  "entry": "tools/test-slot-delegation.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          38
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          56
+        ],
+        [
+          221,
+          225
+        ],
+        [
+          1164,
+          1168
+        ],
+        [
+          1168,
+          1169
+        ],
+        [
+          1193,
+          1211
+        ],
+        [
+          1211,
+          1212
+        ],
+        [
+          1212,
+          1213
+        ],
+        [
+          1213,
+          1214
+        ],
+        [
+          1487,
+          1656
+        ],
+        [
+          1782,
+          1788
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "tools/test-slot-delegation",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pvalidateDescriptor",
+      "id": "01-validate-descriptor",
+      "names": [
+        "admissionError",
+        "isCoded",
+        "abortError",
+        "ownerIdentity",
+        "sameIdentity",
+        "isValidIdentity",
+        "normalizeRequester",
+        "sameRequester",
+        "safeReadJson",
+        "isAlive",
+        "isStale",
+        "markerPath",
+        "portsForSlot",
+        "sleep",
+        "parentPidOf",
+        "isDescendantOf",
+        "invalidDescriptor",
+        "unusableDescriptor",
+        "isPort",
+        "validateDescriptorShape",
+        "isOwnV2Stamp",
+        "requireStampVersion",
+        "validateDescriptor"
+      ],
+      "ranges": [
+        [
+          56,
+          63
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          67,
+          73
+        ],
+        [
+          73,
+          82
+        ],
+        [
+          82,
+          90
+        ],
+        [
+          90,
+          97
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          104,
+          108
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          112,
+          117
+        ],
+        [
+          117,
+          121
+        ],
+        [
+          121,
+          125
+        ],
+        [
+          125,
+          130
+        ],
+        [
+          130,
+          198
+        ],
+        [
+          198,
+          204
+        ],
+        [
+          204,
+          215
+        ],
+        [
+          215,
+          221
+        ],
+        [
+          225,
+          229
+        ],
+        [
+          229,
+          233
+        ],
+        [
+          233,
+          300
+        ],
+        [
+          300,
+          306
+        ],
+        [
+          306,
+          312
+        ],
+        [
+          312,
+          356
+        ]
+      ]
+    },
+    {
+      "alias": "preleaseLoan",
+      "id": "02-release-loan",
+      "names": [
+        "identityCopy",
+        "coverageCopy",
+        "slotsCopy",
+        "cloneOwnedValue",
+        "freezeOwnedValue",
+        "authorityCopy",
+        "declaredAuthorityValue",
+        "sameAuthorityValue",
+        "observeGuardProof",
+        "recordGuardObservation",
+        "proofIsClean",
+        "safeRetryTeardown",
+        "safeGuardClose",
+        "emitExitDiagnostic",
+        "releaseExitListener",
+        "installExitListener",
+        "outstandingRequestedLoans",
+        "hasEligibleDebt",
+        "syncExitListener",
+        "claimOwnClaim",
+        "releaseOwnClaim",
+        "markFailed",
+        "drainIfClean",
+        "runCleanupPass",
+        "cleanupFailedOnce",
+        "retryFailedBorrowsOf",
+        "recoverySnapshot",
+        "buildLoan",
+        "completeLoan",
+        "releaseFailure",
+        "unverifiedReleasePass",
+        "unchangedRemainingClaims",
+        "releaseLoanPass",
+        "releaseLoan",
+        "waiterPollInterval",
+        "readReleaseWaitPolicy",
+        "finishReleaseWaitFailure",
+        "driveLogicalReleaseWait",
+        "logicalReleaseWaiter",
+        "registerLogicalReleaseGrant",
+        "getLogicalReleaseWaiter",
+        "attemptBorrow",
+        "guardedBorrow",
+        "privateState",
+        "defaultGuardFactory",
+        "normalizeCount",
+        "normalizeMemory"
+      ],
+      "ranges": [
+        [
+          356,
+          362
+        ],
+        [
+          362,
+          368
+        ],
+        [
+          368,
+          372
+        ],
+        [
+          372,
+          383
+        ],
+        [
+          383,
+          398
+        ],
+        [
+          398,
+          405
+        ],
+        [
+          405,
+          428
+        ],
+        [
+          428,
+          437
+        ],
+        [
+          437,
+          457
+        ],
+        [
+          457,
+          467
+        ],
+        [
+          467,
+          480
+        ],
+        [
+          480,
+          486
+        ],
+        [
+          486,
+          492
+        ],
+        [
+          492,
+          503
+        ],
+        [
+          503,
+          520
+        ],
+        [
+          520,
+          569
+        ],
+        [
+          569,
+          580
+        ],
+        [
+          580,
+          586
+        ],
+        [
+          586,
+          604
+        ],
+        [
+          604,
+          623
+        ],
+        [
+          623,
+          652
+        ],
+        [
+          652,
+          659
+        ],
+        [
+          659,
+          664
+        ],
+        [
+          664,
+          679
+        ],
+        [
+          679,
+          714
+        ],
+        [
+          714,
+          726
+        ],
+        [
+          726,
+          740
+        ],
+        [
+          740,
+          791
+        ],
+        [
+          791,
+          797
+        ],
+        [
+          797,
+          806
+        ],
+        [
+          806,
+          811
+        ],
+        [
+          811,
+          819
+        ],
+        [
+          819,
+          900
+        ],
+        [
+          900,
+          908
+        ],
+        [
+          908,
+          914
+        ],
+        [
+          914,
+          925
+        ],
+        [
+          925,
+          930
+        ],
+        [
+          930,
+          987
+        ],
+        [
+          987,
+          1016
+        ],
+        [
+          1016,
+          1022
+        ],
+        [
+          1022,
+          1026
+        ],
+        [
+          1026,
+          1140
+        ],
+        [
+          1140,
+          1164
+        ],
+        [
+          1169,
+          1175
+        ],
+        [
+          1175,
+          1181
+        ],
+        [
+          1181,
+          1187
+        ],
+        [
+          1187,
+          1193
+        ]
+      ]
+    },
+    {
+      "alias": "acquireExact",
+      "id": "03-acquire-exact",
+      "names": [
+        "observedRecordOpenFlags",
+        "requireObservedCounter",
+        "effectiveAuthoritySlots",
+        "unobservedSlotRow",
+        "readObservedOwnerRecord",
+        "observedOwnerMetadata",
+        "observedSlotRow",
+        "logicalAdmissionFacts",
+        "assembleLogicalAdmissionDetails",
+        "buildLogicalAdmissionDetails",
+        "mintLogicalAdmissionTimeout",
+        "acquireExactOf",
+        "runExactAcquisition",
+        "requireOwnerBinding",
+        "borrowReservation",
+        "acquireExactReservation",
+        "descriptorFromGrant",
+        "withExcludedPorts",
+        "encodeDescriptor",
+        "decodeDescriptor"
+      ],
+      "ranges": [
+        [
+          1214,
+          1229
+        ],
+        [
+          1229,
+          1240
+        ],
+        [
+          1240,
+          1269
+        ],
+        [
+          1269,
+          1273
+        ],
+        [
+          1273,
+          1314
+        ],
+        [
+          1314,
+          1330
+        ],
+        [
+          1330,
+          1351
+        ],
+        [
+          1351,
+          1378
+        ],
+        [
+          1378,
+          1406
+        ],
+        [
+          1406,
+          1415
+        ],
+        [
+          1415,
+          1435
+        ],
+        [
+          1435,
+          1447
+        ],
+        [
+          1447,
+          1487
+        ],
+        [
+          1656,
+          1689
+        ],
+        [
+          1689,
+          1701
+        ],
+        [
+          1701,
+          1714
+        ],
+        [
+          1714,
+          1749
+        ],
+        [
+          1749,
+          1755
+        ],
+        [
+          1755,
+          1764
+        ],
+        [
+          1764,
+          1782
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "6e5e536d77377c63d41e699a8ad82f7b98dddefa385f115a6f67e215247a35c9",
+  "state": {
+    "bound": [
+      "performance",
+      "isDeepStrictEqual",
+      "PORT_BASE",
+      "PORT_BLOCK_SIZE",
+      "decodeBrokerRecord",
+      "NATIVE_REMOVE_EVENT_LISTENER",
+      "CODE",
+      "PRIVATE",
+      "LOGICAL_RELEASE_WAITERS",
+      "DelegatedSlotBroker"
+    ],
+    "kinds": {
+      "CODE": "const",
+      "DESCRIPTOR_ENV": "const",
+      "DelegatedSlotBroker": "class",
+      "EXIT_CODE": "const",
+      "EXIT_TAG": "const",
+      "LOGICAL_DIAGNOSTIC_MAX_RECORD_BYTES": "const",
+      "LOGICAL_DIAGNOSTIC_MAX_SLOTS": "const",
+      "LOGICAL_DIAGNOSTIC_TIMEOUT_MESSAGE": "const",
+      "LOGICAL_DIAGNOSTIC_VERSION": "const",
+      "LOGICAL_RELEASE_WAITERS": "const",
+      "MAX_LEASE_AGE_MS": "const",
+      "NATIVE_REMOVE_EVENT_LISTENER": "const",
+      "PORT_BASE": "const",
+      "PORT_BLOCK_SIZE": "const",
+      "PRIVATE": "const",
+      "STAMP_VERSION_FIELD": "const",
+      "UNUSABLE_DESCRIPTOR_MESSAGE": "const",
+      "VERSION": "const",
+      "childProcess": "const",
+      "crypto": "const",
+      "decodeBrokerRecord": "const",
+      "fs": "const",
+      "isDeepStrictEqual": "const",
+      "path": "const",
+      "performance": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto",
+      "childProcess",
+      "fs",
+      "path",
+      "DESCRIPTOR_ENV",
+      "VERSION",
+      "MAX_LEASE_AGE_MS",
+      "STAMP_VERSION_FIELD",
+      "EXIT_CODE",
+      "EXIT_TAG",
+      "UNUSABLE_DESCRIPTOR_MESSAGE",
+      "LOGICAL_DIAGNOSTIC_VERSION",
+      "LOGICAL_DIAGNOSTIC_MAX_SLOTS",
+      "LOGICAL_DIAGNOSTIC_MAX_RECORD_BYTES",
+      "LOGICAL_DIAGNOSTIC_TIMEOUT_MESSAGE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

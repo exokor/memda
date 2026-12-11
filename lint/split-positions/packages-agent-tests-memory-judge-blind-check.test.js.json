@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "entry": "packages/agent/tests/memory-judge-blind-check.test.js",
+  "planSha256": "a7054815348fd6b741d000897401bda80b39d10f1e95cba5419407dae9176dfa",
+  "files": {
+    "packages/agent/tests/memory-judge-blind-check.test/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:test,after",
+          "lines": 10
+        },
+        {
+          "key": "const:cli",
+          "lines": 6
+        },
+        {
+          "key": "const:cloneDb,ensureTemplate",
+          "lines": 1
+        },
+        {
+          "key": "const:judge",
+          "lines": 1
+        },
+        {
+          "key": "const:RUBRIC",
+          "lines": 2
+        },
+        {
+          "key": "const:cleanups",
+          "lines": 4
+        },
+        {
+          "key": "stmt:after(() => {",
+          "lines": 5
+        },
+        {
+          "key": "stmt:test('AC-6a: --score reproduces the hand-computed κ, 4-way agreement and side-with counts', () => {",
+          "lines": 86
+        },
+        {
+          "key": "stmt:test('AC-6a: the printed report carries the κ, the agreements and the side-with counts', () => {",
+          "lines": 14
+        },
+        {
+          "key": "stmt:test('AC-6b: --build writes packet rows of exactly {item,prompt,reply,next_prompt,note} with no id', async () => {",
+          "lines": 46
+        },
+        {
+          "key": "stmt:test('blindNoteText drops the identity header and redacts the source-id list', () => {",
+          "lines": 10
+        },
+        {
+          "key": "const:GUARD_ENV_KEYS",
+          "lines": 26
+        },
+        {
+          "key": "stmt:test('AC-6b-1/2: --build runs read-only on a live-data-shaped install and leaves the brain untouched', async () => {",
+          "lines": 47
+        },
+        {
+          "key": "stmt:test('AC-6b-3: the guarded brain path is still refused in that environment', async () => {",
+          "lines": 36
+        },
+        {
+          "key": "stmt:test('AC-6c: exit 3 when the target reader relevant-vs-not κ is below 0.6', async () => {",
+          "lines": 10
+        },
+        {
+          "key": "stmt:test('AC-6c: exit 3 when the target reader is below the cross judge (κ ≥ 0.6)', async () => {",
+          "lines": 22
+        },
+        {
+          "key": "stmt:test('AC-6c: exit 0 when the target reader passes (κ ≥ 0.6 and ≥ the cross judge)', async () => {",
+          "lines": 27
+        },
+        {
+          "key": "stmt:test('usage: no mode, an unknown flag and a missing value all exit 2', async () => {",
+          "lines": 7
+        },
+        {
+          "key": "stmt:test('usage: --out outside the data dir eval/ folder is refused with exit 2', async () => {",
+          "lines": 10
+        },
+        {
+          "key": "stmt:test('usage: --score without a key.jsonl under --out exits 2', async () => {",
+          "lines": 12
+        },
+        {
+          "key": "stmt:test('usage: --cross without a key.jsonl under --out exits 2 (before any brain open)', async () => {",
+          "lines": 11
+        },
+        {
+          "key": "stmt:test('parseArgs collects repeated --labels and validates the mode', () => {",
+          "lines": 10
+        },
+        {
+          "key": "stmt:test('isUnderEval accepts the eval root and its children, rejects escapes', () => {",
+          "lines": 9
+        },
+        {
+          "key": "stmt:test('sampleChronologicalStratified is deterministic and honours n and the seed', () => {",
+          "lines": 10
+        },
+        {
+          "key": "stmt:test('cohenKappa returns null when every pair is in the same single class (pe = 1)', () => {",
+          "lines": 6
+        },
+        {
+          "key": "const:CALIB_NOW",
+          "lines": 2
+        },
+        {
+          "key": "stmt:test('T-1a: κ math — 100% agreement → κ = 1; an all-opposite stub → κ ≤ 0', () => {",
+          "lines": 12
+        },
+        {
+          "key": "stmt:test('T-1a: an agreeing stub cross judge yields κ = 1, a disagreeing one κ ≤ 0', async () => {",
+          "lines": 38
+        },
+        {
+          "key": "stmt:test('T-1a: needed_first is re-graded through the note-free need card', async () => {",
+          "lines": 15
+        },
+        {
+          "key": "stmt:test('T-1a: needed is re-graded through the cross pass’s turn label row', async () => {",
+          "lines": 18
+        },
+        {
+          "key": "stmt:test('T-1b: a calibration run writes nothing to memory_judgments; bad sample rates are refused', async () => {",
+          "lines": 20
+        },
+        {
+          "key": "stmt:test('T-1a/AC-1a: sample sizing follows the floor/cap rule', () => {",
+          "lines": 11
+        },
+        {
+          "key": "stmt:test('AC-1b: an estimate above the spend cap exits spend_cap_exceeded with zero requests', async () => {",
+          "lines": 12
+        },
+        {
+          "key": "stmt:test('AC-1b: --dry-run prints n and the estimate and makes zero requests', async () => {",
+          "lines": 13
+        },
+        {
+          "key": "stmt:test('AC-1b: an unset cross judge exits cross_judge_unset with zero requests', async () => {",
+          "lines": 12
+        },
+        {
+          "key": "stmt:test('AC-1a: --calibrate is selected by --sample-rate and by --calibrate; unknown labels are usage', async () => {",
+          "lines": 19
+        },
+        {
+          "key": "stmt:test('WP-1b: --cross-model skips role resolution, pins the run’s cross model and writes nothing', async () => {",
+          "lines": 34
+        },
+        {
+          "key": "stmt:test('WP-1b: --max-per-label caps the sized n and reports both', async () => {",
+          "lines": 21
+        },
+        {
+          "key": "stmt:test('WP-1b: the priced estimate counts a shared-receipt call once and refuses above the cap', async () => {",
+          "lines": 40
+        },
+        {
+          "key": "stmt:test('WP-1b: actual spend comes from response usage and the hard cap stops the run mid-way', async () => {",
+          "lines": 23
+        },
+        {
+          "key": "stmt:test('WP-1b: a truncated or unparseable cross answer is dropped and counted under unparsed', async () => {",
+          "lines": 38
+        },
+        {
+          "key": "stmt:test('WP-1b: the real-run brain module passes the assert the raw adapter fails (ROLE_BRAIN_INVALID)', () => {",
+          "lines": 29
+        },
+        {
+          "key": "stmt:test('WP-1c: --checkpoint appends one counts-only line per finished request, file mode 0600', async () => {",
+          "lines": 33
+        },
+        {
+          "key": "stmt:test('WP-1c: a killed run resumes from the checkpoint and reproduces the uninterrupted κ', async () => {",
+          "lines": 35
+        },
+        {
+          "key": "stmt:test('WP-1c: a mismatching --checkpoint header refuses with exit 4 before any request', async () => {",
+          "lines": 15
+        },
+        {
+          "key": "stmt:test('WP-1c: spend resumes from the checkpoint and the hard cap counts it', async () => {",
+          "lines": 30
+        },
+        {
+          "key": "stmt:test('WP-1c: a compound --cross-model id rides every call unchanged', async () => {",
+          "lines": 16
+        },
+        {
+          "key": "stmt:test('WP-1c: --probe issues exactly one cross request and reports the resolved model', async () => {",
+          "lines": 17
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 52
+        }
+      ]
+    },
+    "packages/agent/tests/memory-judge-blind-check.test/init/02.js": {
+      "blocks": [
+        {
+          "key": "stmt:test('WP-1c: a per-request timeout counts as unparsed and books its worst-case spend', async () => {",
+          "lines": 21
+        },
+        {
+          "key": "stmt:test('WP-1c: --request-timeout-ms must be a non-negative integer; --probe/--checkpoint are calibrate only', async () => ",
+          "lines": 22
+        },
+        {
+          "key": "stmt:test('WP-1c: withRequestTimeout resolves the sentinel on the deadline and passes a value through', async () => {",
+          "lines": 18
+        },
+        {
+          "key": "stmt:test('AC-1a: a bare --cross-model id is refused (exit 4) with the enabled registry ids and zero calls', async () => {",
+          "lines": 31
+        },
+        {
+          "key": "stmt:test('AC-1a: an unknown or provider-disabled compound --cross-model is refused (exit 4) with zero calls', async () => {",
+          "lines": 22
+        },
+        {
+          "key": "stmt:test('AC-1b: a pinned calibrate run goes through completeForRole and never the default client', async () => {",
+          "lines": 29
+        },
+        {
+          "key": "stmt:test('AC-1c: a served-model mismatch exits 5, grades nothing for that item and writes no checkpoint line', async () => {",
+          "lines": 21
+        },
+        {
+          "key": "stmt:test('AC-1d: --out writes the report JSON to a 0600 file; stdout keeps the human log lines', async () => {",
+          "lines": 18
+        },
+        {
+          "key": "stmt:test('AC-2a: an auth-classified throw aborts at once (exit 5) and the checkpoint keeps the earlier lines', async () => {",
+          "lines": 23
+        },
+        {
+          "key": "stmt:test('AC-2b: three consecutive transient failures abort with cross_provider_unstable', async () => {",
+          "lines": 19
+        },
+        {
+          "key": "stmt:test('AC-2c: a projected spend over the cap stops the run before the next call', async () => {",
+          "lines": 20
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 5,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        }
+      ]
+    },
+    "packages/agent/tests/memory-judge-blind-check.test/parts/01-stub-complete.js": {
+      "blocks": [
+        {
+          "key": "fn:tmpDir",
+          "lines": 5
+        },
+        {
+          "key": "fn:writeJsonl",
+          "lines": 5
+        },
+        {
+          "key": "fn:readJsonl",
+          "lines": 3
+        },
+        {
+          "key": "fn:collector",
+          "lines": 4
+        },
+        {
+          "key": "fn:buildFixture",
+          "lines": 43
+        },
+        {
+          "key": "fn:snapshotEnv",
+          "lines": 3
+        },
+        {
+          "key": "fn:restoreEnv",
+          "lines": 6
+        },
+        {
+          "key": "fn:liveDataFixture",
+          "lines": 16
+        },
+        {
+          "key": "fn:scoreViaMain",
+          "lines": 17
+        },
+        {
+          "key": "fn:runMain",
+          "lines": 9
+        },
+        {
+          "key": "fn:calibrationFixture",
+          "lines": 58
+        },
+        {
+          "key": "fn:stubComplete",
+          "lines": 19
+        },
+        {
+          "key": "fn:runCalibration",
+          "lines": 7
+        },
+        {
+          "key": "fn:calibDeps",
+          "lines": 6
+        },
+        {
+          "key": "fn:registerModel",
+          "lines": 12
+        },
+        {
+          "key": "fn:providerError",
+          "lines": 5
+        },
+        {
+          "key": "fn:pricingFixture",
+          "lines": 49
+        },
+        {
+          "key": "fn:stubCompleteWithUsage",
+          "lines": 16
+        },
+        {
+          "key": "fn:neededFirstFixture",
+          "lines": 32
+        },
+        {
+          "key": "fn:needDecider",
+          "lines": 5
+        },
+        {
+          "key": "fn:needArgv",
+          "lines": 5
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        }
+      ]
+    }
+  }
+}

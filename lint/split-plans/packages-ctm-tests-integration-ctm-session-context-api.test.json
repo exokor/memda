@@ -1,0 +1,555 @@
+{
+  "cap": 1500,
+  "date": "2026-11-12",
+  "entry": "packages/ctm/tests-integration/ctm-session-context-api.test.js",
+  "fragments": [
+    {
+      "nested": null,
+      "path": "packages/ctm/tests-integration/ctm-session-context-api.01.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p25",
+        "p26",
+        "p27",
+        "p28"
+      ],
+      "units": [
+        {
+          "range": [
+            146,
+            223
+          ]
+        },
+        {
+          "range": [
+            225,
+            324
+          ]
+        },
+        {
+          "range": [
+            326,
+            345
+          ]
+        },
+        {
+          "range": [
+            347,
+            359
+          ]
+        },
+        {
+          "range": [
+            361,
+            376
+          ]
+        },
+        {
+          "range": [
+            378,
+            390
+          ]
+        },
+        {
+          "range": [
+            392,
+            399
+          ]
+        },
+        {
+          "range": [
+            406,
+            448
+          ]
+        },
+        {
+          "range": [
+            450,
+            494
+          ]
+        },
+        {
+          "range": [
+            498,
+            528
+          ]
+        },
+        {
+          "range": [
+            544,
+            592
+          ]
+        },
+        {
+          "range": [
+            602,
+            651
+          ]
+        },
+        {
+          "range": [
+            656,
+            712
+          ]
+        },
+        {
+          "range": [
+            722,
+            782
+          ]
+        },
+        {
+          "range": [
+            888,
+            957
+          ]
+        },
+        {
+          "range": [
+            959,
+            966
+          ]
+        },
+        {
+          "range": [
+            968,
+            990
+          ]
+        },
+        {
+          "range": [
+            992,
+            1020
+          ]
+        },
+        {
+          "range": [
+            1022,
+            1043
+          ]
+        },
+        {
+          "range": [
+            1045,
+            1082
+          ]
+        },
+        {
+          "range": [
+            1084,
+            1133
+          ]
+        }
+      ]
+    },
+    {
+      "nested": null,
+      "path": "packages/ctm/tests-integration/ctm-session-context-api.02.test.js",
+      "preamble": [
+        "p2",
+        "p6",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28",
+        "p29",
+        "p30"
+      ],
+      "units": [
+        {
+          "range": [
+            1135,
+            1183
+          ]
+        },
+        {
+          "range": [
+            1185,
+            1227
+          ]
+        },
+        {
+          "range": [
+            1229,
+            1264
+          ]
+        },
+        {
+          "range": [
+            1266,
+            1327
+          ]
+        },
+        {
+          "range": [
+            1329,
+            1389
+          ]
+        },
+        {
+          "range": [
+            1391,
+            1482
+          ]
+        },
+        {
+          "range": [
+            1484,
+            1497
+          ]
+        }
+      ]
+    }
+  ],
+  "header": [
+    1,
+    0
+  ],
+  "kind": "node-test",
+  "preamble": [
+    {
+      "id": "p1",
+      "names": [
+        "EventEmitter"
+      ],
+      "range": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "p2",
+      "names": [
+        "assert"
+      ],
+      "range": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "p3",
+      "names": [
+        "fs"
+      ],
+      "range": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "p4",
+      "names": [
+        "os"
+      ],
+      "range": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": "p5",
+      "names": [
+        "path"
+      ],
+      "range": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "p6",
+      "names": [
+        "test"
+      ],
+      "range": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": "p7",
+      "names": [
+        "Database"
+      ],
+      "range": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "p8",
+      "names": [
+        "handleCtmSessionContextApi"
+      ],
+      "range": [
+        9,
+        9
+      ]
+    },
+    {
+      "id": "p9",
+      "names": [
+        "commitConversationBatchV2",
+        "ensureConversationStoreV2"
+      ],
+      "range": [
+        10,
+        13
+      ]
+    },
+    {
+      "id": "p10",
+      "names": [
+        "seedDb"
+      ],
+      "range": [
+        15,
+        99
+      ]
+    },
+    {
+      "id": "p11",
+      "names": [
+        "LOCAL_ONLY_LOCATOR_DEPS"
+      ],
+      "range": [
+        103,
+        107
+      ]
+    },
+    {
+      "id": "p12",
+      "names": [
+        "callApi"
+      ],
+      "range": [
+        109,
+        144
+      ]
+    },
+    {
+      "id": "p13",
+      "names": [
+        "migrateToV36"
+      ],
+      "range": [
+        403,
+        403
+      ]
+    },
+    {
+      "id": "p14",
+      "names": [
+        "conversationFeed"
+      ],
+      "range": [
+        404,
+        404
+      ]
+    },
+    {
+      "id": "p15",
+      "names": [
+        "createGithubSessionService",
+        "captureGithubSessionContext",
+        "githubRoleBlocked",
+        "readSessionSelector",
+        "sessionSelectorKey",
+        "SESSION_SELECTOR_KEY_PREFIX"
+      ],
+      "range": [
+        791,
+        798
+      ]
+    },
+    {
+      "id": "p16",
+      "names": [
+        "createGithubSessionApi"
+      ],
+      "range": [
+        799,
+        799
+      ]
+    },
+    {
+      "id": "p17",
+      "names": [
+        "listRegisteredRoutes"
+      ],
+      "range": [
+        800,
+        800
+      ]
+    },
+    {
+      "id": "p18",
+      "names": [
+        "ACCOUNT_A"
+      ],
+      "range": [
+        802,
+        802
+      ]
+    },
+    {
+      "id": "p19",
+      "names": [
+        "ACCOUNT_B"
+      ],
+      "range": [
+        803,
+        803
+      ]
+    },
+    {
+      "id": "p20",
+      "names": [
+        "ACCOUNT_C"
+      ],
+      "range": [
+        804,
+        804
+      ]
+    },
+    {
+      "id": "p21",
+      "names": [
+        "MACHINE_1"
+      ],
+      "range": [
+        805,
+        805
+      ]
+    },
+    {
+      "id": "p22",
+      "names": [
+        "MACHINE_2"
+      ],
+      "range": [
+        806,
+        806
+      ]
+    },
+    {
+      "id": "p23",
+      "names": [
+        "PROFILE_ID"
+      ],
+      "range": [
+        807,
+        807
+      ]
+    },
+    {
+      "id": "p24",
+      "names": [
+        "TOKEN_SENTINEL"
+      ],
+      "range": [
+        808,
+        808
+      ]
+    },
+    {
+      "id": "p25",
+      "names": [
+        "settingsStore"
+      ],
+      "range": [
+        810,
+        820
+      ]
+    },
+    {
+      "id": "p26",
+      "names": [
+        "providerAccount"
+      ],
+      "range": [
+        822,
+        827
+      ]
+    },
+    {
+      "id": "p27",
+      "names": [
+        "worldFixture"
+      ],
+      "range": [
+        830,
+        840
+      ]
+    },
+    {
+      "id": "p28",
+      "names": [
+        "sessionService"
+      ],
+      "range": [
+        844,
+        873
+      ]
+    },
+    {
+      "id": "p29",
+      "names": [
+        "fakeRequest"
+      ],
+      "range": [
+        875,
+        877
+      ]
+    },
+    {
+      "id": "p30",
+      "names": [
+        "fakeResponse"
+      ],
+      "range": [
+        879,
+        886
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ce84784efb6228c8830efa548300e2730e9ac57e2fcdbe96e3ae8396356a46b5",
+  "target": 1125,
+  "titles": {
+    "count": 28,
+    "sha256": "bcff6f28e224de2cc3106c736ccaa82b5bca91810cff2b2bdc27055012ae8b87"
+  },
+  "version": 1
+}

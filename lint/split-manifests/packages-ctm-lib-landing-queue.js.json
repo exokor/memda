@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/landing/queue.js",
+  "kind": "cjs",
+  "planSha256": "5b1fe8e9aa9693cae6c2370e4ebfb4e546bb8a01ee19e2e39def40222a075e3c",
+  "state": "packages/ctm/lib/landing/queue/state.js",
+  "files": [
+    "packages/ctm/lib/landing/queue.js",
+    "packages/ctm/lib/landing/queue/state.js",
+    "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+    "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "packages/ctm/lib/landing/queue/init/01.js"
+  ],
+  "names": {
+    "maxUnchangedStarts": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+    "targetDirtyHoldEnabled": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+    "startsForTip": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+    "refundedStarts": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "nowIso": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "newJobId": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "newBatchId": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "jobsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "jobFile": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "queueFile": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "metricsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "verdictsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "logsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "trainsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "ensureLogsDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "readQueue": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "writeQueue": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "readJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "writeJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "listJobs": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "appendMetric": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "isTerminal": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "isActive": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "priorityOf": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "priorityRank": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "jobFrom": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "isPublishJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "sortOrder": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "sortedQueueOrder": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "activeJobFor": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "ownActiveJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "enqueueLocked": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "enqueue": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "positionOf": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "retipQueuedJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordChained": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "updateJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "finishJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "finishJobLocked": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "retireJobLocked": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "retireJob": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "retireSupersededLocked": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "retireSupersededForBranch": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "finishBatch": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordBatchMetric": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordAdmissionMetric": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordVerifyMetric": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordVerifyCulpritMetric": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "requeueHalf": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "ejectMembers": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "mainRedDir": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "mainRedFile": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordMainRed": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "listMainRed": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "mainRedLine": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordLandBaseRed": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "markNoFailFast": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "recordRefusal": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "refusalsToday": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "requeueBaseBroken": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "heldByTargetMove": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "requeueInconclusive": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "requeueSkipped": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "heldByNotBefore": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "holdTargetDirty": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "heldByTargetDirty": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "hasTargetDirtyHold": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "resolveTargetDirty": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+    "heldCell": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "stateCell": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "holdTag": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "holdInconclusive": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "peekRunnable": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "requestStop": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "reapDeadRunner": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "jobOrThrow": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+    "requeuePreempted": "packages/ctm/lib/landing/queue/parts/03-held-cell.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+      "name": "maxUnchangedStarts",
+      "originalLine": 65
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+      "name": "targetDirtyHoldEnabled",
+      "originalLine": 85
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/01-max-unchanged.js",
+      "name": "startsForTip",
+      "originalLine": 93
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "refundedStarts",
+      "originalLine": 102
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "nowIso",
+      "originalLine": 117
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "newJobId",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "newBatchId",
+      "originalLine": 133
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "jobsDir",
+      "originalLine": 148
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "jobFile",
+      "originalLine": 152
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "queueFile",
+      "originalLine": 153
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "metricsDir",
+      "originalLine": 154
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "verdictsDir",
+      "originalLine": 155
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "logsDir",
+      "originalLine": 156
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "trainsDir",
+      "originalLine": 157
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "ensureLogsDir",
+      "originalLine": 158
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "readQueue",
+      "originalLine": 165
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "writeQueue",
+      "originalLine": 175
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "readJob",
+      "originalLine": 179
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "writeJob",
+      "originalLine": 188
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "listJobs",
+      "originalLine": 192
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "appendMetric",
+      "originalLine": 209
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "isTerminal",
+      "originalLine": 227
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "isActive",
+      "originalLine": 231
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "priorityOf",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "priorityRank",
+      "originalLine": 244
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "jobFrom",
+      "originalLine": 248
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "isPublishJob",
+      "originalLine": 254
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "sortOrder",
+      "originalLine": 264
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "sortedQueueOrder",
+      "originalLine": 294
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "activeJobFor",
+      "originalLine": 303
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "ownActiveJob",
+      "originalLine": 309
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "enqueueLocked",
+      "originalLine": 339
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "enqueue",
+      "originalLine": 357
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "positionOf",
+      "originalLine": 364
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "retipQueuedJob",
+      "originalLine": 369
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordChained",
+      "originalLine": 418
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "updateJob",
+      "originalLine": 432
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "finishJob",
+      "originalLine": 442
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "finishJobLocked",
+      "originalLine": 451
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "retireJobLocked",
+      "originalLine": 472
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "retireJob",
+      "originalLine": 518
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "retireSupersededLocked",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "retireSupersededForBranch",
+      "originalLine": 535
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "finishBatch",
+      "originalLine": 539
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordBatchMetric",
+      "originalLine": 559
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordAdmissionMetric",
+      "originalLine": 566
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordVerifyMetric",
+      "originalLine": 577
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordVerifyCulpritMetric",
+      "originalLine": 581
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "requeueHalf",
+      "originalLine": 591
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "ejectMembers",
+      "originalLine": 650
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "mainRedDir",
+      "originalLine": 763
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "mainRedFile",
+      "originalLine": 767
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordMainRed",
+      "originalLine": 771
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "listMainRed",
+      "originalLine": 794
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "mainRedLine",
+      "originalLine": 813
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordLandBaseRed",
+      "originalLine": 824
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "markNoFailFast",
+      "originalLine": 843
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "recordRefusal",
+      "originalLine": 862
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "refusalsToday",
+      "originalLine": 880
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "requeueBaseBroken",
+      "originalLine": 907
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "heldByTargetMove",
+      "originalLine": 943
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "requeueInconclusive",
+      "originalLine": 965
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "requeueSkipped",
+      "originalLine": 1002
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "heldByNotBefore",
+      "originalLine": 1023
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "holdTargetDirty",
+      "originalLine": 1030
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "heldByTargetDirty",
+      "originalLine": 1101
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "hasTargetDirtyHold",
+      "originalLine": 1113
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "name": "resolveTargetDirty",
+      "originalLine": 1120
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "heldCell",
+      "originalLine": 1133
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "stateCell",
+      "originalLine": 1146
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "holdTag",
+      "originalLine": 1162
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "holdInconclusive",
+      "originalLine": 1172
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "peekRunnable",
+      "originalLine": 1185
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "requestStop",
+      "originalLine": 1210
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "reapDeadRunner",
+      "originalLine": 1248
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "jobOrThrow",
+      "originalLine": 1258
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/03-held-cell.js",
+      "name": "requeuePreempted",
+      "originalLine": 1278
+    }
+  ],
+  "oversize": []
+}

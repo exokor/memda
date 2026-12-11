@@ -1,0 +1,274 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/connections.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          96,
+          106
+        ],
+        [
+          106,
+          114
+        ],
+        [
+          114,
+          119
+        ],
+        [
+          119,
+          359
+        ],
+        [
+          359,
+          798
+        ],
+        [
+          798,
+          806
+        ],
+        [
+          843,
+          1070
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1070,
+          1260
+        ],
+        [
+          1260,
+          1341
+        ],
+        [
+          1341,
+          1481
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/connections.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pcount",
+      "id": "01-count",
+      "names": [
+        "count",
+        "inboxRows",
+        "codeOf",
+        "fakeReq",
+        "callApi",
+        "credentialShapedFixture",
+        "githubSnapshot",
+        "githubAccount"
+      ],
+      "ranges": [
+        [
+          43,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          51,
+          56
+        ],
+        [
+          56,
+          67
+        ],
+        [
+          67,
+          96
+        ],
+        [
+          806,
+          814
+        ],
+        [
+          814,
+          827
+        ],
+        [
+          827,
+          843
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ab56de8bd4929abf4174b076d78d1657745b5dce0cf8c44634a1da01d2b1d79e",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "beforeEach",
+      "Readable",
+      "ensureTemplate",
+      "createConnectionStoreModule",
+      "probeConnections",
+      "KIND_LIST",
+      "handleConnectionsApi",
+      "ensureGithubConnectionSchema",
+      "GITHUB_CONNECTIONS_DDL",
+      "summarizeGithubSnapshot",
+      "createGithubConnectionInspector",
+      "canonicalStamp",
+      "getGithubProvider",
+      "createGithubProvider",
+      "inspectGithubConnection",
+      "resolveGithubPaths",
+      "FRESH",
+      "GITHUB_DETAIL_KEYS"
+    ],
+    "kinds": {
+      "Database": "const",
+      "FRESH": "const",
+      "GITHUB_CONNECTIONS_DDL": "const",
+      "GITHUB_DETAIL_KEYS": "const",
+      "KIND_LIST": "const",
+      "Readable": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "beforeEach": "const",
+      "canonicalStamp": "const",
+      "createConnectionStoreModule": "const",
+      "createGithubConnectionInspector": "const",
+      "createGithubProvider": "const",
+      "db": "let",
+      "describe": "const",
+      "dir": "let",
+      "ensureGithubConnectionSchema": "const",
+      "ensureTemplate": "const",
+      "fs": "const",
+      "getGithubProvider": "const",
+      "handleConnectionsApi": "const",
+      "inspectGithubConnection": "const",
+      "it": "const",
+      "os": "const",
+      "path": "const",
+      "probeConnections": "const",
+      "resolveGithubPaths": "const",
+      "store": "let",
+      "summarizeGithubSnapshot": "const"
+    },
+    "mutable": [
+      "dir",
+      "db",
+      "store"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "Database"
+    ]
+  },
+  "target": 1125,
+  "version": 1
+}

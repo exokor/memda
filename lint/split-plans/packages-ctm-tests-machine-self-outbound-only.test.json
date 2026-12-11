@@ -1,0 +1,425 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/machine-self-outbound-only.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          43
+        ],
+        [
+          43,
+          47
+        ],
+        [
+          53,
+          59
+        ],
+        [
+          59,
+          61
+        ],
+        [
+          68,
+          84
+        ],
+        [
+          84,
+          93
+        ],
+        [
+          128,
+          152
+        ],
+        [
+          152,
+          181
+        ],
+        [
+          181,
+          202
+        ],
+        [
+          202,
+          209
+        ],
+        [
+          209,
+          210
+        ],
+        [
+          257,
+          267
+        ],
+        [
+          267,
+          297
+        ],
+        [
+          297,
+          319
+        ],
+        [
+          319,
+          320
+        ],
+        [
+          320,
+          321
+        ],
+        [
+          321,
+          323
+        ],
+        [
+          339,
+          380
+        ],
+        [
+          380,
+          407
+        ],
+        [
+          407,
+          439
+        ],
+        [
+          439,
+          504
+        ],
+        [
+          504,
+          546
+        ],
+        [
+          546,
+          621
+        ],
+        [
+          621,
+          639
+        ],
+        [
+          639,
+          667
+        ],
+        [
+          667,
+          697
+        ],
+        [
+          697,
+          740
+        ],
+        [
+          751,
+          790
+        ],
+        [
+          790,
+          821
+        ],
+        [
+          821,
+          845
+        ],
+        [
+          845,
+          910
+        ],
+        [
+          910,
+          922
+        ],
+        [
+          922,
+          943
+        ],
+        [
+          943,
+          962
+        ],
+        [
+          962,
+          971
+        ],
+        [
+          971,
+          972
+        ],
+        [
+          982,
+          1010
+        ],
+        [
+          1010,
+          1025
+        ],
+        [
+          1025,
+          1055
+        ],
+        [
+          1055,
+          1075
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1075,
+          1096
+        ],
+        [
+          1096,
+          1113
+        ],
+        [
+          1113,
+          1114
+        ],
+        [
+          1114,
+          1116
+        ],
+        [
+          1116,
+          1123
+        ],
+        [
+          1123,
+          1166
+        ],
+        [
+          1166,
+          1198
+        ],
+        [
+          1198,
+          1234
+        ],
+        [
+          1234,
+          1272
+        ],
+        [
+          1272,
+          1315
+        ],
+        [
+          1315,
+          1346
+        ],
+        [
+          1346,
+          1399
+        ],
+        [
+          1399,
+          1444
+        ],
+        [
+          1444,
+          1473
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/machine-self-outbound-only.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "phubRole",
+      "id": "01-hub-role",
+      "names": [
+        "openDb",
+        "v62Db",
+        "createDbDouble",
+        "configureRoutes",
+        "maskComments",
+        "listJsFiles",
+        "hubRoleDbDouble",
+        "uuidSeq",
+        "hubRoleWithEffects",
+        "recordingHubRoleDb"
+      ],
+      "ranges": [
+        [
+          47,
+          53
+        ],
+        [
+          61,
+          68
+        ],
+        [
+          93,
+          115
+        ],
+        [
+          115,
+          128
+        ],
+        [
+          210,
+          245
+        ],
+        [
+          245,
+          257
+        ],
+        [
+          323,
+          331
+        ],
+        [
+          331,
+          339
+        ],
+        [
+          740,
+          751
+        ],
+        [
+          972,
+          982
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "37adbdaba2d4cbef9e07a1424b540d8e373862ea3d982c9c714005210c06ef6f",
+  "state": {
+    "bound": [
+      "ensureMachineSelfOutboundOnly",
+      "migrateToV56",
+      "machineSelf",
+      "machinePoolApi",
+      "buildInstanceManifest",
+      "QUIET",
+      "OPEN_DBS",
+      "migrationDeps",
+      "columns",
+      "ROOT",
+      "MACHINES_PAGE",
+      "manifestHubBlock",
+      "hubRole",
+      "createHubRoleStore",
+      "resolveOwnerMachineChannel",
+      "ALL_NULL_RESPONSIBILITIES",
+      "OWNER_CTX",
+      "populationContract",
+      "populationConfiguration",
+      "popAssignment"
+    ],
+    "kinds": {
+      "ALL_NULL_RESPONSIBILITIES": "const",
+      "Database": "const",
+      "HUB_T0": "const",
+      "MACHINES_PAGE": "const",
+      "OPEN_DBS": "const",
+      "OWNER_CTX": "const",
+      "POP_POOL": "const",
+      "QUIET": "const",
+      "ROOT": "const",
+      "assert": "const",
+      "buildInstanceManifest": "const",
+      "columns": "const",
+      "createHubRoleStore": "const",
+      "ensureMachineSelfOutboundOnly": "const",
+      "fs": "const",
+      "hubRole": "const",
+      "machinePoolApi": "const",
+      "machineSelf": "const",
+      "manifestHubBlock": "const",
+      "migrateToV56": "const",
+      "migrationDeps": "const",
+      "path": "const",
+      "popAssignment": "const",
+      "populationConfiguration": "const",
+      "populationContract": "const",
+      "resolveOwnerMachineChannel": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "fs",
+      "path",
+      "Database",
+      "HUB_T0",
+      "POP_POOL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

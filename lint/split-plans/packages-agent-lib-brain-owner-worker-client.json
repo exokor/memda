@@ -1,0 +1,208 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/brain-owner-worker-client.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          41,
+          46
+        ],
+        [
+          70,
+          609
+        ],
+        [
+          613,
+          618
+        ],
+        [
+          625,
+          633
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/brain-owner-worker-client",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "unwrapBrain",
+      "id": "01-unwrap-brain",
+      "names": [
+        "unwrapBrainCallResult",
+        "_durationMs",
+        "_terminateChild",
+        "_spawnOwnerProcess",
+        "createBrainOwnerWorkerClient",
+        "setSharedBrainOwnerClient",
+        "getSharedBrainOwnerClient"
+      ],
+      "ranges": [
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          23,
+          41
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          609,
+          613
+        ],
+        [
+          618,
+          624
+        ],
+        [
+          624,
+          625
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "2e54475bff7ce91057f7c915749e931a85a631148ed096ffcc7ea453cbb2d044",
+  "state": {
+    "bound": [
+      "fork",
+      "Worker",
+      "compactHeap",
+      "compactMemoryInventory",
+      "compactSerialization",
+      "decodeIpcResult",
+      "buildOwnerEnv",
+      "DEFAULT_MAX_PENDING_REQUESTS",
+      "DEFAULT_MAX_PENDING_BYTES",
+      "compactOwnerWorkStatus",
+      "requestOwnerWork",
+      "DEFAULT_OWNER_PATH",
+      "DEFAULT_REQUEST_TIMEOUT_MS",
+      "DEFAULT_STARTUP_TIMEOUT_MS",
+      "DEFAULT_CLOSE_TIMEOUT_MS",
+      "DEFAULT_DEGRADE_COOLDOWN_MS",
+      "DEFAULT_MAX_IPC_BYTES",
+      "BrainOwnerWorkerClient"
+    ],
+    "kinds": {
+      "BrainOwnerWorkerClient": "class",
+      "DEFAULT_CLOSE_TIMEOUT_MS": "const",
+      "DEFAULT_DEGRADE_AFTER_TIMEOUTS": "const",
+      "DEFAULT_DEGRADE_COOLDOWN_MS": "const",
+      "DEFAULT_MAX_IPC_BYTES": "const",
+      "DEFAULT_MAX_PENDING_BYTES": "const",
+      "DEFAULT_MAX_PENDING_REQUESTS": "const",
+      "DEFAULT_OWNER_PATH": "const",
+      "DEFAULT_REQUEST_TIMEOUT_MS": "const",
+      "DEFAULT_STARTUP_TIMEOUT_MS": "const",
+      "MAX_WORKER_STDERR_BYTES": "const",
+      "Worker": "const",
+      "_sharedClient": "let",
+      "buildOwnerEnv": "const",
+      "compactHeap": "const",
+      "compactMemoryInventory": "const",
+      "compactOwnerWorkStatus": "const",
+      "compactSerialization": "const",
+      "decodeIpcResult": "const",
+      "fork": "const",
+      "path": "const",
+      "requestOwnerWork": "const"
+    },
+    "mutable": [
+      "_sharedClient"
+    ],
+    "pure": [
+      "path",
+      "DEFAULT_DEGRADE_AFTER_TIMEOUTS",
+      "MAX_WORKER_STDERR_BYTES"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

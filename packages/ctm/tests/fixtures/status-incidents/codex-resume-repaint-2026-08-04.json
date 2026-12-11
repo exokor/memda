@@ -1,0 +1,22 @@
+{
+ "name": "codex-resume-repaint",
+ "description": "Codex resume repaint: VIEWER_OUTPUT carrying a historical Working line; isBusyStatusChunk is false for the repaint shape so the classifier must not emit AGENT_BUSY_LINE. Session stays unknown (no close) and never running.",
+ "provider": "codex",
+ "chunk": "\u001b[2J\u001b[H\u2022 Working (12s \u2022 esc to interrupt)\r\n\u203a earlier prompt\r\n  gpt-5 \u00b7 100% left\r\n",
+ "events": [
+  {
+   "t": 0,
+   "kind": "viewer:output",
+   "source": "resume-repaint"
+  },
+  {
+   "t": 500,
+   "kind": "viewer:output",
+   "source": "resume-repaint"
+  }
+ ],
+ "expect": {
+  "neverRunning": true,
+  "status": "unknown"
+ }
+}

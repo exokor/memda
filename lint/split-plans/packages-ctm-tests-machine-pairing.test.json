@@ -1,0 +1,415 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/machine-pairing.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          103,
+          116
+        ],
+        [
+          116,
+          126
+        ],
+        [
+          126,
+          134
+        ],
+        [
+          134,
+          169
+        ],
+        [
+          169,
+          188
+        ],
+        [
+          188,
+          202
+        ],
+        [
+          202,
+          215
+        ],
+        [
+          215,
+          250
+        ],
+        [
+          250,
+          254
+        ],
+        [
+          254,
+          265
+        ],
+        [
+          265,
+          290
+        ],
+        [
+          327,
+          329
+        ],
+        [
+          329,
+          330
+        ],
+        [
+          330,
+          367
+        ],
+        [
+          367,
+          411
+        ],
+        [
+          411,
+          447
+        ],
+        [
+          447,
+          451
+        ],
+        [
+          451,
+          465
+        ],
+        [
+          465,
+          482
+        ],
+        [
+          482,
+          499
+        ],
+        [
+          499,
+          513
+        ],
+        [
+          513,
+          535
+        ],
+        [
+          535,
+          548
+        ],
+        [
+          548,
+          563
+        ],
+        [
+          563,
+          573
+        ],
+        [
+          573,
+          590
+        ],
+        [
+          590,
+          607
+        ],
+        [
+          607,
+          621
+        ],
+        [
+          643,
+          701
+        ],
+        [
+          701,
+          706
+        ],
+        [
+          728,
+          799
+        ],
+        [
+          799,
+          905
+        ],
+        [
+          905,
+          1006
+        ],
+        [
+          1006,
+          1024
+        ],
+        [
+          1024,
+          1026
+        ],
+        [
+          1026,
+          1045
+        ],
+        [
+          1045,
+          1074
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1074,
+          1121
+        ],
+        [
+          1121,
+          1133
+        ],
+        [
+          1133,
+          1209
+        ],
+        [
+          1209,
+          1256
+        ],
+        [
+          1256,
+          1293
+        ],
+        [
+          1293,
+          1301
+        ],
+        [
+          1301,
+          1302
+        ],
+        [
+          1302,
+          1303
+        ],
+        [
+          1303,
+          1311
+        ],
+        [
+          1311,
+          1335
+        ],
+        [
+          1335,
+          1345
+        ],
+        [
+          1345,
+          1361
+        ],
+        [
+          1361,
+          1377
+        ],
+        [
+          1377,
+          1410
+        ],
+        [
+          1410,
+          1427
+        ],
+        [
+          1427,
+          1450
+        ],
+        [
+          1450,
+          1467
+        ],
+        [
+          1467,
+          1499
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/machine-pairing.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "createFake",
+      "id": "01-create-fake",
+      "names": [
+        "createFakeDb",
+        "byteScript",
+        "pairingPayload",
+        "container",
+        "minimalPayload",
+        "seededBytes",
+        "configurePairingSelf",
+        "configurePoolReach"
+      ],
+      "ranges": [
+        [
+          28,
+          93
+        ],
+        [
+          93,
+          103
+        ],
+        [
+          290,
+          305
+        ],
+        [
+          305,
+          310
+        ],
+        [
+          310,
+          315
+        ],
+        [
+          315,
+          327
+        ],
+        [
+          621,
+          643
+        ],
+        [
+          706,
+          728
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "0ffa714d702b316d1738da91502e619a34638c84471a1766635b3872720274bd",
+  "state": {
+    "bound": [
+      "pairing",
+      "CODE_ALPHABET",
+      "CODE_LENGTH",
+      "OFFER_TTL_MS",
+      "MAX_LIVE_OFFERS",
+      "MAX_FAILED_REDEEMS",
+      "PAIRING_STRING_PREFIX",
+      "JOIN_TAG_LENGTH",
+      "JOIN_CODE_LENGTH",
+      "normalizeCode",
+      "formatCode",
+      "joinTag",
+      "splitJoinCode",
+      "formatJoinCode",
+      "hashCode",
+      "codeHashEquals",
+      "mintCode",
+      "encodePairingString",
+      "decodePairingString",
+      "createMachinePairing",
+      "PIN64",
+      "ATTEMPT_PHASES",
+      "PHASE_BOUND_MS",
+      "ATTEMPT_ID_RE",
+      "MAX_ATTEMPTS",
+      "ATTEMPT_TTL_MS",
+      "createPairAttempts",
+      "attemptStatuses",
+      "discovery",
+      "SPKI",
+      "fakeChild"
+    ],
+    "kinds": {
+      "ATTEMPT_ID_RE": "const",
+      "ATTEMPT_PHASES": "const",
+      "ATTEMPT_TTL_MS": "const",
+      "BASE_COMMIT_PAIRING_STRING": "const",
+      "CODE_ALPHABET": "const",
+      "CODE_LENGTH": "const",
+      "JOIN_CODE_LENGTH": "const",
+      "JOIN_TAG_LENGTH": "const",
+      "MAX_ATTEMPTS": "const",
+      "MAX_FAILED_REDEEMS": "const",
+      "MAX_LIVE_OFFERS": "const",
+      "OFFER_TTL_MS": "const",
+      "PAIRING_STRING_PREFIX": "const",
+      "PHASE_BOUND_MS": "const",
+      "PIN64": "const",
+      "PIN_HEX": "const",
+      "SPKI": "const",
+      "T0": "const",
+      "assert": "const",
+      "attemptStatuses": "const",
+      "codeHashEquals": "const",
+      "createMachinePairing": "const",
+      "createPairAttempts": "const",
+      "crypto": "const",
+      "decodePairingString": "const",
+      "discovery": "const",
+      "encodePairingString": "const",
+      "fakeChild": "const",
+      "formatCode": "const",
+      "formatJoinCode": "const",
+      "hashCode": "const",
+      "joinTag": "const",
+      "mintCode": "const",
+      "normalizeCode": "const",
+      "pairing": "const",
+      "splitJoinCode": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "crypto",
+      "T0",
+      "PIN_HEX",
+      "BASE_COMMIT_PAIRING_STRING"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

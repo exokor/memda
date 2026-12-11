@@ -1,0 +1,481 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/health.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          272,
+          287
+        ],
+        [
+          555,
+          588
+        ],
+        [
+          588,
+          590
+        ],
+        [
+          594,
+          599
+        ],
+        [
+          599,
+          600
+        ],
+        [
+          600,
+          601
+        ],
+        [
+          601,
+          609
+        ],
+        [
+          793,
+          812
+        ],
+        [
+          812,
+          813
+        ],
+        [
+          813,
+          818
+        ],
+        [
+          884,
+          890
+        ],
+        [
+          890,
+          895
+        ],
+        [
+          930,
+          942
+        ],
+        [
+          999,
+          1004
+        ],
+        [
+          1004,
+          1005
+        ],
+        [
+          1005,
+          1008
+        ],
+        [
+          1008,
+          1012
+        ],
+        [
+          1039,
+          1040
+        ],
+        [
+          1040,
+          1041
+        ],
+        [
+          1252,
+          1284
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/health",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pproviderStatus",
+      "id": "01-provider-status",
+      "names": [
+        "asTime",
+        "normalizedProviderIssue",
+        "providerMatches",
+        "isStickyProviderIssue",
+        "providerStatusMatchesIssue",
+        "isCurrentProviderIssue",
+        "skillNameFromAlert",
+        "isDisabledSkillAlert",
+        "isIntegrationAlert",
+        "publicAlert",
+        "summarizeProviderIssue",
+        "summarizeProviderStatus",
+        "providerStatusIssue",
+        "buildServiceHealth"
+      ],
+      "ranges": [
+        [
+          32,
+          37
+        ],
+        [
+          37,
+          60
+        ],
+        [
+          60,
+          71
+        ],
+        [
+          71,
+          76
+        ],
+        [
+          76,
+          87
+        ],
+        [
+          87,
+          96
+        ],
+        [
+          96,
+          108
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          112,
+          123
+        ],
+        [
+          123,
+          138
+        ],
+        [
+          138,
+          156
+        ],
+        [
+          156,
+          174
+        ],
+        [
+          174,
+          192
+        ],
+        [
+          192,
+          272
+        ]
+      ]
+    },
+    {
+      "alias": "pbrainQuery",
+      "id": "02-brain-query",
+      "names": [
+        "_number",
+        "_iso",
+        "_ageMs",
+        "_safeText",
+        "_addReason",
+        "_eventLoopReasons",
+        "_runtimeThresholds",
+        "_runtimeReasons",
+        "_brainWriterReasons",
+        "_brainQueryReasons",
+        "_serviceHealthReasons",
+        "buildServiceReadiness",
+        "_signature",
+        "getServiceReadiness",
+        "_now",
+        "_durationMs",
+        "_safeName",
+        "_safeMeta",
+        "beginOperation",
+        "endOperation",
+        "recordOperation",
+        "_percentile",
+        "runtimeSnapshot",
+        "resetRuntimeForTests",
+        "resolveLiveDataDir",
+        "namesOf",
+        "readDepsReadiness",
+        "_resetDepsCacheForTests",
+        "_projectActiveLeases",
+        "_projectGovernorHost",
+        "_findGitDir",
+        "_readGitSha",
+        "_readShaFromDir",
+        "_refreshHeadShaCache",
+        "_resetCodeVersionCacheForTests",
+        "getCodeVersionStatus",
+        "_brainQueryHealthz",
+        "composeHealthz"
+      ],
+      "ranges": [
+        [
+          287,
+          292
+        ],
+        [
+          292,
+          296
+        ],
+        [
+          296,
+          301
+        ],
+        [
+          301,
+          311
+        ],
+        [
+          311,
+          321
+        ],
+        [
+          321,
+          373
+        ],
+        [
+          373,
+          394
+        ],
+        [
+          394,
+          431
+        ],
+        [
+          431,
+          455
+        ],
+        [
+          455,
+          502
+        ],
+        [
+          502,
+          519
+        ],
+        [
+          519,
+          548
+        ],
+        [
+          548,
+          555
+        ],
+        [
+          590,
+          594
+        ],
+        [
+          609,
+          613
+        ],
+        [
+          613,
+          618
+        ],
+        [
+          618,
+          628
+        ],
+        [
+          628,
+          643
+        ],
+        [
+          643,
+          664
+        ],
+        [
+          664,
+          683
+        ],
+        [
+          683,
+          731
+        ],
+        [
+          731,
+          738
+        ],
+        [
+          738,
+          785
+        ],
+        [
+          785,
+          793
+        ],
+        [
+          818,
+          824
+        ],
+        [
+          824,
+          828
+        ],
+        [
+          828,
+          878
+        ],
+        [
+          878,
+          884
+        ],
+        [
+          895,
+          910
+        ],
+        [
+          910,
+          930
+        ],
+        [
+          942,
+          965
+        ],
+        [
+          965,
+          990
+        ],
+        [
+          990,
+          999
+        ],
+        [
+          1012,
+          1039
+        ],
+        [
+          1041,
+          1047
+        ],
+        [
+          1047,
+          1097
+        ],
+        [
+          1097,
+          1122
+        ],
+        [
+          1122,
+          1252
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "da109661ec681cf591d7d19f95cc5484fa3cd62af4918e8452d5b36cb9859786",
+  "state": {
+    "bound": [
+      "providerStatusIssueId",
+      "runtimeDiagnosticsEnabled",
+      "buildIdentity",
+      "TRANSIENT_PROVIDER_ISSUE_MAX_AGE_MS",
+      "READINESS_DEFAULTS",
+      "ServiceReadinessTracker",
+      "defaultTracker",
+      "MAX_ACTIVE_AGE_MS",
+      "runtimeState",
+      "DEPS_CACHE_TTL_MS",
+      "_depsCache",
+      "memoryRuntime",
+      "_bootSha",
+      "_testGitDirCache",
+      "_headShaRefreshTimer"
+    ],
+    "kinds": {
+      "CODE_VERSION_CACHE_TTL_MS": "const",
+      "DEFAULT_RECENT_LIMIT": "const",
+      "DEFAULT_TOP_LIMIT": "const",
+      "DEPS_CACHE_TTL_MS": "const",
+      "GOVERNOR_ACTIVE_LEASE_CAP": "const",
+      "MAX_ACTIVE_AGE_MS": "const",
+      "NAMES_CAP": "const",
+      "READINESS_DEFAULTS": "const",
+      "SCHEDULER_RECENT_TICK_MAX_AGE_MS": "const",
+      "ServiceReadinessTracker": "class",
+      "TRANSIENT_PROVIDER_ISSUE_MAX_AGE_MS": "const",
+      "_bootSha": "const",
+      "_depsCache": "const",
+      "_headShaCache": "let",
+      "_headShaRefreshTimer": "const",
+      "_lastHashedHeadSha": "let",
+      "_testGitDirCache": "const",
+      "buildIdentity": "const",
+      "defaultTracker": "const",
+      "fs": "const",
+      "memoryRuntime": "const",
+      "os": "const",
+      "path": "const",
+      "providerStatusIssueId": "const",
+      "runtimeDiagnosticsEnabled": "const",
+      "runtimeState": "const"
+    },
+    "mutable": [
+      "_headShaCache",
+      "_lastHashedHeadSha"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "os",
+      "DEFAULT_RECENT_LIMIT",
+      "DEFAULT_TOP_LIMIT",
+      "NAMES_CAP",
+      "SCHEDULER_RECENT_TICK_MAX_AGE_MS",
+      "GOVERNOR_ACTIVE_LEASE_CAP",
+      "CODE_VERSION_CACHE_TTL_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

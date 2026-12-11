@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Shrink-only ledger of pre-existing sync-IO calls (fs/exec/zlib *Sync) found lexically inside a setInterval/namedInterval callback body. A key is file + call-snippet + normalized line text — line-number independent. New unledgered sites fail the lint; a ledger entry that no longer matches any active site is reported as removable (warning, not failure) until it is deleted.",
+  "entries": []
+}

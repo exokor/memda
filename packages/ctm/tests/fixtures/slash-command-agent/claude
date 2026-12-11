@@ -1,0 +1,611 @@
+#!/usr/bin/env node
+'use strict';
+
+// Fake provider TUI for the phone slash-command census
+//
+// Emulates a Claude-Code-2.x-shaped TUI closely enough that CTM:
+//   * classifies this process as provider `claude` (lib/agent-capabilities.js -> detectAgentType,
+//     public/js/agent-command.js: command word basename `claude`), and
+//   * sees a live idle composer on its headless mirror
+//     (lib/terminal-composer.js composerState / workers/state-detectors/claude-code.js
+//     CLAUDE_PROMPT_LINE_RE + CLAUDE_IDLE_FOOTER_LINE_RE).
+//
+// It is deliberately self-contained (node core only) and ignores every session flag CTM passes
+// (--resume/--session-id/--settings/--model/--add-dir/...). Its one-shot CLI answers -- `--version`
+// and the `plugin …` subcommand family -- exit immediately, so no capability probe hangs on a TUI
+// that waits for input forever (the README's "One-shot CLI probes" records what that cost).
+//
+// There is NO dependence on a real `claude`, no network, and no login: every "account"/"url"/code
+// is a fixed fake (see EXPECTED_CODE below).
+//
+// A fixture-only `working` state (input `work <seconds>` at the ready composer): an
+// in-flight line whose elapsed seconds and token counter repaint every 250 ms, the composer `❯`
+// between rules, and a footer naming `esc to interrupt`. See `workingLines`/`startWorking` and the
+// README's screen-grammar table.
+
+const crypto = require('node:crypto');
+
+// ── version probe ───────────────────────────────────────────────────────────────────────────────
+// CTM runs `<claude> --version` for capability/version detection. Answer it the way an installed
+// Claude Code does and exit, so the probe is not mistaken for a running session.
+if (process.argv.includes('--version') || process.argv.includes('-v')) {
+  process.stdout.write('2.1.999 (Claude Code)\n');
+  process.exit(0);
+}
+
+// ── one-shot CLI subcommands (the `plugin` family) ──────────────────────────────────────────────
+// Only a bare `claude` (or one carrying session flags) is a TUI. `claude plugin …` is a one-shot
+// subcommand family that a real Claude Code answers and exits from, and CTM's plugin lane runs six of
+// them per boot through `execFile` with NO timeout (lib/ctm-plugin.js:1052-1115:
+// `plugin marketplace list --json` / `marketplace add <dir>` / `marketplace remove <name>` /
+// `plugin list --json` / `plugin enable <id>` / `plugin <verb> <id>`). A fixture that ignored them
+// did not merely hang that lane: the child sat in the render harness's server process group, so
+// `globalTeardown`'s birth check failed on the surviving member and the run exited 1 even with the
+// spec passing (the surviving probes outlived the passing run). Exit fast, exactly as the real CLI
+// does; the two `--json` list commands
+// print the empty array the lane parses (`parseJsonArray`, "no marketplace registered" / "no plugin
+// installed"), and the mutating verbs print nothing.
+{
+  const argv = process.argv.slice(2);
+  if (argv[0] === 'plugin') {
+    const wantsJson = argv.includes('--json');
+    const listsJson = wantsJson && (argv[1] === 'list' || (argv[1] === 'marketplace' && argv[2] === 'list'));
+    if (listsJson) process.stdout.write('[]\n');
+    process.exit(0);
+  }
+}
+
+// ── fixed fake identity ─────────────────────────────────────────────────────────────────────────
+const VERSION = '2.1.999 (fake)';
+const MODEL = 'claude-fake-4-20260101';
+const ACCOUNT = 'fake@example.invalid';
+const MODELS = ['claude-fake-opus-4', 'claude-fake-sonnet-4', 'claude-fake-haiku-4', 'claude-fake-4-1m'];
+const LOGIN_OPTIONS = [
+  'Claude account with subscription',
+  'Anthropic Console account',
+  '3rd-party platform',
+];
+const EXPECTED_CODE = 'FAKE-CODE-1234';
+
+// Optional input trace: when set, every raw stdin chunk is appended (JSON-encoded, one per line) so
+// a self-test can assert exactly what was written to the PTY instead of guessing from the screen.
+const TRACE = String(process.env.CTM_FAKE_SLASH_TRACE || '');
+function trace(entry) {
+  if (!TRACE) return;
+  try { require('node:fs').appendFileSync(TRACE, JSON.stringify(entry) + '\n'); } catch { /* diagnostic only */ }
+}
+
+// ── death forensics (CTM_FAKE_SLASH_TRACE_FILE) ─────────────────────────────────────────────────
+// A fixture session that dies unexpectedly exits 0 and CTM auto-restarts it; to name the cause
+// instead of guessing, this
+// trace appends, when CTM_FAKE_SLASH_TRACE_FILE is set:
+//   * one `start` line with the full argv, pid/ppid and tty/geometry, and
+//   * one `stdin` line per raw chunk (hex), and
+//   * one terminal `exit`/`signal`/`stdin-end`/`stdin-error`/`stdout-error` line.
+// It is appended with a RAW fd (not a stream) so it survives stdout/stdin teardown, and the file
+// lives outside the PTY so CTM's session-host restart cannot rotate it.
+const TRACE_FILE = String(process.env.CTM_FAKE_SLASH_TRACE_FILE || '');
+let traceFd = null;
+function traceFile(entry) {
+  if (!TRACE_FILE) return;
+  try {
+    if (traceFd === null) traceFd = require('node:fs').openSync(TRACE_FILE, 'a');
+    require('node:fs').writeSync(traceFd, JSON.stringify({ at: Date.now(), pid: process.pid, ...entry }) + '\n');
+  } catch { /* diagnostic only */ }
+}
+const hex = (s) => Buffer.from(String(s), 'utf8').toString('hex');
+let exitReason = null;
+function noteExit(reason) { if (exitReason === null) exitReason = reason; traceFile({ event: 'exit-reason', reason }); }
+if (TRACE_FILE) {
+  traceFile({
+    event: 'start', argv: process.argv, ppid: process.ppid,
+    stdinIsTTY: process.stdin.isTTY === true, cols: process.stdout.columns, rows: process.stdout.rows,
+  });
+  process.on('exit', (code) => traceFile({ event: 'exit', code, reason: exitReason }));
+  for (const signal of ['SIGTERM', 'SIGHUP', 'SIGINT', 'SIGQUIT']) {
+    process.on(signal, () => { noteExit(`signal:${signal}`); traceFile({ event: 'signal', signal }); process.exit(128); });
+  }
+  // EPIPE / closure visibility: an unhandled stdout error would otherwise exit the process silently.
+  process.stdout.on('error', (err) => { noteExit(`stdout-error:${err && err.code}`); traceFile({ event: 'stdout-error', code: err && err.code }); });
+  process.stdin.on('error', (err) => { noteExit(`stdin-error:${err && err.code}`); traceFile({ event: 'stdin-error', code: err && err.code }); });
+  // Liveness beacon: a beat stops the instant the process is killed from outside (SIGKILL/SIGSEGV
+  // run no JS handler). If the beats stop but no exit/signal line was written, the death was an
+  // uncatchable signal, not a JS exit -- the distinction the census needed.
+  setInterval(() => traceFile({ event: 'beat' }), 1000).unref?.();
+}
+
+// ── terminal geometry ───────────────────────────────────────────────────────────────────────────
+function cols() { return Math.max(20, Number(process.stdout.columns) || 80); }
+function rows() { return Math.max(10, Number(process.stdout.rows) || 24); }
+
+// ── optional provider transcript (written only when CTM passes `--session-id <id>`) ─────────────
+// CTM's resume path refuses a restart with `missing_claude_transcript` when the session has no
+// `$CLAUDE_CONFIG_DIR/projects/<project>/<session-id>.jsonl`. A real Claude Code always writes one;
+// this fixture does too, but only when CTM names the thread (`--session-id`), because that is the id
+// the resume preflight will look the file up by. The project directory comes from CTM's OWN encoder
+// (`lib/resume-cwd.js` `claudeProjectDirForCwd`) rather than a guessed hyphen substitution -- the
+// same "use the actual encoder" rule tests/fixtures/resume-agents/claude follows (its
+// `claudeProjectDir()`); a guessed directory CTM never reads would look like evidence instead of a
+// broken fixture. Unloadable encoder or an un-isolated config dir => no transcript (see below).
+function argvValue(argv, names) {
+  for (let i = 0; i < argv.length; i += 1) {
+    const token = String(argv[i]);
+    const eq = token.indexOf('=');
+    if (eq > 0 && names.includes(token.slice(0, eq))) return token.slice(eq + 1);
+    if (names.includes(token) && argv[i + 1] !== undefined) return String(argv[i + 1]);
+  }
+  return null;
+}
+const SESSION_ID = argvValue(process.argv.slice(2), ['--session-id']);
+const CLAUDE_CONFIG_DIR = String(process.env.CLAUDE_CONFIG_DIR || '');
+const path = require('node:path');
+// Privacy guard: this fixture APPENDS a fake thread. Writing one into the invoking user's real
+// `~/.claude/projects/` would pollute real Claude Code history (it would show up in `claude
+// --resume`), so the real config dir is refused outright. The real home comes from the passwd
+// entry (`os.userInfo().homedir`), NOT `os.homedir()` -- the latter follows $HOME, which every
+// hermetic harness (and this guard's own test) pins to a temp dir, so it can never see the
+// difference between an isolated config dir and the owner's.
+function isRealClaudeConfigDir(dir) {
+  try {
+    return path.resolve(dir) === path.join(path.resolve(require('node:os').userInfo().homedir), '.claude');
+  } catch { return true; }
+}
+function claudeTranscriptPath() {
+  if (!SESSION_ID || !CLAUDE_CONFIG_DIR) return null;
+  if (isRealClaudeConfigDir(CLAUDE_CONFIG_DIR)) { traceFile({ event: 'transcript-skip', reason: 'real-config-dir' }); return null; }
+  try {
+    // <this fixture>/../../../lib/resume-cwd.js == the checkout CTM launched us from.
+    const resumeCwd = require(path.join(__dirname, '..', '..', '..', 'lib', 'resume-cwd.js'));
+    const dir = resumeCwd.claudeProjectDirForCwd(process.cwd(), {
+      claudeConfigDir: CLAUDE_CONFIG_DIR,
+      homeDir: String(process.env.HOME || ''),
+    });
+    if (!dir) { traceFile({ event: 'transcript-skip', reason: 'no-project-dir' }); return null; }
+    return path.join(dir, `${SESSION_ID}.jsonl`);
+  } catch (err) {
+    // Never fatal to the TUI, never silent either: the trace file names why the resume evidence is absent.
+    traceFile({ event: 'transcript-skip', reason: `encoder-error:${(err && err.message) || err}` });
+    return null;
+  }
+}
+const transcriptPath = claudeTranscriptPath();
+function appendTranscript(record) {
+  if (!transcriptPath) return;
+  try {
+    require('node:fs').mkdirSync(path.dirname(transcriptPath), { recursive: true });
+    require('node:fs').appendFileSync(transcriptPath, JSON.stringify(record) + '\n');
+  } catch { /* best-effort resume evidence; never fatal to the TUI */ }
+}
+if (transcriptPath) {
+  // Identity record first, so the file exists even if a resume lands before the first prompt.
+  appendTranscript({
+    type: 'assistant', sessionId: SESSION_ID, uuid: crypto.randomUUID(),
+    timestamp: new Date().toISOString(), cwd: process.cwd(),
+    message: { id: 'msg_fake_slash_boot', type: 'message', role: 'assistant', model: MODEL, content: [{ type: 'text', text: `${VERSION} ready` }] },
+  });
+}
+function recordSubmittedPrompt(text) {
+  if (!transcriptPath) return;
+  appendTranscript({
+    type: 'assistant', sessionId: SESSION_ID, uuid: crypto.randomUUID(),
+    timestamp: new Date().toISOString(), cwd: process.cwd(),
+    message: { id: `msg_fake_slash_${crypto.randomBytes(6).toString('hex')}`, type: 'message', role: 'assistant', model: MODEL, content: [{ type: 'text', text: `fake reply to: ${String(text).slice(0, 200)}` }] },
+  });
+}
+
+// ── TUI state ───────────────────────────────────────────────────────────────────────────────────
+// `mode` is the one live widget on screen. `ready` is the idle composer; every other mode REPLACES
+// the composer region with that widget (the way a real vendor dialog does).
+let mode = 'ready';
+const transcript = [];      // completed lines shown above the composer region
+let composer = '';          // text currently typed into the idle composer
+let message = '';           // transient line printed just above the composer (e.g. "Login successful")
+let loginHighlight = 0;     // /login menu highlighted option (0-based)
+let loginCode = '';         // /login url-state typed code
+let loginUrl = '';          // /login generated URL (stable for the life of the state)
+let modelIndex = 1;         // /model picker selected index (0-based)
+// The layered `/config` panel. `configFocus` is the layer Esc peels; `configSearch` is the
+// panel's search box, which the real CLI can end up holding the typed command in (see configPanelLines).
+let configFocus = 'search'; // 'search' | 'body'
+let configSearch = '';      // text currently in the panel's search box
+let pasteCapture = null;    // non-null while inside a bracketed paste (ESC[200~ ... ESC[201~)
+let bracketedPaste = false; // ESC[?2004h state
+// The `working` (in-flight) state. Entered by the fixture-only input `work <seconds>` at the
+// ready composer; it repaints an elapsed-seconds + token counter every WORK_TICK_MS and returns to
+// `ready` on its own when the time runs out, or immediately on Esc ("Interrupted"). See the README's
+// screen-grammar table.
+const WORK_TICK_MS = 250;   // the repaint cadence of the in-flight line
+let workMs = 0;             // total in-flight duration the `work <seconds>` input asked for
+let workStartedAt = 0;      // Date.now() when the state was entered
+let workTimer = null;       // the repaint interval handle
+
+function newLoginUrl() {
+  return 'https://login.example.invalid/oauth/authorize?code=true&client_id=fake'
+    + '&response_type=code&state=' + crypto.randomBytes(20).toString('hex')
+    + '&scope=user%3Ainference+org%3Aread+offline_access';
+}
+
+// ── painting ────────────────────────────────────────────────────────────────────────────────────
+// The composer region is the bottom four rows: a rule, the composer line, a rule, the footer. Every
+// other mode paints its widget into those rows instead. Row 1 is the title, rows 2..N-4 hold the
+// scrollback tail. Rows are repainted by cursor address (never ESC[2J in place), like a real TUI.
+const GLYPH = '❯'; // ❯  -- the composer glyph CTM's PROMPT_GLYPH_RE / CLAUDE_PROMPT_LINE_RE match
+const RULE_CHAR = '─'; // ─
+const BOX = { tl: '╭', tr: '╮', bl: '╰', br: '╯', h: '─', v: '│' };
+
+function padTo(text, width) {
+  const visible = stripAnsi(text).length;
+  return text + ' '.repeat(Math.max(0, width - visible));
+}
+function stripAnsi(s) {
+  return String(s).replace(/\x1b\[[0-9;?]*[ -/]*[@-~]/g, '').replace(/\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)/g, '');
+}
+
+function composerLines() {
+  const w = cols();
+  // Real Claude Code draws the two composer rules coloured fg 244, not default. Colour them so
+  // the fixture's `ready` screen reproduces the
+  // exact rule / composer / rule shape the option-block detector must reject. Text is unchanged.
+  const rule = '\x1b[38;5;244m' + RULE_CHAR.repeat(w) + '\x1b[0m';
+  return [rule, GLYPH + ' ' + composer, rule, '? for shortcuts'];
+}
+
+function statusPanelLines() {
+  // The panel lays out to the PTY's CURRENT columns — the box is exactly
+  // `cols` wide — so a phone that borrows the geometry (160 → the phone's own width) sees it redraw on
+  // SIGWINCH instead of a desktop-width box it has to scroll. `process.stdout.on('resize', paint)` below
+  // already re-runs this on every resize.
+  const w = cols();
+  const inner = w - 2;
+  const row = (text) => BOX.v + padTo(' ' + text, inner) + BOX.v;
+  const top = BOX.tl + BOX.h.repeat(inner) + BOX.tr;
+  const bottom = BOX.bl + BOX.h.repeat(inner) + BOX.br;
+  return [
+    top,
+    row('Status'),
+    row(''),
+    row('Version:   ' + VERSION),
+    row('Model:     ' + MODEL),
+    row('Account:   ' + ACCOUNT),
+    row(''),
+    // ONE row deliberately longer than 48 columns: it fits inside a desktop box (160) and is visibly too
+    // wide for a phone-width box, which the readable grid fixes (sideways scroll, no scale).
+    row('Session:  4 workers · well past forty-eight columns on a phone'),
+    row(''),
+    row('Esc to close'),
+    bottom,
+  ];
+}
+
+function loginMenuLines() {
+  const lines = ['Select login method:', ''];
+  LOGIN_OPTIONS.forEach((label, i) => {
+    // Real Claude colours the selection gutter glyph fg 153, with the
+    // option text after it plain. Colour the glyph so the fixture reproduces the real gutter convention
+    // the detector's rule (a) needs (a marker drawn in the same style as its text is not a gutter). The
+    // visible text is unchanged.
+    const cursor = i === loginHighlight ? '\x1b[38;5;153m' + GLYPH + '\x1b[0m ' : '  ';
+    lines.push(`${cursor}${i + 1}. ${label}`);
+  });
+  return lines;
+}
+
+function loginUrlLines() {
+  const w = cols();
+  const osc = '\x1b]8;;' + loginUrl + '\x1b\\' + loginUrl + '\x1b]8;;\x1b\\';
+  return [
+    "Browser didn't open? Use the url below to sign in:",
+    '',
+    osc,
+    '',
+    'Paste code here if prompted > ' + loginCode,
+  ];
+}
+
+function modelPickerLines() {
+  const lines = ['Select model:', ''];
+  MODELS.forEach((name, i) => {
+    // Arrow-only picker: NO digits, NO cursor glyph. The selected row is shown ONLY by inverse video.
+    lines.push(i === modelIndex ? '\x1b[7m  ' + name + '  \x1b[27m' : '  ' + name);
+  });
+  lines.push('', 'Enter to confirm · Esc to exit');
+  return lines;
+}
+
+// A LAYERED full-screen panel — the shape the real Claude Code `/config` has on v2.1.332
+// (observed: Esc #1 leaves the search field, Esc #2 closes the panel). Esc is consumed ONE LAYER PER
+// KEY, so a single Esc can never close it:
+//   * `configFocus === 'search'` with text in the box  → Esc #1 clears the text (still in the field),
+//   * `configFocus === 'search'`, box empty            → Esc leaves the field for the panel body,
+//   * `configFocus === 'body'`                         → Esc closes the panel.
+// A clean `/config` therefore costs TWO Esc; the phone path's seeded search box (the literal `/config`
+// in the box) costs THREE — the exact 2-vs-3 layering the real CLI showed, and the case the phone's
+// bounded Close escalation (three Esc in total per tap) is built for.
+function configPanelLines() {
+  const w = cols();
+  const inner = w - 2;
+  const row = (text) => BOX.v + padTo(' ' + text, inner) + BOX.v;
+  const top = BOX.tl + BOX.h.repeat(inner) + BOX.tr;
+  const bottom = BOX.bl + BOX.h.repeat(inner) + BOX.br;
+  const searchRow = configFocus === 'search'
+    ? (configSearch ? `⌕ ${configSearch}` : '⌕ Search settings…')
+    : '  Search settings…';
+  const footer = configFocus === 'search'
+    ? '↓ to navigate · ↑ to switch tabs · Esc to go back'
+    : '↑/↓ to navigate · Space to toggle · / to search · Esc to close';
+  return [
+    top,
+    row('Settings'),
+    row(''),
+    row(searchRow),
+    row(''),
+    row('Show tips                on'),
+    row('Auto-compact             on'),
+    row('Theme                    dark'),
+    row(''),
+    row(footer),
+    bottom,
+  ];
+}
+
+// The `working` widget (re-drawn in this fixture's own composer geometry): the
+// in-flight status line, then the composer `❯` between two rules, then a footer that names
+// `esc to interrupt` the way a real in-flight turn does. The elapsed seconds and the (`↓ N.Nk tokens`)
+// counter are derived from wall-clock, so every 250 ms repaint moves them — the churn that used to
+// change the viewport fingerprint under the phone's feet.
+function workingLines() {
+  const w = cols();
+  const rule = '\x1b[38;5;244m' + RULE_CHAR.repeat(w) + '\x1b[0m';
+  const elapsed = Math.max(0, Math.floor((Date.now() - workStartedAt) / 1000));
+  const tokens = (elapsed * 0.08).toFixed(1);
+  const spinner = '\x1b[38;5;153m·\x1b[0m Sock-hopping… (' + elapsed + 's · ↓ ' + tokens + 'k tokens)';
+  return [spinner, rule, GLYPH, rule, '  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt'];
+}
+
+function widgetLines() {
+  if (mode === 'config') return configPanelLines();
+  if (mode === 'status') return statusPanelLines();
+  if (mode === 'login-menu') return loginMenuLines();
+  if (mode === 'login-url') return loginUrlLines();
+  if (mode === 'model') return modelPickerLines();
+  if (mode === 'working') return workingLines();
+  return composerLines();
+}
+
+function screenLines() {
+  const R = rows();
+  const lines = new Array(R).fill('');
+  lines[0] = `Claude Code ${VERSION}`;
+  const widget = widgetLines();
+  const widgetTop = R - widget.length; // bottom-anchored
+  // scrollback tail fills rows 1..widgetTop-1 (a single blank separator row before the widget)
+  const tailRows = Math.max(0, widgetTop - 1);
+  const tail = transcript.slice(-tailRows);
+  for (let i = 0; i < tail.length; i += 1) lines[i + 1] = tail[i];
+  if (message && widgetTop - 1 - 0 > 0) lines[widgetTop - 1] = message;
+  for (let i = 0; i < widget.length; i += 1) lines[widgetTop + i] = widget[i];
+  return lines;
+}
+
+function paint() {
+  const lines = screenLines();
+  let out = '\x1b[?2026h'; // synchronized output frame (the shape CTM's rendered-frame probe reads)
+  for (let i = 0; i < lines.length; i += 1) {
+    out += `\x1b[${i + 1};1H\x1b[0m\x1b[K` + lines[i];
+  }
+  out += '\x1b[?2026l';
+  process.stdout.write(out);
+}
+
+// ── transitions ─────────────────────────────────────────────────────────────────────────────────
+function backToReady() {
+  mode = 'ready';
+  composer = '';
+  paint();
+}
+
+function submitComposer() {
+  const text = composer;
+  composer = '';
+  recordSubmittedPrompt(text);
+  // Fixture-only input: `work <seconds>` at the ready composer starts a `working` turn that
+  // repaints until the time runs out (or Esc interrupts it). It is the fixture's way to hold a real
+  // in-flight screen still while a test classifies it; no real CLI input reaches it.
+  const work = /^work\s+(\d+)$/.exec(text);
+  if (work) { startWorking(Number(work[1])); return; }
+  if (text.startsWith('/')) {
+    if (text === '/status') { mode = 'status'; paint(); return; }
+    if (text === '/config') { mode = 'config'; configFocus = 'search'; configSearch = ''; paint(); return; }
+    if (text === '/login') { mode = 'login-menu'; loginHighlight = 0; loginCode = ''; loginUrl = newLoginUrl(); setBracketedPaste(true); paint(); return; }
+    if (text === '/model') { mode = 'model'; modelIndex = 1; paint(); return; }
+    transcript.push(`Unknown slash command: ${text}`);
+    paint();
+    return;
+  }
+  transcript.push(`● echo: ${text}`); // ● echo: <text>
+  paint();
+}
+
+function setBracketedPaste(on) {
+  if (bracketedPaste === on) return;
+  bracketedPaste = on;
+  process.stdout.write(on ? '\x1b[?2004h' : '\x1b[?2004l');
+}
+
+// ── the working (in-flight) turn ────────────────────────────────────────────────────────────────
+function stopWorkingTimer() {
+  if (workTimer !== null) { clearInterval(workTimer); workTimer = null; }
+}
+
+// Enter `working` for `seconds`; the first frame paints immediately, then every WORK_TICK_MS until
+// the budget elapses (returning to ready with a passive completion line, the way a real turn settles).
+function startWorking(seconds) {
+  stopWorkingTimer();
+  workMs = Math.max(0, seconds) * 1000;
+  workStartedAt = Date.now();
+  mode = 'working';
+  paint();
+  workTimer = setInterval(() => {
+    if (Date.now() - workStartedAt >= workMs) { finishWorking(); return; }
+    paint();
+  }, WORK_TICK_MS);
+  workTimer.unref?.();
+}
+
+function finishWorking() {
+  stopWorkingTimer();
+  transcript.push(`✻ Worked for ${Math.max(1, Math.round(workMs / 1000))}s`);
+  mode = 'ready';
+  paint();
+}
+
+// Esc during a turn: the real CLI prints "Interrupted" and drops back to the ready composer.
+function interruptWorking() {
+  stopWorkingTimer();
+  transcript.push('⎿ Interrupted');
+  mode = 'ready';
+  paint();
+}
+
+function chooseLoginMethod(index) {
+  loginHighlight = index;
+  transcript.length = 0;
+  message = '';
+  mode = 'login-url';
+  paint();
+}
+
+function submitLoginCode() {
+  if (loginCode === EXPECTED_CODE) {
+    setBracketedPaste(false);
+    transcript.length = 0;
+    transcript.push('Login successful');
+    message = '';
+    mode = 'ready';
+    paint();
+    return;
+  }
+  transcript.length = 0;
+  message = 'Invalid code';
+  loginCode = '';
+  paint();
+}
+
+function commitModel() {
+  transcript.push(`Set model to ${MODELS[modelIndex]}`);
+  mode = 'ready';
+  paint();
+}
+
+// ── raw input parsing ───────────────────────────────────────────────────────────────────────────
+// One byte-level parser handles the escape sequences a real TUI must: arrow keys (ESC[A..D), the
+// bracketed-paste markers (ESC[200~/ESC[201~), and a bare ESC used to dismiss a dialog.
+function handleChunk(raw) {
+  trace(raw);
+  traceFile({ event: 'stdin', hex: hex(raw) });
+  let i = 0;
+  while (i < raw.length) {
+    const ch = raw[i];
+    if (ch === '\x1b') {
+      // bracketed paste
+      if (raw.startsWith('\x1b[200~', i)) { pasteCapture = ''; i += 6; continue; }
+      if (raw.startsWith('\x1b[201~', i)) {
+        const pasted = pasteCapture || '';
+        pasteCapture = null;
+        routeText(pasted, /* submit */ false);
+        i += 6;
+        continue;
+      }
+      const seq = raw.slice(i, i + 3);
+      if (seq === '\x1b[A') { onArrow('up'); i += 3; continue; }
+      if (seq === '\x1b[B') { onArrow('down'); i += 3; continue; }
+      if (seq === '\x1b[C' || seq === '\x1b[D') { i += 3; continue; } // left/right: no-op
+      // a longer CSI (e.g. mouse/OSC): skip the whole sequence up to its final byte
+      if (raw[i + 1] === '[' || raw[i + 1] === ']') {
+        let j = i + 2;
+        while (j < raw.length && !/[\x40-\x7e]/.test(raw[j])) j += 1;
+        i = j + 1;
+        continue;
+      }
+      onEscape();
+      i += 1;
+      continue;
+    }
+    if (ch === '\x04') { // Ctrl-D: the shell-style EOF -- quit only at an empty ready composer
+      if (mode === 'ready' && composer === '') { noteExit('ctrl-d'); process.exit(0); }
+      i += 1;
+      continue;
+    }
+    if (ch === '\r' || ch === '\n') { onEnter(); i += 1; continue; }
+    routeText(ch, /* submit */ false);
+    i += 1;
+  }
+}
+
+function routeText(text, _submit) {
+  if (!text) return;
+  if (pasteCapture !== null) { pasteCapture += text; return; }
+  if (mode === 'ready') composer += text;
+  else if (mode === 'model') { /* digits ignored: arrow-only picker */ }
+  else if (mode === 'working') { /* the turn is in flight: typed text is ignored, as a real one is */ }
+  else if (mode === 'config') {
+    // Text arriving while the panel is up lands in its search box — the real CLI's own behaviour, and
+    // the reason a phone send that is retyped while the panel is open seeds `⌕ /config`.
+    if (configFocus === 'search') { configSearch += text; paint(); }
+  }
+  else if (mode === 'login-menu') {
+    const digit = text.match(/^[1-3]$/);
+    if (digit) chooseLoginMethod(Number(text) - 1);
+  } else if (mode === 'login-url') loginCode += text;
+}
+
+function onArrow(dir) {
+  if (mode === 'login-menu') {
+    loginHighlight = dir === 'up' ? Math.max(0, loginHighlight - 1) : Math.min(LOGIN_OPTIONS.length - 1, loginHighlight + 1);
+    paint();
+  } else if (mode === 'model') {
+    modelIndex = dir === 'up' ? Math.max(0, modelIndex - 1) : Math.min(MODELS.length - 1, modelIndex + 1);
+    paint();
+  }
+}
+
+function onEnter() {
+  if (mode === 'ready') submitComposer();
+  else if (mode === 'login-menu') chooseLoginMethod(loginHighlight);
+  else if (mode === 'login-url') submitLoginCode();
+  else if (mode === 'model') commitModel();
+  // status: Enter is a no-op
+}
+
+function onEscape() {
+  if (mode === 'config') {
+    // One layer per Esc: clear the search text, then leave the search field, then close the panel.
+    if (configFocus === 'search' && configSearch) { configSearch = ''; paint(); return; }
+    if (configFocus === 'search') { configFocus = 'body'; paint(); return; }
+    mode = 'ready';
+    transcript.push('⎿ Config dialog dismissed');
+    paint();
+    return;
+  }
+  if (mode === 'status') { mode = 'ready'; transcript.push('⎿ Status dialog dismissed'); paint(); }
+  else if (mode === 'login-menu' || mode === 'login-url') { setBracketedPaste(false); backToReady(); }
+  else if (mode === 'model') backToReady();
+  else if (mode === 'working') interruptWorking();
+  // ready: bare Esc is a no-op
+}
+
+// ── boot ────────────────────────────────────────────────────────────────────────────────────────
+// A real vendor TUI holds its PTY open until the user quits. This one must do the same: it keeps
+// stdin in flowing mode and holds the event loop open forever, so the ONLY ways out are Ctrl-D on an
+// empty ready composer (the shell-style EOF) or SIGTERM/SIGHUP/SIGINT (a real teardown). An EOF on
+// stdin alone (CTM's PTY closing) is recorded and then tolerated, never treated as "quit" — that
+// distinction is what the crash turned on (see CTM_FAKE_SLASH_TRACE_FILE above).
+process.stdin.setEncoding('utf8');
+if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') process.stdin.setRawMode(true);
+process.stdin.resume();
+process.stdin.on('data', handleChunk);
+process.stdin.on('end', () => { noteExit('stdin-end'); traceFile({ event: 'stdin-end' }); });
+process.stdin.on('close', () => { traceFile({ event: 'stdin-close' }); });
+process.stdout.on('resize', paint);
+paint();
+setInterval(() => {}, 1e9); // hold the terminal open like a real TUI

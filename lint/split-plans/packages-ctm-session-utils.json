@@ -1,0 +1,261 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/session-utils.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          481,
+          485
+        ],
+        [
+          666,
+          668
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/session-utils",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pushMemda",
+      "id": "01-push-memda",
+      "names": [
+        "_sessionUtilsTranscriptEntryModels",
+        "inferModelProvider",
+        "messageText",
+        "shouldSkipLegacyMemdaSessionFile",
+        "isExpectedDiscoveryAbsence",
+        "handleDiscoveryError",
+        "discoveryCheckpoint",
+        "pushMemdaSessionFiles",
+        "codexSessionRoots",
+        "pushCodexSessionFiles",
+        "listMemdaSessionKeys",
+        "memdaSessionEntry",
+        "pushMemdaSessionFilesAsync",
+        "listCodexRolloutPaths",
+        "pushCodexSessionFilesAsync",
+        "parseSessionFile",
+        "getAllSessionFiles",
+        "listBoundedSegmentKeys"
+      ],
+      "ranges": [
+        [
+          21,
+          33
+        ],
+        [
+          33,
+          44
+        ],
+        [
+          44,
+          50
+        ],
+        [
+          50,
+          61
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          65,
+          70
+        ],
+        [
+          70,
+          74
+        ],
+        [
+          74,
+          101
+        ],
+        [
+          101,
+          108
+        ],
+        [
+          108,
+          149
+        ],
+        [
+          149,
+          166
+        ],
+        [
+          166,
+          175
+        ],
+        [
+          175,
+          186
+        ],
+        [
+          186,
+          206
+        ],
+        [
+          206,
+          216
+        ],
+        [
+          216,
+          438
+        ],
+        [
+          438,
+          481
+        ],
+        [
+          485,
+          547
+        ]
+      ]
+    },
+    {
+      "alias": "boundedDiscovery",
+      "id": "02-bounded-discovery",
+      "names": [
+        "boundedDiscoveryWalk",
+        "appendUnboundedTail",
+        "getAllSessionFilesAsync",
+        "listAllClaudeProjectEntries",
+        "localCodexRolloutMetadataBatch"
+      ],
+      "ranges": [
+        [
+          547,
+          605
+        ],
+        [
+          605,
+          621
+        ],
+        [
+          621,
+          637
+        ],
+        [
+          637,
+          663
+        ],
+        [
+          663,
+          666
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "91affb3b6c7dc8e6a12a826281e334bd98df003042942258d43dc3adab7deba8",
+  "state": {
+    "bound": [
+      "isMainThread",
+      "memdaTranscript",
+      "sessionIds",
+      "claudeDesktopSessions",
+      "discoveryCursorKey",
+      "applyPreparedProjectEntries",
+      "codexRolloutIdFromPath",
+      "readCodexRolloutMetadata",
+      "resolveCodexRolloutMetadataForPending",
+      "decodeProjectEntry",
+      "resetDecodeProjectEntryMemo",
+      "normalizeClaudeModelId",
+      "classifyClaudeSelection",
+      "fsp"
+    ],
+    "kinds": {
+      "applyPreparedProjectEntries": "const",
+      "classifyClaudeSelection": "const",
+      "claudeDesktopSessions": "const",
+      "codexRolloutIdFromPath": "const",
+      "decodeProjectEntry": "const",
+      "discoveryCursorKey": "const",
+      "fs": "const",
+      "fsp": "const",
+      "isMainThread": "const",
+      "normalizeClaudeModelId": "const",
+      "os": "const",
+      "path": "const",
+      "readCodexRolloutMetadata": "const",
+      "resetDecodeProjectEntryMemo": "const",
+      "resolveCodexRolloutMetadataForPending": "const",
+      "sessionIds": "const",
+      "memdaTranscript": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "os"
+    ]
+  },
+  "target": 668,
+  "version": 1
+}

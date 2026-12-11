@@ -1,0 +1,6 @@
+{"timestamp":"2026-10-02T09:30:00.000Z","ordinal":1,"type":"session_meta","payload":{"id":"01a00000-0000-7000-8000-000000000002","cwd":"/repo"}}
+{"timestamp":"2026-10-02T09:30:01.000Z","ordinal":2,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"rg -n worker lib\"}","call_id":"w-read-1"}}
+{"timestamp":"2026-10-02T09:30:02.000Z","ordinal":3,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-read-1","output":"lib/w.js:1: worker"}}
+{"timestamp":"2026-10-02T09:30:03.000Z","ordinal":4,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":10}}}}
+{"timestamp":"2026-10-02T09:31:00.000Z","ordinal":5,"type":"response_item","payload":{"type":"function_call","name":"sleep","arguments":"{\"duration_ms\":30000}","call_id":"w-sleep-1"}}
+{"timestamp":"2026-10-02T09:31:30.000Z","ordinal":6,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-sleep-1","output":"slept 30s"}}

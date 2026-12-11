@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests-integration/conversation-storage-v2-migration.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "80b0784cff90fc5f235a04f75522603fed4d248c0da47eb5cb9acf9760de3f58",
+  "state": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/state.js",
+  "files": [
+    "packages/ctm/tests-integration/conversation-storage-v2-migration.test.js",
+    "packages/ctm/tests-integration/conversation-storage-v2-migration.test/state.js",
+    "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+    "packages/ctm/tests-integration/conversation-storage-v2-migration.test/init/01.js",
+    "packages/ctm/tests-integration/conversation-storage-v2-migration.test/init/02.js"
+  ],
+  "names": {
+    "oldGenerationFixture": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+    "assertEventualLifetimes": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+    "freshMemdaBrainDb": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+    "memdaColumns": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+    "insertByteBackfillGapRow": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+      "name": "oldGenerationFixture",
+      "originalLine": 11
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+      "name": "assertEventualLifetimes",
+      "originalLine": 43
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+      "name": "freshMemdaBrainDb",
+      "originalLine": 320
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+      "name": "memdaColumns",
+      "originalLine": 335
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-v2-migration.test/parts/01-old-generation.js",
+      "name": "insertByteBackfillGapRow",
+      "originalLine": 503
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,29 @@
+[refresh] committed 0123456789abcdef0123456789abcdef01234567 (tree 89abcdef0123456789abcdef0123456789abcdef)
+[gate] job=b-01m0000000000000000000000 train=0123456789abcdef0123456789abcdef01234567 base=abcdef0123456789abcdef0123456789abcdef01 tip=0123456789abcdef0123456789abcdef01234567 tree=89abcdef0123456789abcdef0123456789abcdef
+[cachePaths] node_modules packages/ctm/node_modules memda/node_modules create-memda/node_modules ctm-relay/node_modules plugins/relay/node_modules shared/relay-runtime/node_modules
+$ bash bin/test-gate.sh --commit --staged-snapshot --fail-fast --root "$LAND_TRAIN" --evidence-root "$(git rev-parse --path-format=absolute --git-common-dir)/landing/evidence/$LAND_JOB" --selection-out "$LAND_SELECTION_OUT" --plan-base "$LAND_BASE"
+[test-gate] failing: phase=ctm-lint rc=1 at=2020-01-01T00:00:00Z
+[test-gate] progress group=G0 phase=ctm-lint state=finished rc=1 elapsed=1s bytes=1 log=/tmp/ctm-memda-gate.XXXXXX/ctm-lint.log
+[test-gate] fail-fast: ctm-lint FAILED; stopping 0 running phase(s)
+[test-gate] >>> ctm-lint
+
+> @memda/ctm@1.0.0 lint
+> node ../bin/lint-parallel.js --config lint/lint-chain.json
+[lint-parallel] PASS node bin/xterm-dom-contract-lint.js (1ms)
+[lint-parallel] PASS node bin/overlay-mount-lint.js (1ms)
+[lint-parallel] PASS node ../bin/dangling-global-lint.js --client (1ms)
+[lint-parallel] PASS node ../bin/dangling-global-lint.js --server (1ms)
+[lint-parallel] PASS node ../bin/dangling-global-lint.js --specs (1ms)
+[lint-parallel] FAIL node ../bin/file-size-lint.js --config lint/file-size.config.json (1ms)
+[file-size-lint] failed
+  - public/index.html: 12345 lines exceeds its freeze 12344 (frozen files only shrink). Split it: node bin/split-file.js plan public/index.html
+A ceiling moves only in an isolated ratchet commit by the lead. If you are a delegated worker: do not compact or refactor to fit; report the overage.
+An over-cap file is split with bin/split-file.js, never raised.
+
+[lint-parallel] PASS node ../bin/flag-lint.js --config lint/flag-read.config.json (1ms)
+[lint-parallel] PASS node ../bin/codex-version-literal-lint.js (1ms)
+[lint-parallel] PASS node ../bin/legacy-home-dir-lint.js --root .. (1ms)
+[lint-parallel] PASS node ../bin/layout-literal-lint.js (1ms)
+[lint-parallel] 78 scripts, 1 failed, wall 1ms, slowest: node ../bin/layout-literal-lint.js (1ms)
+[test-gate] FAIL  ctm-lint (exit 1, 10s wall, 100.0 cpu-s, 1.0 cores, idle@start 1.0, foreign-test-procs 1)
+

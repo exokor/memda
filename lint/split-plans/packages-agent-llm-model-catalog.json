@@ -1,0 +1,282 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/model-catalog.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          22,
+          32
+        ],
+        [
+          32,
+          49
+        ],
+        [
+          656,
+          671
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/model-catalog",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "buildCoding",
+      "id": "01-build-coding",
+      "names": [
+        "buildCodingModelCatalog"
+      ],
+      "ranges": [
+        [
+          49,
+          127
+        ]
+      ]
+    },
+    {
+      "alias": "displayName",
+      "id": "02-display-name",
+      "names": [
+        "sharedNegativeCacheOpts",
+        "buildSessionModelCatalog",
+        "groupSessionRows",
+        "contextWindowForPreferred",
+        "compareRoutes",
+        "regionRankOf",
+        "sessionModelEntry",
+        "publicSessionRoute",
+        "normalizeProviderEntry",
+        "normalizeSessionProvider",
+        "inferSessionCapabilities",
+        "parseCapabilitiesObject",
+        "displayNameForSessionModel",
+        "displayNameFromCanonicalModelId",
+        "titleWords",
+        "titleToken",
+        "routeRank",
+        "catalogRouteRank",
+        "routeAvailabilityState",
+        "providerSort"
+      ],
+      "ranges": [
+        [
+          127,
+          146
+        ],
+        [
+          146,
+          218
+        ],
+        [
+          218,
+          295
+        ],
+        [
+          295,
+          329
+        ],
+        [
+          329,
+          344
+        ],
+        [
+          344,
+          351
+        ],
+        [
+          351,
+          400
+        ],
+        [
+          400,
+          419
+        ],
+        [
+          419,
+          429
+        ],
+        [
+          429,
+          464
+        ],
+        [
+          464,
+          478
+        ],
+        [
+          478,
+          490
+        ],
+        [
+          490,
+          502
+        ],
+        [
+          502,
+          517
+        ],
+        [
+          517,
+          525
+        ],
+        [
+          525,
+          532
+        ],
+        [
+          532,
+          549
+        ],
+        [
+          549,
+          553
+        ],
+        [
+          553,
+          560
+        ],
+        [
+          560,
+          565
+        ]
+      ]
+    },
+    {
+      "alias": "manifestModels",
+      "id": "03-manifest-models",
+      "names": [
+        "manifestModelsForProvider",
+        "normalizeCatalogModel",
+        "codingCatalogReason",
+        "mergePurposes",
+        "isVersionedModel",
+        "wireModelId"
+      ],
+      "ranges": [
+        [
+          565,
+          578
+        ],
+        [
+          578,
+          610
+        ],
+        [
+          610,
+          629
+        ],
+        [
+          629,
+          640
+        ],
+        [
+          640,
+          644
+        ],
+        [
+          644,
+          656
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "895022010a9c9faffca439211594fa83ec5ae63aae57af49e0d1bf9b6d9ec37c",
+  "state": {
+    "bound": [
+      "codingCapabilityReason",
+      "codingCapabilityReasonWithNegativeCache",
+      "isNonCodingModel",
+      "normalizeCapabilities",
+      "connectionKind",
+      "connectionLabel",
+      "modelFactsCore",
+      "resolveReasoningControl",
+      "intersectReasoningControls",
+      "routeRankPolicyStage",
+      "reasoningParamsForRoute",
+      "routeReasoningLevels",
+      "routeModelReasoningLevels",
+      "KNOWN_MAKER_TYPES",
+      "canonicalModelId",
+      "canonicalProviderType",
+      "makerLabel",
+      "normalizeRouteModelIdentity",
+      "orderRoutes",
+      "rowIdentity",
+      "stripSessionModelAlias",
+      "PROVIDER_LABELS"
+    ],
+    "kinds": {
+      "KNOWN_MAKER_TYPES": "const",
+      "PROVIDER_LABELS": "const",
+      "canonicalModelId": "const",
+      "canonicalProviderType": "const",
+      "codingCapabilityReason": "const",
+      "codingCapabilityReasonWithNegativeCache": "const",
+      "connectionKind": "const",
+      "connectionLabel": "const",
+      "intersectReasoningControls": "const",
+      "isNonCodingModel": "const",
+      "makerLabel": "const",
+      "modelFactsCore": "const",
+      "normalizeCapabilities": "const",
+      "normalizeRouteModelIdentity": "const",
+      "orderRoutes": "const",
+      "reasoningParamsForRoute": "const",
+      "resolveReasoningControl": "const",
+      "routeModelReasoningLevels": "const",
+      "routeRankPolicyStage": "const",
+      "routeReasoningLevels": "const",
+      "rowIdentity": "const",
+      "stripSessionModelAlias": "const"
+    },
+    "mutable": [],
+    "pure": []
+  },
+  "target": 536,
+  "version": 1
+}

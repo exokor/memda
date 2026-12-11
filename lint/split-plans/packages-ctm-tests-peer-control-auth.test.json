@@ -1,0 +1,513 @@
+{
+  "cap": 1500,
+  "date": "2026-12-02",
+  "entry": "packages/ctm/tests/peer-control-auth.test.js",
+  "fragments": [
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/peer-control-auth.01.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p12",
+        "p13",
+        "p14",
+        "p15",
+        "p16",
+        "p17",
+        "p18",
+        "p19",
+        "p20",
+        "p21",
+        "p22",
+        "p23",
+        "p24",
+        "p25",
+        "p26",
+        "p27",
+        "p28"
+      ],
+      "units": [
+        {
+          "range": [
+            179,
+            249
+          ]
+        },
+        {
+          "range": [
+            251,
+            309
+          ]
+        },
+        {
+          "range": [
+            314,
+            342
+          ]
+        },
+        {
+          "range": [
+            344,
+            424
+          ]
+        },
+        {
+          "range": [
+            426,
+            458
+          ]
+        },
+        {
+          "range": [
+            467,
+            496
+          ]
+        },
+        {
+          "range": [
+            505,
+            603
+          ]
+        },
+        {
+          "range": [
+            612,
+            714
+          ]
+        },
+        {
+          "range": [
+            727,
+            736
+          ]
+        },
+        {
+          "range": [
+            741,
+            759
+          ]
+        },
+        {
+          "range": [
+            763,
+            771
+          ]
+        },
+        {
+          "range": [
+            778,
+            811
+          ]
+        },
+        {
+          "range": [
+            815,
+            824
+          ]
+        }
+      ]
+    },
+    {
+      "nested": null,
+      "path": "packages/ctm/tests/peer-control-auth.02.test.js",
+      "preamble": [
+        "p1",
+        "p2",
+        "p3",
+        "p6",
+        "p8",
+        "p10",
+        "p11",
+        "p18",
+        "p29",
+        "p30",
+        "p31",
+        "p32"
+      ],
+      "units": [
+        {
+          "range": [
+            828,
+            1237
+          ]
+        },
+        {
+          "range": [
+            1247,
+            1336
+          ]
+        },
+        {
+          "range": [
+            1346,
+            1387
+          ]
+        },
+        {
+          "range": [
+            1393,
+            1421
+          ]
+        },
+        {
+          "range": [
+            1446,
+            1499
+          ]
+        }
+      ]
+    }
+  ],
+  "header": [
+    1,
+    0
+  ],
+  "kind": "node-test",
+  "preamble": [
+    {
+      "id": "p1",
+      "names": [
+        "test"
+      ],
+      "range": [
+        23,
+        23
+      ]
+    },
+    {
+      "id": "p2",
+      "names": [
+        "assert"
+      ],
+      "range": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "p3",
+      "names": [
+        "path"
+      ],
+      "range": [
+        25,
+        25
+      ]
+    },
+    {
+      "id": "p4",
+      "names": [
+        "isLoopbackRequest"
+      ],
+      "range": [
+        27,
+        27
+      ]
+    },
+    {
+      "id": "p5",
+      "names": [
+        "resolveAuthContext",
+        "publicAuthContext",
+        "parseScopes"
+      ],
+      "range": [
+        28,
+        28
+      ]
+    },
+    {
+      "id": "p6",
+      "names": [
+        "ALL_SCOPES",
+        "HTTP_AUTH_RULES",
+        "PEER_CONTROL_SCOPE",
+        "WS_AUTH_RULES",
+        "authorize",
+        "getHttpAuthRule",
+        "getWsAuthRule"
+      ],
+      "range": [
+        29,
+        37
+      ]
+    },
+    {
+      "id": "p7",
+      "names": [
+        "PEER_CONTROL_WS_TYPES",
+        "VOCABULARY_HTTP_ROUTES",
+        "NON_PEER_CONTROL_WS_TYPES"
+      ],
+      "range": [
+        40,
+        44
+      ]
+    },
+    {
+      "id": "p8",
+      "names": [
+        "PEER_OWNER_HTTP_ROUTES"
+      ],
+      "range": [
+        51,
+        63
+      ]
+    },
+    {
+      "id": "p9",
+      "names": [
+        "PEER_CONTROL_HTTP_ROUTES"
+      ],
+      "range": [
+        64,
+        64
+      ]
+    },
+    {
+      "id": "p10",
+      "names": [
+        "MEMDA_API"
+      ],
+      "range": [
+        71,
+        71
+      ]
+    },
+    {
+      "id": "p11",
+      "names": [
+        "MEMDA_API_RE"
+      ],
+      "range": [
+        72,
+        72
+      ]
+    },
+    {
+      "id": "p12",
+      "names": [
+        "readRemote"
+      ],
+      "range": [
+        75,
+        75
+      ]
+    },
+    {
+      "id": "p13",
+      "names": [
+        "PEER_ID"
+      ],
+      "range": [
+        77,
+        77
+      ]
+    },
+    {
+      "id": "p14",
+      "names": [
+        "PEER_TOKEN"
+      ],
+      "range": [
+        78,
+        78
+      ]
+    },
+    {
+      "id": "p15",
+      "names": [
+        "PEER_ENV"
+      ],
+      "range": [
+        81,
+        81
+      ]
+    },
+    {
+      "id": "p16",
+      "names": [
+        "RELAY_MARKERS"
+      ],
+      "range": [
+        85,
+        85
+      ]
+    },
+    {
+      "id": "p17",
+      "names": [
+        "getAuthToken"
+      ],
+      "range": [
+        89,
+        95
+      ]
+    },
+    {
+      "id": "p18",
+      "names": [
+        "request"
+      ],
+      "range": [
+        97,
+        104
+      ]
+    },
+    {
+      "id": "p19",
+      "names": [
+        "authFor"
+      ],
+      "range": [
+        106,
+        113
+      ]
+    },
+    {
+      "id": "p20",
+      "names": [
+        "relayPeerRequest"
+      ],
+      "range": [
+        116,
+        126
+      ]
+    },
+    {
+      "id": "p21",
+      "names": [
+        "httpRuleName"
+      ],
+      "range": [
+        129,
+        131
+      ]
+    },
+    {
+      "id": "p22",
+      "names": [
+        "allRuleEntries"
+      ],
+      "range": [
+        133,
+        138
+      ]
+    },
+    {
+      "id": "p23",
+      "names": [
+        "satisfiedNames"
+      ],
+      "range": [
+        140,
+        145
+      ]
+    },
+    {
+      "id": "p24",
+      "names": [
+        "flaggedNames"
+      ],
+      "range": [
+        147,
+        154
+      ]
+    },
+    {
+      "id": "p25",
+      "names": [
+        "setDiff"
+      ],
+      "range": [
+        156,
+        163
+      ]
+    },
+    {
+      "id": "p26",
+      "names": [
+        "expectedPeerControlNames"
+      ],
+      "range": [
+        165,
+        177
+      ]
+    },
+    {
+      "id": "p27",
+      "names": [
+        "BOX_HISTORY_READ_PATHS"
+      ],
+      "range": [
+        720,
+        724
+      ]
+    },
+    {
+      "id": "p28",
+      "names": [
+        "SESSION_MEMORY_PEER_PATHS"
+      ],
+      "range": [
+        776,
+        776
+      ]
+    },
+    {
+      "id": "p29",
+      "names": [
+        "WP12"
+      ],
+      "range": [
+        1427,
+        1427
+      ]
+    },
+    {
+      "id": "p30",
+      "names": [
+        "PEER_BUILDER"
+      ],
+      "range": [
+        1428,
+        1428
+      ]
+    },
+    {
+      "id": "p31",
+      "names": [
+        "recordingHttp"
+      ],
+      "range": [
+        1429,
+        1443
+      ]
+    },
+    {
+      "id": "p32",
+      "names": [
+        "ownerChannel"
+      ],
+      "range": [
+        1444,
+        1444
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "c234f087b2e241a843c4465b7ccb8e58cfcd25df338b014c1f663b8042660693",
+  "target": 1000,
+  "titles": {
+    "count": 18,
+    "sha256": "49c195edcc78c6262d40a263b68833dd02818ad6d68cd051fb9cd84fa3c26fa1"
+  },
+  "version": 1
+}

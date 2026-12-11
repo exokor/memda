@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-provider-adapters.js",
+  "planSha256": "975066f421cc465585a08606f6da100c01e86cfc005b39d186dcf326d645d01b",
+  "files": {
+    "packages/ctm/lib/conversation-provider-adapters/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:sessionTokenUsage",
+          "lines": 3
+        },
+        {
+          "key": "const:STRUCTURED_META_VERSION",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_REASONING_BYTES,admitDurableText,classifyNativePart,normalizeProvider,stableKeyFor",
+          "lines": 1
+        },
+        {
+          "key": "const:userRowKind",
+          "lines": 1
+        },
+        {
+          "key": "const:PROJECTION_AUTHORITY",
+          "lines": 6
+        },
+        {
+          "key": "const:TOOL_METAKINDS",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 2,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/ctm/lib/conversation-provider-adapters/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_projectionSourceHwmEnabled",
+          "lines": 8
+        },
+        {
+          "key": "fn:_explicitDestructiveFlag",
+          "lines": 11
+        },
+        {
+          "key": "fn:normalizeProjectionAuthority",
+          "lines": 9
+        },
+        {
+          "key": "fn:_hash",
+          "lines": 4
+        },
+        {
+          "key": "fn:_messageText",
+          "lines": 6
+        },
+        {
+          "key": "fn:_messageMeta",
+          "lines": 7
+        },
+        {
+          "key": "fn:_renderObject",
+          "lines": 11
+        },
+        {
+          "key": "fn:sourceEventKeyForMessage",
+          "lines": 24
+        },
+        {
+          "key": "fn:messageIdentity",
+          "lines": 20
+        },
+        {
+          "key": "fn:messagesToMutations",
+          "lines": 32
+        },
+        {
+          "key": "fn:_stableJson",
+          "lines": 6
+        },
+        {
+          "key": "fn:sourceCursorFingerprintV2",
+          "lines": 6
+        },
+        {
+          "key": "fn:sourceCursorMatches",
+          "lines": 7
+        },
+        {
+          "key": "fn:_opaqueTurnId",
+          "lines": 11
+        },
+        {
+          "key": "fn:humanTurnIdForMessage",
+          "lines": 10
+        },
+        {
+          "key": "fn:_identityKind",
+          "lines": 13
+        },
+        {
+          "key": "fn:_positionKey",
+          "lines": 9
+        },
+        {
+          "key": "fn:sourcePositionKey",
+          "lines": 25
+        },
+        {
+          "key": "fn:_createdAtMs",
+          "lines": 7
+        },
+        {
+          "key": "fn:_nativeParts",
+          "lines": 15
+        },
+        {
+          "key": "fn:_summaryKind",
+          "lines": 11
+        },
+        {
+          "key": "fn:_truncateToBytes",
+          "lines": 17
+        },
+        {
+          "key": "fn:_storedOwnerAt",
+          "lines": 12
+        },
+        {
+          "key": "fn:_batchOwnerBefore",
+          "lines": 13
+        },
+        {
+          "key": "fn:messagesToDurableItems",
+          "lines": 210
+        },
+        {
+          "key": "fn:_cursorFromOptions",
+          "lines": 24
+        },
+        {
+          "key": "fn:_commitProviderV2",
+          "lines": 23
+        },
+        {
+          "key": "fn:metadataPatchFromMessages",
+          "lines": 17
+        },
+        {
+          "key": "fn:commitProviderSnapshot",
+          "lines": 85
+        },
+        {
+          "key": "fn:commitProviderAppend",
+          "lines": 116
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        }
+      ]
+    }
+  }
+}

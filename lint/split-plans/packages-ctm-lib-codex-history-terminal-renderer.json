@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-history-terminal-renderer.js",
+  "kind": "cjs",
+  "sourceSha256": "e37833afc607ce0898861c6c27da988dcd5e5d8b73c7aae84870afe6ad9fd2a9",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/codex-history-terminal-renderer",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "sgr",
+        "stylize",
+        "charWidth",
+        "strWidth",
+        "wrapToWidth",
+        "truncateToWidth",
+        "fmtTokens",
+        "textAfterMarkerLine",
+        "prettifyToolName",
+        "toolResultStatusLabel",
+        "parseApplyPatchText",
+        "normalizeStructuredPatch",
+        "blankRows",
+        "pickStyleTable",
+        "renderTextBlock",
+        "stripMarkdownInline",
+        "isMarkdownTableSeparator",
+        "formatMarkdownTableRow",
+        "renderMarkdownTextBlock",
+        "renderHeaderBlock",
+        "renderRule",
+        "renderDiff",
+        "messageMeta",
+        "jsonToolResultPreview",
+        "renderMessage",
+        "toolCallPreview",
+        "tokenChipLabel",
+        "stableMessageRowId",
+        "seamSpanKind",
+        "renderOneMessage",
+        "trailingBlankRows",
+        "renderHistoryAnsi",
+        "renderCodexHistoryAnsi"
+      ],
+      "ranges": [
+        [
+          56,
+          62
+        ],
+        [
+          62,
+          70
+        ],
+        [
+          70,
+          101
+        ],
+        [
+          101,
+          107
+        ],
+        [
+          107,
+          155
+        ],
+        [
+          155,
+          172
+        ],
+        [
+          172,
+          184
+        ],
+        [
+          184,
+          193
+        ],
+        [
+          193,
+          200
+        ],
+        [
+          200,
+          214
+        ],
+        [
+          214,
+          251
+        ],
+        [
+          251,
+          269
+        ],
+        [
+          304,
+          310
+        ],
+        [
+          310,
+          327
+        ],
+        [
+          327,
+          343
+        ],
+        [
+          343,
+          364
+        ],
+        [
+          364,
+          370
+        ],
+        [
+          370,
+          376
+        ],
+        [
+          376,
+          454
+        ],
+        [
+          454,
+          462
+        ],
+        [
+          462,
+          474
+        ],
+        [
+          474,
+          499
+        ],
+        [
+          499,
+          505
+        ],
+        [
+          505,
+          524
+        ],
+        [
+          524,
+          660
+        ],
+        [
+          660,
+          673
+        ],
+        [
+          673,
+          686
+        ],
+        [
+          686,
+          700
+        ],
+        [
+          700,
+          708
+        ],
+        [
+          708,
+          721
+        ],
+        [
+          721,
+          727
+        ],
+        [
+          727,
+          783
+        ],
+        [
+          783,
+          797
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          37,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          269,
+          301
+        ],
+        [
+          301,
+          303
+        ],
+        [
+          303,
+          304
+        ],
+        [
+          797,
+          832
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "takeMarkdownTable",
+      "isTableRowLine",
+      "createListTracker",
+      "isLocalPathLikeLink",
+      "renderLocalLinkTarget",
+      "SGR",
+      "STYLE_TABLES",
+      "owned"
+    ],
+    "pure": [
+      "STYLE_TABLE_VERSION",
+      "RESET"
+    ],
+    "kinds": {
+      "takeMarkdownTable": "const",
+      "isTableRowLine": "const",
+      "createListTracker": "const",
+      "isLocalPathLikeLink": "const",
+      "renderLocalLinkTarget": "const",
+      "STYLE_TABLE_VERSION": "const",
+      "SGR": "const",
+      "RESET": "const",
+      "STYLE_TABLES": "const",
+      "owned": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

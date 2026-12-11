@@ -1,0 +1,27 @@
+{
+  "_comment": "Count-ceiling inventory of the underlying session flags that back the four render/input predicates (restoreActive, inputEnabled, hotReady, the 'parked' classification). Same idiom as tools/silent-catch-lint.js's exemptions file: removing a flag here is free; tracking a NEW flag requires adding it here explicitly. tests/render-input-latch-inventory.test.js asserts every flag below has >= 1 assignment to a falsy value somewhere in its listed files — a flag that is only ever written true is a one-way latch (the bug class fixed for _restoreDeferred).",
+  "flags": [
+    {
+      "name": "_restoreDeferred",
+      "predicate": "restoreActive",
+      "files": ["public/index.html"],
+      "note": "Was a one-way latch set by _retryBlockedResume with no clear site. _setSessionRestoreUiState gives it one (public/index.html ~:58290). This is the flag this gate exists to protect."
+    },
+    {
+      "name": "_restoreDeferredStarting",
+      "predicate": "restoreActive",
+      "files": ["public/index.html"]
+    },
+    {
+      "name": "needsAttach",
+      "predicate": "hotReady",
+      "files": ["public/index.html"]
+    },
+    {
+      "name": "_resumeInputReadyGeneration",
+      "predicate": "inputEnabled",
+      "files": ["public/index.html"],
+      "note": "Backs _resumeInputReadySignal(s), which feeds resume.inputReady into public/js/resume-state.js's deriveResumeState -> inputEnabled. A generation number rather than a boolean; falsy (0) when accepted.generation is itself falsy."
+    }
+  ]
+}

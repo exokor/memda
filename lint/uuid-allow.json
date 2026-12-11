@@ -1,0 +1,48 @@
+{
+  "_comment": "The uuid ratchet's hand-proven synthetic tokens. An entry proves ONE UUID-shaped token synthetic for the `routes --check --ratchet` gate; every entry needs `reason`, and carries `owner` and `created`. Give `sha256` (the SHA-256 digest of the lowercased token: node -e \"console.log(require('crypto').createHash('sha256').update(process.argv[1].toLowerCase()).digest('hex'))\" <token>) or `pattern` (a JS regex the token matches), never both. Prefer a placeholder over a listing; a listing is for a fixture whose exact value is pinned elsewhere.",
+  "schema": 1,
+  "entries": [
+    {
+      "sha256": "391ab33fdbbec5d86574ef81ce268caffeccdc6ea36e7940358e4ded01294842",
+      "reason": "The well-known Microsoft personal-accounts tenant id (the `tid` claim every personal Microsoft token carries). A vendor-published constant, not owner data; the config module and its tests must agree on it.",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "https://learn.microsoft.com/en-us/entra/identity-platform/id-token-claims-reference (`tid` claim); packages/ctm/lib/microsoft-owner-config.js:7"
+    },
+    {
+      "sha256": "311ba1a31d42d34908c81735f02385a94d0938fc2a6802f97148267382f74aaa",
+      "reason": "memda's UUIDv5 MEMORY_NS namespace constant: project-defined, identifies nothing, and is FIXED FOREVER (changing it forks every replica's id space).",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "packages/agent/brain/deterministic-id.js:21"
+    },
+    {
+      "sha256": "dc41986ff32c7e28b9d36c73a124fa752254782a244e6e2e273bdd3959683d3b",
+      "reason": "memda's UUIDv5 ENTITY_NS namespace constant: project-defined, identifies nothing, and is FIXED FOREVER (changing it forks every replica's id space).",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "packages/agent/brain/deterministic-id.js:22"
+    },
+    {
+      "sha256": "e5855ff48799c52c9ccf80b82bab9492c347a316876dbeaafef22b0bd4fac13d",
+      "reason": "The RFC 4122/9562 DNS namespace test vector, used as the namespace argument of the uuidv5 example the deterministic-id test checks the helper against.",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "https://www.rfc-editor.org/rfc/rfc9562#section-6.6 (namespace ID table, DNS) / RFC 4122 Appendix C; packages/agent/tests/deterministic-id.test.js:28"
+    },
+    {
+      "sha256": "70791941f10411db28b334d5731c2dabdd6de810b19083a0b607786fd97d297b",
+      "reason": "The RFC 9562 Appendix A.4 UUIDv5 example output (uuidv5(DNS namespace, 'www.example.com')); a published test vector the deterministic-id test pins the helper to.",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "https://www.rfc-editor.org/rfc/rfc9562#appendix-A.4 (UUIDv5 example, DNS namespace + www.example.com); packages/agent/tests/deterministic-id.test.js:29"
+    },
+    {
+      "sha256": "1c86a412f973a157eaf50299ba37e15168656bf8a3dc30664b4050a79a9abce4",
+      "reason": "The pinned output of pending-create-client's newId v4 splice: the test seeds crypto.getRandomValues deterministically and checks the algorithm against this exact id, so the literal is the vector.",
+      "owner": "oss-release-gate",
+      "created": "2026-11-15",
+      "source": "packages/ctm/tests/pending-create-client.test.js:459"
+    }
+  ]
+}

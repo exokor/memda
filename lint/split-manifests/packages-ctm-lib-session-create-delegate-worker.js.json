@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/session-create/delegate-worker.js",
+  "kind": "cjs",
+  "planSha256": "19aa158ba8678cceabdecda20cc6d51d39b714247492c1661c7abf5dcaac0900",
+  "state": "packages/ctm/lib/session-create/delegate-worker/state.js",
+  "files": [
+    "packages/ctm/lib/session-create/delegate-worker.js",
+    "packages/ctm/lib/session-create/delegate-worker/state.js",
+    "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "packages/ctm/lib/session-create/delegate-worker/init/01.js"
+  ],
+  "names": {
+    "_readBoundedReportText": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_assertValidSessionId": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "configure": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_requireDeps": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_readWorkerRuntime": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_readWorkerLaunchRecipe": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_normalizeWorkerRequest": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_validateBriefInput": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_validateBriefRealpath": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_reportPathForSession": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_lastMessagePathForSession": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "resolveParentCtmSessionId": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "createWorkerSession": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_checkWorkerIdentity": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_revokeQuietly": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_dshFinalTextFor": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_probeWorkerFiles": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "getWorkerStatus": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+    "_resolveRetainMs": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "_retainMsForSession": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "_computeHideAtMs": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "retireWorkerLater": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "cancelRetirement": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "_hideWorker": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "markConsumed": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "markAcknowledged": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "_invalidateWorkerFailureCache": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "markWorkerTerminal": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "retireWorkerOnExit": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "retireNow": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "repairExitedWorkerRow": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "reloadRetirementsAtBoot": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "listPendingRetirements": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+    "_resetRetentionTimersForTest": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_readBoundedReportText",
+      "originalLine": 67
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_assertValidSessionId",
+      "originalLine": 76
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "configure",
+      "originalLine": 89
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_requireDeps",
+      "originalLine": 94
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_readWorkerRuntime",
+      "originalLine": 104
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_readWorkerLaunchRecipe",
+      "originalLine": 114
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_normalizeWorkerRequest",
+      "originalLine": 153
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_validateBriefInput",
+      "originalLine": 158
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_validateBriefRealpath",
+      "originalLine": 163
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_reportPathForSession",
+      "originalLine": 168
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_lastMessagePathForSession",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "resolveParentCtmSessionId",
+      "originalLine": 210
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "createWorkerSession",
+      "originalLine": 244
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_checkWorkerIdentity",
+      "originalLine": 670
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_revokeQuietly",
+      "originalLine": 692
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_dshFinalTextFor",
+      "originalLine": 731
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "_probeWorkerFiles",
+      "originalLine": 744
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/01-read-worker.js",
+      "name": "getWorkerStatus",
+      "originalLine": 757
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_resolveRetainMs",
+      "originalLine": 939
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_retainMsForSession",
+      "originalLine": 947
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_computeHideAtMs",
+      "originalLine": 963
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "retireWorkerLater",
+      "originalLine": 987
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "cancelRetirement",
+      "originalLine": 1018
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_hideWorker",
+      "originalLine": 1060
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "markConsumed",
+      "originalLine": 1103
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "markAcknowledged",
+      "originalLine": 1132
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_invalidateWorkerFailureCache",
+      "originalLine": 1154
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "markWorkerTerminal",
+      "originalLine": 1173
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "retireWorkerOnExit",
+      "originalLine": 1298
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "retireNow",
+      "originalLine": 1310
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "repairExitedWorkerRow",
+      "originalLine": 1357
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "reloadRetirementsAtBoot",
+      "originalLine": 1376
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "listPendingRetirements",
+      "originalLine": 1402
+    },
+    {
+      "file": "packages/ctm/lib/session-create/delegate-worker/parts/02-retire-worker.js",
+      "name": "_resetRetentionTimersForTest",
+      "originalLine": 1413
+    }
+  ],
+  "oversize": []
+}

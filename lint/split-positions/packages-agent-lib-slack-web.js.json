@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/slack-web.js",
+  "planSha256": "25dff0b1faa555088dc8d13d5285cc0c57c75449515358d2269e5fd128630f8a",
+  "files": {
+    "packages/agent/lib/slack-web/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:brain",
+          "lines": 16
+        },
+        {
+          "key": "const:parseSlackPermalink",
+          "lines": 2
+        },
+        {
+          "key": "let:getIngestToken",
+          "lines": 2
+        },
+        {
+          "key": "stmt:try { ({ getSlackToken: getIngestToken } = require('../skills/slack-ingest')); } catch { getIngestToken = null; }",
+          "lines": 1
+        },
+        {
+          "key": "let:slackMcp",
+          "lines": 1
+        },
+        {
+          "key": "stmt:try { slackMcp = require('../tools/slack-mcp'); } catch { slackMcp = null; }",
+          "lines": 1
+        },
+        {
+          "key": "const:GET_METHODS",
+          "lines": 11
+        },
+        {
+          "key": "const:DEFAULT_TEAM_ID_CACHE_TTL_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:_teamIdByFingerprint",
+          "lines": 2
+        },
+        {
+          "key": "const:_teamIdAuthInFlight",
+          "lines": 1
+        },
+        {
+          "key": "let:_refreshInFlight",
+          "lines": 9
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 23
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        }
+      ]
+    },
+    "packages/agent/lib/slack-web/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:teamIdCacheNow",
+          "lines": 4
+        },
+        {
+          "key": "fn:teamIdFingerprint",
+          "lines": 4
+        },
+        {
+          "key": "fn:getCachedTeamId",
+          "lines": 13
+        },
+        {
+          "key": "fn:cacheTeamId",
+          "lines": 11
+        },
+        {
+          "key": "fn:resolveTeamId",
+          "lines": 21
+        },
+        {
+          "key": "fn:resetTeamIdCacheForTests",
+          "lines": 5
+        },
+        {
+          "key": "fn:getTeamIdCacheStatsForTests",
+          "lines": 8
+        },
+        {
+          "key": "fn:redactSlackCredentials",
+          "lines": 11
+        },
+        {
+          "key": "fn:escapeRegExp",
+          "lines": 4
+        },
+        {
+          "key": "fn:sanitizedSlackError",
+          "lines": 6
+        },
+        {
+          "key": "fn:resolveToken",
+          "lines": 7
+        },
+        {
+          "key": "fn:slackWebApi",
+          "lines": 98
+        },
+        {
+          "key": "fn:storedTeamIdForToken",
+          "lines": 10
+        },
+        {
+          "key": "fn:slackReadError",
+          "lines": 20
+        },
+        {
+          "key": "fn:readSlackPermalink",
+          "lines": 21
+        },
+        {
+          "key": "fn:stripMessageContext",
+          "lines": 6
+        },
+        {
+          "key": "fn:refreshDmAliasMap",
+          "lines": 21
+        },
+        {
+          "key": "fn:resolveDmChannelForUser",
+          "lines": 24
+        },
+        {
+          "key": "fn:makeDmResolver",
+          "lines": 5
+        },
+        {
+          "key": "fn:fetchMessageByRef",
+          "lines": 19
+        },
+        {
+          "key": "fn:fetchMessageByPermalink",
+          "lines": 8
+        },
+        {
+          "key": "fn:fetchThreadByPermalink",
+          "lines": 9
+        },
+        {
+          "key": "fn:getPermalink",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        }
+      ]
+    }
+  }
+}

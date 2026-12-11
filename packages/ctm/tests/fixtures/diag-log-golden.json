@@ -1,0 +1,684 @@
+{
+  "reconnect": {
+    "lines": [
+      "[reconnect-diag] event=terminal-visible-no-subscriber session=session- reason=no subscriber x count=3 ok=true long=yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "[reconnect-diag] event=terminal-authority-divergence session=session- wedged=true",
+      "[reconnect-diag] event=terminal-authority-divergence session=other-se lockedWithoutDivergence=true wedged=false",
+      "[reconnect-diag] summary session=session- event=terminal-visible-no-subscriber count=3 windowMs=10000",
+      "[reconnect-diag] event=terminal-visible-no-subscriber session=session- count=6",
+      "[reconnect-diag] event=client-build-skew session=s4 v=1",
+      "[reconnect-diag] event=client-build-skew session=s5 v=2",
+      "[reconnect-diag] event=client-build-skew session=s6 v=3",
+      "[reconnect-diag] event=terminal-visible-no-subscriber session=session- count=7",
+      "[reconnect-diag] event=client-reconnect-overlay-episode session=session- i=0",
+      "[reconnect-diag] event=overlay-flap-storm session=session- count=3 windowMs=5000",
+      "[reconnect-diag] event=overlay-flap-storm session=session- count=3 windowMs=5000",
+      "[reconnect-diag] event=client-reconnect-overlay-episode session=s7 ",
+      "[reconnect-diag] event=client-reconnect-overlay-episode session=s8 ",
+      "[reconnect-diag] event=client-reconnect-overlay-episode session=s9 ",
+      "[reconnect-diag] event=client-reconnect-overlay-episode session=session- after=evict",
+      "[reconnect-diag] event=ws-close-attributed session=session- initiator=server reason=idle",
+      "[reconnect-diag] event=terminal-geometry-owner-revoked session=session- epoch=3",
+      "[reconnect-diag] event=client-build-skew session= v=9",
+      "[reconnect-diag] event=client-build-skew session=12345 v=10",
+      "[reconnect-diag] event=client-build-skew session=ab cd ef v=11"
+    ],
+    "flags": [
+      "CTM_RECONNECT_DIAG_LOG:true",
+      "CTM_RECONNECT_DIAG_LOG:true",
+      "CTM_RECONNECT_DIAG_LOG:true"
+    ]
+  },
+  "mainloop": {
+    "lines": [
+      "[mainloop-diag] event=eventloop-block-named op=db read  op=db read  ms=250 long=zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "[mainloop-diag] event=eventloop-block-unattributed op=(unknown) ms=300",
+      "[mainloop-diag] event=eventloop-block-unattributed op=0 op=0 ms=302",
+      "[mainloop-diag] event=sync-io-span op=(unknown) ",
+      "[mainloop-diag] event=eventloop-block-named op=db read  op=db read  ms=280",
+      "[mainloop-diag] event=client-input-stall op=a op=a ms=1",
+      "[mainloop-diag] event=client-loaf-burst op=b op=b ms=2",
+      "[mainloop-diag] event=eventloop-block-unattributed op=0 op=0 ms=303",
+      "[mainloop-diag] event=client-loaf-burst op=top op=top ms=99 count=10",
+      "[mainloop-diag] event=client-loaf-burst op=(unknown) op=(unknown) ms=5 count=1",
+      "[mainloop-diag] event=client-input-stall op=interaction_stall op=interaction_stall ms=251",
+      "[mainloop-diag] summary event=client-input-stall op=interaction_stall count=2 windowMs=10000"
+    ],
+    "flags": [
+      "CTM_MAINLOOP_DIAG_LOG:true",
+      "CTM_MAINLOOP_DIAG_LOG:true"
+    ],
+    "loaf": {
+      "entries": [
+        {
+          "fn": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "src": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+          "dur": 12,
+          "forcedLayoutMs": 3
+        },
+        {
+          "fn": "top",
+          "src": "x",
+          "dur": 99,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "",
+          "src": "",
+          "dur": 0,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "",
+          "src": "",
+          "dur": 0,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e0",
+          "src": "",
+          "dur": 0,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e1",
+          "src": "",
+          "dur": 1,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e2",
+          "src": "",
+          "dur": 2,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e3",
+          "src": "",
+          "dur": 3,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e4",
+          "src": "",
+          "dur": 4,
+          "forcedLayoutMs": 0
+        },
+        {
+          "fn": "e5",
+          "src": "",
+          "dur": 5,
+          "forcedLayoutMs": 0
+        }
+      ],
+      "top": {
+        "fn": "top",
+        "src": "x",
+        "dur": 99,
+        "forcedLayoutMs": 0
+      }
+    },
+    "loafEmpty": null,
+    "loafNoFn": {
+      "entries": [
+        {
+          "fn": "",
+          "src": "",
+          "dur": 5,
+          "forcedLayoutMs": 0
+        }
+      ],
+      "top": {
+        "fn": "",
+        "src": "",
+        "dur": 5,
+        "forcedLayoutMs": 0
+      }
+    },
+    "kb": [
+      true,
+      false,
+      false,
+      true,
+      false
+    ],
+    "sanitized": [
+      {
+        "fn": "a",
+        "src": "",
+        "dur": 0,
+        "forcedLayoutMs": 0
+      },
+      {
+        "fn": "",
+        "src": "",
+        "dur": 0,
+        "forcedLayoutMs": 0
+      },
+      {
+        "fn": "",
+        "src": "",
+        "dur": 0,
+        "forcedLayoutMs": 0
+      }
+    ]
+  },
+  "ring": {
+    "emptyId": null,
+    "nullId": null,
+    "first": {
+      "ts": 101,
+      "event": "event",
+      "str": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...",
+      "num": 1.5,
+      "bool": false,
+      "arr": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb...",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b",
+        "b"
+      ],
+      "obj": {
+        "inner": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...",
+        "deeper": {
+          "n": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "s1": [
+      {
+        "ts": 102,
+        "event": "e2",
+        "k": 2
+      },
+      {
+        "ts": 103,
+        "event": "e3",
+        "k": 3
+      },
+      {
+        "ts": 104,
+        "event": "e4",
+        "k": 4
+      }
+    ],
+    "s1Copy": true,
+    "s2": [
+      {
+        "ts": 105,
+        "event": "e1"
+      }
+    ],
+    "unknown": [],
+    "size": 2,
+    "sizeAfterClear": 1,
+    "s2AfterClear": [],
+    "capClampHigh": 500,
+    "capClampLow": [
+      {
+        "ts": 1,
+        "event": "e",
+        "i": 1
+      },
+      {
+        "ts": 1,
+        "event": "e",
+        "i": 2
+      }
+    ],
+    "capNaN": 80,
+    "sanitizeStandalone": {
+      "b": "x",
+      "c": [
+        1,
+        "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy..."
+      ],
+      "d": {}
+    },
+    "sanitizeNull": {}
+  },
+  "coalescer": {
+    "emitted": [
+      [
+        2100,
+        "s1",
+        "snapshot-fresh-send",
+        {
+          "n": 2
+        },
+        2
+      ],
+      [
+        7100,
+        "s1",
+        "stale-grid-request-coerced",
+        {
+          "n": 3
+        },
+        1
+      ],
+      [
+        8100,
+        "s3",
+        "codex-rollout-history-composed-memo-hit",
+        {
+          "n": 7
+        },
+        2
+      ],
+      [
+        8100,
+        "s2",
+        "snapshot-fresh-send",
+        null,
+        1
+      ],
+      [
+        8100,
+        "s1",
+        "stale-grid-request-coerced",
+        {
+          "n": 5
+        },
+        1
+      ],
+      [
+        8100,
+        "s3",
+        "codex-rollout-history-composed-memo-hit",
+        {
+          "n": 8
+        },
+        1
+      ],
+      [
+        "c3",
+        "s",
+        "snapshot-fresh-send",
+        {
+          "z": 1
+        },
+        1
+      ]
+    ],
+    "results": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      [
+        "pending",
+        3
+      ],
+      [
+        "pending-after-fire",
+        2
+      ],
+      true,
+      true,
+      true,
+      true,
+      [
+        "pending-before-flushAll",
+        3
+      ],
+      [
+        "pending-after-flushAll",
+        0
+      ],
+      true,
+      false
+    ],
+    "timerLog": [
+      [
+        "set",
+        1000
+      ],
+      [
+        "set",
+        1000
+      ],
+      [
+        "set",
+        1000
+      ],
+      [
+        "clear",
+        1
+      ],
+      [
+        "clear",
+        2
+      ],
+      [
+        "set",
+        1000
+      ],
+      [
+        "set",
+        1000
+      ],
+      [
+        "clear",
+        5
+      ],
+      [
+        "set",
+        1000
+      ],
+      [
+        "clear",
+        3
+      ],
+      [
+        "clear",
+        4
+      ],
+      [
+        "clear",
+        6
+      ]
+    ],
+    "armed": 1,
+    "guard": "createSessionDiagnosticCoalescer requires an emit(sessionId, event, details, occurrences) callback",
+    "defaults": {
+      "DEFAULT_COALESCE_EVENTS": [
+        "snapshot-fresh-send",
+        "snapshot-cached-snapshot-send",
+        "codex-rollout-history-composed-memo-hit",
+        "stale-grid-request-coerced"
+      ],
+      "DEFAULT_COALESCE_WINDOW_MS": 1000
+    }
+  },
+  "batcher": {
+    "flushes": [
+      [
+        {
+          "sessionId": "s1",
+          "event": "e1",
+          "details": {
+            "a": 1
+          },
+          "createdAt": "ts-1"
+        },
+        {
+          "sessionId": "s1",
+          "event": "e2",
+          "details": {
+            "a": 2
+          },
+          "createdAt": "ts-2"
+        },
+        {
+          "sessionId": "s1",
+          "event": "e3",
+          "details": {
+            "a": 3
+          },
+          "createdAt": "ts-3"
+        }
+      ],
+      [
+        {
+          "sessionId": "s2",
+          "event": "e4",
+          "details": null,
+          "createdAt": "ts-4"
+        }
+      ],
+      [
+        {
+          "sessionId": "s3",
+          "event": "e8",
+          "details": {
+            "i": 8
+          },
+          "createdAt": "ts-8"
+        },
+        {
+          "sessionId": "s3",
+          "event": "e9",
+          "details": {
+            "i": 9
+          },
+          "createdAt": "ts-9"
+        },
+        {
+          "sessionId": "s3",
+          "event": "e10",
+          "details": {
+            "i": 10
+          },
+          "createdAt": "ts-10"
+        },
+        {
+          "sessionId": "s3",
+          "event": "e11",
+          "details": {
+            "i": 11
+          },
+          "createdAt": "ts-11"
+        }
+      ]
+    ],
+    "exitFlushes": [
+      [
+        {
+          "sessionId": "s5",
+          "event": "e13",
+          "details": {},
+          "createdAt": "ts-13"
+        }
+      ]
+    ],
+    "drops": [
+      1,
+      1,
+      1
+    ],
+    "errors": [
+      [
+        "flush-fail",
+        1
+      ]
+    ],
+    "trace": [
+      [
+        "pending",
+        1,
+        "armed",
+        1
+      ],
+      [
+        "pending",
+        2,
+        "armed",
+        1
+      ],
+      [
+        "pending-after-batchMax",
+        0,
+        "armed",
+        0
+      ],
+      [
+        "pending-after-timer",
+        0,
+        "armed",
+        0
+      ],
+      [
+        "pending-degraded",
+        4,
+        "armed",
+        1,
+        "drops",
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        "pending-degraded-after-timer",
+        4,
+        "armed",
+        1
+      ],
+      [
+        "pending-recovered",
+        0,
+        "armed",
+        0
+      ],
+      [
+        "pending-after-error",
+        0,
+        "errors",
+        [
+          [
+            "flush-fail",
+            1
+          ]
+        ]
+      ],
+      [
+        "pending-after-exit",
+        0,
+        "armed",
+        0
+      ],
+      [
+        "sync-pending",
+        0
+      ],
+      [
+        "sync-nowriter-pending",
+        0
+      ]
+    ],
+    "timerLog": [
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        1
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        3
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        4
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        5
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        6
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        7
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        10
+      ],
+      [
+        "set",
+        1500
+      ],
+      [
+        "clear",
+        11
+      ],
+      [
+        "dset",
+        1
+      ]
+    ],
+    "syncWrites": [
+      [
+        "x",
+        "y",
+        {
+          "z": 1
+        }
+      ]
+    ],
+    "dflt": [
+      [
+        {
+          "sessionId": "d",
+          "event": "e",
+          "details": {},
+          "createdAt": "ts-d"
+        }
+      ]
+    ],
+    "tsShape": true
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-source-registry.js",
+  "kind": "cjs",
+  "sourceSha256": "e0c22e0e28b4549ca436996b729a9d6e6af87c57446685beb1c9a5661c4cf492",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/conversation-source-registry",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "assertDebtReason",
+        "normalizeObservedDebtReason",
+        "classifyPermanentFault",
+        "_flagEnabled",
+        "conversationKernelEnabled",
+        "conversationMigrationEnabled",
+        "conversationPublisherEnabled",
+        "conversationAdapterFlag",
+        "conversationAdapterEnabled",
+        "historySourceSupport",
+        "providerAdapterKind",
+        "isLogAdapterProvider",
+        "assertConversationIngestionEnabled",
+        "resumeEnabledConversationSources",
+        "_columnNames",
+        "_tableExists",
+        "_addColumn",
+        "_hasArtifactProvenancePkMarker",
+        "_writeArtifactProvenancePkMarker",
+        "_ensureMultiEdgeArtifactProvenance",
+        "locatorDigest",
+        "_identityResolveTableDb",
+        "ensureConversationKernelTables",
+        "_sourceRow",
+        "getConversationSource",
+        "enrollConversationSource",
+        "upsertConversationSourceMember",
+        "advanceConversationSourceGeneration",
+        "reconcileConversationLogMember",
+        "listConversationSourcesForSession",
+        "listConversationSourceMembers",
+        "listConversationSourceManifest",
+        "markConversationSourceDebt",
+        "observeConversationSourceMember",
+        "listConversationSourceDebt"
+      ],
+      "ranges": [
+        [
+          42,
+          50
+        ],
+        [
+          50,
+          65
+        ],
+        [
+          65,
+          87
+        ],
+        [
+          101,
+          106
+        ],
+        [
+          106,
+          110
+        ],
+        [
+          110,
+          114
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          118,
+          123
+        ],
+        [
+          123,
+          127
+        ],
+        [
+          127,
+          144
+        ],
+        [
+          144,
+          156
+        ],
+        [
+          156,
+          166
+        ],
+        [
+          166,
+          205
+        ],
+        [
+          205,
+          223
+        ],
+        [
+          223,
+          228
+        ],
+        [
+          228,
+          236
+        ],
+        [
+          236,
+          241
+        ],
+        [
+          259,
+          265
+        ],
+        [
+          265,
+          275
+        ],
+        [
+          275,
+          321
+        ],
+        [
+          321,
+          325
+        ],
+        [
+          325,
+          334
+        ],
+        [
+          334,
+          779
+        ],
+        [
+          779,
+          801
+        ],
+        [
+          801,
+          806
+        ],
+        [
+          806,
+          883
+        ],
+        [
+          883,
+          921
+        ],
+        [
+          921,
+          943
+        ],
+        [
+          943,
+          962
+        ],
+        [
+          962,
+          968
+        ],
+        [
+          968,
+          980
+        ],
+        [
+          980,
+          998
+        ],
+        [
+          998,
+          1038
+        ],
+        [
+          1038,
+          1086
+        ],
+        [
+          1086,
+          1115
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "getConversationSourceDebtBacklog",
+        "recordConversationSourceDeferral",
+        "clearConversationSourceDebt",
+        "quarantineConversationSourceDebt",
+        "failConversationSourceDebt",
+        "redriveConversationSourceDebt",
+        "repairLegacyConversationDeltaDebt",
+        "listConversationSourceMembersForAudit",
+        "getConversationImportAuditState",
+        "saveConversationImportAuditState"
+      ],
+      "ranges": [
+        [
+          1115,
+          1134
+        ],
+        [
+          1134,
+          1153
+        ],
+        [
+          1153,
+          1159
+        ],
+        [
+          1159,
+          1175
+        ],
+        [
+          1175,
+          1199
+        ],
+        [
+          1199,
+          1206
+        ],
+        [
+          1206,
+          1222
+        ],
+        [
+          1222,
+          1250
+        ],
+        [
+          1250,
+          1259
+        ],
+        [
+          1259,
+          1286
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          32,
+          42
+        ],
+        [
+          87,
+          101
+        ],
+        [
+          241,
+          259
+        ],
+        [
+          1286,
+          1325
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "_REQUIRED_INDEXES",
+      "SESSION_MESSAGE_ROWS_INDEX_NAMES",
+      "SESSION_MESSAGE_ROWS_INDEXES",
+      "ensured",
+      "DEBT_ATTEMPT_CEILING",
+      "DEBT_REASONS",
+      "PROVIDER_ADAPTERS"
+    ],
+    "pure": [
+      "crypto",
+      "path",
+      "ARTIFACT_PROVENANCE_PK_MARKER"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "path": "const",
+      "_REQUIRED_INDEXES": "const",
+      "SESSION_MESSAGE_ROWS_INDEX_NAMES": "const",
+      "SESSION_MESSAGE_ROWS_INDEXES": "const",
+      "ensured": "const",
+      "DEBT_ATTEMPT_CEILING": "const",
+      "DEBT_REASONS": "const",
+      "PROVIDER_ADAPTERS": "const",
+      "ARTIFACT_PROVENANCE_PK_MARKER": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-gateway-migrate.js",
+  "kind": "cjs",
+  "planSha256": "ba53016661dd917d3ddb56a0e7190e68c48aa9ad624775981afe95a0f0e291c1",
+  "state": "packages/agent/lib/mcp-gateway-migrate/state.js",
+  "files": [
+    "packages/agent/lib/mcp-gateway-migrate.js",
+    "packages/agent/lib/mcp-gateway-migrate/state.js",
+    "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "packages/agent/lib/mcp-gateway-migrate/init/01.js"
+  ],
+  "names": {
+    "managedServers": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "serverClassDefaults": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_home": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_claudeJsonPath": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_codexTomlPath": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_gatewayUrl": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_readTextSafe": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_parseJsonSpans": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_navigateJson": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_objectKeys": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_spanText": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_applySplices": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_isStdioCommandValue": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_claudeEntryKeyPaths": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_discoverClaudeJsonStrict": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_discoverClaudeJson": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_claudeScopes": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_discoverCodexTomlStrict": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_discoverCodexToml": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "discoverMigratableServers": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_buildServerEntry": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_admitAffectedEntryControls": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "buildGatewayConfig": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_atomicWriteFile": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_atomicWriteJson": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "writeGatewayConfig": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "readGatewayConfig": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_hashText": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_writeSnapshot": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_newestManifest": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_planClaudeMigration": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_planCodexMigration": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_isGatewayRouteUrl": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_isGatewayRoutedInClaudeText": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_isGatewayRoutedInCodexText": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_detectGatewayRoutedManagedServers": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_mergedGatewayConfig": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_parseGatewayConfigText": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_pushCleanupIssue": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_mergeCleanupIssues": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+    "_settleAcquiredSources": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_migrationBodyFailure": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_writeProgress": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_absorbSourceOutcome": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_businessWrite": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_cleanupRequired": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "enableGateway": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_timestamp": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_planRestoreWithProof": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "disableGateway": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_pluginServerEntries": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_claudeSettingsPath": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_installedPluginsPath": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "discoverPluginProvidedServers": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_managedQualifiedNamePattern": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_looksLikePluginGatewayUrl": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_elementRemovalSplice": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_pluginSnapshotRoot": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_writePluginOverrideSnapshot": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_newestPluginManifest": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_planPluginRevertEdits": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "applyPluginOverrides": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "_buildPluginOwnershipRows": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "revertPluginOverrides": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "gatewayStatus": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+    "bootAutoMigrate": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "managedServers",
+      "originalLine": 72
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "serverClassDefaults",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_home",
+      "originalLine": 74
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_claudeJsonPath",
+      "originalLine": 78
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_codexTomlPath",
+      "originalLine": 82
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_gatewayUrl",
+      "originalLine": 86
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_readTextSafe",
+      "originalLine": 90
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_parseJsonSpans",
+      "originalLine": 98
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_navigateJson",
+      "originalLine": 182
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_objectKeys",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_spanText",
+      "originalLine": 197
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_applySplices",
+      "originalLine": 201
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_isStdioCommandValue",
+      "originalLine": 213
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_claudeEntryKeyPaths",
+      "originalLine": 225
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_discoverClaudeJsonStrict",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_discoverClaudeJson",
+      "originalLine": 287
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_claudeScopes",
+      "originalLine": 296
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_discoverCodexTomlStrict",
+      "originalLine": 306
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_discoverCodexToml",
+      "originalLine": 364
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "discoverMigratableServers",
+      "originalLine": 370
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_buildServerEntry",
+      "originalLine": 374
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_admitAffectedEntryControls",
+      "originalLine": 408
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "buildGatewayConfig",
+      "originalLine": 427
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_atomicWriteFile",
+      "originalLine": 470
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_atomicWriteJson",
+      "originalLine": 480
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "writeGatewayConfig",
+      "originalLine": 484
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "readGatewayConfig",
+      "originalLine": 491
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_hashText",
+      "originalLine": 501
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_writeSnapshot",
+      "originalLine": 509
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_newestManifest",
+      "originalLine": 545
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_planClaudeMigration",
+      "originalLine": 578
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_planCodexMigration",
+      "originalLine": 625
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_isGatewayRouteUrl",
+      "originalLine": 687
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_isGatewayRoutedInClaudeText",
+      "originalLine": 701
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_isGatewayRoutedInCodexText",
+      "originalLine": 717
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_detectGatewayRoutedManagedServers",
+      "originalLine": 729
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_mergedGatewayConfig",
+      "originalLine": 734
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_parseGatewayConfigText",
+      "originalLine": 836
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_pushCleanupIssue",
+      "originalLine": 864
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js",
+      "name": "_mergeCleanupIssues",
+      "originalLine": 874
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_settleAcquiredSources",
+      "originalLine": 888
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_migrationBodyFailure",
+      "originalLine": 916
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_writeProgress",
+      "originalLine": 961
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_absorbSourceOutcome",
+      "originalLine": 978
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_businessWrite",
+      "originalLine": 989
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_cleanupRequired",
+      "originalLine": 1003
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "enableGateway",
+      "originalLine": 1013
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_timestamp",
+      "originalLine": 1138
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_planRestoreWithProof",
+      "originalLine": 1142
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "disableGateway",
+      "originalLine": 1179
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_pluginServerEntries",
+      "originalLine": 1290
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_claudeSettingsPath",
+      "originalLine": 1315
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_installedPluginsPath",
+      "originalLine": 1319
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "discoverPluginProvidedServers",
+      "originalLine": 1323
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_managedQualifiedNamePattern",
+      "originalLine": 1387
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_looksLikePluginGatewayUrl",
+      "originalLine": 1397
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_elementRemovalSplice",
+      "originalLine": 1405
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_pluginSnapshotRoot",
+      "originalLine": 1448
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_writePluginOverrideSnapshot",
+      "originalLine": 1463
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_newestPluginManifest",
+      "originalLine": 1486
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_planPluginRevertEdits",
+      "originalLine": 1514
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "applyPluginOverrides",
+      "originalLine": 1529
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "_buildPluginOwnershipRows",
+      "originalLine": 1674
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "revertPluginOverrides",
+      "originalLine": 1708
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "gatewayStatus",
+      "originalLine": 1742
+    },
+    {
+      "file": "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js",
+      "name": "bootAutoMigrate",
+      "originalLine": 1775
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,250 @@
+{
+  "entries": [
+    {
+      "file": "tests-integration/session-host-kill.test.js",
+      "test": "negative control: a host that SIGKILLs itself mid-spawn DOES strand helpers (the leak is real)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: node-pty builds spawn-helper only on macOS (binding.gyp; Linux uses forkpty), so no pre-exec helper ever parks as a ppid-1 orphan here",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/ctm-boot-lifecycle.test.js",
+      "test": "appendCtmBootLine: enteredAtServer: true routes to the advisory (proves the option is plumbed, not just declared)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "the boot-entry advisory is darwin-only (launchd)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/screenshot-helper-integrity.test.js",
+      "test": "_isScreenAuthBinaryValid accepts a real compiled Mach-O helper (>4KB + magic)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: compiles a Swift Mach-O screen-recording helper (swiftc, CoreGraphics)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/screenshot-helper-integrity.test.js",
+      "test": "ensureScreenRecordingAuthBinary recompiles a corrupted-but-newer helper (does not trust mtime alone)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: compiles a Swift Mach-O screen-recording helper (swiftc, CoreGraphics)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/screenshot-helper-integrity.test.js",
+      "test": "ensureScreenRecordingAuthBinary trusts a VALID newer-than-source helper (no needless recompile)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: compiles a Swift Mach-O screen-recording helper (swiftc, CoreGraphics)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/screenshot-helper-integrity.test.js",
+      "test": "bridge-mode auth preflight (cold verdict cache) never writes to the real helper binary path",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin-only: compiles a Swift Mach-O screen-recording helper (swiftc, CoreGraphics)",
+      "owner": "maintainer",
+      "created": "2026-10-27"
+    },
+    {
+      "file": "tests-integration/session-resource-sampler.test.js",
+      "test": "a live PTY echo child keeps echoing while the sampler weighs it",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin only: /usr/bin/footprint is a macOS tool",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/session-resource-sampler.test.js",
+      "test": "negative control: SIGSTOP on the echo child DOES show up as a >100 ms gap",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin only: /usr/bin/footprint is a macOS tool",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests/process-footprint.test.js",
+      "test": "a Darwin footprint sample that does not parse rejects with \"footprint unavailable\"",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin only: exercises the macOS footprint sampler",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests/process-footprint.test.js",
+      "test": "a Darwin footprint binary that cannot run rejects with \"footprint unavailable\"",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin only: exercises the macOS footprint sampler",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/render-dev-server-identity.test.js",
+      "test": "(c-2d-z) Darwin zombie-only process group is absent, not unknown (macOS EPERM characterization)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "darwin only: macOS EPERM zombie process-group semantics",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/codex-native-subagent-deny.test.js",
+      "test": "a real codex launch spawns a native sub-agent WITHOUT the deny prefix",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "reason": "launches a real codex agent, which the hermetic suite refuses on every host",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/codex-native-subagent-deny.test.js",
+      "test": "the same launch WITH CODEX_NATIVE_SUBAGENT_DENY_ARGS refuses the spawn and never opens a second thread",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "reason": "launches a real codex agent, which the hermetic suite refuses on every host",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/codex-native-subagent-deny.test.js",
+      "test": "every spawn in a burst of five carries the deny prefix and refuses",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "reason": "launches a real codex agent, which the hermetic suite refuses on every host",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests/codex-update-dialog-skip.test.js",
+      "test": "codex source: Char(2) selects+commits Skip (NotNow) without Enter",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ],
+      "reason": "needs a local codex source checkout (CTM_CODEX_SRC_DIR or ~/src/codex), absent from hermetic hosts",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/systemd-scope-survival.test.js",
+      "test": "a scope-moved child survives systemctl --user stop of its spawning unit; an unmoved sibling dies",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "linux-only: needs systemd-run --user and a running user manager (also skips on Linux without one)",
+      "owner": "maintainer",
+      "created": "2026-10-31"
+    },
+    {
+      "file": "tests-integration/orphan-reaper.test.js",
+      "test": "orphan reparented to a non-1 subreaper still self-terminates",
+      "platforms": [
+        "darwin",
+        "win32"
+      ],
+      "reason": "PR_SET_CHILD_SUBREAPER and /proc are Linux-only",
+      "owner": "maintainer",
+      "created": "2026-11-01"
+    },
+    {
+      "file": "tests-integration/watch-worker.test.js",
+      "test": "20 close() calls return before their unwatch acks, and a still-watched dir keeps delivering",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "FSEvents is macOS-only",
+      "owner": "maintainer",
+      "created": "2026-11-03"
+    },
+    {
+      "file": "tests/oauth-proxy.test.js",
+      "test": "invokes security with -a <os.userInfo().username> and returns claudeAiOauth.accessToken",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "process.platform === 'darwin' ? it : it.skip",
+      "owner": "maintainer",
+      "created": "2026-11-03"
+    },
+    {
+      "file": "tests/oauth-proxy.test.js",
+      "test": "returns null for a stale blob with only mcpOAuth (no claudeAiOauth)",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "process.platform === 'darwin' ? it : it.skip",
+      "owner": "maintainer",
+      "created": "2026-11-03"
+    },
+    {
+      "file": "tests-integration/watch-worker.test.js",
+      "test": "killForExit() + process.exit(42) with 300 live watchers ends in < 1000 ms",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "the exit cost is macOS/FSEvents-specific",
+      "owner": "maintainer",
+      "created": "2026-11-16"
+    },
+    {
+      "file": "tests-integration/watch-worker.test.js",
+      "test": "without killForExit() the process still exits and no watch child survives it",
+      "platforms": [
+        "linux",
+        "win32"
+      ],
+      "reason": "the exit cost is macOS/FSEvents-specific",
+      "owner": "maintainer",
+      "created": "2026-11-16"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "entry": "packages/installer/lib/migrate/index.js",
+  "kind": "cjs",
+  "planSha256": "8c07371e7dedf321607feff1e6e8ecb96083db625b91951f24915c4913aa43bf",
+  "state": "packages/installer/lib/migrate/index/state.js",
+  "files": [
+    "packages/installer/lib/migrate/index.js",
+    "packages/installer/lib/migrate/index/state.js",
+    "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "packages/installer/lib/migrate/index/init/01.js"
+  ],
+  "names": {
+    "planFileStep": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "sessionsBakStage": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "archivePathDescriptors": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "recordCollisions": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "setAsideDropsFor": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "dbVerifyItems": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "verifyMigrated": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "runMigrate": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "runningSourcePids": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "legacyServiceCommands": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "readLegacyPid": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "probeOptions": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "describeStillUp": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "fingerprintSourceDb": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "fingerprintSourceDbs": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "sourceChangedRefusals": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "runQuiesceStep": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "assertSourceQuiet": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "quiesceInputs": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "recordQuiesce": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "targetLayout": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "runVerifyDbsStep": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+    "mergeStepRecords": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "sourceSnapshotFor": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "planCensus": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "deferDbPlan": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "settleRun": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "makeStepRunner": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "runTransformDbsStep": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "runTargetRepairs": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "runDataOnlyVerb": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "resolveMigrateSeams": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+    "migrateInto": "packages/installer/lib/migrate/index/parts/02-merge-step.js"
+  },
+  "splices": [
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "planFileStep",
+      "originalLine": 166
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "sessionsBakStage",
+      "originalLine": 216
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "archivePathDescriptors",
+      "originalLine": 233
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "recordCollisions",
+      "originalLine": 271
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "setAsideDropsFor",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "dbVerifyItems",
+      "originalLine": 316
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "verifyMigrated",
+      "originalLine": 324
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "runMigrate",
+      "originalLine": 348
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "runningSourcePids",
+      "originalLine": 452
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "legacyServiceCommands",
+      "originalLine": 481
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "readLegacyPid",
+      "originalLine": 501
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "probeOptions",
+      "originalLine": 537
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "describeStillUp",
+      "originalLine": 556
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "fingerprintSourceDb",
+      "originalLine": 565
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "fingerprintSourceDbs",
+      "originalLine": 582
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "sourceChangedRefusals",
+      "originalLine": 588
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "runQuiesceStep",
+      "originalLine": 604
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "assertSourceQuiet",
+      "originalLine": 642
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "quiesceInputs",
+      "originalLine": 652
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "recordQuiesce",
+      "originalLine": 675
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "targetLayout",
+      "originalLine": 701
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/01-fingerprint-source.js",
+      "name": "runVerifyDbsStep",
+      "originalLine": 719
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "mergeStepRecords",
+      "originalLine": 810
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "sourceSnapshotFor",
+      "originalLine": 829
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "planCensus",
+      "originalLine": 848
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "deferDbPlan",
+      "originalLine": 862
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "settleRun",
+      "originalLine": 873
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "makeStepRunner",
+      "originalLine": 886
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "runTransformDbsStep",
+      "originalLine": 932
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "runTargetRepairs",
+      "originalLine": 1031
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "runDataOnlyVerb",
+      "originalLine": 1071
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "resolveMigrateSeams",
+      "originalLine": 1100
+    },
+    {
+      "file": "packages/installer/lib/migrate/index/parts/02-merge-step.js",
+      "name": "migrateInto",
+      "originalLine": 1134
+    }
+  ],
+  "oversize": []
+}

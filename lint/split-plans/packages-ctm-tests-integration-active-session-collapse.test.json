@@ -1,0 +1,377 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/active-session-collapse.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          36,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          56,
+          58
+        ],
+        [
+          58,
+          59
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          67
+        ],
+        [
+          291,
+          300
+        ],
+        [
+          300,
+          301
+        ],
+        [
+          323,
+          347
+        ],
+        [
+          347,
+          370
+        ],
+        [
+          370,
+          397
+        ],
+        [
+          397,
+          433
+        ],
+        [
+          433,
+          476
+        ],
+        [
+          476,
+          487
+        ],
+        [
+          487,
+          499
+        ],
+        [
+          499,
+          525
+        ],
+        [
+          525,
+          553
+        ],
+        [
+          553,
+          581
+        ],
+        [
+          581,
+          609
+        ],
+        [
+          609,
+          642
+        ],
+        [
+          642,
+          659
+        ],
+        [
+          659,
+          698
+        ],
+        [
+          698,
+          722
+        ],
+        [
+          722,
+          750
+        ],
+        [
+          750,
+          790
+        ],
+        [
+          790,
+          825
+        ],
+        [
+          825,
+          848
+        ],
+        [
+          848,
+          870
+        ],
+        [
+          870,
+          911
+        ],
+        [
+          911,
+          933
+        ],
+        [
+          933,
+          996
+        ],
+        [
+          996,
+          1102
+        ],
+        [
+          1102,
+          1199
+        ],
+        [
+          1228,
+          1241
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1295,
+          1305
+        ],
+        [
+          1305,
+          1318
+        ],
+        [
+          1318,
+          1340
+        ],
+        [
+          1340,
+          1353
+        ],
+        [
+          1353,
+          1365
+        ],
+        [
+          1365,
+          1387
+        ],
+        [
+          1387,
+          1402
+        ],
+        [
+          1402,
+          1417
+        ],
+        [
+          1425,
+          1430
+        ],
+        [
+          1430,
+          1446
+        ],
+        [
+          1446,
+          1470
+        ],
+        [
+          1470,
+          1484
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/active-session-collapse.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "loadPre",
+      "id": "01-load-pre",
+      "names": [
+        "loadPreFixRenderer",
+        "_cachedScript",
+        "loadActiveSessionRenderer",
+        "_currentSourceExtractedDeps",
+        "renderedSessionIds",
+        "byProjectSnapshotFixture",
+        "computerFixture",
+        "installFakeSortSelect",
+        "loadRecentFilterGlue"
+      ],
+      "ranges": [
+        [
+          23,
+          36
+        ],
+        [
+          47,
+          56
+        ],
+        [
+          67,
+          291
+        ],
+        [
+          301,
+          318
+        ],
+        [
+          318,
+          323
+        ],
+        [
+          1199,
+          1228
+        ],
+        [
+          1241,
+          1266
+        ],
+        [
+          1266,
+          1295
+        ],
+        [
+          1417,
+          1425
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7dfd75e14bf3acba8a5f812e5dbc516ba562e22570a0d1613589bc00e5437c23",
+  "state": {
+    "bound": [
+      "SessionSearchUtils",
+      "SessionActivityUtils",
+      "readDashboardClientSourceMasked",
+      "extractFunctionSource",
+      "PRE_FIX_FUNCTIONS_PATH",
+      "PRE_FIX_FUNCTIONS_SOURCE",
+      "_coreUtilScriptCache",
+      "_rendererScriptCache",
+      "_machineScriptCache",
+      "COMMANDS_SOURCE",
+      "MACHINE_FACTS_SOURCE",
+      "ACTIVE_GROUPS_SOURCE",
+      "RECENT_MACHINE_SOURCE",
+      "RECENT_ROWS"
+    ],
+    "kinds": {
+      "ACTIVE_GROUPS_SOURCE": "const",
+      "COMMANDS_SOURCE": "const",
+      "MACHINE_FACTS_SOURCE": "const",
+      "PRE_FIX_FUNCTIONS_PATH": "const",
+      "PRE_FIX_FUNCTIONS_SOURCE": "const",
+      "RECENT_MACHINE_SOURCE": "const",
+      "RECENT_ROWS": "const",
+      "SessionActivityUtils": "const",
+      "SessionSearchUtils": "const",
+      "_coreUtilScriptCache": "const",
+      "_extractedDepsCacheKey": "let",
+      "_extractedDepsCacheValue": "let",
+      "_machineScriptCache": "const",
+      "_rendererScriptCache": "const",
+      "assert": "const",
+      "extractFunctionSource": "const",
+      "fs": "const",
+      "path": "const",
+      "readDashboardClientSourceMasked": "const",
+      "test": "const",
+      "vm": "const"
+    },
+    "mutable": [
+      "_extractedDepsCacheKey",
+      "_extractedDepsCacheValue"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "test",
+      "vm"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

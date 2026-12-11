@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/image-delivery-reconciler.js",
+  "kind": "cjs",
+  "sourceSha256": "2087675831f6abcde8020f19e61b0d4d50404789085d6744d053f76d7332c7dd",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/image-delivery-reconciler",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "computeReadiness",
+        "probeEvidence",
+        "planSessionTick",
+        "defaultAttemptId",
+        "createImageDeliveryReconciler"
+      ],
+      "ranges": [
+        [
+          37,
+          60
+        ],
+        [
+          60,
+          71
+        ],
+        [
+          71,
+          229
+        ],
+        [
+          229,
+          233
+        ],
+        [
+          233,
+          787
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          787,
+          802
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "composerReadyForImage",
+      "detectAddedToken",
+      "createDraftPublicationHook",
+      "WAIT_REASONS"
+    ],
+    "pure": [
+      "DEFAULT_RECONCILE_MS",
+      "DEFAULT_ACK_WINDOW_MS",
+      "DEFAULT_MAX_ACK_RETRIES",
+      "UNCONFIRM_CEILING_MS",
+      "BLIND_RECHECK_MS",
+      "RETRO_CONFIRM_MS",
+      "DEFAULT_AGE_ALARM_MS"
+    ],
+    "kinds": {
+      "composerReadyForImage": "const",
+      "detectAddedToken": "const",
+      "createDraftPublicationHook": "const",
+      "DEFAULT_RECONCILE_MS": "const",
+      "DEFAULT_ACK_WINDOW_MS": "const",
+      "DEFAULT_MAX_ACK_RETRIES": "const",
+      "UNCONFIRM_CEILING_MS": "const",
+      "BLIND_RECHECK_MS": "const",
+      "RETRO_CONFIRM_MS": "const",
+      "DEFAULT_AGE_ALARM_MS": "const",
+      "WAIT_REASONS": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

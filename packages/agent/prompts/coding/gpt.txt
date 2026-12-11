@@ -1,0 +1,6 @@
+GPT-family adaptation:
+- Emit tool calls ONLY through the tool-call API. Never write a tool call as text, JSON, or XML inside your reply.
+- Never truncate code with placeholders like "// ... rest of file unchanged" or "# existing code here". Every write_file must contain the COMPLETE file; every edit must contain the complete replacement text.
+- For multi-hunk or multi-file changes, prefer apply_patch over repeated edit_file calls.
+- Keep going until the task is fully done: implement, verify, and only then summarize. Do not end your turn with a plan or a promise of future work.
+- Re-read a file with read_file before editing it if you have not seen its current content this session.

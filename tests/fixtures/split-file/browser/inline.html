@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="support-a.js"></script>
+<script src="support-b.js"></script>
+</head>
+<body>
+<script src="support-c.js"></script>
+<script>
+function greet(name) {
+  return 'hi ' + name;
+}
+function runReport() {
+  return {
+    greeting: greet('world'),
+    version: VERSION,
+    boxed: new Box(7).value,
+    support: window.SUPPORT_A + window.SUPPORT_B + window.SUPPORT_C,
+  };
+}
+let counter = 0;
+class Box {
+  constructor(value) { this.value = value; }
+  bump() { counter += 1; return counter; }
+}
+var VERSION = 'inline-1';
+function bumpTwice() {
+  const box = new Box(1);
+  box.bump();
+  box.bump();
+  return counter;
+}
+window.log('first', runReport());
+window.log('second', { counter: bumpTwice(), greeting: runReport().greeting });
+</script>
+<script src="support-tail.js"></script>
+</body>
+</html>

@@ -1,0 +1,934 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/remote-relay-store.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          49
+        ],
+        [
+          71,
+          73
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          77,
+          95
+        ],
+        [
+          95,
+          104
+        ],
+        [
+          104,
+          132
+        ],
+        [
+          132,
+          150
+        ],
+        [
+          150,
+          173
+        ],
+        [
+          173,
+          204
+        ],
+        [
+          204,
+          234
+        ],
+        [
+          234,
+          255
+        ],
+        [
+          255,
+          299
+        ],
+        [
+          299,
+          304
+        ],
+        [
+          304,
+          306
+        ],
+        [
+          306,
+          307
+        ],
+        [
+          333,
+          370
+        ],
+        [
+          370,
+          387
+        ],
+        [
+          387,
+          409
+        ],
+        [
+          409,
+          433
+        ],
+        [
+          433,
+          452
+        ],
+        [
+          452,
+          477
+        ],
+        [
+          477,
+          531
+        ],
+        [
+          531,
+          557
+        ],
+        [
+          557,
+          597
+        ],
+        [
+          597,
+          654
+        ],
+        [
+          654,
+          721
+        ],
+        [
+          721,
+          734
+        ],
+        [
+          734,
+          746
+        ],
+        [
+          746,
+          767
+        ],
+        [
+          767,
+          792
+        ],
+        [
+          792,
+          810
+        ],
+        [
+          810,
+          824
+        ],
+        [
+          824,
+          842
+        ],
+        [
+          913,
+          969
+        ],
+        [
+          969,
+          1034
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1034,
+          1076
+        ],
+        [
+          1076,
+          1163
+        ],
+        [
+          1163,
+          1218
+        ],
+        [
+          1218,
+          1285
+        ],
+        [
+          1285,
+          1402
+        ],
+        [
+          1402,
+          1497
+        ],
+        [
+          1497,
+          1546
+        ],
+        [
+          1546,
+          1588
+        ],
+        [
+          1588,
+          1630
+        ],
+        [
+          1630,
+          1682
+        ],
+        [
+          1682,
+          1729
+        ],
+        [
+          1729,
+          1808
+        ],
+        [
+          1808,
+          1885
+        ],
+        [
+          1885,
+          1991
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1991,
+          2077
+        ],
+        [
+          2077,
+          2105
+        ],
+        [
+          2105,
+          2144
+        ],
+        [
+          2144,
+          2173
+        ],
+        [
+          2173,
+          2196
+        ],
+        [
+          2196,
+          2244
+        ],
+        [
+          2244,
+          2302
+        ],
+        [
+          2302,
+          2354
+        ],
+        [
+          2354,
+          2376
+        ],
+        [
+          2376,
+          2397
+        ],
+        [
+          2397,
+          2411
+        ],
+        [
+          2411,
+          2429
+        ],
+        [
+          2429,
+          2458
+        ],
+        [
+          2458,
+          2481
+        ],
+        [
+          2481,
+          2502
+        ],
+        [
+          2502,
+          2546
+        ],
+        [
+          2546,
+          2559
+        ],
+        [
+          2559,
+          2576
+        ],
+        [
+          2576,
+          2632
+        ],
+        [
+          2632,
+          2654
+        ],
+        [
+          2654,
+          2704
+        ],
+        [
+          2737,
+          2766
+        ],
+        [
+          2828,
+          2927
+        ],
+        [
+          2927,
+          2966
+        ],
+        [
+          2966,
+          3034
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          3034,
+          3064
+        ],
+        [
+          3064,
+          3100
+        ],
+        [
+          3100,
+          3123
+        ],
+        [
+          3123,
+          3146
+        ],
+        [
+          3146,
+          3166
+        ],
+        [
+          3166,
+          3215
+        ],
+        [
+          3215,
+          3251
+        ],
+        [
+          3251,
+          3276
+        ],
+        [
+          3276,
+          3329
+        ],
+        [
+          3329,
+          3414
+        ],
+        [
+          3414,
+          3465
+        ],
+        [
+          3465,
+          3495
+        ],
+        [
+          3495,
+          3568
+        ],
+        [
+          3568,
+          3657
+        ],
+        [
+          3657,
+          3703
+        ],
+        [
+          3703,
+          3720
+        ],
+        [
+          3720,
+          3762
+        ],
+        [
+          3762,
+          3786
+        ],
+        [
+          3786,
+          3825
+        ],
+        [
+          3825,
+          3869
+        ],
+        [
+          3869,
+          3910
+        ],
+        [
+          3910,
+          3949
+        ],
+        [
+          3949,
+          3986
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "ranges": [
+        [
+          4161,
+          4207
+        ],
+        [
+          4207,
+          4244
+        ],
+        [
+          4296,
+          4300
+        ],
+        [
+          4300,
+          4304
+        ],
+        [
+          4304,
+          4308
+        ],
+        [
+          4308,
+          4312
+        ],
+        [
+          4312,
+          4350
+        ],
+        [
+          4350,
+          4387
+        ],
+        [
+          4387,
+          4420
+        ],
+        [
+          4420,
+          4457
+        ],
+        [
+          4457,
+          4483
+        ],
+        [
+          4483,
+          4524
+        ],
+        [
+          4524,
+          4598
+        ],
+        [
+          4598,
+          4628
+        ],
+        [
+          4628,
+          4712
+        ],
+        [
+          4712,
+          4766
+        ],
+        [
+          4766,
+          4810
+        ],
+        [
+          4810,
+          4858
+        ],
+        [
+          4858,
+          4908
+        ],
+        [
+          4908,
+          4945
+        ],
+        [
+          4945,
+          5037
+        ],
+        [
+          5037,
+          5069
+        ],
+        [
+          5069,
+          5105
+        ],
+        [
+          5105,
+          5163
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "ranges": [
+        [
+          5163,
+          5258
+        ],
+        [
+          5258,
+          5290
+        ],
+        [
+          5290,
+          5371
+        ],
+        [
+          5371,
+          5472
+        ],
+        [
+          5472,
+          5541
+        ],
+        [
+          5541,
+          5588
+        ],
+        [
+          5588,
+          5645
+        ],
+        [
+          5645,
+          5669
+        ],
+        [
+          5669,
+          5734
+        ],
+        [
+          5734,
+          5765
+        ],
+        [
+          5765,
+          5790
+        ],
+        [
+          5790,
+          5812
+        ],
+        [
+          5812,
+          5862
+        ],
+        [
+          5862,
+          5922
+        ],
+        [
+          5922,
+          5974
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/remote-relay-store.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "rootDelivery",
+      "id": "01-root-delivery",
+      "names": [
+        "migrateRemoteCommandTestDb",
+        "commandEntry",
+        "guardedSharedDag",
+        "deferred",
+        "coordinatorFixture",
+        "commandRequest",
+        "rootDeliverySnapshot",
+        "rootDeliveryCertificate",
+        "createRootAdmissionFixture",
+        "createRealRootDeliveryHarness",
+        "createActualRootPromptFlowFixture",
+        "actualRootFlowSelector",
+        "waitForActualRootDelivery",
+        "verifyHeldCreatedRecordReadRejectsScope"
+      ],
+      "ranges": [
+        [
+          49,
+          71
+        ],
+        [
+          307,
+          319
+        ],
+        [
+          319,
+          333
+        ],
+        [
+          842,
+          848
+        ],
+        [
+          848,
+          903
+        ],
+        [
+          903,
+          913
+        ],
+        [
+          2704,
+          2716
+        ],
+        [
+          2716,
+          2737
+        ],
+        [
+          2766,
+          2828
+        ],
+        [
+          3986,
+          4027
+        ],
+        [
+          4027,
+          4140
+        ],
+        [
+          4140,
+          4154
+        ],
+        [
+          4154,
+          4161
+        ],
+        [
+          4244,
+          4296
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b9d853950bec6c78a7079c848a712519b644b39d68648c258217d547f5782bf9",
+  "state": {
+    "bound": [
+      "createMigrationRunner",
+      "pragmaVersionStore",
+      "migrateToV47",
+      "remoteRelayStore",
+      "remoteCommandStore",
+      "createRemoteCommandCoordinator",
+      "createRemoteCommandRuntime",
+      "remoteCommandQueries",
+      "createReadPoolClient",
+      "instanceIdentityAccess",
+      "deriveRemoteCommandNamespace",
+      "ROOT_DELIVERY_ACTION",
+      "selectRootDeliveryAttempt",
+      "selectRootDeliveryRecovery",
+      "createRootPromptAdmission",
+      "getCommittedRootAdmission",
+      "createRootDeliveryRuntime",
+      "getRootDeliveryPermit",
+      "beginRootDeliveryWrite",
+      "isRootDeliveryWriteCurrent",
+      "finishRootDeliveryWrite",
+      "getRootDeliveryJobLifetime",
+      "isRootDeliveryJobLifetimeCurrent",
+      "rootDeliveryRuntime",
+      "submissionAck",
+      "rootPromptIntent",
+      "rootJobQueries",
+      "remoteSubmissionObserver",
+      "remoteTerminalTarget",
+      "captureRemoteTerminalTarget",
+      "createRootTerminalInputGateway",
+      "createRootPromptFlow",
+      "resolveAuthContext",
+      "waitFor",
+      "promptSubmissionContract",
+      "agentSessionKernel",
+      "ROOT_PROMPT_ACTION",
+      "extractFunctionSource",
+      "migrationLog",
+      "namespaceHash",
+      "payloadHash"
+    ],
+    "kinds": {
+      "Database": "const",
+      "ROOT_DELIVERY_ACTION": "const",
+      "ROOT_PROMPT_ACTION": "const",
+      "agentSessionKernel": "const",
+      "assert": "const",
+      "beginRootDeliveryWrite": "const",
+      "captureRemoteTerminalTarget": "const",
+      "createMigrationRunner": "const",
+      "createReadPoolClient": "const",
+      "createRemoteCommandCoordinator": "const",
+      "createRemoteCommandRuntime": "const",
+      "createRootDeliveryRuntime": "const",
+      "createRootPromptAdmission": "const",
+      "createRootPromptFlow": "const",
+      "createRootTerminalInputGateway": "const",
+      "dbHandle": "let",
+      "deriveRemoteCommandNamespace": "const",
+      "extractFunctionSource": "const",
+      "finishRootDeliveryWrite": "const",
+      "fs": "const",
+      "getCommittedRootAdmission": "const",
+      "getRootDeliveryJobLifetime": "const",
+      "getRootDeliveryPermit": "const",
+      "instanceIdentityAccess": "const",
+      "isRootDeliveryJobLifetimeCurrent": "const",
+      "isRootDeliveryWriteCurrent": "const",
+      "migrateToV47": "const",
+      "migrationLog": "const",
+      "namespaceHash": "const",
+      "os": "const",
+      "path": "const",
+      "payloadHash": "const",
+      "pragmaVersionStore": "const",
+      "promptSubmissionContract": "const",
+      "remoteCommandQueries": "const",
+      "remoteCommandStore": "const",
+      "remoteRelayStore": "const",
+      "remoteSubmissionObserver": "const",
+      "remoteTerminalTarget": "const",
+      "resolveAuthContext": "const",
+      "rootDeliveryRuntime": "const",
+      "rootJobQueries": "const",
+      "rootPromptIntent": "const",
+      "selectRootDeliveryAttempt": "const",
+      "selectRootDeliveryRecovery": "const",
+      "submissionAck": "const",
+      "test": "const",
+      "vm": "const",
+      "waitFor": "const"
+    },
+    "mutable": [
+      "dbHandle"
+    ],
+    "pure": [
+      "test",
+      "assert",
+      "Database",
+      "fs",
+      "os",
+      "path",
+      "vm"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

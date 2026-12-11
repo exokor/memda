@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/sessions.js",
+  "kind": "cjs",
+  "sourceSha256": "9533c247cffad20730313d74c24ec9bc46482686dee7be48dd96e6bc8ad22452",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/api/sessions",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "configure",
+        "handleSessionsIntegrity",
+        "handleSessionsIntegrityFix",
+        "handleSessionsRelinkAudit",
+        "handleSessionsRepoint",
+        "handleSessionInterrupt",
+        "handleSessionWorkflow",
+        "requireRuntimeBearer",
+        "handleDelegateSession",
+        "handleDelegateAdmission",
+        "_boundedLaunchToken",
+        "projectNativeSubagentLaunch",
+        "liveNativeSubagentLaunch",
+        "handleDelegateParent",
+        "parseWatchMode",
+        "waitWatchWiring",
+        "handleWorkerStatus",
+        "handleWorkerStatusRead",
+        "handleWorkersWait",
+        "waitLeadNextStep",
+        "waitStatusLabel",
+        "workerStatusReadPayload",
+        "handleSubmitPrompt",
+        "handleWorkerResume",
+        "handleWorkerStop",
+        "sendLeadModelResult",
+        "handleLeadModelSwitch",
+        "handleLeadModelOptions",
+        "handleLeadModelRequestRead",
+        "handleLeadModelRequestCancel",
+        "leadModelRoute"
+      ],
+      "ranges": [
+        [
+          70,
+          204
+        ],
+        [
+          204,
+          223
+        ],
+        [
+          223,
+          235
+        ],
+        [
+          235,
+          248
+        ],
+        [
+          248,
+          316
+        ],
+        [
+          316,
+          322
+        ],
+        [
+          322,
+          385
+        ],
+        [
+          385,
+          403
+        ],
+        [
+          403,
+          454
+        ],
+        [
+          454,
+          463
+        ],
+        [
+          471,
+          496
+        ],
+        [
+          496,
+          522
+        ],
+        [
+          522,
+          533
+        ],
+        [
+          533,
+          552
+        ],
+        [
+          581,
+          590
+        ],
+        [
+          590,
+          608
+        ],
+        [
+          608,
+          698
+        ],
+        [
+          698,
+          735
+        ],
+        [
+          735,
+          891
+        ],
+        [
+          891,
+          906
+        ],
+        [
+          906,
+          914
+        ],
+        [
+          914,
+          991
+        ],
+        [
+          991,
+          1054
+        ],
+        [
+          1054,
+          1086
+        ],
+        [
+          1086,
+          1103
+        ],
+        [
+          1103,
+          1112
+        ],
+        [
+          1112,
+          1122
+        ],
+        [
+          1122,
+          1132
+        ],
+        [
+          1132,
+          1136
+        ],
+        [
+          1136,
+          1140
+        ],
+        [
+          1140,
+          1155
+        ]
+      ]
+    },
+    {
+      "id": "02-functions",
+      "alias": "functions2",
+      "names": [
+        "handleDelegateProbe",
+        "handleNativeSubagentsClear",
+        "handleWorkersRetire",
+        "_sessionTranscriptReplicas",
+        "_agentTranscriptFiles",
+        "handleSessionTranscripts",
+        "register"
+      ],
+      "ranges": [
+        [
+          1155,
+          1167
+        ],
+        [
+          1167,
+          1181
+        ],
+        [
+          1181,
+          1238
+        ],
+        [
+          1238,
+          1254
+        ],
+        [
+          1254,
+          1266
+        ],
+        [
+          1266,
+          1300
+        ],
+        [
+          1300,
+          1522
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          61
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          68,
+          70
+        ],
+        [
+          463,
+          471
+        ],
+        [
+          552,
+          561
+        ],
+        [
+          561,
+          571
+        ],
+        [
+          571,
+          573
+        ],
+        [
+          573,
+          574
+        ],
+        [
+          574,
+          575
+        ],
+        [
+          575,
+          581
+        ],
+        [
+          1522,
+          1524
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_deps"
+    ],
+    "bound": [
+      "registerApiRoutes",
+      "remoteMachineCatalog",
+      "remoteSessionForward",
+      "workerAdmission",
+      "workerObservability",
+      "createWaitWatcherReadTail",
+      "WATCH_MODES",
+      "resolveRuntimeGoalToken",
+      "equalToken",
+      "NEXT_STEPS",
+      "waitNextStep",
+      "leadHarnessType",
+      "capWaitMsForLead",
+      "leadWakeMode",
+      "waitWakeMode",
+      "codexWaitCarryOver",
+      "leadNextStep",
+      "callerLeadWake",
+      "serveNativeSubagentReview",
+      "resolveWorkerTranscriptTarget",
+      "normalizeAgentType",
+      "programRouteReasonRefusal",
+      "ACTIVE_SUBAGENT_LAUNCH_KINDS",
+      "WORKER_REPORT_TEXT_CAP_BYTES",
+      "isTerminalWorkerRow",
+      "_WORKER_ACK_STATUSES",
+      "_WORKER_TERMINAL_STATUSES",
+      "capWaitMs"
+    ],
+    "pure": [
+      "WORKER_WAIT_MIN_MS",
+      "WORKER_WAIT_MAX_MS"
+    ],
+    "kinds": {
+      "registerApiRoutes": "const",
+      "remoteMachineCatalog": "const",
+      "remoteSessionForward": "const",
+      "workerAdmission": "const",
+      "workerObservability": "const",
+      "createWaitWatcherReadTail": "const",
+      "WATCH_MODES": "const",
+      "resolveRuntimeGoalToken": "const",
+      "equalToken": "const",
+      "NEXT_STEPS": "const",
+      "waitNextStep": "const",
+      "leadHarnessType": "const",
+      "capWaitMsForLead": "const",
+      "leadWakeMode": "const",
+      "waitWakeMode": "const",
+      "codexWaitCarryOver": "const",
+      "leadNextStep": "const",
+      "callerLeadWake": "const",
+      "serveNativeSubagentReview": "const",
+      "resolveWorkerTranscriptTarget": "const",
+      "normalizeAgentType": "const",
+      "programRouteReasonRefusal": "const",
+      "_deps": "let",
+      "ACTIVE_SUBAGENT_LAUNCH_KINDS": "const",
+      "WORKER_REPORT_TEXT_CAP_BYTES": "const",
+      "isTerminalWorkerRow": "const",
+      "_WORKER_ACK_STATUSES": "const",
+      "_WORKER_TERMINAL_STATUSES": "const",
+      "WORKER_WAIT_MIN_MS": "const",
+      "WORKER_WAIT_MAX_MS": "const",
+      "capWaitMs": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

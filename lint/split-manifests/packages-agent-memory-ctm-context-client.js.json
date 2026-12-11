@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "entry": "packages/agent/memory/ctm-context-client.js",
+  "kind": "cjs",
+  "planSha256": "5cc9f9338a2c87cd822572e5e6a66161f2ca232022883c628e2be6219c2e7623",
+  "state": "packages/agent/memory/ctm-context-client/state.js",
+  "files": [
+    "packages/agent/memory/ctm-context-client.js",
+    "packages/agent/memory/ctm-context-client/state.js",
+    "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "packages/agent/memory/ctm-context-client/init/01.js"
+  ],
+  "names": {
+    "resolveApiBaseUrl": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "apiDisabled": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "directFallbackAllowed": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getHealth": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "searchSessions": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getSessionContext": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getConversationChanges": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getConversationItems": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "ackConversationChanges": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getRemoteAccessStatus": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "getActiveCodingSessionIds": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "buildContextPack": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "backfillMessageIndex": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "apiFirst": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+    "requestJson": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_ctmToken": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_wrapCtmDelegateError": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_ctmDelegateCall": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "expandWorkerRegistry": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "fetchWorkerRegistry": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "listWorkerRoutes": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "modelAvailability": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "delegateWorker": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_watchQueryParam": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_splitCtmWait": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "fetchWorkerOutcomeFacts": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "workerStatus": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "waitForWorkers": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "delegateAdmission": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "delegateParent": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "agentMemoryScope": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_githubBindingTimeout": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "getGithubSessionBinding": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "resumeWorker": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "stopWorker": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_landingQuery": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "landingStatus": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "landingSubmit": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "landingOwnerMerge": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_grantHeaders": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "_relayOrThrow": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programGrantRequest": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programGrantCheck": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programGrantConsume": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programGrantRevoke": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "sessionAskCreate": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "sessionAskReply": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "sessionAskList": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "sessionAskWait": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programPost": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programGet": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programStart": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programBoard": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programLaneCreate": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programStaffingSet": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programReport": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programLaneMessage": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programLaneEnd": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programLaneResume": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programEnd": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programLaneModel": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programRulingAdd": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programRulingRevoke": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programAdopt": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programHandin": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programBatchClose": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programBatchStatus": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programWatch": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "programUnwatch": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "annotateFallback": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "directOptions": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "normalizeIds": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+    "resetApiState": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "resolveApiBaseUrl",
+      "originalLine": 10
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "apiDisabled",
+      "originalLine": 17
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "directFallbackAllowed",
+      "originalLine": 21
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getHealth",
+      "originalLine": 27
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "searchSessions",
+      "originalLine": 35
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getSessionContext",
+      "originalLine": 49
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getConversationChanges",
+      "originalLine": 86
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getConversationItems",
+      "originalLine": 96
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "ackConversationChanges",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getRemoteAccessStatus",
+      "originalLine": 116
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "getActiveCodingSessionIds",
+      "originalLine": 134
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "buildContextPack",
+      "originalLine": 172
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "backfillMessageIndex",
+      "originalLine": 192
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/01-get-conversation.js",
+      "name": "apiFirst",
+      "originalLine": 222
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "requestJson",
+      "originalLine": 314
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_ctmToken",
+      "originalLine": 353
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_wrapCtmDelegateError",
+      "originalLine": 364
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_ctmDelegateCall",
+      "originalLine": 389
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "expandWorkerRegistry",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "fetchWorkerRegistry",
+      "originalLine": 460
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "listWorkerRoutes",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "modelAvailability",
+      "originalLine": 495
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "delegateWorker",
+      "originalLine": 511
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_watchQueryParam",
+      "originalLine": 537
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_splitCtmWait",
+      "originalLine": 543
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "fetchWorkerOutcomeFacts",
+      "originalLine": 567
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "workerStatus",
+      "originalLine": 582
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "waitForWorkers",
+      "originalLine": 604
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "delegateAdmission",
+      "originalLine": 649
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "delegateParent",
+      "originalLine": 670
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "agentMemoryScope",
+      "originalLine": 683
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_githubBindingTimeout",
+      "originalLine": 720
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "getGithubSessionBinding",
+      "originalLine": 725
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "resumeWorker",
+      "originalLine": 748
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "stopWorker",
+      "originalLine": 775
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_landingQuery",
+      "originalLine": 795
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "landingStatus",
+      "originalLine": 814
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "landingSubmit",
+      "originalLine": 829
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "landingOwnerMerge",
+      "originalLine": 855
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_grantHeaders",
+      "originalLine": 881
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "_relayOrThrow",
+      "originalLine": 895
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programGrantRequest",
+      "originalLine": 903
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programGrantCheck",
+      "originalLine": 933
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programGrantConsume",
+      "originalLine": 953
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programGrantRevoke",
+      "originalLine": 969
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "sessionAskCreate",
+      "originalLine": 986
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "sessionAskReply",
+      "originalLine": 1022
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "sessionAskList",
+      "originalLine": 1041
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "sessionAskWait",
+      "originalLine": 1066
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programPost",
+      "originalLine": 1093
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programGet",
+      "originalLine": 1116
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programStart",
+      "originalLine": 1128
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programBoard",
+      "originalLine": 1142
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programLaneCreate",
+      "originalLine": 1150
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programStaffingSet",
+      "originalLine": 1163
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programReport",
+      "originalLine": 1179
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programLaneMessage",
+      "originalLine": 1193
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programLaneEnd",
+      "originalLine": 1199
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programLaneResume",
+      "originalLine": 1205
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programEnd",
+      "originalLine": 1215
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programLaneModel",
+      "originalLine": 1225
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programRulingAdd",
+      "originalLine": 1233
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programRulingRevoke",
+      "originalLine": 1239
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programAdopt",
+      "originalLine": 1245
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programHandin",
+      "originalLine": 1255
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programBatchClose",
+      "originalLine": 1263
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programBatchStatus",
+      "originalLine": 1269
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programWatch",
+      "originalLine": 1275
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "programUnwatch",
+      "originalLine": 1286
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "annotateFallback",
+      "originalLine": 1301
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "directOptions",
+      "originalLine": 1308
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "normalizeIds",
+      "originalLine": 1316
+    },
+    {
+      "file": "packages/agent/memory/ctm-context-client/parts/02-program-lane.js",
+      "name": "resetApiState",
+      "originalLine": 1322
+    }
+  ],
+  "oversize": []
+}

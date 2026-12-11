@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/landing/queue-holds.js",
+  "kind": "cjs",
+  "planSha256": "88e67684401aee83c10b01af1c184991a0a33ebb4b7bf2bc2621866786d4a7dc",
+  "state": "packages/ctm/lib/landing/queue-holds/state.js",
+  "files": [
+    "packages/ctm/lib/landing/queue-holds.js",
+    "packages/ctm/lib/landing/queue-holds/state.js",
+    "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "packages/ctm/lib/landing/queue-holds/init/01.js"
+  ],
+  "names": {
+    "isHeld": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "isRunnableJob": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "isQueueOwned": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "conflictFirstSince": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "conflictFirstAttempt": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "escalationReasonOf": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "holdEscalatedFor": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "heldConflictOf": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "formatAge": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "holdText": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "previewSignature": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "holdTextOf": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "remoteHoldCarry": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "sessionOf": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "noticeTargetIsLocal": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedRetryOf": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedTargetTip": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedFixUnits": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "setQueueOwnedSeams": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedSeam": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedRetryFor": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+    "queueOwnedQuarantineEntries": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "appendQueueOwnedMetric": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "releaseQueueOwned": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "runGitOrNull": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "gitLines": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "isLedgerPath": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "fenceTipDelta": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "fenceLedgersMatch": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "fenceSupersedePatch": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "releaseFenceHolds": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "releaseRevertPendingHolds": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "jobWorktree": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "positionInOrder": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "buildHoldAttention": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+    "createQueueHolds": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "isHeld",
+      "originalLine": 48
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "isRunnableJob",
+      "originalLine": 77
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "isQueueOwned",
+      "originalLine": 88
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "conflictFirstSince",
+      "originalLine": 112
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "conflictFirstAttempt",
+      "originalLine": 128
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "escalationReasonOf",
+      "originalLine": 143
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "holdEscalatedFor",
+      "originalLine": 154
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "heldConflictOf",
+      "originalLine": 163
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "formatAge",
+      "originalLine": 197
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "holdText",
+      "originalLine": 207
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "previewSignature",
+      "originalLine": 293
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "holdTextOf",
+      "originalLine": 302
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "remoteHoldCarry",
+      "originalLine": 314
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "sessionOf",
+      "originalLine": 337
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "noticeTargetIsLocal",
+      "originalLine": 341
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "queueOwnedRetryOf",
+      "originalLine": 363
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "queueOwnedTargetTip",
+      "originalLine": 391
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "queueOwnedFixUnits",
+      "originalLine": 411
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "setQueueOwnedSeams",
+      "originalLine": 449
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "queueOwnedSeam",
+      "originalLine": 463
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/01-queue-owned.js",
+      "name": "queueOwnedRetryFor",
+      "originalLine": 470
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "queueOwnedQuarantineEntries",
+      "originalLine": 509
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "appendQueueOwnedMetric",
+      "originalLine": 543
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "releaseQueueOwned",
+      "originalLine": 551
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "runGitOrNull",
+      "originalLine": 639
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "gitLines",
+      "originalLine": 650
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "isLedgerPath",
+      "originalLine": 654
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "fenceTipDelta",
+      "originalLine": 658
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "fenceLedgersMatch",
+      "originalLine": 673
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "fenceSupersedePatch",
+      "originalLine": 691
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "releaseFenceHolds",
+      "originalLine": 708
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "releaseRevertPendingHolds",
+      "originalLine": 829
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "jobWorktree",
+      "originalLine": 878
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "positionInOrder",
+      "originalLine": 894
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "buildHoldAttention",
+      "originalLine": 899
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue-holds/parts/02-queue-owned-2.js",
+      "name": "createQueueHolds",
+      "originalLine": 927
+    }
+  ],
+  "oversize": []
+}

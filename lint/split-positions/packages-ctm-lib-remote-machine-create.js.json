@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-create.js",
+  "planSha256": "063129eb5baf5bb2e6382a1cb4bc98d8370063fecc6434c6f99629604c8b9c91",
+  "files": {
+    "packages/ctm/lib/remote-machine-create/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:normalizeAgentType",
+          "lines": 6
+        },
+        {
+          "key": "const:isCanonicalAccountId",
+          "lines": 5
+        },
+        {
+          "key": "const:boundedPeerWsOptions",
+          "lines": 4
+        },
+        {
+          "key": "const:wsDirectAgentOption",
+          "lines": 2
+        },
+        {
+          "key": "const:REMOTE_CREATE_FORWARD_ALLOWLIST",
+          "lines": 70
+        },
+        {
+          "key": "const:_mirrorSessions",
+          "lines": 46
+        },
+        {
+          "key": "let:_injected",
+          "lines": 2
+        },
+        {
+          "key": "const:AGENT_BUNDLE_PLATFORMS",
+          "lines": 30
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 52
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 1,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 2,
+          "surplus": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 3,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 4,
+          "surplus": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 5,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 7,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 9,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 10,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 11,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 12,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 20,
+          "di": 13,
+          "surplus": 15
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 21
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 14,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 23,
+          "di": 15,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 24,
+          "di": 16,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 25
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-create/parts/01-configure.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 5
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js": {
+      "blocks": [
+        {
+          "key": "fn:_string",
+          "lines": 4
+        },
+        {
+          "key": "fn:_trimUrl",
+          "lines": 4
+        },
+        {
+          "key": "fn:_productionDeps",
+          "lines": 34
+        },
+        {
+          "key": "fn:_deps",
+          "lines": 4
+        },
+        {
+          "key": "fn:filterRemoteCreateForward",
+          "lines": 17
+        },
+        {
+          "key": "fn:githubAccountForwardError",
+          "lines": 18
+        },
+        {
+          "key": "fn:remoteCreateAgentKey",
+          "lines": 13
+        },
+        {
+          "key": "fn:_localInstanceId",
+          "lines": 13
+        },
+        {
+          "key": "fn:isRemoteMachineTarget",
+          "lines": 14
+        },
+        {
+          "key": "fn:_findMachine",
+          "lines": 8
+        },
+        {
+          "key": "fn:_boxAgentMissing",
+          "lines": 36
+        },
+        {
+          "key": "fn:_parsePeerTokenMap",
+          "lines": 26
+        },
+        {
+          "key": "fn:_envPeerToken",
+          "lines": 8
+        },
+        {
+          "key": "fn:_ownForwardId",
+          "lines": 5
+        },
+        {
+          "key": "fn:buildPeerControlHeaders",
+          "lines": 98
+        },
+        {
+          "key": "fn:_liveReachLink",
+          "lines": 15
+        },
+        {
+          "key": "fn:_isPoolMember",
+          "lines": 10
+        },
+        {
+          "key": "fn:_poolToken",
+          "lines": 10
+        },
+        {
+          "key": "fn:peerCredentialState",
+          "lines": 13
+        },
+        {
+          "key": "fn:_credentialClassOf",
+          "lines": 13
+        },
+        {
+          "key": "fn:forwardedByOf",
+          "lines": 6
+        },
+        {
+          "key": "fn:peerCredentialMissingMessage",
+          "lines": 8
+        },
+        {
+          "key": "fn:_wsUrlFor",
+          "lines": 12
+        },
+        {
+          "key": "fn:_dialRow",
+          "lines": 29
+        },
+        {
+          "key": "fn:preparePeerDial",
+          "lines": 66
+        },
+        {
+          "key": "fn:peerClientInfoFrame",
+          "lines": 30
+        },
+        {
+          "key": "fn:_noTimings",
+          "lines": 10
+        },
+        {
+          "key": "fn:sendRemoteCreate",
+          "lines": 237
+        },
+        {
+          "key": "fn:agentBundlePlatformFor",
+          "lines": 19
+        },
+        {
+          "key": "fn:bundlePeerHeadersFor",
+          "lines": 20
+        },
+        {
+          "key": "fn:_recordPushOutcome",
+          "lines": 25
+        },
+        {
+          "key": "fn:pushAgentBundleForCreate",
+          "lines": 92
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js": {
+      "blocks": [
+        {
+          "key": "fn:_sendFrame",
+          "lines": 11
+        },
+        {
+          "key": "fn:_fail",
+          "lines": 29
+        },
+        {
+          "key": "fn:formatRemoteCreateLine",
+          "lines": 39
+        },
+        {
+          "key": "fn:forwardRemoteCreate",
+          "lines": 198
+        },
+        {
+          "key": "fn:_refreshCatalog",
+          "lines": 12
+        },
+        {
+          "key": "fn:_pushMs",
+          "lines": 12
+        },
+        {
+          "key": "fn:recordMirrorSession",
+          "lines": 13
+        },
+        {
+          "key": "fn:getMirrorSessionMachine",
+          "lines": 22
+        },
+        {
+          "key": "fn:forgetMirrorSession",
+          "lines": 9
+        },
+        {
+          "key": "fn:getLocalMirrorSession",
+          "lines": 5
+        },
+        {
+          "key": "fn:listMirrorSessions",
+          "lines": 5
+        },
+        {
+          "key": "fn:_resetMirrorSessionsForTests",
+          "lines": 5
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        }
+      ]
+    }
+  }
+}

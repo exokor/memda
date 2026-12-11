@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/claude-desktop-sessions.js",
+  "planSha256": "90941f09e152ca65f9f8dd2cc30769122af36a87240f1d17c285951c9ef631ab",
+  "files": {
+    "packages/ctm/lib/claude-desktop-sessions/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:writeClaudeTranscript",
+          "lines": 6
+        },
+        {
+          "key": "const:transcriptSource",
+          "lines": 1
+        },
+        {
+          "key": "const:FORK_TRANSCRIPT_MAX_BYTES",
+          "lines": 2
+        },
+        {
+          "key": "const:resumeCwd",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_CACHE_FILE_SIZE",
+          "lines": 12
+        },
+        {
+          "key": "let:_cache",
+          "lines": 3
+        },
+        {
+          "key": "let:_published",
+          "lines": 1
+        },
+        {
+          "key": "const:_fileMemo",
+          "lines": 17
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 37
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 5,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 9,
+          "surplus": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 14
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 10,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 19
+        }
+      ]
+    },
+    "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:memoForDir",
+          "lines": 10
+        },
+        {
+          "key": "fn:pruneMemoToSeen",
+          "lines": 7
+        },
+        {
+          "key": "fn:pruneDirMemos",
+          "lines": 7
+        },
+        {
+          "key": "fn:isDisabled",
+          "lines": 5
+        },
+        {
+          "key": "fn:getAppSupportDirs",
+          "lines": 23
+        },
+        {
+          "key": "fn:expandHome",
+          "lines": 6
+        },
+        {
+          "key": "fn:virtualSessionPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:parseVirtualSessionPath",
+          "lines": 15
+        },
+        {
+          "key": "fn:isVirtualSessionPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:sourcePathForStat",
+          "lines": 5
+        },
+        {
+          "key": "fn:listSessionFileEntries",
+          "lines": 15
+        },
+        {
+          "key": "fn:listSessions",
+          "lines": 5
+        },
+        {
+          "key": "fn:scanSessions",
+          "lines": 44
+        },
+        {
+          "key": "fn:abortError",
+          "lines": 8
+        },
+        {
+          "key": "fn:createScanSliceController",
+          "lines": 17
+        },
+        {
+          "key": "fn:statProviderCacheFile",
+          "lines": 5
+        },
+        {
+          "key": "fn:readReactQuerySessionsSliced",
+          "lines": 28
+        },
+        {
+          "key": "fn:readCacheConversationsSliced",
+          "lines": 27
+        },
+        {
+          "key": "fn:scanSessionsSliced",
+          "lines": 39
+        },
+        {
+          "key": "fn:getSession",
+          "lines": 7
+        },
+        {
+          "key": "fn:installPublishedSnapshot",
+          "lines": 15
+        },
+        {
+          "key": "fn:loadPublishedSnapshotFile",
+          "lines": 61
+        },
+        {
+          "key": "fn:clearPublishedSnapshot",
+          "lines": 4
+        },
+        {
+          "key": "fn:getPublishedGeneration",
+          "lines": 4
+        },
+        {
+          "key": "fn:getSessionFromVirtualPath",
+          "lines": 5
+        },
+        {
+          "key": "fn:parseSessionFile",
+          "lines": 52
+        },
+        {
+          "key": "fn:getMessages",
+          "lines": 13
+        },
+        {
+          "key": "fn:toClaudeCodeEntries",
+          "lines": 18
+        },
+        {
+          "key": "fn:materializeForkTranscript",
+          "lines": 33
+        },
+        {
+          "key": "fn:readReactQuerySessions",
+          "lines": 32
+        },
+        {
+          "key": "fn:parseReactQuerySessionsFromLdb",
+          "lines": 14
+        },
+        {
+          "key": "fn:readCacheConversations",
+          "lines": 30
+        },
+        {
+          "key": "fn:parseCacheConversationFile",
+          "lines": 23
+        },
+        {
+          "key": "fn:extractJsonFromCacheBuffer",
+          "lines": 30
+        },
+        {
+          "key": "fn:findFirstJsonishByte",
+          "lines": 8
+        },
+        {
+          "key": "fn:parseFirstJsonValue",
+          "lines": 8
+        },
+        {
+          "key": "fn:normalizeCacheJson",
+          "lines": 20
+        },
+        {
+          "key": "fn:parseConversationListsFromReactQueryText",
+          "lines": 24
+        },
+        {
+          "key": "fn:normalizeConversationObject",
+          "lines": 32
+        },
+        {
+          "key": "fn:normalizeMessages",
+          "lines": 19
+        },
+        {
+          "key": "fn:normalizeRole",
+          "lines": 8
+        },
+        {
+          "key": "fn:extractMessageText",
+          "lines": 6
+        },
+        {
+          "key": "fn:extractContentText",
+          "lines": 14
+        },
+        {
+          "key": "fn:mergeSession",
+          "lines": 34
+        },
+        {
+          "key": "fn:readSstableEntries",
+          "lines": 23
+        },
+        {
+          "key": "fn:decodeBlockHandle",
+          "lines": 8
+        },
+        {
+          "key": "fn:readBlock",
+          "lines": 9
+        },
+        {
+          "key": "fn:parseBlockEntries",
+          "lines": 23
+        },
+        {
+          "key": "fn:readVarint",
+          "lines": 12
+        },
+        {
+          "key": "fn:snappyDecompress",
+          "lines": 47
+        },
+        {
+          "key": "fn:decodeDomStorageValue",
+          "lines": 7
+        },
+        {
+          "key": "fn:decodeUtf16be",
+          "lines": 12
+        },
+        {
+          "key": "fn:findJsonValueEnd",
+          "lines": 28
+        },
+        {
+          "key": "fn:cleanText",
+          "lines": 5
+        },
+        {
+          "key": "fn:makeTitle",
+          "lines": 6
+        },
+        {
+          "key": "fn:isUuid",
+          "lines": 4
+        },
+        {
+          "key": "fn:statSource",
+          "lines": 12
+        },
+        {
+          "key": "fn:cloneSession",
+          "lines": 7
+        },
+        {
+          "key": "fn:clonePublishedSession",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 58
+        }
+      ]
+    }
+  }
+}

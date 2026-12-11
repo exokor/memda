@@ -1,0 +1,1180 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/workers/read-pool-worker.js",
+  "planSha256": "8a97017457720a3a567c0579b43197c77a3b88278ed81ee14e99d894c9c281b4",
+  "files": {
+    "packages/ctm/workers/read-pool-worker/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:readPoolEnvironment",
+          "lines": 1
+        },
+        {
+          "key": "stmt:require('../../packages/shared/network/external-network-guard').armExternalNetworkGuardFromEnv();",
+          "lines": 1
+        },
+        {
+          "key": "const:runRuntimeProjectionOp,runRuntimeHistoryOp",
+          "lines": 19
+        },
+        {
+          "key": "const:runConversationProjectionOp,runConversationPageOp,runHistoryRenderOp",
+          "lines": 1
+        },
+        {
+          "key": "const:runTranscriptReadOp,runTranscriptHistoryOp",
+          "lines": 1
+        },
+        {
+          "key": "const:parentPort,workerData",
+          "lines": 1
+        },
+        {
+          "key": "const:boolFlag",
+          "lines": 2
+        },
+        {
+          "key": "const:fs,path",
+          "lines": 1
+        },
+        {
+          "key": "const:transcriptSource",
+          "lines": 1
+        },
+        {
+          "key": "const:readAgentTitleBackfillPage",
+          "lines": 1
+        },
+        {
+          "key": "const:serializeCleanupError",
+          "lines": 1
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:getReadPoolOp,getUndeclaredReadPoolOpError",
+          "lines": 1
+        },
+        {
+          "key": "const:decodeTransferPayload",
+          "lines": 1
+        },
+        {
+          "key": "const:liveDecoderCount",
+          "lines": 2
+        },
+        {
+          "key": "const:createCancelCadence",
+          "lines": 1
+        },
+        {
+          "key": "const:readSessionImageRefsFromDir",
+          "lines": 1
+        },
+        {
+          "key": "const:createStreamingByteBound",
+          "lines": 1
+        },
+        {
+          "key": "const:_schemaStatement,_hasTable",
+          "lines": 1
+        },
+        {
+          "key": "const:captureHistoryReaderContext",
+          "lines": 1
+        },
+        {
+          "key": "const:runtimeApprovalV2",
+          "lines": 1
+        },
+        {
+          "key": "const:runMemdaPermissionReconcileRead",
+          "lines": 1
+        },
+        {
+          "key": "const:observeRecentCatalogBacking",
+          "lines": 1
+        },
+        {
+          "key": "assign:remoteCommandQueries",
+          "lines": 0
+        },
+        {
+          "key": "const:rootJobReadWorker",
+          "lines": 0
+        },
+        {
+          "key": "const:sourceExists",
+          "lines": 1
+        },
+        {
+          "key": "let:ready",
+          "lines": 0
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:historyReaderContext",
+          "lines": 9
+        },
+        {
+          "key": "let:closing",
+          "lines": 1
+        },
+        {
+          "key": "let:active",
+          "lines": 1
+        },
+        {
+          "key": "let:enqueued",
+          "lines": 1
+        },
+        {
+          "key": "let:completed",
+          "lines": 1
+        },
+        {
+          "key": "let:failed",
+          "lines": 1
+        },
+        {
+          "key": "const:queue",
+          "lines": 1
+        },
+        {
+          "key": "const:_perfTestHoldings",
+          "lines": 3
+        },
+        {
+          "key": "const:JSON_FRAME_MAX_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:JSON_STRING_PART_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:CANONICAL_AGENT_EVENTS_LIMIT",
+          "lines": 11
+        },
+        {
+          "key": "let:parser",
+          "lines": 4
+        },
+        {
+          "key": "let:_scrollbackArchiveStore",
+          "lines": 8
+        },
+        {
+          "key": "let:_roDb",
+          "lines": 7
+        },
+        {
+          "key": "let:_roDbPath",
+          "lines": 1
+        },
+        {
+          "key": "stmt:process.nextTick(() => { const auto = require('../lib/automated-submission-index'); auto.setAutomationIndex(auto.createA",
+          "lines": 0
+        },
+        {
+          "key": "let:_roDbOpenedAt",
+          "lines": 1
+        },
+        {
+          "key": "let:_roDbOpsServed",
+          "lines": 1
+        },
+        {
+          "key": "let:_roConnRecycleEnabled",
+          "lines": 1
+        },
+        {
+          "key": "let:_roConnMaxAgeMs",
+          "lines": 3
+        },
+        {
+          "key": "let:_roConnMaxOps",
+          "lines": 1
+        },
+        {
+          "key": "let:_roRecycleRequested",
+          "lines": 1
+        },
+        {
+          "key": "const:_roRecycleRequestIds",
+          "lines": 1
+        },
+        {
+          "key": "const:_roDomainDbs",
+          "lines": 13
+        },
+        {
+          "key": "const:_roOwnerCoreDbs",
+          "lines": 1
+        },
+        {
+          "key": "const:_ownerAuthFlippedBasePaths",
+          "lines": 1
+        },
+        {
+          "key": "const:_flipMemo",
+          "lines": 13
+        },
+        {
+          "key": "const:IDENTITY_KEY_MISMATCH",
+          "lines": 29
+        },
+        {
+          "key": "const:_perfAttributionOn",
+          "lines": 13
+        },
+        {
+          "key": "const:_threadCpu",
+          "lines": 3
+        },
+        {
+          "key": "let:_manifestDbPath",
+          "lines": 4
+        },
+        {
+          "key": "stmt:transcriptSource.setDefaultManifestSource({ db: () => (_manifestDbPath ? _readonlyDb(_manifestDbPath) : null) });",
+          "lines": 1
+        },
+        {
+          "key": "let:_lastFaultRequestId",
+          "lines": 18
+        },
+        {
+          "key": "stmt:process.on('unhandledRejection', (err) => _reportWorkerFault('unhandledRejection', err));",
+          "lines": 2
+        },
+        {
+          "key": "stmt:process.on('uncaughtException', (err) => _reportWorkerFault('uncaughtException', err));",
+          "lines": 1
+        },
+        {
+          "key": "stmt:if (parentPort) {",
+          "lines": 26
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 20
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 24
+        },
+        {
+          "kind": "absorb",
+          "si": 23
+        },
+        {
+          "kind": "absorb",
+          "si": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "absorb",
+          "si": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 53
+        },
+        {
+          "kind": "drop",
+          "ri": 54,
+          "di": 2,
+          "surplus": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 55,
+          "di": 3,
+          "surplus": 18
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 58
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 59
+        },
+        {
+          "kind": "pair",
+          "si": 59,
+          "ri": 60
+        },
+        {
+          "kind": "pair",
+          "si": 60,
+          "ri": 61
+        },
+        {
+          "kind": "pair",
+          "si": 61,
+          "ri": 62
+        },
+        {
+          "kind": "pair",
+          "si": 62,
+          "ri": 63
+        },
+        {
+          "kind": "pair",
+          "si": 63,
+          "ri": 64
+        },
+        {
+          "kind": "pair",
+          "si": 64,
+          "ri": 65
+        }
+      ]
+    },
+    "packages/ctm/workers/read-pool-worker/parts/01-parser.js": {
+      "blocks": [
+        {
+          "key": "fn:_parser",
+          "lines": 4
+        },
+        {
+          "key": "fn:_scrollbackArchive",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    },
+    "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js": {
+      "blocks": [
+        {
+          "key": "fn:_closeReadonlyDb",
+          "lines": 32
+        },
+        {
+          "key": "fn:_recycleReadonlyDbIfNeeded",
+          "lines": 17
+        },
+        {
+          "key": "fn:_requestReadonlyRecycle",
+          "lines": 12
+        },
+        {
+          "key": "fn:_completeReadonlyOp",
+          "lines": 4
+        },
+        {
+          "key": "fn:_readonlyDomainDb",
+          "lines": 27
+        },
+        {
+          "key": "fn:_readonlyOwnerCoreDb",
+          "lines": 12
+        },
+        {
+          "key": "fn:_readonlyUsageLedgerDb",
+          "lines": 36
+        },
+        {
+          "key": "fn:_readonlyBaseFileDb",
+          "lines": 21
+        },
+        {
+          "key": "fn:_readonlyDb",
+          "lines": 16
+        },
+        {
+          "key": "fn:_usesConversationV2",
+          "lines": 18
+        },
+        {
+          "key": "fn:_domainFlipped",
+          "lines": 18
+        },
+        {
+          "key": "fn:_readonlyTelemetryDb",
+          "lines": 10
+        },
+        {
+          "key": "fn:_schemaHandles",
+          "lines": 12
+        },
+        {
+          "key": "fn:_readonlyRoutedDb",
+          "lines": 43
+        },
+        {
+          "key": "fn:_parseJsonObject",
+          "lines": 9
+        },
+        {
+          "key": "fn:_parseJsonArray",
+          "lines": 9
+        },
+        {
+          "key": "fn:_sqliteTimestampMs",
+          "lines": 8
+        },
+        {
+          "key": "fn:_runtimeReadAdapter",
+          "lines": 123
+        },
+        {
+          "key": "fn:_runtimeInputEnvelopeProjection",
+          "lines": 34
+        },
+        {
+          "key": "fn:_findRuntimeInputEnvelopeProjection",
+          "lines": 16
+        },
+        {
+          "key": "fn:_promptSubmissionDiagnosticsProjection",
+          "lines": 61
+        },
+        {
+          "key": "fn:_agentRowEpoch",
+          "lines": 9
+        },
+        {
+          "key": "fn:_compareAgentRowsNewestFirst",
+          "lines": 3
+        },
+        {
+          "key": "fn:_exactRequestedIdentity",
+          "lines": 8
+        },
+        {
+          "key": "fn:_exactKeyPresent",
+          "lines": 9
+        },
+        {
+          "key": "fn:_sessionExistenceHandle",
+          "lines": 38
+        },
+        {
+          "key": "fn:_sessionExistenceProjection",
+          "lines": 56
+        },
+        {
+          "key": "fn:_launchMetadataProjection",
+          "lines": 65
+        },
+        {
+          "key": "fn:_sessionOwnershipProjection",
+          "lines": 27
+        },
+        {
+          "key": "fn:_serializeError",
+          "lines": 9
+        },
+        {
+          "key": "fn:_serializedResultBytes",
+          "lines": 9
+        },
+        {
+          "key": "fn:_readSessionImageRefs",
+          "lines": 4
+        },
+        {
+          "key": "fn:_toTransferBuffer",
+          "lines": 9
+        },
+        {
+          "key": "fn:_framedJsonBuffer",
+          "lines": 85
+        },
+        {
+          "key": "fn:_transferJson",
+          "lines": 10
+        },
+        {
+          "key": "fn:_transferBuffer",
+          "lines": 9
+        },
+        {
+          "key": "fn:_rowCursorSeedResult",
+          "lines": 22
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        }
+      ]
+    },
+    "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js": {
+      "blocks": [
+        {
+          "key": "fn:_scopedRowCursorSeedResult",
+          "lines": 4
+        },
+        {
+          "key": "fn:_boundedUtf8",
+          "lines": 7
+        },
+        {
+          "key": "fn:_status",
+          "lines": 15
+        },
+        {
+          "key": "fn:_telemetry",
+          "lines": 21
+        },
+        {
+          "key": "fn:_perfSample",
+          "lines": 4
+        },
+        {
+          "key": "fn:_perfStart",
+          "lines": 6
+        },
+        {
+          "key": "fn:_perfDelta",
+          "lines": 16
+        },
+        {
+          "key": "fn:_postStatus",
+          "lines": 4
+        },
+        {
+          "key": "fn:_taskError",
+          "lines": 6
+        },
+        {
+          "key": "fn:_isTaskCancelled",
+          "lines": 7
+        },
+        {
+          "key": "fn:_assertTaskLive",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/ctm/workers/read-pool-worker/parts/04-run-op.js": {
+      "blocks": [
+        {
+          "key": "fn:_runOp",
+          "lines": 1310
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/workers/read-pool-worker/parts/05-pump.js": {
+      "blocks": [
+        {
+          "key": "fn:_pump",
+          "lines": 94
+        },
+        {
+          "key": "fn:_enqueue",
+          "lines": 29
+        },
+        {
+          "key": "fn:_postCancelledResponse",
+          "lines": 11
+        },
+        {
+          "key": "fn:_cancel",
+          "lines": 13
+        },
+        {
+          "key": "fn:_reportWorkerFault",
+          "lines": 19
+        },
+        {
+          "key": "fn:_close",
+          "lines": 13
+        },
+        {
+          "key": "fn:_setReadonlyRecycleLimitsForTests",
+          "lines": 6
+        },
+        {
+          "key": "fn:_resetReadonlyDbForTests",
+          "lines": 11
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        }
+      ]
+    }
+  }
+}

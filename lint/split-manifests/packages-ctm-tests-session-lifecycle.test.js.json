@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests/session-lifecycle.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "5482fe8cef265273456251487c38c73d5588e74d8ecc53f3eb1cf81953a38f72",
+  "state": "packages/ctm/tests/session-lifecycle.test/state.js",
+  "files": [
+    "packages/ctm/tests/session-lifecycle.test.js",
+    "packages/ctm/tests/session-lifecycle.test/state.js",
+    "packages/ctm/tests/session-lifecycle.test/parts/01-idle-session.js",
+    "packages/ctm/tests/session-lifecycle.test/init/01.js",
+    "packages/ctm/tests/session-lifecycle.test/init/02.js"
+  ],
+  "names": {
+    "idleSession": "packages/ctm/tests/session-lifecycle.test/parts/01-idle-session.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests/session-lifecycle.test/parts/01-idle-session.js",
+      "name": "idleSession",
+      "originalLine": 42
+    }
+  ],
+  "oversize": []
+}

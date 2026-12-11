@@ -1,0 +1,777 @@
+{
+  "schema": 1,
+  "classSource": "packages/installer/lib/migrate/column-classes.json",
+  "channels": [
+    {
+      "id": "C1",
+      "name": "brain member plane",
+      "derivedFrom": [
+        "brain-sync-store.js REPLICATED_TABLES",
+        "brain-sync-v2-schema.js capture-trigger INSERT targets",
+        "brain-sync-v2.js brain_member_vv writer"
+      ],
+      "fenced": null
+    },
+    {
+      "id": "C2",
+      "name": "conversation sync",
+      "derivedFrom": [
+        "conversation-sync.js SELECT statements"
+      ],
+      "fenced": null
+    },
+    {
+      "id": "C3",
+      "name": "population own-origin upload + replica feed",
+      "derivedFrom": [
+        "population-data.js _ownUpload carries the same whole brain rows as C1"
+      ],
+      "fenced": null
+    },
+    {
+      "id": "C4",
+      "name": "population history / linear fanout",
+      "derivedFrom": [
+        "migrations/population-history.js POPULATION_HISTORY_TABLES"
+      ],
+      "fenced": {
+        "reason": "C4: these tables are 100% semantic/plain -- the only brand-spelled things the leg moves are session ids and carried absolute paths INSIDE entry_json (itself classed semantic) -- so the leg is fenced by the brand guard alone and needs no translation."
+      }
+    },
+    {
+      "id": "C5",
+      "name": "embeddings (v2 feed half)",
+      "derivedFrom": [
+        "embeddings/vector-sync.js EMBEDDING_KEYS_TABLE + readKeyEntryPayload"
+      ],
+      "fenced": null
+    },
+    {
+      "id": "C6",
+      "name": "tombstones / watermarks / version vectors",
+      "derivedFrom": [
+        "the brain_*_vv / brain_row_clock / conversation_vv tables C1 and C2 carry"
+      ],
+      "fenced": null
+    },
+    {
+      "id": "C7",
+      "name": "join / member transfer",
+      "derivedFrom": [
+        "the whole brain file, i.e. every table the class source inventories"
+      ],
+      "fenced": {
+        "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+      }
+    }
+  ],
+  "columns": [
+    {
+      "channel": "C1",
+      "table": "brain_member_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C1",
+      "table": "brain_row_clock",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C1",
+      "table": "brain_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "content",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "content_raw",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "metadata",
+      "klass": "json",
+      "disposition": "verbatim",
+      "reason": "The class source nests `path` sub-classes under this column (its `paths` map), so the envelope holds brand-classed VALUES; path aliases are not lossless, so the envelope is carried verbatim."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "verbatim",
+      "reason": "`tag` rewrites every legacy spelling anywhere in the cell outside a KEEP span (maps.js:125-157) -- many-to-one, and it rewrites owner prose; carried verbatim, never translated.",
+      "note": "PROVISIONAL pending the key-pair question: memories.source and memories.source_id sit in CREATE UNIQUE INDEX idx_memories_source_unique ON memories(source, source_id) (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane itself. Both are declared verbatim until the EM's reachability measurement lands; neither is declared translate."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "source_id",
+      "klass": "slug-prefix",
+      "disposition": "verbatim",
+      "reason": "PROVISIONAL (open key-pair question): `slug-prefix` is on the allow-list, but this column sits in CREATE UNIQUE INDEX idx_memories_source_unique (brain.js:962,:1004) and is HELD BACK (DECLARED_VERBATIM) until the key-pair question is resolved; the translator cannot express that hold-back itself, so no caller may hand this column to translateRow while the question is open.",
+      "note": "PROVISIONAL pending the key-pair question: this column and memories.source sit in CREATE UNIQUE INDEX idx_memories_source_unique (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane, and the window cannot open for C1 until the EM's reachability measurement lands."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "subject",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C1",
+      "table": "memories",
+      "column": "trigger_hint",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C2",
+      "table": "conversation_text_items_v2",
+      "column": "provider",
+      "klass": "tag",
+      "disposition": "verbatim",
+      "reason": "`tag` rewrites every legacy spelling anywhere in the cell outside a KEEP span (maps.js:125-157) -- many-to-one, and it rewrites owner prose; carried verbatim, never translated."
+    },
+    {
+      "channel": "C2",
+      "table": "conversation_ingest_cursor_v2",
+      "column": "source_id",
+      "klass": "slug-prefix",
+      "disposition": "verbatim",
+      "reason": "The value is the synthesized `peer-sync:<origin>:<session>` cursor id (conversation-sync.js:59,:499). The `slug-prefix` rule matches only a LEADING `<legacy-slug>:`; a real value does not start with the slug, so the rule is a no-op on it. Declared verbatim, and asserted byte-identical below -- a translator that assumed otherwise would pass while translating nothing.",
+      "note": "The synthesized id must be byte-identical through the leg, and the `slug-prefix` rule is a no-op on it, so a translator that assumed otherwise would pass while translating nothing."
+    },
+    {
+      "channel": "C2",
+      "table": "conversation_item_clock",
+      "column": "origin_instance_id",
+      "klass": "semantic",
+      "disposition": "verbatim",
+      "reason": "The prose inventory classes this identity (and its own note says \"no-op -- origins are ctm-*\"); the class source classes it `semantic`. Recorded, not resolved: a ctm-* origin carries no brand token, which is why the two readings do not disagree in practice.",
+      "note": "The prose inventory classes this identity and notes it is a no-op (origins are ctm-*); the class source classes it `semantic`. The two readings agree in practice -- a ctm-* origin carries no brand token -- so the disagreement is recorded, not resolved."
+    },
+    {
+      "channel": "C3",
+      "table": "brain_member_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C3",
+      "table": "brain_row_clock",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C3",
+      "table": "brain_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "content",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "content_raw",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "metadata",
+      "klass": "json",
+      "disposition": "verbatim",
+      "reason": "The class source nests `path` sub-classes under this column (its `paths` map), so the envelope holds brand-classed VALUES; path aliases are not lossless, so the envelope is carried verbatim."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "verbatim",
+      "reason": "`tag` rewrites every legacy spelling anywhere in the cell outside a KEEP span (maps.js:125-157) -- many-to-one, and it rewrites owner prose; carried verbatim, never translated.",
+      "note": "PROVISIONAL pending the key-pair question: memories.source and memories.source_id sit in CREATE UNIQUE INDEX idx_memories_source_unique ON memories(source, source_id) (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane itself. Both are declared verbatim until the EM's reachability measurement lands; neither is declared translate."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "source_id",
+      "klass": "slug-prefix",
+      "disposition": "verbatim",
+      "reason": "PROVISIONAL (open key-pair question): `slug-prefix` is on the allow-list, but this column sits in CREATE UNIQUE INDEX idx_memories_source_unique (brain.js:962,:1004) and is HELD BACK (DECLARED_VERBATIM) until the key-pair question is resolved; the translator cannot express that hold-back itself, so no caller may hand this column to translateRow while the question is open.",
+      "note": "PROVISIONAL pending the key-pair question: this column and memories.source sit in CREATE UNIQUE INDEX idx_memories_source_unique (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane, and the window cannot open for C1 until the EM's reachability measurement lands."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "subject",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C3",
+      "table": "memories",
+      "column": "trigger_hint",
+      "klass": "mcp-tokens",
+      "disposition": "verbatim",
+      "reason": "`mcp-tokens` reports partial/url-or-path/bare-server-name (maps.js:421-509) -- its own authors recorded that a cell already holding the target token is indistinguishable from a translated one; carried verbatim."
+    },
+    {
+      "channel": "C3",
+      "table": "envelope",
+      "column": "originInstanceId",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list).",
+      "note": "C3 sends `originInstanceId` in the upload envelope (population-data.js _ownUpload → native.ownUploadBody), the sender's own brain origin id -- the identity-classed value one step removed from its stored column. An envelope field, not a table column."
+    },
+    {
+      "channel": "C5",
+      "table": "embedding_keys",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "The prose inventory classes this identity; the CLASS SOURCE classes it `semantic`, so the translator copies it and this manifest may not declare a translation for it. Recorded rather than resolved: the origin must be translated before the localId comparison (vector-sync.js:468-480), which needs a class this entry does not have.",
+      "note": "The prose inventory classes this identity; the class source classes it `semantic`, so the translator copies it and this manifest may not declare a translation for it. Recorded rather than resolved: the origin must be translated before the localId comparison (vector-sync.js:468-480), which needs a class this entry does not have."
+    },
+    {
+      "channel": "C6",
+      "table": "brain_member_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C6",
+      "table": "brain_row_clock",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C6",
+      "table": "brain_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "translate",
+      "reason": "Carried by this channel with its value translated (identity is on the allow-list)."
+    },
+    {
+      "channel": "C7",
+      "table": "brain_local_identity",
+      "column": "instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "brain_member_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "brain_row_clock",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "brain_sync_conflicts",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "brain_vv",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "chat_messages",
+      "column": "model_provider",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "conversation_attempts",
+      "column": "provider",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "conversation_projection_origins_v2",
+      "column": "origin",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "conversation_projection_v2",
+      "column": "provider",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "conversation_sessions",
+      "column": "worktree_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "embedding_keys",
+      "column": "origin_instance_id",
+      "klass": "identity",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids).",
+      "note": "The prose inventory classes this identity; the class source classes it `semantic`, so the translator copies it and this manifest may not declare a translation for it. Recorded rather than resolved: the origin must be translated before the localId comparison (vector-sync.js:468-480), which needs a class this entry does not have."
+    },
+    {
+      "channel": "C7",
+      "table": "eval_benchmark_runs",
+      "column": "artifact_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "job_runs",
+      "column": "artifact_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "jobs",
+      "column": "prompt",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "kv_store",
+      "column": "key",
+      "klass": "kv-key",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "mcp_tool_outcomes",
+      "column": "tool",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "mcp_tool_usage",
+      "column": "tool",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "content",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "content_raw",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "metadata",
+      "klass": "json",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids).",
+      "note": "PROVISIONAL pending the key-pair question: memories.source and memories.source_id sit in CREATE UNIQUE INDEX idx_memories_source_unique ON memories(source, source_id) (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane itself. Both are declared verbatim until the EM's reachability measurement lands; neither is declared translate."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "source_id",
+      "klass": "slug-prefix",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids).",
+      "note": "PROVISIONAL pending the key-pair question: this column and memories.source sit in CREATE UNIQUE INDEX idx_memories_source_unique (brain.js:962,:1004), so the key invariant (\"every brand-classed column in a key is on the allow-list\") is violated by the brain member plane, and the window cannot open for C1 until the EM's reachability measurement lands."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "subject",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "memories",
+      "column": "trigger_hint",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "model_usage_ledger",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "routing_workflow_node_runs",
+      "column": "runner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "routing_workflow_nodes",
+      "column": "runner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "runtime_events",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "cwd",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "jsonl_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "project_entry",
+      "klass": "slug-label",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "project_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "provider",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "sessions",
+      "column": "title",
+      "klass": "legacy-title",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skill_executions",
+      "column": "artifact_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skills",
+      "column": "description",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skills",
+      "column": "execution",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skills",
+      "column": "import_source_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skills",
+      "column": "prompt_template",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "skills",
+      "column": "tool_definitions",
+      "klass": "mcp-tokens",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "training_runs",
+      "column": "data_path",
+      "klass": "path",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_anchor_replay_cursors",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_billing_reports",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_budget_targets",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_call_links",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_observations",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_observations",
+      "column": "source",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_owner_revisions",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_price_evidence",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_prompt_tasks",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_purge_fences",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_reporting_jobs",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_source_checkpoints",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_source_first_anchors",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_source_record_purge_fences",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_tariff_snapshots",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_task_mapping_coverage",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_turn_attributions",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    },
+    {
+      "channel": "C7",
+      "table": "usage_turn_tasks",
+      "column": "owner",
+      "klass": "tag",
+      "disposition": "fenced",
+      "reason": "The join / member-transfer channel copies the whole brain file un-translated (brain-join.js:513 INSERT OR REPLACE on the clock row, :620 INSERT OR IGNORE on content rows, :627 vectors merged by _mergeVector, called :741), so EVERY class above crosses, including kv_store.key (kv-key), which the allow-list does not cover and for which the window offers no resolution. The channel is refused on both sides with a named code while a window is open; per-column reconciliation with the translator is possible only for its deny-listed classes (the allow-listed ones would be translated, which is exactly what the fence forbids)."
+    }
+  ]
+}

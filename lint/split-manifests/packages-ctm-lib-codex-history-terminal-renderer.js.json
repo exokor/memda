@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-history-terminal-renderer.js",
+  "kind": "cjs",
+  "planSha256": "8262e51b002ed47101514171e37c0c3598818cf940d0a126a88cf89713f10454",
+  "state": "packages/ctm/lib/codex-history-terminal-renderer/state.js",
+  "files": [
+    "packages/ctm/lib/codex-history-terminal-renderer.js",
+    "packages/ctm/lib/codex-history-terminal-renderer/state.js",
+    "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "packages/ctm/lib/codex-history-terminal-renderer/init/01.js"
+  ],
+  "names": {
+    "sgr": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "stylize": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "charWidth": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "strWidth": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "wrapToWidth": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "truncateToWidth": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "fmtTokens": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "textAfterMarkerLine": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "prettifyToolName": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "toolResultStatusLabel": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "parseApplyPatchText": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "normalizeStructuredPatch": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "blankRows": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "pickStyleTable": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderTextBlock": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "stripMarkdownInline": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "isMarkdownTableSeparator": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "formatMarkdownTableRow": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderMarkdownTextBlock": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderHeaderBlock": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderRule": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderDiff": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "messageMeta": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "jsonToolResultPreview": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderMessage": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "toolCallPreview": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "tokenChipLabel": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "stableMessageRowId": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "seamSpanKind": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderOneMessage": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "trailingBlankRows": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderHistoryAnsi": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+    "renderCodexHistoryAnsi": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "sgr",
+      "originalLine": 56
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "stylize",
+      "originalLine": 62
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "charWidth",
+      "originalLine": 70
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "strWidth",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "wrapToWidth",
+      "originalLine": 107
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "truncateToWidth",
+      "originalLine": 155
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "fmtTokens",
+      "originalLine": 172
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "textAfterMarkerLine",
+      "originalLine": 184
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "prettifyToolName",
+      "originalLine": 193
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "toolResultStatusLabel",
+      "originalLine": 200
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "parseApplyPatchText",
+      "originalLine": 214
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "normalizeStructuredPatch",
+      "originalLine": 251
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "blankRows",
+      "originalLine": 304
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "pickStyleTable",
+      "originalLine": 310
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderTextBlock",
+      "originalLine": 327
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "stripMarkdownInline",
+      "originalLine": 343
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "isMarkdownTableSeparator",
+      "originalLine": 364
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "formatMarkdownTableRow",
+      "originalLine": 370
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderMarkdownTextBlock",
+      "originalLine": 376
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderHeaderBlock",
+      "originalLine": 454
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderRule",
+      "originalLine": 462
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderDiff",
+      "originalLine": 474
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "messageMeta",
+      "originalLine": 499
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "jsonToolResultPreview",
+      "originalLine": 505
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderMessage",
+      "originalLine": 524
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "toolCallPreview",
+      "originalLine": 660
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "tokenChipLabel",
+      "originalLine": 673
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "stableMessageRowId",
+      "originalLine": 686
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "seamSpanKind",
+      "originalLine": 700
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderOneMessage",
+      "originalLine": 708
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "trailingBlankRows",
+      "originalLine": 721
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderHistoryAnsi",
+      "originalLine": 727
+    },
+    {
+      "file": "packages/ctm/lib/codex-history-terminal-renderer/parts/01-functions.js",
+      "name": "renderCodexHistoryAnsi",
+      "originalLine": 783
+    }
+  ],
+  "oversize": []
+}

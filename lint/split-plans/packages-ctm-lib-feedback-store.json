@@ -1,0 +1,344 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/feedback-store.js",
+  "kind": "cjs",
+  "sourceSha256": "c3ffb9e0cc87856836c47f9804c7c6e56fc457221657a615f0b512623639390b",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/feedback-store",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "registerDbModule",
+        "_coreDb",
+        "nowIso",
+        "id",
+        "cleanText",
+        "cleanHtml",
+        "cleanEnum",
+        "normalizeConsent",
+        "json",
+        "stringify",
+        "hashText",
+        "ensureFeedbackSchema",
+        "addEvent",
+        "tableExists",
+        "resolveSessionIdentity",
+        "sessionConversationSourceIds",
+        "placeholders",
+        "pickSessionFacts",
+        "normalizeInput",
+        "createFeedbackDraft",
+        "updateFeedback",
+        "getFeedbackRow",
+        "parseItem",
+        "getFeedback",
+        "addAttachment",
+        "removeAttachment",
+        "summarizeMessages",
+        "messageContext",
+        "scrollbackContext",
+        "createContextCandidate",
+        "buildContextCandidates",
+        "refreshContextItems",
+        "updateContextItems",
+        "hasExpectedActual",
+        "hasReproWords",
+        "triageFeedback",
+        "appendClarification",
+        "includedContextItems",
+        "attachmentManifest",
+        "evidenceManifest",
+        "buildMemdaPayload",
+        "buildRemotePayload",
+        "submitFeedback",
+        "markMemdaResult",
+        "markRemoteResult"
+      ],
+      "ranges": [
+        [
+          27,
+          30
+        ],
+        [
+          30,
+          38
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          54,
+          59
+        ],
+        [
+          59,
+          64
+        ],
+        [
+          64,
+          73
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          77,
+          81
+        ],
+        [
+          81,
+          181
+        ],
+        [
+          181,
+          186
+        ],
+        [
+          186,
+          190
+        ],
+        [
+          190,
+          235
+        ],
+        [
+          235,
+          249
+        ],
+        [
+          249,
+          253
+        ],
+        [
+          253,
+          290
+        ],
+        [
+          290,
+          307
+        ],
+        [
+          307,
+          327
+        ],
+        [
+          327,
+          347
+        ],
+        [
+          347,
+          352
+        ],
+        [
+          352,
+          363
+        ],
+        [
+          363,
+          375
+        ],
+        [
+          375,
+          402
+        ],
+        [
+          402,
+          409
+        ],
+        [
+          409,
+          417
+        ],
+        [
+          417,
+          450
+        ],
+        [
+          450,
+          464
+        ],
+        [
+          464,
+          482
+        ],
+        [
+          482,
+          527
+        ],
+        [
+          527,
+          563
+        ],
+        [
+          563,
+          581
+        ],
+        [
+          581,
+          586
+        ],
+        [
+          586,
+          590
+        ],
+        [
+          590,
+          652
+        ],
+        [
+          652,
+          664
+        ],
+        [
+          664,
+          668
+        ],
+        [
+          668,
+          679
+        ],
+        [
+          679,
+          698
+        ],
+        [
+          698,
+          732
+        ],
+        [
+          732,
+          766
+        ],
+        [
+          766,
+          780
+        ],
+        [
+          780,
+          788
+        ],
+        [
+          788,
+          800
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          800,
+          825
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [
+      "_dbModule"
+    ],
+    "bound": [
+      "loadV2FeedbackMessages",
+      "VALID_TYPES",
+      "VALID_SEVERITIES",
+      "VALID_CONSENT",
+      "VALID_STATUS",
+      "VALID_INCLUDE",
+      "feedbackSchemaReady"
+    ],
+    "pure": [
+      "path",
+      "crypto"
+    ],
+    "kinds": {
+      "path": "const",
+      "crypto": "const",
+      "loadV2FeedbackMessages": "const",
+      "VALID_TYPES": "const",
+      "VALID_SEVERITIES": "const",
+      "VALID_CONSENT": "const",
+      "VALID_STATUS": "const",
+      "VALID_INCLUDE": "const",
+      "feedbackSchemaReady": "const",
+      "_dbModule": "let"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

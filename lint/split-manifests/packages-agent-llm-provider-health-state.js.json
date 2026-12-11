@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/provider-health-state.js",
+  "kind": "cjs",
+  "planSha256": "57cac4c914aa950a018d9afc6d15aa721f41bfb63a634ba9fa6728ea556e5626",
+  "state": "packages/agent/llm/provider-health-state/state.js",
+  "files": [
+    "packages/agent/llm/provider-health-state.js",
+    "packages/agent/llm/provider-health-state/state.js",
+    "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "packages/agent/llm/provider-health-state/init/01.js"
+  ],
+  "names": {
+    "nowIso": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "canonicalProvider": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "canonicalModel": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "providerModelKey": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "providerStatusIssueId": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "parseProviderStatusIssueId": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "parseStatusMap": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "writeStatusMap": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "numberOption": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "modelCircuitOptions": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "parseCircuitMap": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "writeCircuitMap": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "isoFromMs": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "checkedMsFor": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "eventMs": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "errorType": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "shouldTrackCircuitEvent": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "isImmediateCircuitFailure": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "consecutiveFailures": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "nextProbeIntervalMs": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "circuitStats": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "publicModelCircuit": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "publicModelCircuitStats": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "pruneCircuitEntries": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "updateProviderModelCircuit": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "publicProviderStatus": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "recordProviderHealthStatus": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "getProviderHealthStatus": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "listProviderHealthStatuses": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+    "clearProviderHealthStatus": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "getProviderModelCircuit": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "getProviderModelCircuitStats": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "getFirstProviderModelCircuit": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "getFirstProviderModelCircuitStats": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "buildProviderModelCircuitLookup": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "listProviderModelCircuits": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "reserveProviderModelCircuitProbe": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "isProviderModelCircuitOpen": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+    "circuitStateFor": "packages/agent/llm/provider-health-state/parts/02-get-provider.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "nowIso",
+      "originalLine": 29
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "canonicalProvider",
+      "originalLine": 33
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "canonicalModel",
+      "originalLine": 37
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "providerModelKey",
+      "originalLine": 41
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "providerStatusIssueId",
+      "originalLine": 54
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "parseProviderStatusIssueId",
+      "originalLine": 60
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "parseStatusMap",
+      "originalLine": 76
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "writeStatusMap",
+      "originalLine": 87
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "numberOption",
+      "originalLine": 93
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "modelCircuitOptions",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "parseCircuitMap",
+      "originalLine": 116
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "writeCircuitMap",
+      "originalLine": 127
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "isoFromMs",
+      "originalLine": 133
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "checkedMsFor",
+      "originalLine": 137
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "eventMs",
+      "originalLine": 142
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "errorType",
+      "originalLine": 147
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "shouldTrackCircuitEvent",
+      "originalLine": 151
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "isImmediateCircuitFailure",
+      "originalLine": 158
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "consecutiveFailures",
+      "originalLine": 163
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "nextProbeIntervalMs",
+      "originalLine": 176
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "circuitStats",
+      "originalLine": 184
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "publicModelCircuit",
+      "originalLine": 194
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "publicModelCircuitStats",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "pruneCircuitEntries",
+      "originalLine": 270
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "updateProviderModelCircuit",
+      "originalLine": 286
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "publicProviderStatus",
+      "originalLine": 479
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "recordProviderHealthStatus",
+      "originalLine": 502
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "getProviderHealthStatus",
+      "originalLine": 553
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/01-public-model.js",
+      "name": "listProviderHealthStatuses",
+      "originalLine": 594
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "clearProviderHealthStatus",
+      "originalLine": 617
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "getProviderModelCircuit",
+      "originalLine": 652
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "getProviderModelCircuitStats",
+      "originalLine": 665
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "getFirstProviderModelCircuit",
+      "originalLine": 678
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "getFirstProviderModelCircuitStats",
+      "originalLine": 697
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "buildProviderModelCircuitLookup",
+      "originalLine": 709
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "listProviderModelCircuits",
+      "originalLine": 741
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "reserveProviderModelCircuitProbe",
+      "originalLine": 760
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "isProviderModelCircuitOpen",
+      "originalLine": 792
+    },
+    {
+      "file": "packages/agent/llm/provider-health-state/parts/02-get-provider.js",
+      "name": "circuitStateFor",
+      "originalLine": 796
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,62 @@
+{
+  "_comment": "Every availableParallelism( / totalmem( call outside packages/shared/memory-profile.js, one row per site. Enforced by packages/ctm/tests/raw-sizing-reads.test.js over comment/string-masked source: a new site fails, and a row with no matching site fails too (this list only shrinks). A row is keyed by {project, file} with `file` RELATIVE to that project's directory, so the same row matches in the OSS export where the directories are renamed (the tools checkout's CTM directory -> packages/ctm, memda -> packages/agent, shared -> packages/shared). 'ordinal' counts occurrences of that symbol within the file in source order; 'line' is a locator hint and is NOT enforced.",
+  "version": 2,
+  "entries": [
+    {
+      "project": "ctm",
+      "file": "lib/client-diag-handler.js",
+      "line": 87,
+      "symbol": "totalmem",
+      "ordinal": 1,
+      "reason": "client diagnostics: the free-memory percentage in the diag payload is a display metric, not a sizing decision."
+    },
+    {
+      "project": "ctm",
+      "file": "lib/host-stats.js",
+      "line": 188,
+      "symbol": "totalmem",
+      "ordinal": 1,
+      "reason": "host-stats dependency seam: the injectable os.totalmem default, so a fixture never reads the host it happens to run on."
+    },
+    {
+      "project": "ctm",
+      "file": "lib/host-stats.js",
+      "line": 274,
+      "symbol": "totalmem",
+      "ordinal": 2,
+      "reason": "the guarded call of that injected reader inside _totalMemBytes; the same seam, wrapped so record() never rejects."
+    },
+    {
+      "project": "ctm",
+      "file": "lib/mainloop-reporting.js",
+      "line": 45,
+      "symbol": "totalmem",
+      "ordinal": 1,
+      "reason": "main-loop report: host free/total bytes for the report line; reporting only, never sizing."
+    },
+    {
+      "project": "ctm",
+      "file": "lib/read-pool-client.js",
+      "line": 231,
+      "symbol": "availableParallelism",
+      "ordinal": 1,
+      "reason": "the CTM read-pool core-aware default, clamp(cores-2, 3, 12); the pool is fed from the profile, which mirrors this clamp."
+    },
+    {
+      "project": "ctm",
+      "file": "lib/session-lifecycle.js",
+      "line": 41,
+      "symbol": "totalmem",
+      "ordinal": 1,
+      "reason": "the session RSS park-budget default parameter; the session-park MemoryBudgetController is deliberately unchanged, so it is not moved to the profile here."
+    },
+    {
+      "project": "packages/agent",
+      "file": "llm/provider-detector/parts/01-detect-from.js",
+      "line": 185,
+      "symbol": "totalmem",
+      "ordinal": 1,
+      "reason": "Ollama model recommendation: total RAM picks a model size class; a provider heuristic, not a process-size decision."
+    }
+  ]
+}

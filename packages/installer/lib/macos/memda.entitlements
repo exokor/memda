@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Hardened-runtime entitlements for the launcher. Memda.app posix_spawns the pinned node runtime as
+     its child, so the process image must be allowed to run a JavaScript engine that JITs and maps
+     writable/executable pages, and to load the runtime's own dylibs without them sharing our Team ID. -->
+<plist version="1.0">
+<dict>
+  <!-- V8's JIT compiles to executable memory at run time. -->
+  <key>com.apple.security.cs.allow-jit</key>
+  <true/>
+  <!-- Some engines/generators map unsigned executable memory before signing it. -->
+  <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+  <true/>
+  <!-- The spawned node and its co-located dylibs are not signed by the same Team ID as this launcher. -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+  <!-- The launcher's descendants send Apple events (iMessage, Calendar, Reminders) through osascript. -->
+  <key>com.apple.security.automation.apple-events</key>
+  <true/>
+</dict>
+</plist>

@@ -1,0 +1,396 @@
+{
+  "cap": 1500,
+  "entry": "tools/test-slot-broker.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          35,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          55
+        ],
+        [
+          55,
+          61
+        ],
+        [
+          61,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          70
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          71,
+          75
+        ],
+        [
+          75,
+          85
+        ],
+        [
+          85,
+          86
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          87,
+          88
+        ],
+        [
+          158,
+          159
+        ],
+        [
+          159,
+          164
+        ],
+        [
+          164,
+          166
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          185,
+          1915
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1915,
+          1920
+        ],
+        [
+          1926,
+          1943
+        ],
+        [
+          1943,
+          1944
+        ],
+        [
+          1944,
+          1945
+        ],
+        [
+          1945,
+          1946
+        ],
+        [
+          1946,
+          1950
+        ],
+        [
+          1950,
+          1951
+        ],
+        [
+          1951,
+          1952
+        ],
+        [
+          2083,
+          2088
+        ],
+        [
+          2088,
+          2122
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "tools/test-slot-broker",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 38 alone holds 1731 lines, more than target 1000"
+  ],
+  "parts": [
+    {
+      "alias": "projectObserved",
+      "id": "01-project-observed",
+      "names": [
+        "sleepSync",
+        "makeAbortError",
+        "claimDirectoryIsAbsent",
+        "worktreeRootOf",
+        "resolveExclusiveToken",
+        "isValidPid",
+        "isAliveWith",
+        "isAdmissionError",
+        "isObservedCounter",
+        "captureLogicalAdmissionDetails",
+        "projectObservedSlotRow",
+        "projectObservedSlotRows",
+        "projectLogicalAdmissionDetails",
+        "formatLogicalDiagnosticSuffix",
+        "formatAdmissionFailure"
+      ],
+      "ranges": [
+        [
+          88,
+          89
+        ],
+        [
+          89,
+          98
+        ],
+        [
+          98,
+          114
+        ],
+        [
+          114,
+          152
+        ],
+        [
+          152,
+          158
+        ],
+        [
+          166,
+          170
+        ],
+        [
+          170,
+          185
+        ],
+        [
+          1920,
+          1926
+        ],
+        [
+          1952,
+          1956
+        ],
+        [
+          1956,
+          1982
+        ],
+        [
+          1982,
+          2000
+        ],
+        [
+          2000,
+          2019
+        ],
+        [
+          2019,
+          2057
+        ],
+        [
+          2057,
+          2071
+        ],
+        [
+          2071,
+          2083
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "94fb99a2b87b9e5d9383ba0ba7dd85db5046680863a94f3c1dd7abcfbed26f3d",
+  "state": {
+    "bound": [
+      "sampleIdleCoresImpl",
+      "foreignTestProcessesImpl",
+      "readQueue",
+      "readQueueWithJson",
+      "writeQueue",
+      "isValidExclusiveToken",
+      "bypassAllowance",
+      "selectRequest",
+      "recordGrant",
+      "descendantState",
+      "registryOwnerState",
+      "processStart",
+      "isLogicalAdmissionError",
+      "ATTEMPT_RENEW_MS",
+      "KERNEL_ADMISSION",
+      "sleepSyncCell",
+      "UNREADABLE",
+      "HostSlotBroker",
+      "LOGICAL_DIAGNOSTIC_COUNTERS",
+      "LOGICAL_DIAGNOSTIC_LAST_CODES",
+      "LOGICAL_DIAGNOSTIC_SLOT_STATES"
+    ],
+    "kinds": {
+      "ADMISSION_EXIT_CODE": "const",
+      "ADMISSION_KERNEL_LOCK": "const",
+      "ATTEMPT_FRESH_MS": "const",
+      "ATTEMPT_RENEW_MS": "const",
+      "HostSlotBroker": "class",
+      "KERNEL_ADMISSION": "const",
+      "LOCK_RETRY_JITTER_MS": "const",
+      "LOCK_RETRY_MIN_MS": "const",
+      "LOCK_TRIES": "const",
+      "LOGICAL_DIAGNOSTIC_COUNTERS": "const",
+      "LOGICAL_DIAGNOSTIC_LAST_CODES": "const",
+      "LOGICAL_DIAGNOSTIC_MARKER": "const",
+      "LOGICAL_DIAGNOSTIC_MAX_SLOTS": "const",
+      "LOGICAL_DIAGNOSTIC_SLOT_STATES": "const",
+      "LOGICAL_DIAGNOSTIC_UNAVAILABLE": "const",
+      "LOGICAL_DIAGNOSTIC_VERSION": "const",
+      "MAX_PORT_SLOTS": "const",
+      "O_EXLOCK_DARWIN": "const",
+      "PORT_BASE": "const",
+      "PORT_BLOCK_SIZE": "const",
+      "PORT_RANGE_END": "const",
+      "REAP_INTERVAL_MS": "const",
+      "RECENT_SAMPLE_MS": "const",
+      "TENANT_PLAN_GRACE_MS": "const",
+      "UNREADABLE": "const",
+      "WAIT_REPEAT_MS": "const",
+      "WAIT_WARN_MS": "const",
+      "bypassAllowance": "const",
+      "crypto": "const",
+      "descendantState": "const",
+      "foreignTestProcessesImpl": "const",
+      "fs": "const",
+      "isLogicalAdmissionError": "const",
+      "isValidExclusiveToken": "const",
+      "os": "const",
+      "path": "const",
+      "portCapacityWarned": "let",
+      "processStart": "const",
+      "readQueue": "const",
+      "readQueueWithJson": "const",
+      "recordGrant": "const",
+      "registryOwnerState": "const",
+      "sampleIdleCoresImpl": "const",
+      "selectRequest": "const",
+      "sleepSyncCell": "const",
+      "writeQueue": "const"
+    },
+    "mutable": [
+      "portCapacityWarned"
+    ],
+    "pure": [
+      "crypto",
+      "fs",
+      "os",
+      "path",
+      "PORT_BASE",
+      "PORT_RANGE_END",
+      "PORT_BLOCK_SIZE",
+      "MAX_PORT_SLOTS",
+      "WAIT_WARN_MS",
+      "ATTEMPT_FRESH_MS",
+      "TENANT_PLAN_GRACE_MS",
+      "WAIT_REPEAT_MS",
+      "LOCK_TRIES",
+      "LOCK_RETRY_MIN_MS",
+      "LOCK_RETRY_JITTER_MS",
+      "REAP_INTERVAL_MS",
+      "O_EXLOCK_DARWIN",
+      "ADMISSION_KERNEL_LOCK",
+      "RECENT_SAMPLE_MS",
+      "ADMISSION_EXIT_CODE",
+      "LOGICAL_DIAGNOSTIC_MARKER",
+      "LOGICAL_DIAGNOSTIC_UNAVAILABLE",
+      "LOGICAL_DIAGNOSTIC_VERSION",
+      "LOGICAL_DIAGNOSTIC_MAX_SLOTS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

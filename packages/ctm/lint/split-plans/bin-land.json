@@ -1,0 +1,724 @@
+{
+  "cap": 1500,
+  "entry": "bin/land.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          46
+        ],
+        [
+          46,
+          49
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          59
+        ],
+        [
+          59,
+          61
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          70
+        ],
+        [
+          70,
+          75
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          79,
+          83
+        ],
+        [
+          83,
+          85
+        ],
+        [
+          85,
+          88
+        ],
+        [
+          88,
+          89
+        ],
+        [
+          89,
+          91
+        ],
+        [
+          91,
+          96
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          97,
+          101
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          103,
+          104
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          105,
+          134
+        ],
+        [
+          134,
+          161
+        ],
+        [
+          424,
+          427
+        ],
+        [
+          1887,
+          1896
+        ],
+        [
+          1896,
+          1899
+        ],
+        [
+          2072,
+          2084
+        ],
+        [
+          2084,
+          2086
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "bin/land",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "prunJob",
+      "id": "01-run-job",
+      "names": [
+        "usageError",
+        "progress",
+        "emitJson",
+        "emitLine",
+        "delay",
+        "reportFailure",
+        "parseArgs",
+        "context",
+        "branchRef",
+        "lines",
+        "currentBranch",
+        "unmergedPaths",
+        "dirtyTrackedPaths",
+        "submitterWorkdir",
+        "sweepConflictPreviews",
+        "previewSignature",
+        "sweepOnRunnerStart",
+        "startHeartbeat",
+        "targetTipOf",
+        "drain",
+        "validatedFileAccounting",
+        "gateSelectionTelemetry",
+        "runJob",
+        "runJobInner"
+      ],
+      "ranges": [
+        [
+          161,
+          169
+        ],
+        [
+          169,
+          173
+        ],
+        [
+          173,
+          177
+        ],
+        [
+          177,
+          181
+        ],
+        [
+          181,
+          187
+        ],
+        [
+          187,
+          230
+        ],
+        [
+          230,
+          269
+        ],
+        [
+          269,
+          277
+        ],
+        [
+          277,
+          281
+        ],
+        [
+          281,
+          285
+        ],
+        [
+          285,
+          297
+        ],
+        [
+          297,
+          301
+        ],
+        [
+          301,
+          307
+        ],
+        [
+          307,
+          313
+        ],
+        [
+          313,
+          349
+        ],
+        [
+          349,
+          357
+        ],
+        [
+          357,
+          374
+        ],
+        [
+          374,
+          409
+        ],
+        [
+          409,
+          424
+        ],
+        [
+          427,
+          509
+        ],
+        [
+          509,
+          539
+        ],
+        [
+          539,
+          556
+        ],
+        [
+          556,
+          577
+        ],
+        [
+          577,
+          1037
+        ]
+      ]
+    },
+    {
+      "alias": "waitFor",
+      "id": "02-wait-for",
+      "names": [
+        "waitForTerminal",
+        "exitCodeForState",
+        "parsePriorityLevel",
+        "priorityBy",
+        "priorityTag",
+        "batchMaxOf",
+        "cmdSubmit",
+        "preemptSuffix",
+        "conflictSuffix",
+        "preemptTargetOf",
+        "cmdPriority",
+        "spawnRunner"
+      ],
+      "ranges": [
+        [
+          1037,
+          1048
+        ],
+        [
+          1048,
+          1054
+        ],
+        [
+          1054,
+          1071
+        ],
+        [
+          1071,
+          1077
+        ],
+        [
+          1077,
+          1083
+        ],
+        [
+          1083,
+          1089
+        ],
+        [
+          1089,
+          1220
+        ],
+        [
+          1220,
+          1227
+        ],
+        [
+          1227,
+          1234
+        ],
+        [
+          1234,
+          1243
+        ],
+        [
+          1243,
+          1278
+        ],
+        [
+          1278,
+          1303
+        ]
+      ]
+    },
+    {
+      "alias": "pcmdMerge",
+      "id": "03-cmd-merge",
+      "names": [
+        "emitJsonOrLine",
+        "claimRunner",
+        "cmdRun",
+        "cmdMerge",
+        "cmdMergeCheck",
+        "cmdStatus",
+        "batchTag",
+        "gateTag",
+        "statusRadar",
+        "parseBranchList",
+        "cmdWait",
+        "cmdInspect",
+        "cmdRecordProof",
+        "cmdReport",
+        "cmdCancel",
+        "requestStopAndWait",
+        "cmdConflicts",
+        "comparePairs",
+        "formatPair",
+        "claimSession",
+        "claimFile",
+        "claimPaths",
+        "cmdClaim",
+        "cmdUnclaim",
+        "cmdGuard",
+        "renderAgentRule",
+        "resolveAgentFile",
+        "writeMarkedBlock",
+        "writeLandingConfig",
+        "cmdInit",
+        "dispatch",
+        "main"
+      ],
+      "ranges": [
+        [
+          1303,
+          1308
+        ],
+        [
+          1308,
+          1319
+        ],
+        [
+          1319,
+          1336
+        ],
+        [
+          1336,
+          1355
+        ],
+        [
+          1355,
+          1365
+        ],
+        [
+          1365,
+          1488
+        ],
+        [
+          1488,
+          1502
+        ],
+        [
+          1502,
+          1508
+        ],
+        [
+          1508,
+          1554
+        ],
+        [
+          1554,
+          1561
+        ],
+        [
+          1561,
+          1583
+        ],
+        [
+          1583,
+          1602
+        ],
+        [
+          1602,
+          1679
+        ],
+        [
+          1679,
+          1693
+        ],
+        [
+          1693,
+          1744
+        ],
+        [
+          1744,
+          1772
+        ],
+        [
+          1772,
+          1790
+        ],
+        [
+          1790,
+          1797
+        ],
+        [
+          1797,
+          1807
+        ],
+        [
+          1807,
+          1821
+        ],
+        [
+          1821,
+          1825
+        ],
+        [
+          1825,
+          1849
+        ],
+        [
+          1849,
+          1873
+        ],
+        [
+          1873,
+          1887
+        ],
+        [
+          1899,
+          1928
+        ],
+        [
+          1928,
+          1940
+        ],
+        [
+          1940,
+          1953
+        ],
+        [
+          1953,
+          1974
+        ],
+        [
+          1974,
+          2001
+        ],
+        [
+          2001,
+          2022
+        ],
+        [
+          2022,
+          2063
+        ],
+        [
+          2063,
+          2072
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "25c829715b7f55e2607279c9d779cff1d8fa3176b8c4a5fdccd388e46fe3a25b",
+  "state": {
+    "bound": [
+      "spawnSync",
+      "landingError",
+      "childEnv",
+      "toplevel",
+      "commonDir",
+      "mainWorktreeOf",
+      "revParse",
+      "revParseOrNull",
+      "runGitRaw",
+      "mergeTree",
+      "intFlag",
+      "strFlag",
+      "lease",
+      "queue",
+      "eta",
+      "train",
+      "gate",
+      "proof",
+      "mergeDelta",
+      "batchRunner",
+      "mergeFirst",
+      "triage",
+      "triageFailedJob",
+      "stop",
+      "radar",
+      "sync",
+      "syncCli",
+      "resolveCli",
+      "hold",
+      "runnerScriptFor",
+      "landingCodeRevision",
+      "shouldHandOff",
+      "runnerLaunch",
+      "writeJsonAtomic",
+      "loadLandingConfig",
+      "loadTargetLandingConfig",
+      "resolveMainBranch",
+      "gatesHash",
+      "DEFAULT_BATCH_MAX",
+      "targetDirty",
+      "submit",
+      "installGuard",
+      "readGuardState",
+      "ownerMerge",
+      "stats",
+      "WAIT_TIMEOUT_MS",
+      "WAIT_TIMEOUT_S",
+      "AGENT_RULE_FILE",
+      "AGENT_FILES",
+      "USAGE",
+      "FLAG_SPECS"
+    ],
+    "kinds": {
+      "AGENT_FILES": "const",
+      "AGENT_RULE_FILE": "const",
+      "CANCEL_POLL_MS": "const",
+      "CANCEL_WAIT_MS": "const",
+      "CONTRACT": "const",
+      "DEFAULT_BATCH_MAX": "const",
+      "FLAG_SPECS": "const",
+      "MARK_BEGIN": "const",
+      "MARK_END": "const",
+      "MARK_RE": "const",
+      "POLL_MS": "const",
+      "USAGE": "const",
+      "WAIT_TIMEOUT_MS": "const",
+      "WAIT_TIMEOUT_S": "const",
+      "batchRunner": "const",
+      "childEnv": "const",
+      "commonDir": "const",
+      "eta": "const",
+      "fs": "const",
+      "gate": "const",
+      "gatesHash": "const",
+      "hold": "const",
+      "installGuard": "const",
+      "intFlag": "const",
+      "landingCodeRevision": "const",
+      "landingError": "const",
+      "lease": "const",
+      "loadLandingConfig": "const",
+      "loadTargetLandingConfig": "const",
+      "mainWorktreeOf": "const",
+      "mergeDelta": "const",
+      "mergeFirst": "const",
+      "mergeTree": "const",
+      "ownerMerge": "const",
+      "path": "const",
+      "proof": "const",
+      "queue": "const",
+      "radar": "const",
+      "readGuardState": "const",
+      "resolveCli": "const",
+      "resolveMainBranch": "const",
+      "revParse": "const",
+      "revParseOrNull": "const",
+      "runGitRaw": "const",
+      "runnerLaunch": "const",
+      "runnerScriptFor": "const",
+      "shouldHandOff": "const",
+      "spawnSync": "const",
+      "stats": "const",
+      "stop": "const",
+      "strFlag": "const",
+      "submit": "const",
+      "sync": "const",
+      "syncCli": "const",
+      "targetDirty": "const",
+      "toplevel": "const",
+      "train": "const",
+      "triage": "const",
+      "triageFailedJob": "const",
+      "writeJsonAtomic": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "CONTRACT",
+      "POLL_MS",
+      "CANCEL_WAIT_MS",
+      "CANCEL_POLL_MS",
+      "MARK_BEGIN",
+      "MARK_END",
+      "MARK_RE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

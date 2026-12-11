@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/hosted-primary-runtime.js",
+  "planSha256": "be012bc3262fa1dea96ee9834360857a05b248febd84e8522400a255a1d1e60c",
+  "files": {
+    "packages/ctm/lib/hosted-primary-runtime/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:listHttpAuthRules,listWsAuthRules",
+          "lines": 3
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 2,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        }
+      ]
+    },
+    "packages/ctm/lib/hosted-primary-runtime/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_string",
+          "lines": 4
+        },
+        {
+          "key": "fn:_truthy",
+          "lines": 4
+        },
+        {
+          "key": "fn:_splitList",
+          "lines": 9
+        },
+        {
+          "key": "fn:_token",
+          "lines": 6
+        },
+        {
+          "key": "fn:_limited",
+          "lines": 5
+        },
+        {
+          "key": "fn:_isHosted",
+          "lines": 8
+        },
+        {
+          "key": "fn:_isHttps",
+          "lines": 4
+        },
+        {
+          "key": "fn:_looksLocalOrigin",
+          "lines": 4
+        },
+        {
+          "key": "fn:_normalizeCapabilities",
+          "lines": 5
+        },
+        {
+          "key": "const:buildWorkspaceBindingsStatus",
+          "lines": 8
+        },
+        {
+          "key": "fn:buildLocalEdgeStatus",
+          "lines": 33
+        },
+        {
+          "key": "fn:buildRemoteSecurityStatus",
+          "lines": 84
+        },
+        {
+          "key": "fn:buildHostedDeploymentPlan",
+          "lines": 157
+        },
+        {
+          "key": "fn:_check",
+          "lines": 4
+        },
+        {
+          "key": "fn:buildHostedPrimaryReadiness",
+          "lines": 122
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 19
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/brain.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          24,
+          133
+        ],
+        [
+          133,
+          202
+        ],
+        [
+          202,
+          258
+        ],
+        [
+          258,
+          279
+        ],
+        [
+          279,
+          319
+        ],
+        [
+          319,
+          508
+        ],
+        [
+          508,
+          793
+        ],
+        [
+          793,
+          830
+        ],
+        [
+          830,
+          854
+        ],
+        [
+          854,
+          910
+        ],
+        [
+          910,
+          988
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          988,
+          1066
+        ],
+        [
+          1066,
+          1126
+        ],
+        [
+          1126,
+          1152
+        ],
+        [
+          1152,
+          1198
+        ],
+        [
+          1198,
+          1251
+        ],
+        [
+          1251,
+          1309
+        ],
+        [
+          1309,
+          1331
+        ],
+        [
+          1331,
+          1352
+        ],
+        [
+          1352,
+          1405
+        ],
+        [
+          1405,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/brain.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "setupTest",
+      "id": "01-setup-test",
+      "names": [
+        "setupTestDb",
+        "teardownTestDb"
+      ],
+      "ranges": [
+        [
+          11,
+          17
+        ],
+        [
+          17,
+          24
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7bda173b99e7157f48689a5a7ba1198f18c2cbef48223fb5a161cf0864bf7cf1",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "brain"
+    ],
+    "kinds": {
+      "Database": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "brain": "const",
+      "describe": "const",
+      "fs": "const",
+      "it": "const",
+      "os": "const",
+      "path": "const",
+      "testDbPath": "let",
+      "testDir": "let"
+    },
+    "mutable": [
+      "testDir",
+      "testDbPath"
+    ],
+    "pure": [
+      "assert",
+      "path",
+      "fs",
+      "os",
+      "Database"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

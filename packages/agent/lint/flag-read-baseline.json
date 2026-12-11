@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "files": {
+    "packages/agent/agent-runners/claude-code.js": [
+      "MEMDA_CLI_FALLBACK_STRICT_MCP"
+    ],
+    "packages/agent/agent.js": [
+      "CTM_STORAGE_MIGRATION_BYPASS",
+      "CTM_TOKEN",
+      "MEMDA_ACTION_MEMORY_LIVE_WRITES",
+      "MEMDA_ACTION_MEMORY_WRITER_CLOSE_TIMEOUT_MS",
+      "MEMDA_ACTION_MEMORY_WRITER_MAX_PENDING",
+      "MEMDA_ACTION_MEMORY_WRITER_TIMEOUT_MS",
+      "MEMDA_BRAIN_OWNER_WORKER_TIMEOUT_MS",
+      "MEMDA_BRAIN_READ_TIMEOUT_MS",
+      "MEMDA_DB_SHADOW_REPLAY",
+      "MEMDA_DISABLE_UPDATE_CHECKS",
+      "MEMDA_INITIAL_THINK_WORKER_TIMEOUT_MS",
+      "MEMDA_INSTANCE_TAG",
+      "MEMDA_LIVENESS_HEARTBEAT_INTERVAL_MS",
+      "MEMDA_MODEL_FACTS_SYNC",
+      "MEMDA_PROCESS_ROLE",
+      "MEMDA_RESPONDER_MODE",
+      "MEMDA_SCHEDULER_STATE_FLUSH_MS",
+      "MEMDA_SCHEDULER_STATE_WORKER_TIMEOUT_MS",
+      "MEMDA_SCHEDULER_TASKS_WORKER_TIMEOUT_MS",
+      "MEMDA_SCHEDULER_WORKER_TIMEOUT_MS",
+      "MEMDA_STORAGE_MIGRATION_BYPASS",
+      "MEMDA_TELEMETRY_SERVER",
+      "MEMDA_WATCHDOG_HEARTBEAT_MS",
+      "MEMDA_WATCHDOG_THRESHOLD_MS"
+    ],
+    "packages/agent/api-memda.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_PROCESS_ROLE",
+      "MEMDA_TELEMETRY_CLEANUP_BATCH_SIZE",
+      "MEMDA_TELEMETRY_CLEANUP_CHECKPOINT_MODE",
+      "MEMDA_TELEMETRY_CLEANUP_ENABLED",
+      "MEMDA_TELEMETRY_SECRET",
+      "MEMDA_TELEMETRY_SERVER"
+    ],
+    "packages/agent/auth/provider-flows.js": [
+      "MEMDA_DISABLE_CONNECT_SYNC"
+    ],
+    "packages/agent/brain.js": [
+      "CTM_ALLOW_PRIMARY_DB",
+      "CTM_PRIMARY_DATA_DIR",
+      "CTM_PRODUCTION_DATA_DIR",
+      "MEMDA_BACKUP_DIR",
+      "MEMDA_BRAIN_STATS_CACHE_MS",
+      "MEMDA_BUNDLED_SKILL_NAME",
+      "MEMDA_DATA_DIR",
+      "MEMDA_PRIMARY_DATA_DIR",
+      "MEMDA_PROCESS_ROLE",
+      "MEMDA_RESPONDER_MODE",
+      "MEMDA_RETENTION_BATCH",
+      "MEMDA_SKILL_DIR",
+      "MEMDA_SQLITE_STORAGE_POLICY",
+      "MEMDA_SQLITE_SYNCHRONOUS",
+      "MEMDA_SQLITE_WAL_AUTOCHECKPOINT_PAGES"
+    ],
+    "packages/agent/brain/memories.js": [
+      "MEMDA_REFLECT_DECAY_CURSOR",
+      "MEMDA_RULE_HOST_HYGIENE"
+    ],
+    "packages/agent/chat.js": [
+      "CTM_TOKEN",
+      "MEMDA_CHAT_HISTORY_LIMIT",
+      "MEMDA_CONVERSATION_COLLAPSE"
+    ],
+    "packages/agent/chat/attachment-storage.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/coding-orchestrator.js": [
+      "MEMDA_ACTION_MEMORY_LIMIT",
+      "MEMDA_ACTION_MEMORY_LIVE_WRITES",
+      "MEMDA_ACTION_MEMORY_MAX_CANDIDATES",
+      "MEMDA_ACTION_MEMORY_MEMORY_LIMIT",
+      "MEMDA_ACTION_MEMORY_MIN_MARGIN",
+      "MEMDA_ACTION_MEMORY_MIN_SCORE",
+      "MEMDA_ACTION_MEMORY_MODE",
+      "MEMDA_ACTION_MEMORY_SELECTOR",
+      "MEMDA_ACTION_MEMORY_WRITER_MAX_PENDING",
+      "MEMDA_CODING_ABSOLUTE_MAX_TURNS",
+      "MEMDA_CODING_AUTO_CLI_FALLBACK",
+      "MEMDA_CODING_AUTO_COMPACT",
+      "MEMDA_CODING_COMPLETION_AUDIT",
+      "MEMDA_CODING_GWS_PREWARM",
+      "MEMDA_CODING_TURN_CONTINUE",
+      "MEMDA_CODING_USE_CLI",
+      "MEMDA_DATA_DIR",
+      "MEMDA_MAX_COMPLETION_AUDIT_REDRIVES",
+      "MEMDA_MAX_TODO_CONTINUATIONS",
+      "MEMDA_NO_PROGRESS_GUARD",
+      "MEMDA_NO_PROGRESS_MAX_BLOCKS",
+      "MEMDA_NO_PROGRESS_REDRIVE_LIMIT",
+      "MEMDA_NO_PROGRESS_THRESHOLD",
+      "MEMDA_OLLAMA_CODING_KEEP_ALIVE",
+      "MEMDA_PLAN_DEBUG",
+      "MEMDA_REDRIVE_WINNABLE",
+      "MEMDA_WRAPUP_RESERVE"
+    ],
+    "packages/agent/coding-prompts.js": [
+      "MEMDA_CODING_GWS_ROSTER"
+    ],
+    "packages/agent/coding/agent-shell-env.js": [
+      "MEMDA_AGENT_SHELL_SCRUB_DATA_DIR"
+    ],
+    "packages/agent/coding/coding-run-controller.js": [
+      "MEMDA_ANSWER_OWNERSHIP",
+      "MEMDA_CODING_STEERING",
+      "MEMDA_DURABLE_GOALS",
+      "MEMDA_ZERO_WORK_TRUTH"
+    ],
+    "packages/agent/coding/compaction-service.js": [
+      "MEMDA_CODING_COMPACT_LADDER",
+      "MEMDA_CODING_COMPACT_V2",
+      "MEMDA_COMPACT_TAIL_TOKENS",
+      "MEMDA_CONTEXT_PROVENANCE"
+    ],
+    "packages/agent/coding/completion-audit.js": [
+      "MEMDA_ASK_COVERAGE",
+      "MEMDA_EVIDENCE_PRECEDENCE",
+      "MEMDA_TOOL_TRANSIENT_RETRY"
+    ],
+    "packages/agent/coding/execution-grant.js": [
+      "MEMDA_EXEC_GRANT_PORTABLE",
+      "MEMDA_EXEC_GRANT_TTL_MS"
+    ],
+    "packages/agent/coding/goal/goal-controller/init/02.js": [
+      "MEMDA_GOAL_AUTO_CONTINUE",
+      "MEMDA_GOAL_AUTO_REDRIVE"
+    ],
+    "packages/agent/coding/hooks/plugin-loader.js": [
+      "MEMDA_CODING_PLUGINS"
+    ],
+    "packages/agent/coding/host-capabilities.js": [
+      "MEMDA_CAPABILITY_TRUTH",
+      "MEMDA_EGRESS_PROBE_URL"
+    ],
+    "packages/agent/coding/loop/finalize-legacy-exchange.js": [
+      "MEMDA_ANSWER_OWNERSHIP",
+      "MEMDA_CODING_FINALIZATION_V2",
+      "MEMDA_CODING_REVIEW_THREAD",
+      "MEMDA_EVIDENCE_TIERS",
+      "MEMDA_FINAL_ANSWER_TRUTH"
+    ],
+    "packages/agent/coding/loop/run-step.js": [
+      "MEMDA_OUTPUT_CAP_RECOVERY",
+      "MEMDA_REDRIVE_WINNABLE",
+      "MEMDA_REPEAT_ASK_EVIDENCE",
+      "MEMDA_TURN_BUDGET_PROMPT"
+    ],
+    "packages/agent/coding/no-progress-guard.js": [
+      "MEMDA_CODING_DOOM_ASK",
+      "MEMDA_DOOM_LOOP_ASK"
+    ],
+    "packages/agent/coding/oracle-tool.js": [
+      "MEMDA_CODING_ORACLE"
+    ],
+    "packages/agent/coding/permission-rules-store.js": [
+      "MEMDA_VERDICT_AUTHORITY"
+    ],
+    "packages/agent/coding/permission-service.js": [
+      "MEMDA_PERMISSION_REPLY_V1_ACCEPT",
+      "MEMDA_PERMISSION_TELEMETRY",
+      "MEMDA_SANDBOX_HONESTY",
+      "MEMDA_SCRATCH_CLEANUP_CAPABILITY",
+      "MEMDA_SHELL_DENY_STRUCTURED",
+      "MEMDA_UNLISTED_SANDBOX_FIRST"
+    ],
+    "packages/agent/coding/project-formatter.js": [
+      "MEMDA_CODING_AUTO_FORMAT"
+    ],
+    "packages/agent/coding/project-memory.js": [
+      "MEMDA_PROJECT_MEMORY_READ_TIMEOUT_MS"
+    ],
+    "packages/agent/coding/run-artifact-registry.js": [
+      "MEMDA_ARTIFACT_CAPABILITY_V1_SECRET",
+      "MEMDA_ARTIFACT_CAPABILITY_V2_EMIT"
+    ],
+    "packages/agent/coding/run-metrics-persist.js": [
+      "MEMDA_RUN_METRICS_PERSIST"
+    ],
+    "packages/agent/coding/session-journal.js": [
+      "MEMDA_JOURNAL_RETRY_BATCH_SIZE",
+      "MEMDA_JOURNAL_RETRY_IDLE_INTERVAL_MS",
+      "MEMDA_JOURNAL_RETRY_MAX_BACKOFF_MS",
+      "MEMDA_JOURNAL_RETRY_MIN_BACKOFF_MS",
+      "MEMDA_JOURNAL_RETRY_STOP_TIMEOUT_MS"
+    ],
+    "packages/agent/coding/session-working-set-owner.js": [
+      "MEMDA_WORKING_SET_OWNER_TIMEOUT_MS"
+    ],
+    "packages/agent/coding/snapshot-service.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/coding/stream-processor.js": [
+      "MEMDA_APPROVAL_GRANT_ALL_LANES",
+      "MEMDA_CODING_INSTREAM_TOOLS",
+      "MEMDA_HISTORY_REPAIR",
+      "MEMDA_PERMISSION_PARK_CLOCK_V2_ENFORCE",
+      "MEMDA_PERMISSION_PARK_STATE_V2"
+    ],
+    "packages/agent/coding/tool-execution-controller.js": [
+      "MEMDA_PERMISSION_PARK_CLOCK_V2_ENFORCE",
+      "MEMDA_SHELL_TIMEOUT_MS",
+      "MEMDA_TOOL_TRANSIENT_RETRY"
+    ],
+    "packages/agent/coding/tool-registry.js": [
+      "MEMDA_TOOL_SPEC_VALIDATION"
+    ],
+    "packages/agent/coding/turn-result-store.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_TURN_RESULT_MAX_BYTES",
+      "MEMDA_TURN_RESULT_MAX_ENTRIES",
+      "MEMDA_TURN_RESULT_REFETCH",
+      "MEMDA_TURN_RESULT_TTL_MS"
+    ],
+    "packages/agent/coding/user-hooks.js": [
+      "MEMDA_USER_HOOKS"
+    ],
+    "packages/agent/coding/workspace-replay.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_DEV_DIR",
+      "MEMDA_SESSIONS_DIR"
+    ],
+    "packages/agent/conversation/training-purge-adapter.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/conversation/turn-context.js": [
+      "MEMDA_TURN_EVIDENCE_SCOPE"
+    ],
+    "packages/agent/db/write-audit.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/dispatch/collapse-policy.js": [
+      "MEMDA_CONVERSATION_COLLAPSE"
+    ],
+    "packages/agent/embeddings.js": [
+      "MEMDA_EMBEDDING_MODEL",
+      "MEMDA_EMBEDDING_WRITE_BATCH"
+    ],
+    "packages/agent/evaluation/router.js": [
+      "MEMDA_EVAL_BUDGET_DAILY"
+    ],
+    "packages/agent/external-action-gateway.js": [
+      "MEMDA_GATEWAY_LIVE_SURFACE"
+    ],
+    "packages/agent/extraction/entity-normalizer.js": [
+      "MEMDA_REFLECT_SET_BASED"
+    ],
+    "packages/agent/http/auth.js": [
+      "CTM_ORIGIN",
+      "CTM_PORT"
+    ],
+    "packages/agent/http/coding-api.js": [
+      "MEMDA_CODING_DONE_SLIM",
+      "MEMDA_DURABLE_GOALS"
+    ],
+    "packages/agent/http/feedback-api.js": [
+      "MEMDA_WEBHOOK_SECRET"
+    ],
+    "packages/agent/http/mcp-api.js": [
+      "MEMDA_PORT"
+    ],
+    "packages/agent/http/model-admin.js": [
+      "CTM_AGENT_SESSION_COST",
+      "MEMDA_EVAL_BUDGET_DAILY"
+    ],
+    "packages/agent/http/runtime-api.js": [
+      "MEMDA_AUTH_METHOD"
+    ],
+    "packages/agent/http/shadow-api.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/http/telemetry-api.js": [
+      "MEMDA_TELEMETRY_SECRET"
+    ],
+    "packages/agent/lib/artifact-authority.js": [
+      "CTM_INSTANCE_TAG",
+      "MEMDA_INSTANCE_TAG"
+    ],
+    "packages/agent/lib/brain-owner-worker-client/init/01.js": [
+      "MEMDA_BRAIN_OWNER_START_TIMEOUT_MS",
+      "MEMDA_BRAIN_OWNER_WORKER_DEGRADE_AFTER",
+      "MEMDA_BRAIN_OWNER_WORKER_DEGRADE_COOLDOWN_MS"
+    ],
+    "packages/agent/lib/brain-read-pool-client/init/01.js": [
+      "MEMDA_BRAIN_READ_MAX_REQUEST_BYTES",
+      "MEMDA_BRAIN_READ_MAX_RESULT_BYTES",
+      "MEMDA_BRAIN_READ_POOL_SIZE",
+      "MEMDA_BRAIN_READ_START_TIMEOUT_MS"
+    ],
+    "packages/agent/lib/brain-rpc.js": [
+      "MEMDA_API_TOKEN",
+      "MEMDA_BRAIN_RPC_TIMEOUT_MS",
+      "MEMDA_BUNDLED_SKILL_NAME",
+      "MEMDA_PORT",
+      "MEMDA_SKILL_BRAIN_RPC",
+      "MEMDA_SKILL_DIR"
+    ],
+    "packages/agent/lib/brain-service.js": [
+      "MEMDA_ALLOW_EMBEDDED_BRAIN_IN_CTM",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/coding-turn-sse.js": [
+      "MEMDA_CODING_TURN_SSE_KEEPALIVE"
+    ],
+    "packages/agent/lib/error-sink.js": [
+      "MEMDA_ERROR_SINK"
+    ],
+    "packages/agent/lib/event-loop-monitor/init/01.js": [
+      "MEMDA_BOOT_GENERATION",
+      "MEMDA_PERF_INCIDENT_LIMIT"
+    ],
+    "packages/agent/lib/event-loop-monitor/parts/01-safe-string.js": [
+      "CTM_PROCESS_ROLE",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/event-loop-watchdog-client.js": [
+      "MEMDA_WATCHDOG_START_TIMEOUT_MS"
+    ],
+    "packages/agent/lib/foreground-contract.js": [
+      "MEMDA_MAIN_CONTRACT"
+    ],
+    "packages/agent/lib/incident-log.js": [
+      "MEMDA_BOOT_GENERATION",
+      "MEMDA_BRAIN_OWNER_DB_PATH",
+      "MEMDA_CODE_REVISION",
+      "MEMDA_DATA_DIR",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/live-data-role-guard.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/mcp-integration/parts/01-functions.js": [
+      "MEMDA_MCP_TRANSPORT",
+      "MEMDA_MCP_TRANSPORT_STDIO"
+    ],
+    "packages/agent/lib/memory-inventory.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/parent-brain-owner-client.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/query-embed-cache.js": [
+      "MEMDA_QUERY_EMBED_CACHE"
+    ],
+    "packages/agent/lib/recovery-logger.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_RECOVERY_LOG",
+      "MEMDA_RECOVERY_LOG_LEVEL"
+    ],
+    "packages/agent/lib/rotating-cpu-profiler.js": [
+      "MEMDA_BOOT_GENERATION",
+      "MEMDA_DATA_DIR",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/lib/scheduler.js": [
+      "CTM_DEV_INSTANCE",
+      "MEMDA_JOB_BACKOFF_CAP_MS",
+      "MEMDA_SCHED_NETWORK_CLASS_ENFORCE",
+      "MEMDA_ZOMBIE_HEAL_AFTER_MS",
+      "MEMDA_ZOMBIE_HEAL_WINDOW_MS",
+      "MEMDA_ZOMBIE_MIN_REJECTS"
+    ],
+    "packages/agent/lib/sse-sender.js": [
+      "MEMDA_SSE_CHUNKING",
+      "MEMDA_SSE_INLINE_MAX_BYTES",
+      "MEMDA_SSE_MAX_QUEUED_BYTES",
+      "MEMDA_SSE_MAX_QUEUED_FRAMES"
+    ],
+    "packages/agent/lib/workflow-store.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/llm/anthropic/parts/01-portkey-messages.js": [
+      "MEMDA_REASONING_CAPTURE"
+    ],
+    "packages/agent/llm/anthropic/parts/02-create-anthropic.js": [
+      "MEMDA_PROVIDER_STREAMING",
+      "MEMDA_STREAM_PARAM_SELF_HEAL"
+    ],
+    "packages/agent/llm/cache-policy.js": [
+      "MEMDA_CODING_CACHE_MULTIPROVIDER"
+    ],
+    "packages/agent/llm/claude-cli.js": [
+      "MEMDA_CLAUDE_CLI"
+    ],
+    "packages/agent/llm/client/parts/01-functions.js": [
+      "MEMDA_AUTH_METHOD",
+      "MEMDA_DEFAULT_FALLBACK"
+    ],
+    "packages/agent/llm/message-guard/parts/02-is-tool.js": [
+      "MEMDA_PAIR_REPAIR",
+      "MEMDA_WIRE_SANITIZE"
+    ],
+    "packages/agent/llm/mlx/init/01.js": [
+      "MEMDA_MLX_AVAILABILITY_TTL_MS"
+    ],
+    "packages/agent/llm/provider-backpressure.js": [
+      "MEMDA_PROVIDER_BACKPRESSURE_DISABLED",
+      "MEMDA_PROVIDER_BACKPRESSURE_MAX_AGE_MS"
+    ],
+    "packages/agent/llm/provider-detector/init/01.js": [
+      "MEMDA_MLX_DETECT_TTL_MS",
+      "MEMDA_PROVIDER_DETECT_TTL_MS"
+    ],
+    "packages/agent/llm/provider-detector/parts/01-detect-from.js": [
+      "MEMDA_MLX_PYTHON"
+    ],
+    "packages/agent/llm/provider-transport.js": [
+      "MEMDA_IDLE_TIMEOUT_MS",
+      "MEMDA_REQUEST_DEADLINE_MS",
+      "MEMDA_STREAM_STALL_MS"
+    ],
+    "packages/agent/location-inference.js": [
+      "MEMDA_IPINFO_TOKEN",
+      "MEMDA_IP_LOCATION_TIMEOUT_MS",
+      "MEMDA_IP_LOCATION_URL"
+    ],
+    "packages/agent/loops/boot.js": [
+      "MEMDA_BOOT_FILE"
+    ],
+    "packages/agent/loops/think.js": [
+      "MEMDA_THINK_PHASE_LOG_THRESHOLD_MS"
+    ],
+    "packages/agent/routing/workflow-runtime.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/scripts/ab-rebuild.js": [
+      "CTM_PROCESS_ROLE",
+      "MEMDA_AB_CONFIG",
+      "MEMDA_ALLOW_EMBEDDED_BRAIN_IN_CTM",
+      "MEMDA_CODING_USE_CLI",
+      "MEMDA_DATA_DIR",
+      "MEMDA_USER_BRAIN_DIR"
+    ],
+    "packages/agent/scripts/ab-visual-review.js": [
+      "MEMDA_AB_CONFIG"
+    ],
+    "packages/agent/scripts/ingest-slack-search.js": [
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/scripts/perf-incidents.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/scripts/pull-slack-via-claude.js": [
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/scripts/slack-backfill.js": [
+      "MEMDA_CHECKPOINT",
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/scripts/smoke-coding-agent-jsonl.js": [
+      "MEMDA_SMOKE_MODEL",
+      "MEMDA_SMOKE_PROVIDER"
+    ],
+    "packages/agent/session-files.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_SESSION_DIR",
+      "MEMDA_SESSION_FILES",
+      "MEMDA_TRAJECTORY_ARTIFACTS",
+      "MEMDA_TRAJECTORY_ARTIFACT_ROOT"
+    ],
+    "packages/agent/skills/_bundled/coding-agent/run.js": [
+      "MEMDA_CHECKPOINT",
+      "MEMDA_SKILL_CONFIG"
+    ],
+    "packages/agent/skills/_bundled/gws-workspace/run.js": [
+      "MEMDA_SKILL_CONFIG"
+    ],
+    "packages/agent/skills/_bundled/gws-workspace/setup.js": [
+      "CTM_ORIGIN",
+      "CTM_PORT",
+      "MEMDA_GWS_BINARY",
+      "MEMDA_GWS_CONFIG_DIR",
+      "MEMDA_GWS_HELPERS_ROOT",
+      "MEMDA_GWS_PROFILES",
+      "MEMDA_GWS_PROFILES_FILE"
+    ],
+    "packages/agent/skills/_bundled/morning-briefing/run.js": [
+      "MEMDA_OWNER_EMAIL",
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/skills/claude-code-reader.js": [
+      "CTM_PROJECT_DIR"
+    ],
+    "packages/agent/skills/internal-skill-registry.js": [
+      "MEMDA_BUNDLED_SKILL_TIMEOUT_MS"
+    ],
+    "packages/agent/skills/mcp-client.js": [
+      "MEMDA_MCP_REQUEST_TIMEOUT_MS"
+    ],
+    "packages/agent/skills/script-skill-runner.js": [
+      "MEMDA_SQLITE_WRITE_LOCK_TIMEOUT_MS"
+    ],
+    "packages/agent/skills/skill-planner.js": [
+      "MEMDA_AUTH_METHOD",
+      "MEMDA_SKILLS_ATTEMPT_TIMEOUT_MS",
+      "MEMDA_SKILLS_MAX_EXECUTIONS_PER_RUN",
+      "MEMDA_SKILLS_RUN_BUDGET_MS"
+    ],
+    "packages/agent/skills/skill-registry-fetch.js": [
+      "MEMDA_SKILL_REGISTRY_ALLOWLIST"
+    ],
+    "packages/agent/skills/slack-ingest.js": [
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/skills/slack-pull-live.js": [
+      "MEMDA_OWNER_NAME"
+    ],
+    "packages/agent/telemetry.js": [
+      "MEMDA_DATA_DIR",
+      "MEMDA_MACHINE_ID_PATH",
+      "MEMDA_OWNER_NAME",
+      "MEMDA_TELEMETRY_INCLUDE_OWNER_NAME"
+    ],
+    "packages/agent/tools/builtin-middleware.js": [
+      "MEMDA_OLLAMA_COMPACT_TOOLS"
+    ],
+    "packages/agent/tools/edit-replacers.js": [
+      "MEMDA_CODING_EDIT_GUARDS_V2"
+    ],
+    "packages/agent/tools/local-tools.js": [
+      "CTM_NETWORK_GUARD_LOG",
+      "MEMDA_BROWSER_SCREENSHOT_TIMEOUT_MS",
+      "MEMDA_CHROME_PATH",
+      "MEMDA_CODING_LSP_AFTER_EDIT",
+      "MEMDA_DISABLE_PDF_PREVIEW",
+      "MEMDA_LSP_AFTER_EDIT",
+      "MEMDA_MAIL_COOLDOWN_PATH",
+      "MEMDA_MAIL_LOCK_PATH",
+      "MEMDA_NOTIFICATIONS",
+      "MEMDA_REAL_HOME",
+      "MEMDA_SHELL_DENY_STRUCTURED",
+      "MEMDA_SHELL_PROGRESS",
+      "MEMDA_SHELL_PROGRESS_AFTER_MS",
+      "MEMDA_SHELL_TIMEOUT_MS"
+    ],
+    "packages/agent/tools/permission-checker.js": [
+      "CTM_PERMISSION_REQUEST_V2",
+      "MEMDA_CTM_APPROVAL_TIMEOUT_MS",
+      "MEMDA_PERMISSION_TELEMETRY",
+      "MEMDA_VERDICT_AUTHORITY"
+    ],
+    "packages/agent/tools/session-sharing.js": [
+      "CTM_DATA_DIR",
+      "MEMDA_DATA_DIR",
+      "MEMDA_DEV_DIR",
+      "MEMDA_SESSIONS_DIR"
+    ],
+    "packages/agent/tools/shell-analyzer.js": [
+      "MEMDA_SHELL_ASK_ON_UNLISTED",
+      "MEMDA_VERDICT_AUTHORITY"
+    ],
+    "packages/agent/tools/shell-policy.js": [
+      "MEMDA_SHELL_DESTRUCTIVE_ASK",
+      "MEMDA_SHELL_POLICY_LAYERS"
+    ],
+    "packages/agent/tools/slack-mcp.js": [
+      "MEMDA_SLACK_MCP_TIMEOUT_MS"
+    ],
+    "packages/agent/tools/slack-owner.js": [
+      "MEMDA_ENV_PATH"
+    ],
+    "packages/agent/tools/smart-truncation.js": [
+      "MEMDA_DATA_DIR"
+    ],
+    "packages/agent/utils/dedup.js": [
+      "MEMDA_DEDUP_EMBED_BATCH_SIZE",
+      "MEMDA_DEDUP_EMBED_MAX_MS"
+    ],
+    "packages/agent/workers/action-memory-writer.js": [
+      "MEMDA_ACTION_MEMORY_WRITER_ARTIFACTS_DIR",
+      "MEMDA_ACTION_MEMORY_WRITER_DB_PATH",
+      "MEMDA_ACTION_MEMORY_WRITER_MAX_QUEUE"
+    ],
+    "packages/agent/workers/brain-owner-worker.js": [
+      "MEMDA_BRAIN_OWNER_DB_PATH",
+      "MEMDA_BRAIN_OWNER_INIT_DB",
+      "MEMDA_BRAIN_OWNER_MAX_RESULT_BYTES",
+      "MEMDA_BRAIN_OWNER_WORKER_BUSY_RETRIES"
+    ],
+    "packages/agent/workers/brain-read-worker.js": [
+      "MEMDA_BRAIN_READ_CLASS",
+      "MEMDA_BRAIN_READ_DB_PATH",
+      "MEMDA_BRAIN_READ_SLOT",
+      "MEMDA_QUERY_TEST_OPS"
+    ],
+    "packages/agent/workers/event-loop-watchdog.js": [
+      "MEMDA_WATCHDOG_HEARTBEAT_MS",
+      "MEMDA_WATCHDOG_THRESHOLD_MS"
+    ],
+    "packages/agent/workers/mcp-gateway-process.js": [
+      "MEMDA_GATEWAY_CONFIG_RELOAD",
+      "MEMDA_MCP_GATEWAY_ADMIN_TOKEN_FILE",
+      "MEMDA_MCP_GATEWAY_CONFIG",
+      "MEMDA_MCP_GATEWAY_ORPHAN_PPID_POLL_MS",
+      "MEMDA_MCP_GATEWAY_PORT",
+      "MEMDA_MCP_GATEWAY_TOKEN"
+    ],
+    "packages/agent/workers/runtime-worker.js": [
+      "CTM_PROCESS_ROLE",
+      "MEMDA_PROCESS_ROLE",
+      "MEMDA_RUNTIME_WORKER_DATA"
+    ],
+    "packages/shared/storage/pg-backend.js": [
+      "CTM_DB_PG_HEAVY_STATEMENT_TIMEOUT_MS",
+      "CTM_INSTANCE_ID",
+      "CTM_INSTANCE_TAG",
+      "CTM_MESSAGE_ROWS_INCREMENTAL_DIFF",
+      "CTM_PORT",
+      "CTM_SYNC_PEERS",
+      "MEMDA_DB_PG_HEAVY_STATEMENT_TIMEOUT_MS"
+    ],
+    "packages/agent/bin/memda-mcp-stdio/init/01.js": [
+      "CTM_PROCESS_ROLE",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js": [
+      "MEMDA_DAEMON_HOST",
+      "MEMDA_MCP_BREAKER_COOLDOWN_MS",
+      "MEMDA_MCP_DAEMON_BREAKER",
+      "MEMDA_MCP_DIRECT_DB",
+      "MEMDA_MCP_EMBEDDED_DB",
+      "MEMDA_MCP_LOCAL_CONTROL_PLANE",
+      "MEMDA_MCP_PROTOCOL_VERSION",
+      "MEMDA_MCP_PROXY_DEBUG",
+      "MEMDA_MCP_PROXY_TIMEOUT_MS",
+      "MEMDA_PERF_LOGS"
+    ],
+    "packages/agent/server/init/01.js": [
+      "MEMDA_HOST",
+      "MEMDA_PORT",
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/server/parts/02-auto-configure.js": [
+      "MEMDA_API_TOKEN",
+      "MEMDA_DISABLE_PORTKEY_SYNC"
+    ],
+    "packages/agent/mcp-server/parts/01-env-flag.js": [
+      "MEMDA_PROCESS_ROLE"
+    ],
+    "packages/agent/mcp-server/parts/02-build-degraded.js": [
+      "MEMDA_MCP_ASK_TIMEOUT_MS",
+      "MEMDA_MCP_PERF_LOGS",
+      "MEMDA_PERF_LOGS"
+    ],
+    "packages/agent/mcp-server/parts/04-evidence-from.js": [
+      "MEMDA_MCP_LOOKUP_CONTEXT_PACK_TIMEOUT_MS",
+      "MEMDA_MCP_LOOKUP_EMBEDDING_TIMEOUT_MS",
+      "MEMDA_MCP_LOOKUP_SOURCE_TIMEOUT_MS"
+    ],
+    "packages/agent/mcp-server/parts/05-format-source.js": [
+      "MEMDA_PORT"
+    ],
+    "packages/agent/lib/mcp-gateway-admin-http-client.js": [
+      "MEMDA_MCP_GATEWAY_ORPHAN_PPID_POLL_MS"
+    ]
+  },
+  "relocations": [
+    {
+      "source": "packages/agent/bin/memda-mcp-stdio.js",
+      "destinations": [
+        "packages/agent/bin/memda-mcp-stdio.js",
+        "packages/agent/bin/memda-mcp-stdio/state.js",
+        "packages/agent/bin/memda-mcp-stdio/init/01.js",
+        "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js"
+      ],
+      "ceilings": {
+        "CTM_PROCESS_ROLE": 1,
+        "MEMDA_DAEMON_HOST": 1,
+        "MEMDA_MCP_BREAKER_COOLDOWN_MS": 1,
+        "MEMDA_MCP_DAEMON_BREAKER": 1,
+        "MEMDA_MCP_DIRECT_DB": 1,
+        "MEMDA_MCP_EMBEDDED_DB": 1,
+        "MEMDA_MCP_LOCAL_CONTROL_PLANE": 1,
+        "MEMDA_MCP_PROTOCOL_VERSION": 1,
+        "MEMDA_MCP_PROXY_DEBUG": 1,
+        "MEMDA_MCP_PROXY_TIMEOUT_MS": 1,
+        "MEMDA_PERF_LOGS": 1,
+        "MEMDA_PROCESS_ROLE": 1
+      }
+    },
+    {
+      "source": "packages/agent/mcp-server.js",
+      "destinations": [
+        "packages/agent/mcp-server.js",
+        "packages/agent/mcp-server/init/01.js",
+        "packages/agent/mcp-server/parts/01-env-flag.js",
+        "packages/agent/mcp-server/parts/02-build-degraded.js",
+        "packages/agent/mcp-server/parts/03-route-wall.js",
+        "packages/agent/mcp-server/parts/04-evidence-from.js",
+        "packages/agent/mcp-server/parts/05-format-source.js",
+        "packages/agent/mcp-server/state.js"
+      ],
+      "ceilings": {
+        "MEMDA_MCP_ASK_TIMEOUT_MS": 1,
+        "MEMDA_MCP_LOOKUP_CONTEXT_PACK_TIMEOUT_MS": 1,
+        "MEMDA_MCP_LOOKUP_EMBEDDING_TIMEOUT_MS": 1,
+        "MEMDA_MCP_LOOKUP_SOURCE_TIMEOUT_MS": 1,
+        "MEMDA_MCP_PERF_LOGS": 1,
+        "MEMDA_PERF_LOGS": 1,
+        "MEMDA_PORT": 1,
+        "MEMDA_PROCESS_ROLE": 1
+      }
+    },
+    {
+      "source": "packages/agent/server.js",
+      "destinations": [
+        "packages/agent/server.js",
+        "packages/agent/server/state.js",
+        "packages/agent/server/init/01.js",
+        "packages/agent/server/parts/01-github-boot.js",
+        "packages/agent/server/parts/02-auto-configure.js"
+      ],
+      "ceilings": {
+        "MEMDA_API_TOKEN": 1,
+        "MEMDA_DISABLE_PORTKEY_SYNC": 1,
+        "MEMDA_HOST": 1,
+        "MEMDA_PORT": 1,
+        "MEMDA_PROCESS_ROLE": 1
+      }
+    }
+  ]
+}

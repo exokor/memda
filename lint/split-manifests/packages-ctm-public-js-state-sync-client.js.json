@@ -1,0 +1,585 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/public/js/state-sync-client.js",
+  "kind": "browser-iife",
+  "planSha256": "123ed1a3e6b19f40e5beb5c474b319a9601fffec76ba7e5e85d7d4fd5478a845",
+  "state": "packages/ctm/public/js/state-sync-client/core.js",
+  "name": "StateSyncClient",
+  "dualMode": true,
+  "files": [
+    "packages/ctm/public/js/state-sync-client/core.js",
+    "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "packages/ctm/public/js/state-sync-client/init/01.js"
+  ],
+  "names": {
+    "stateSyncFrameAction": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "commitBaseline": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_recordBaselineResetDiagnostic": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_isContentFrame": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "frameContentState": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "resetFrameApplyState": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_positiveInteger": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_normalizePainted": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "validateFrameEnvelope": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "authoritativeFramePayload": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_mainThreadBudgetHelpers": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_verifyFrameBudget": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "_canonicalRowsFromTerminal": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "verifyFrameContent": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+    "isEnabled": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "sanitizeTerminalDraft": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "reassertDimsDecision": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "orphanRowsToClear": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "toleratedRowsMismatchAction": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "growExposedRowsClear": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "skewPlacement": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "stripWrapPrefix": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "reanchorRowPatch": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "frameRenderedProductive": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "createPaintedReceiptCoalescer": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "queuePaintReceiptCandidate": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "forcedReadyTupleActive": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "frameApplyTimeoutDecision": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "beginSwitchEpisode": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodeEpoch": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodePlan": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodePayloadBytes": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodeDiscardedBytes": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodeRepaint": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodeTtp": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteEpisodeHotPath": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "buildSwitchEpisodeSummary": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "switchEpisodeRecoveryDecision": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "noteDestructiveWrite": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "settleSwitchEpisode": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_reportScrollbackElided": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_frameCols": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_frameRows": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_buildFramePatch": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_settleAppliedFrame": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_reportContentMismatch": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_verifyContentReportOnly": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_stage": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_notePainted": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "_writeAndComplete": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "applyFrame": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "handleFrame": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+    "predictEnabled": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "cursorAtLineEnd": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_cursorPredictionSuffix": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_screenRow": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_writePrediction": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "cursorCanOverwriteComposerPadding": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_lineText": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_terminalLooksLikeChoiceUi": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_currentPredictionAnchor": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_composerPredictionAnchor": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "predictionAnchor": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "clearPredictions": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "predictEcho": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "reconcileFrame": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "discardPredictions": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "resumeSeedApplyDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "visibleScrollbackSeedDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "isInPlaceRestoreReason": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "renderDisplayModeRank": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "snapshotWouldDowngradeDisplay": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "payloadEntersAltScreen": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "snapshotRestoreMode": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "surfaceMouseOfFrame": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "terminalMouseState": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "_x10MouseCoordCap": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "altScreenWheelReport": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "altScreenClickReports": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "wheelDeadZoneSnapshotRequest": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "terminalWheelRoute": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "coldSeedSatisfied": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "hotTerminalReuseDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "frameLivenessWatchdogDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "frameReceiptDisposition": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "createReceiptLimiter": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "frameGateV2Decision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "dimsReassertV2Decision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "authoritativeRecoveryGridDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "terminalGridOverflowDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "reconcileDampingDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "reconcileCompletionDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "wakeStageDecision": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+    "noteDestructiveRestore": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "stateSyncFrameAction",
+      "originalLine": 7
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "commitBaseline",
+      "originalLine": 26
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_recordBaselineResetDiagnostic",
+      "originalLine": 47
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_isContentFrame",
+      "originalLine": 61
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "frameContentState",
+      "originalLine": 67
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "resetFrameApplyState",
+      "originalLine": 83
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_positiveInteger",
+      "originalLine": 99
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_normalizePainted",
+      "originalLine": 112
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "validateFrameEnvelope",
+      "originalLine": 133
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "authoritativeFramePayload",
+      "originalLine": 220
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_mainThreadBudgetHelpers",
+      "originalLine": 224
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_verifyFrameBudget",
+      "originalLine": 252
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "_canonicalRowsFromTerminal",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/01-verify-frame.js",
+      "name": "verifyFrameContent",
+      "originalLine": 312
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "isEnabled",
+      "originalLine": 350
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "sanitizeTerminalDraft",
+      "originalLine": 355
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "reassertDimsDecision",
+      "originalLine": 396
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "orphanRowsToClear",
+      "originalLine": 421
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "toleratedRowsMismatchAction",
+      "originalLine": 435
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "growExposedRowsClear",
+      "originalLine": 450
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "skewPlacement",
+      "originalLine": 485
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "stripWrapPrefix",
+      "originalLine": 505
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "reanchorRowPatch",
+      "originalLine": 540
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "frameRenderedProductive",
+      "originalLine": 615
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "createPaintedReceiptCoalescer",
+      "originalLine": 675
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "queuePaintReceiptCandidate",
+      "originalLine": 696
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "forcedReadyTupleActive",
+      "originalLine": 727
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "frameApplyTimeoutDecision",
+      "originalLine": 736
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "beginSwitchEpisode",
+      "originalLine": 756
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodeEpoch",
+      "originalLine": 780
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodePlan",
+      "originalLine": 789
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodePayloadBytes",
+      "originalLine": 796
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodeDiscardedBytes",
+      "originalLine": 804
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodeRepaint",
+      "originalLine": 810
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodeTtp",
+      "originalLine": 818
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteEpisodeHotPath",
+      "originalLine": 825
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "buildSwitchEpisodeSummary",
+      "originalLine": 831
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "switchEpisodeRecoveryDecision",
+      "originalLine": 856
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "noteDestructiveWrite",
+      "originalLine": 874
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "settleSwitchEpisode",
+      "originalLine": 882
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_reportScrollbackElided",
+      "originalLine": 906
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_frameCols",
+      "originalLine": 914
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_frameRows",
+      "originalLine": 916
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_buildFramePatch",
+      "originalLine": 917
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_settleAppliedFrame",
+      "originalLine": 953
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_reportContentMismatch",
+      "originalLine": 986
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_verifyContentReportOnly",
+      "originalLine": 992
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_stage",
+      "originalLine": 1019
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_notePainted",
+      "originalLine": 1039
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "_writeAndComplete",
+      "originalLine": 1052
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "applyFrame",
+      "originalLine": 1070
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/02-note-episode.js",
+      "name": "handleFrame",
+      "originalLine": 1118
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "predictEnabled",
+      "originalLine": 1131
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "cursorAtLineEnd",
+      "originalLine": 1137
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_cursorPredictionSuffix",
+      "originalLine": 1147
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_screenRow",
+      "originalLine": 1157
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_writePrediction",
+      "originalLine": 1167
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "cursorCanOverwriteComposerPadding",
+      "originalLine": 1171
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_lineText",
+      "originalLine": 1181
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_terminalLooksLikeChoiceUi",
+      "originalLine": 1188
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_currentPredictionAnchor",
+      "originalLine": 1209
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_composerPredictionAnchor",
+      "originalLine": 1217
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "predictionAnchor",
+      "originalLine": 1237
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "clearPredictions",
+      "originalLine": 1246
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "predictEcho",
+      "originalLine": 1260
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "reconcileFrame",
+      "originalLine": 1293
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "discardPredictions",
+      "originalLine": 1302
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "resumeSeedApplyDecision",
+      "originalLine": 1316
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "visibleScrollbackSeedDecision",
+      "originalLine": 1341
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "isInPlaceRestoreReason",
+      "originalLine": 1380
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "renderDisplayModeRank",
+      "originalLine": 1390
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "snapshotWouldDowngradeDisplay",
+      "originalLine": 1399
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "payloadEntersAltScreen",
+      "originalLine": 1405
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "snapshotRestoreMode",
+      "originalLine": 1420
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "surfaceMouseOfFrame",
+      "originalLine": 1477
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "terminalMouseState",
+      "originalLine": 1493
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "_x10MouseCoordCap",
+      "originalLine": 1531
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "altScreenWheelReport",
+      "originalLine": 1549
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "altScreenClickReports",
+      "originalLine": 1591
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "wheelDeadZoneSnapshotRequest",
+      "originalLine": 1627
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "terminalWheelRoute",
+      "originalLine": 1654
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "coldSeedSatisfied",
+      "originalLine": 1694
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "hotTerminalReuseDecision",
+      "originalLine": 1695
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "frameLivenessWatchdogDecision",
+      "originalLine": 1713
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "frameReceiptDisposition",
+      "originalLine": 1775
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "createReceiptLimiter",
+      "originalLine": 1788
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "frameGateV2Decision",
+      "originalLine": 1844
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "dimsReassertV2Decision",
+      "originalLine": 1854
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "authoritativeRecoveryGridDecision",
+      "originalLine": 1868
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "terminalGridOverflowDecision",
+      "originalLine": 1880
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "reconcileDampingDecision",
+      "originalLine": 1889
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "reconcileCompletionDecision",
+      "originalLine": 1914
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "wakeStageDecision",
+      "originalLine": 1922
+    },
+    {
+      "file": "packages/ctm/public/js/state-sync-client/parts/03-alt-screen.js",
+      "name": "noteDestructiveRestore",
+      "originalLine": 1934
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,7 @@
+[test-gate] failing: phase=test-substrate rc=1 at=2020-01-01T00:00:00Z
+[test-gate] >>> test-substrate
+[file-size-lint] failed
+  - bin/test-slot-broker/init/02.js: 12345 lines exceeds its freeze 12344 (frozen files only shrink). Split it: node bin/split-file.js plan bin/test-slot-broker/init/02.js
+A ceiling moves only in an isolated ratchet commit by the lead. If you are a delegated worker: do not compact or refactor to fit; report the overage.
+An over-cap file is split with bin/split-file.js, never raised.
+[test-gate] FAIL  test-substrate (exit 1, 10s wall, 100.0 cpu-s, 1.0 cores, idle@start 1.0, foreign-test-procs 1)

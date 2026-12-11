@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/fs-watcher.js",
+  "kind": "cjs",
+  "sourceSha256": "c04f499daf32c96ff25cb477ad550561ea97860bf9b303911806d3aa48390289",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/fs-watcher",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "canonicalizeStrict",
+        "resolveRoot",
+        "resolveRootAsync",
+        "isInside",
+        "defaultSessionIdFromPath"
+      ],
+      "ranges": [
+        [
+          47,
+          61
+        ],
+        [
+          61,
+          117
+        ],
+        [
+          117,
+          173
+        ],
+        [
+          173,
+          184
+        ],
+        [
+          184,
+          188
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          188,
+          1049
+        ],
+        [
+          1049,
+          1051
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "namedInterval",
+      "runSync",
+      "wrap",
+      "envFlags",
+      "isWritableOnlyByOwner",
+      "createRootWatch",
+      "getDefaultWatchClient",
+      "MAINLOOP_JOB_SPANS_ENABLED",
+      "DEFAULT_CLAUDE_PROJECTS_DIR",
+      "DEFAULT_RESCAN_DIRS_PER_TICK",
+      "DEFAULT_SCAN_BUDGET_MS",
+      "DEFAULT_SCAN_CONTINUATION_JITTER_MS",
+      "JsonlWatcher"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "EventEmitter",
+      "DEBOUNCE_MS",
+      "REATTACH_DELAY_MS",
+      "RESCAN_MS",
+      "DEFAULT_DATED_LEAF_DIRS",
+      "DATED_DIR_CACHE_MIN_AGE_MS"
+    ],
+    "kinds": {
+      "fs": "const",
+      "path": "const",
+      "EventEmitter": "const",
+      "namedInterval": "const",
+      "runSync": "const",
+      "wrap": "const",
+      "envFlags": "const",
+      "isWritableOnlyByOwner": "const",
+      "createRootWatch": "const",
+      "getDefaultWatchClient": "const",
+      "MAINLOOP_JOB_SPANS_ENABLED": "const",
+      "DEFAULT_CLAUDE_PROJECTS_DIR": "const",
+      "DEBOUNCE_MS": "const",
+      "REATTACH_DELAY_MS": "const",
+      "RESCAN_MS": "const",
+      "DEFAULT_RESCAN_DIRS_PER_TICK": "const",
+      "DEFAULT_DATED_LEAF_DIRS": "const",
+      "DEFAULT_SCAN_BUDGET_MS": "const",
+      "DEFAULT_SCAN_CONTINUATION_JITTER_MS": "const",
+      "DATED_DIR_CACHE_MIN_AGE_MS": "const",
+      "JsonlWatcher": "class"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

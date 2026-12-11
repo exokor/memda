@@ -1,0 +1,34 @@
+{
+  "stops": [
+    {
+      "kind": "unresolved",
+      "span": "We reviewed the ZQ-7 rig before sign-off and found the cabling in good order.",
+      "question": "What is the ZQ-7 rig?",
+      "severity": 2
+    },
+    {
+      "kind": "no_point",
+      "span": "The trial logged 3,204 checks in week one and 3,188 in week two.",
+      "question": "What should I conclude from these counts?",
+      "severity": 2
+    },
+    {
+      "kind": "missing",
+      "span": "Whether the second region is in scope for this release remains open, and no recommendation has been given either way.",
+      "question": "Is the second region in scope?",
+      "severity": 3
+    },
+    {
+      "kind": "broken",
+      "span": "In practice the pilot only ran at a single site, because the other two were never staffed.",
+      "question": "Which site count is correct?",
+      "severity": 2
+    }
+  ],
+  "answers": [
+    { "question": "What does the author want the reader to do or decide?", "answer": "Vote on scope and readiness." },
+    { "question": "What is the author's own judgement, in one sentence?", "answer": null },
+    { "question": "Is the second region in scope for this release?", "answer": null },
+    { "question": "How many sites did the pilot cover?", "answer": null }
+  ]
+}

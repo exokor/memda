@@ -1,0 +1,5 @@
+{
+  "_resumeReadyPath": {
+    "reason": "No writer exists anywhere in the repo. The field must be RETAINED (never removed, for historical-parser compatibility) but its fallback is fixed to an HONEST no-data value ('unset') rather than the real-looking 'revive' it used to default to. Adding a writer at every genuine ready path was the larger alternative rejected as out of scope; the smaller, honest fix is documented at both read sites (server.js _resumeWireProgressFields and _logResumeOutcome). Removing this entry would require either deleting the field (breaks historical-parser compatibility) or adding a writer (a separate, larger change)."
+  }
+}

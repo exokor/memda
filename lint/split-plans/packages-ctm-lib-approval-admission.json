@@ -1,0 +1,313 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/approval-admission.js",
+  "kind": "cjs",
+  "sourceSha256": "c2d63fd78998e4a3311430f91deea522ca9176b21eaf0c941aaa994c2ffc2a0b",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/approval-admission",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "deepFreezeInteraction",
+        "hasOnlyKeys",
+        "hash32",
+        "normalizeViewport",
+        "safeText",
+        "actionKindFor",
+        "mappedInput",
+        "declaredOptions",
+        "unknownInteraction",
+        "classifyProviderInteraction",
+        "getProviderInteractionContext",
+        "revalidateProviderInteraction",
+        "verifyProviderTransition",
+        "installProviderInteractionContract",
+        "validateProviderInteraction",
+        "inputDigest",
+        "issueApprovalWriteLease",
+        "validateApprovalWriteLease",
+        "consumeApprovalWriteLease",
+        "withApprovalWriteMutex",
+        "validateTransitionResult"
+      ],
+      "ranges": [
+        [
+          53,
+          67
+        ],
+        [
+          67,
+          75
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          79,
+          88
+        ],
+        [
+          88,
+          96
+        ],
+        [
+          96,
+          106
+        ],
+        [
+          106,
+          116
+        ],
+        [
+          116,
+          185
+        ],
+        [
+          185,
+          199
+        ],
+        [
+          199,
+          275
+        ],
+        [
+          275,
+          279
+        ],
+        [
+          279,
+          290
+        ],
+        [
+          290,
+          318
+        ],
+        [
+          318,
+          332
+        ],
+        [
+          332,
+          380
+        ],
+        [
+          380,
+          387
+        ],
+        [
+          387,
+          416
+        ],
+        [
+          416,
+          438
+        ],
+        [
+          438,
+          446
+        ],
+        [
+          448,
+          467
+        ],
+        [
+          473,
+          479
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          22,
+          30
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          39,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          53
+        ],
+        [
+          446,
+          448
+        ],
+        [
+          467,
+          473
+        ],
+        [
+          479,
+          498
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "computeDeliveryBudget",
+      "createApprovalWriteExecutor",
+      "MAX_LEASE_TTL_MS",
+      "INTERACTION_KINDS",
+      "CONFIDENCE",
+      "OPTION_SCOPES",
+      "ACTION_KINDS",
+      "TRANSITION_RESULTS",
+      "EVIDENCE_CODES",
+      "DURABLE_ANSWER_ENABLED",
+      "DURABLE_DENY_ENABLED",
+      "DURABLE_COMMAND_ANSWER_ENABLED",
+      "INTERACTION_FIELDS",
+      "APPROVAL_FIELDS",
+      "OPTION_FIELDS",
+      "INPUT_FIELDS",
+      "providerContexts",
+      "issuedLeaseRecords",
+      "approvalWriteMutexTokens",
+      "LEASE_BOUND_FIELDS",
+      "sessionWriteMutexes",
+      "executeApprovalWrite"
+    ],
+    "pure": [
+      "crypto",
+      "SCHEMA_VERSION",
+      "MAX_VIEWPORT_CHARS"
+    ],
+    "kinds": {
+      "crypto": "const",
+      "computeDeliveryBudget": "const",
+      "createApprovalWriteExecutor": "const",
+      "SCHEMA_VERSION": "const",
+      "MAX_LEASE_TTL_MS": "const",
+      "INTERACTION_KINDS": "const",
+      "CONFIDENCE": "const",
+      "OPTION_SCOPES": "const",
+      "ACTION_KINDS": "const",
+      "TRANSITION_RESULTS": "const",
+      "EVIDENCE_CODES": "const",
+      "MAX_VIEWPORT_CHARS": "const",
+      "DURABLE_ANSWER_ENABLED": "const",
+      "DURABLE_DENY_ENABLED": "const",
+      "DURABLE_COMMAND_ANSWER_ENABLED": "const",
+      "INTERACTION_FIELDS": "const",
+      "APPROVAL_FIELDS": "const",
+      "OPTION_FIELDS": "const",
+      "INPUT_FIELDS": "const",
+      "providerContexts": "const",
+      "issuedLeaseRecords": "const",
+      "approvalWriteMutexTokens": "const",
+      "LEASE_BOUND_FIELDS": "const",
+      "sessionWriteMutexes": "const",
+      "executeApprovalWrite": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

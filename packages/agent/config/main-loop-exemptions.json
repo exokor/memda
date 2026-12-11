@@ -1,0 +1,23 @@
+{
+  "foreground_sync": [],
+  "static_zones": [
+    {
+      "id": "STATIC-TELEMETRY-CHILD-2026-07",
+      "file": "api-memda.js",
+      "function": "telemetry child-process route implementation",
+      "capability": "isolated_telemetry_sync_io",
+      "owner": "memda-runtime",
+      "reason": "These exact calls initialize and inspect the optional telemetry database after the daemon transfers telemetry and feedback requests to memda-telemetry-process. On review, handleMemdaApi still returns the canonical daemon telemetry routes (/api/memda/telemetry/*) and /api/memda/feedback/submit through TelemetryProcessClient.proxy before any local dispatch; the client forks workers/telemetry-worker.js with MEMDA_PROCESS_ROLE=memda-telemetry-process, MEMDA_BRAIN_OPEN=readonly and CTM_PROCESS_ROLE deleted. The unchanged child implementation has exactly 3 synchronous filesystem sites (getTelemetryDb exists/mkdir and telemetryFileStats stat) and 1 SQLite import; direct DB and unbounded brain read allowances stay zero. Evidence is a source review of these boundaries, not a measured runtime duration. The next review expires in 14 days; no allowance count was increased.",
+      "max_duration_ms": 25,
+      "telemetry": "telemetry_process.request",
+      "expires": "2026-12-08T00:00:00.000Z",
+      "allow": {
+        "sync_io": 3,
+        "direct_db": 0,
+        "better_sqlite3": 1,
+        "unbounded_brain_read": 0
+      }
+    }
+  ],
+  "scheduler_local_fallback": []
+}

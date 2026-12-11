@@ -1,0 +1,358 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/db-owner-worker-client.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          31
+        ],
+        [
+          44,
+          52
+        ],
+        [
+          112,
+          139
+        ],
+        [
+          139,
+          147
+        ],
+        [
+          147,
+          163
+        ],
+        [
+          163,
+          176
+        ],
+        [
+          176,
+          214
+        ],
+        [
+          214,
+          241
+        ],
+        [
+          241,
+          257
+        ],
+        [
+          257,
+          296
+        ],
+        [
+          296,
+          327
+        ],
+        [
+          327,
+          377
+        ],
+        [
+          377,
+          484
+        ],
+        [
+          484,
+          525
+        ],
+        [
+          525,
+          559
+        ],
+        [
+          559,
+          620
+        ],
+        [
+          620,
+          662
+        ],
+        [
+          662,
+          741
+        ],
+        [
+          741,
+          792
+        ],
+        [
+          792,
+          835
+        ],
+        [
+          835,
+          867
+        ],
+        [
+          867,
+          896
+        ],
+        [
+          896,
+          937
+        ],
+        [
+          937,
+          982
+        ],
+        [
+          982,
+          1032
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1032,
+          1075
+        ],
+        [
+          1075,
+          1102
+        ],
+        [
+          1102,
+          1140
+        ],
+        [
+          1140,
+          1155
+        ],
+        [
+          1155,
+          1195
+        ],
+        [
+          1195,
+          1242
+        ],
+        [
+          1242,
+          1288
+        ],
+        [
+          1288,
+          1359
+        ],
+        [
+          1359,
+          1428
+        ],
+        [
+          1428,
+          1473
+        ],
+        [
+          1473,
+          1527
+        ],
+        [
+          1527,
+          1560
+        ],
+        [
+          1560,
+          1592
+        ],
+        [
+          1592,
+          1615
+        ],
+        [
+          1615,
+          1638
+        ],
+        [
+          1638,
+          1726
+        ],
+        [
+          1726,
+          1757
+        ],
+        [
+          1757,
+          1853
+        ],
+        [
+          1853,
+          1947
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1947,
+          2118
+        ],
+        [
+          2118,
+          2213
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/db-owner-worker-client.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "createDb",
+      "id": "01-create-db",
+      "names": [
+        "createDbOwnerWorkerClient",
+        "commitDeltaPayload",
+        "freshDb",
+        "withIsolatedSessionEnv"
+      ],
+      "ranges": [
+        [
+          31,
+          44
+        ],
+        [
+          52,
+          82
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          88,
+          112
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "c16959e06da70f16641c9e9dc4466700a5564724e7cad41dd4c9becb30039986",
+  "state": {
+    "bound": [
+      "test",
+      "mock",
+      "after",
+      "isDeepStrictEqual",
+      "createDbOwnerWorkerClientUntracked",
+      "requestOnActiveDbOwner",
+      "createReadPoolClient",
+      "opIdForName",
+      "dbDomains",
+      "remoteRelayStore",
+      "rowCursors",
+      "tempDb",
+      "waitFor",
+      "trackedWorkers"
+    ],
+    "kinds": {
+      "after": "const",
+      "assert": "const",
+      "createDbOwnerWorkerClientUntracked": "const",
+      "createReadPoolClient": "const",
+      "dbDomains": "const",
+      "fs": "const",
+      "isDeepStrictEqual": "const",
+      "mock": "const",
+      "opIdForName": "const",
+      "os": "const",
+      "path": "const",
+      "remoteRelayStore": "const",
+      "requestOnActiveDbOwner": "const",
+      "rowCursors": "const",
+      "tempDb": "const",
+      "test": "const",
+      "trackedWorkers": "const",
+      "waitFor": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

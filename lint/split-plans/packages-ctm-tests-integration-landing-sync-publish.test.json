@@ -1,0 +1,80 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/landing-sync-publish.test.js",
+  "init": [
+    {
+      "id": "03",
+      "ranges": []
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/landing-sync-publish.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [],
+  "refusals": [],
+  "sourceSha256": "7c5dff039477dd917af82b4cd3c7bb81eaa2e94f5a4742b4a80c5d8ad43ac68b",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "after",
+      "spawn",
+      "spawnSync",
+      "sanitizedGitEnv",
+      "waitFor",
+      "lease",
+      "mainWorktreeOf",
+      "detachedFixtureNodeOptions",
+      "CTM_ROOT",
+      "LAND",
+      "IDENTITY",
+      "tmpDirs",
+      "children",
+      "resolveCli",
+      "fleetResolver"
+    ],
+    "kinds": {
+      "CTM_ROOT": "const",
+      "IDENTITY": "const",
+      "LAND": "const",
+      "after": "const",
+      "assert": "const",
+      "children": "const",
+      "describe": "const",
+      "detachedFixtureNodeOptions": "const",
+      "fleetResolver": "const",
+      "fs": "const",
+      "lease": "const",
+      "mainWorktreeOf": "const",
+      "os": "const",
+      "path": "const",
+      "resolveCli": "const",
+      "sanitizedGitEnv": "const",
+      "spawn": "const",
+      "spawnSync": "const",
+      "test": "const",
+      "tmpDirs": "const",
+      "waitFor": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

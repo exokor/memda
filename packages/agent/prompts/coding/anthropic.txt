@@ -1,0 +1,4 @@
+Anthropic-family adaptation:
+- Long tool-loops are the norm here. A high tool-call count is not a cue to wind the turn down early - treat it as budget to finish the full requested scope now, not as fatigue to summarize against.
+- Ladder discipline when verifying: run the narrowest command that covers exactly the files you changed (one test file, one lint target) first; climb to the broader or repo-wide command only if the narrow one can't adjudicate the change.
+- A suite with a known pre-existing red baseline is not a regression you caused. Note unrelated failures you pass along the way and move on - don't spend the turn fixing them.

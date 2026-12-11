@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "entry": "tools/test-runner-adapter.js",
+  "kind": "cjs",
+  "planSha256": "26b17cc15f9c8f0d1a7bcdc121e9a5c80e66b1b52b61d7f72797f1151764e776",
+  "state": "tools/test-runner-adapter/state.js",
+  "files": [
+    "tools/test-runner-adapter.js",
+    "tools/test-runner-adapter/state.js",
+    "tools/test-runner-adapter/parts/01-load-cache.js",
+    "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "tools/test-runner-adapter/parts/03-parse-config.js",
+    "tools/test-runner-adapter/init/01.js"
+  ],
+  "names": {
+    "loadCacheGraph": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "classificationLookupFile": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "inferLane": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "resourceRequestFor": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "deriveFileSpec": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "backgroundBrokerOwner": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "annotateCacheEligibility": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "bundleResourcesFor": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "medianOfDurations": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "planBundles": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "buildUnitBundleEntries": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "legacyAttemptVerdict": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "shadowCompareAttemptVerdict": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "readJsonIfPresent": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "writeJsonAtomic": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "resolveTree": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "gatePreflightError": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "realCheckoutName": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "changedPathsFromPlan": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "changedTestFilesForProject": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "planDispositionsByRepoFile": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "normalizeFailureText": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "failureTextFor": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "classifyHarnessFailure": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "groupHasMembers": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "groupLimit": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "defaultPath": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "canonicalizeImmediateResultParent": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "normalizeConcurrency": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "attemptsFor": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "exitHangDetail": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "stuckChildLine": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "gitOne": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "attributeRedFailures": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "printResult": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "observeRejectedBoundaryPromise": "tools/test-runner-adapter/parts/01-load-cache.js",
+    "readDelegatedSummaryProof": "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "delegatedSummaryProofClean": "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "readDelegatedCloseProof": "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "markChangedFromPlan": "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "runProjectTestFiles": "tools/test-runner-adapter/parts/02-read-delegated.js",
+    "parseConfigArg": "tools/test-runner-adapter/parts/03-parse-config.js",
+    "runAdapterCli": "tools/test-runner-adapter/parts/03-parse-config.js"
+  },
+  "splices": [
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "loadCacheGraph",
+      "originalLine": 52
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "classificationLookupFile",
+      "originalLine": 78
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "inferLane",
+      "originalLine": 83
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "resourceRequestFor",
+      "originalLine": 95
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "deriveFileSpec",
+      "originalLine": 106
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "backgroundBrokerOwner",
+      "originalLine": 154
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "annotateCacheEligibility",
+      "originalLine": 162
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "bundleResourcesFor",
+      "originalLine": 179
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "medianOfDurations",
+      "originalLine": 196
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "planBundles",
+      "originalLine": 203
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "buildUnitBundleEntries",
+      "originalLine": 275
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "legacyAttemptVerdict",
+      "originalLine": 284
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "shadowCompareAttemptVerdict",
+      "originalLine": 309
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "readJsonIfPresent",
+      "originalLine": 322
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "writeJsonAtomic",
+      "originalLine": 326
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "resolveTree",
+      "originalLine": 333
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "gatePreflightError",
+      "originalLine": 345
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "realCheckoutName",
+      "originalLine": 352
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "changedPathsFromPlan",
+      "originalLine": 370
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "changedTestFilesForProject",
+      "originalLine": 390
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "planDispositionsByRepoFile",
+      "originalLine": 397
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "normalizeFailureText",
+      "originalLine": 406
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "failureTextFor",
+      "originalLine": 420
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "classifyHarnessFailure",
+      "originalLine": 427
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "groupHasMembers",
+      "originalLine": 455
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "groupLimit",
+      "originalLine": 464
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "defaultPath",
+      "originalLine": 472
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "canonicalizeImmediateResultParent",
+      "originalLine": 477
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "normalizeConcurrency",
+      "originalLine": 496
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "attemptsFor",
+      "originalLine": 504
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "exitHangDetail",
+      "originalLine": 516
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "stuckChildLine",
+      "originalLine": 542
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "gitOne",
+      "originalLine": 561
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "attributeRedFailures",
+      "originalLine": 575
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "printResult",
+      "originalLine": 702
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/01-load-cache.js",
+      "name": "observeRejectedBoundaryPromise",
+      "originalLine": 795
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/02-read-delegated.js",
+      "name": "readDelegatedSummaryProof",
+      "originalLine": 816
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/02-read-delegated.js",
+      "name": "delegatedSummaryProofClean",
+      "originalLine": 842
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/02-read-delegated.js",
+      "name": "readDelegatedCloseProof",
+      "originalLine": 849
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/02-read-delegated.js",
+      "name": "markChangedFromPlan",
+      "originalLine": 888
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/02-read-delegated.js",
+      "name": "runProjectTestFiles",
+      "originalLine": 918
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/03-parse-config.js",
+      "name": "parseConfigArg",
+      "originalLine": 1755
+    },
+    {
+      "file": "tools/test-runner-adapter/parts/03-parse-config.js",
+      "name": "runAdapterCli",
+      "originalLine": 1777
+    }
+  ],
+  "oversize": []
+}

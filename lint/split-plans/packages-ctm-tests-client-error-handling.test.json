@@ -1,0 +1,426 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/client-error-handling.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          63,
+          71
+        ],
+        [
+          71,
+          82
+        ],
+        [
+          171,
+          202
+        ],
+        [
+          202,
+          279
+        ],
+        [
+          455,
+          476
+        ],
+        [
+          476,
+          490
+        ],
+        [
+          490,
+          502
+        ],
+        [
+          502,
+          520
+        ],
+        [
+          520,
+          536
+        ],
+        [
+          536,
+          555
+        ],
+        [
+          555,
+          578
+        ],
+        [
+          578,
+          590
+        ],
+        [
+          590,
+          598
+        ],
+        [
+          598,
+          650
+        ],
+        [
+          650,
+          669
+        ],
+        [
+          669,
+          696
+        ],
+        [
+          696,
+          741
+        ],
+        [
+          741,
+          763
+        ],
+        [
+          763,
+          788
+        ],
+        [
+          788,
+          814
+        ],
+        [
+          814,
+          845
+        ],
+        [
+          845,
+          872
+        ],
+        [
+          872,
+          895
+        ],
+        [
+          895,
+          909
+        ],
+        [
+          909,
+          919
+        ],
+        [
+          919,
+          941
+        ],
+        [
+          941,
+          964
+        ],
+        [
+          964,
+          974
+        ],
+        [
+          974,
+          989
+        ],
+        [
+          989,
+          1049
+        ],
+        [
+          1049,
+          1072
+        ],
+        [
+          1072,
+          1101
+        ],
+        [
+          1101,
+          1150
+        ],
+        [
+          1150,
+          1239
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1239,
+          1320
+        ],
+        [
+          1320,
+          1392
+        ],
+        [
+          1392,
+          1530
+        ],
+        [
+          1530,
+          1600
+        ],
+        [
+          1600,
+          1673
+        ],
+        [
+          1673,
+          1751
+        ],
+        [
+          1751,
+          1797
+        ],
+        [
+          1797,
+          1841
+        ],
+        [
+          1841,
+          1907
+        ],
+        [
+          1907,
+          2001
+        ],
+        [
+          2001,
+          2035
+        ],
+        [
+          2035,
+          2058
+        ],
+        [
+          2058,
+          2105
+        ],
+        [
+          2105,
+          2124
+        ],
+        [
+          2124,
+          2145
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          2145,
+          2268
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/client-error-handling.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "createQueue",
+      "id": "01-create-queue",
+      "names": [
+        "createQueueOwnerFixture",
+        "installQueueLifetime",
+        "sliceFunction",
+        "sliceClass",
+        "between",
+        "createReadinessLeaseFixture",
+        "deferred",
+        "createWp2rFixture"
+      ],
+      "ranges": [
+        [
+          24,
+          48
+        ],
+        [
+          48,
+          63
+        ],
+        [
+          82,
+          112
+        ],
+        [
+          112,
+          127
+        ],
+        [
+          127,
+          135
+        ],
+        [
+          135,
+          171
+        ],
+        [
+          279,
+          292
+        ],
+        [
+          292,
+          455
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "33176d5036fb45aad1b88814eed22de5e784d950f018834566525154708c9cd3",
+  "state": {
+    "bound": [
+      "readDashboardClientSource",
+      "test",
+      "afterEach",
+      "webcrypto",
+      "PrivateStateScope",
+      "RootPrivateStateRuntime",
+      "RootQueueBuilderLifetime",
+      "PromptOutbox",
+      "PromptSubmissionClient",
+      "root",
+      "read",
+      "index",
+      "mobile",
+      "streamSource",
+      "setup",
+      "memda",
+      "memdaSession",
+      "originalGlobals"
+    ],
+    "kinds": {
+      "PrivateStateScope": "const",
+      "PromptOutbox": "const",
+      "PromptSubmissionClient": "const",
+      "RootPrivateStateRuntime": "const",
+      "RootQueueBuilderLifetime": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "fs": "const",
+      "index": "const",
+      "mobile": "const",
+      "originalGlobals": "const",
+      "path": "const",
+      "read": "const",
+      "readDashboardClientSource": "const",
+      "root": "const",
+      "setup": "const",
+      "streamSource": "const",
+      "test": "const",
+      "vm": "const",
+      "memda": "const",
+      "memdaSession": "const",
+      "webcrypto": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "vm"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

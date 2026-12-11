@@ -1,0 +1,110 @@
+# No trailing slash: worktrees (tools/dev.sh, the gate's merged-tree and nightly
+# worktrees, pre-commit staged snapshots) SYMLINK each tree's node_modules to the
+# primary checkout's install, and `node_modules/` matches directories only -- a
+# symlink isn't a dir to git, so it would leak as untracked (gitignore(5):
+# "foo/ ... will not match a regular file or a symbolic link foo").
+node_modules
+# Everything under .claude/ (agent worktrees, local settings) stays ignored.
+.claude/
+.memda/
+.playwright-mcp/
+packages/ctm/tests/screenshots/
+packages/ctm/tests/browser/*.png
+packages/ctm/test-*
+test-results/
+**/tests/.results/
+# tools/pre-commit-hook.sh plants tests/.results in its staged snapshot worktree as a
+# SYMLINK to this checkout; the directory-only rule above does not match a symlink,
+# so `git status` in the snapshot showed it untracked and coding-context took it as
+# the changed file (tests-integration/coding-context.test.js → null).
+**/tests/.results
+# Runner scratch (bin/test-runner-adapter/parts/01-load-cache.js:429 `defaultPath`), written
+# once a project's tests/quarantine.json entry is selected. The root-anchored forms below cover
+# the repo-root runner and reproduce the verifier failure on main (`gate_dirtied_tree`);
+# the `/**/` forms (see the `**/tests/.results` rule above) cover every project tree, the way
+# tests-integration/test-gate-plan-base.test.js:233 already models both forms in its fixture.
+# Needed because only some project trees carry a .gitignore of their own: the streak
+# cache is NOT redirected out of the tree the way the timing cache is
+# (bin/with-test-slots.js:303 passes `timingsPath`, but no `streaksPath`), so the nightly's
+# create-memda-unit phase wrote create-memda/tests/.quarantine-streaks.json into the pinned
+# worktree and the browser release refused it as an unclean source.
+/tests/.quarantine-streaks.json
+/tests/.timings.json
+/**/tests/.quarantine-streaks.json
+/**/tests/.timings.json
+*.png
+!packages/ctm/public/icon-*.png
+!packages/ctm/docs/assets/**/*.png
+!packages/ctm/docs/screenshots/**/*.png
+!website/blog/**/img/*.png
+memda-brain-view.png
+memda-chat.png
+# Design docs and evidence captures are kept outside this repository; a run may write captures here.
+docs/evidence/
+/test-*.js
+
+# One running install's ports, written by Memda MCP auto-config for the stdio bridge
+packages/agent/.mcp-endpoint.json
+
+# Data & secrets
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.local
+.env.*.local
+# Backup and sidecar env files (.env.bak and friends) hold the same
+# secrets as .env. Keep the template tracked.
+.env.*
+!.env.example
+.private-data-denylist
+.private-data-denylist.*
+builder-journal.md
+**/builder-journal.md
+
+# OAuth / credentials
+oauth-tokens/
+*.pem
+*.key
+
+# Compiled binaries
+packages/agent/skills/_bundled/google-calendar/cal-reader
+
+# Temporary / generated
+.superpowers/
+.worktrees/
+.memda/
+# Lane scratch: per-lane briefs and working files created inside a worktree. Never
+# committed and never exported -- without this, the export tool (which snapshots the
+# working tree, `.gitignore` honoured) collected `.lane/` as an unmapped path and exited 1,
+# turning the export relay-edge-layout test red in every lane.
+.lane/
+packages/agent/docs/ab-screenshots/
+*.jsonl
+*.log
+
+# One-off scratch/debug scripts (contain hardcoded local paths)
+fix-data.js
+trace*.js
+*.skill
+
+# A/B rebuild config — a private brief that lives outside the repo; guard
+# against accidental copies inside it.
+ab-rebuild-config.json
+ab-rebuild-config.*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs site build artifacts
+docs/site/dist/
+docs/site/node_modules/
+docs/site/.astro/
+.gstack/
+
+# deflake logs and receipts are local evidence; quarantine.json cites them by content
+# hash, receipts ride the release commit message
+**/tests/.deflake/
+
+# Local compatibility alias for running source-checkout services during the rename.

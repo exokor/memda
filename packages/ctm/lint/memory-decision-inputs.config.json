@@ -1,0 +1,10 @@
+{
+  "projectRoot": "..",
+  "baselinePath": "memory-decision-inputs-baseline.json",
+  "maxNewRegionOccurrences": 0,
+  "targets": [
+    { "file": "lib/session-lifecycle.js" },
+    { "file": "lib/resume-admission.js" },
+    { "file": "server.js", "function": "_runLifecycleSweep" }
+  ]
+}

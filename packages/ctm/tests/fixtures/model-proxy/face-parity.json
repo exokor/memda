@@ -1,0 +1,201 @@
+{
+  "note": "The two-face parity table. Each row states the exact Anthropic output and the exact Responses output for one upstream chat/completions payload, so a translator change that moves one face without the other fails. The P1 identity -- Anthropic input_tokens + cache_read_input_tokens + cache_creation_input_tokens === Responses input_tokens -- is checked per row by the contract test.",
+  "usageRowFields": {
+    "chatUsage": "the upstream chat/completions usage object",
+    "anthropicUsage": "expected Anthropic usage (chatUsageToAnthropic, the getter/message_delta shape)",
+    "responsesUsage": "expected Responses usage (responsesUsageFromNet / chatResponseToResponses input_tokens is GROSS)",
+    "responsesStatus": "expected terminal status (completed | incomplete)"
+  },
+  "rows": [
+    {
+      "id": "cache-hit",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 1000, "completion_tokens": 50, "prompt_tokens_details": { "cached_tokens": 900 } },
+      "anthropicUsage": { "input_tokens": 100, "output_tokens": 50, "cache_read_input_tokens": 900, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 1000, "input_tokens_details": { "cached_tokens": 900 }, "output_tokens": 50, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 1050 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "no-cache",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 500, "completion_tokens": 20 },
+      "anthropicUsage": { "input_tokens": 500, "output_tokens": 20, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 500, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 20, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 520 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "reasoning-present",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 800, "completion_tokens": 120, "completion_tokens_details": { "reasoning_tokens": 100 } },
+      "anthropicUsage": { "input_tokens": 800, "output_tokens": 120, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 800, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 120, "output_tokens_details": { "reasoning_tokens": 100 }, "total_tokens": 920 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "reasoning-absent",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 42, "completion_tokens": 7 },
+      "anthropicUsage": { "input_tokens": 42, "output_tokens": 7, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 42, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 7, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 49 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "cache-hit-and-reasoning",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 2000, "completion_tokens": 300, "prompt_tokens_details": { "cached_tokens": 1500 }, "completion_tokens_details": { "reasoning_tokens": 250 } },
+      "anthropicUsage": { "input_tokens": 500, "output_tokens": 300, "cache_read_input_tokens": 1500, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 2000, "input_tokens_details": { "cached_tokens": 1500 }, "output_tokens": 300, "output_tokens_details": { "reasoning_tokens": 250 }, "total_tokens": 2300 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "zero-usage",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 0, "completion_tokens": 0 },
+      "anthropicUsage": { "input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 0, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 0, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 0 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "prompt-only",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 300 },
+      "anthropicUsage": { "input_tokens": 300, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 300, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 0, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 300 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "large-numbers",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 999999, "completion_tokens": 4096, "prompt_tokens_details": { "cached_tokens": 999999 } },
+      "anthropicUsage": { "input_tokens": 0, "output_tokens": 4096, "cache_read_input_tokens": 999999, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 999999, "input_tokens_details": { "cached_tokens": 999999 }, "output_tokens": 4096, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 1004095 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "tool-calls",
+      "kind": "usage",
+      "finishReason": "tool_calls",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 600, "completion_tokens": 30, "prompt_tokens_details": { "cached_tokens": 100 } },
+      "anthropicUsage": { "input_tokens": 500, "output_tokens": 30, "cache_read_input_tokens": 100, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 600, "input_tokens_details": { "cached_tokens": 100 }, "output_tokens": 30, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 630 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "length",
+      "kind": "usage",
+      "finishReason": "length",
+      "content": "truncated",
+      "chatUsage": { "prompt_tokens": 700, "completion_tokens": 900 },
+      "anthropicUsage": { "input_tokens": 700, "output_tokens": 900, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 700, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 900, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 1600 },
+      "responsesStatus": "incomplete"
+    },
+    {
+      "id": "content-filter",
+      "kind": "usage",
+      "finishReason": "content_filter",
+      "content": "",
+      "chatUsage": { "prompt_tokens": 120, "completion_tokens": 0 },
+      "anthropicUsage": { "input_tokens": 120, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 120, "input_tokens_details": { "cached_tokens": 0 }, "output_tokens": 0, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 120 },
+      "responsesStatus": "incomplete"
+    },
+    {
+      "id": "cached-equals-prompt",
+      "kind": "usage",
+      "finishReason": "stop",
+      "content": "ok",
+      "chatUsage": { "prompt_tokens": 1500, "completion_tokens": 75, "prompt_tokens_details": { "cached_tokens": 1500 } },
+      "anthropicUsage": { "input_tokens": 0, "output_tokens": 75, "cache_read_input_tokens": 1500, "cache_creation_input_tokens": 0 },
+      "responsesUsage": { "input_tokens": 1500, "input_tokens_details": { "cached_tokens": 1500 }, "output_tokens": 75, "output_tokens_details": { "reasoning_tokens": 0 }, "total_tokens": 1575 },
+      "responsesStatus": "completed"
+    },
+    {
+      "id": "429-delta-seconds",
+      "kind": "error",
+      "status": 429,
+      "retryAfter": "7",
+      "errorBody": { "error": { "code": "rate_limit_exceeded", "message": "slow down" } },
+      "expect": {
+        "anthropicStatus": 429,
+        "anthropicType": "rate_limit_error",
+        "retryAfterHeader": "7",
+        "responsesStatus": 429,
+        "responsesCode": "rate_limit_exceeded"
+      }
+    },
+    {
+      "id": "429-http-date",
+      "kind": "error",
+      "status": 429,
+      "retryAfterHttpDateOffsetSeconds": 30,
+      "errorBody": { "error": { "code": "rate_limit_exceeded", "message": "slow down" } },
+      "expect": {
+        "anthropicStatus": 429,
+        "anthropicType": "rate_limit_error",
+        "retryAfterHeaderMinSeconds": 28,
+        "retryAfterHeaderMaxSeconds": 30,
+        "responsesStatus": 429,
+        "responsesCode": "rate_limit_exceeded"
+      }
+    },
+    {
+      "id": "503-retry-after",
+      "kind": "error",
+      "status": 503,
+      "retryAfter": "12",
+      "errorBody": { "error": { "code": "server_is_overloaded", "message": "overloaded" } },
+      "expect": {
+        "anthropicStatus": 503,
+        "anthropicType": "overloaded_error",
+        "retryAfterHeader": "12",
+        "responsesStatus": 503,
+        "responsesCode": "server_is_overloaded"
+      }
+    },
+    {
+      "id": "429-retry-after-zero",
+      "kind": "error",
+      "status": 429,
+      "retryAfter": "0",
+      "errorBody": { "error": { "code": "rate_limit_exceeded", "message": "slow down" } },
+      "expect": {
+        "anthropicStatus": 429,
+        "anthropicType": "rate_limit_error",
+        "retryAfterHeader": "0",
+        "responsesStatus": 429,
+        "responsesCode": "rate_limit_exceeded"
+      }
+    },
+    {
+      "id": "overflow",
+      "kind": "error",
+      "status": 413,
+      "errorBody": { "error": { "code": "context_length_exceeded", "message": "This model's maximum context length is 131072 tokens. However, you requested 140000 tokens" } },
+      "expect": {
+        "anthropicStatus": 400,
+        "anthropicType": "invalid_request_error",
+        "anthropicMessage": "prompt is too long: 140000 tokens > 131072 maximum",
+        "responsesStatus": 413,
+        "responsesCode": "context_length_exceeded"
+      }
+    }
+  ]
+}

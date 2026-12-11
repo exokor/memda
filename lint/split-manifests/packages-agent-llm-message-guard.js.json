@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/message-guard.js",
+  "kind": "cjs",
+  "planSha256": "509c08b642eb1f753ae0e7b59c29edb84c0d68255101e8f36ccc7feaf03ceae7",
+  "state": "packages/agent/llm/message-guard/state.js",
+  "files": [
+    "packages/agent/llm/message-guard.js",
+    "packages/agent/llm/message-guard/state.js",
+    "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "packages/agent/llm/message-guard/init/01.js"
+  ],
+  "names": {
+    "_isNonEmptyString": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_wireContent": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "toWireMessages": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_messageHasPayload": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_emptyMessagesError": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_invalidMessagesError": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_assertBlockPayload": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "assertProviderMessages": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "assertWireMessages": "packages/agent/llm/message-guard/parts/01-is-non.js",
+    "_isToolUseBlock": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "_isToolResultBlock": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "_unpairedToolBlocksError": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "_toolPairingIssue": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "_pairRepairEnabled": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "assertToolPairing": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "guardProviderFactory": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "_prepareProviderRequest": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+    "withProviderMessageGuard": "packages/agent/llm/message-guard/parts/02-is-tool.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_isNonEmptyString",
+      "originalLine": 34
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_wireContent",
+      "originalLine": 38
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "toWireMessages",
+      "originalLine": 55
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_messageHasPayload",
+      "originalLine": 97
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_emptyMessagesError",
+      "originalLine": 111
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_invalidMessagesError",
+      "originalLine": 138
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "_assertBlockPayload",
+      "originalLine": 165
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "assertProviderMessages",
+      "originalLine": 251
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/01-is-non.js",
+      "name": "assertWireMessages",
+      "originalLine": 279
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_isToolUseBlock",
+      "originalLine": 302
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_isToolResultBlock",
+      "originalLine": 306
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_unpairedToolBlocksError",
+      "originalLine": 310
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_toolPairingIssue",
+      "originalLine": 337
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_pairRepairEnabled",
+      "originalLine": 381
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "assertToolPairing",
+      "originalLine": 386
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "guardProviderFactory",
+      "originalLine": 402
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "_prepareProviderRequest",
+      "originalLine": 416
+    },
+    {
+      "file": "packages/agent/llm/message-guard/parts/02-is-tool.js",
+      "name": "withProviderMessageGuard",
+      "originalLine": 441
+    }
+  ],
+  "oversize": []
+}

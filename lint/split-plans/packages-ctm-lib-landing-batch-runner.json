@@ -1,0 +1,460 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/landing/batch-runner.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          28
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          36,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          49,
+          53
+        ],
+        [
+          53,
+          56
+        ],
+        [
+          56,
+          59
+        ],
+        [
+          130,
+          139
+        ],
+        [
+          477,
+          481
+        ],
+        [
+          481,
+          482
+        ],
+        [
+          823,
+          834
+        ],
+        [
+          1434,
+          1483
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/landing/batch-runner",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "fastPath",
+      "id": "01-fast-path",
+      "names": [
+        "configure",
+        "chooseWindow",
+        "fastPathApplies",
+        "provenFirstEnabled",
+        "trainJobIds",
+        "admitMax",
+        "syncFastPathApplies",
+        "provableJob",
+        "takeOptions",
+        "provenFirstOptions",
+        "fastPathMembers",
+        "batchConfigOf",
+        "decideFailedBatch",
+        "settleBaseRedForBatch",
+        "memberPathsOf",
+        "attributeEnabled"
+      ],
+      "ranges": [
+        [
+          59,
+          64
+        ],
+        [
+          64,
+          108
+        ],
+        [
+          108,
+          130
+        ],
+        [
+          139,
+          145
+        ],
+        [
+          145,
+          151
+        ],
+        [
+          151,
+          159
+        ],
+        [
+          159,
+          168
+        ],
+        [
+          168,
+          200
+        ],
+        [
+          200,
+          211
+        ],
+        [
+          211,
+          222
+        ],
+        [
+          222,
+          253
+        ],
+        [
+          253,
+          266
+        ],
+        [
+          266,
+          338
+        ],
+        [
+          338,
+          346
+        ],
+        [
+          346,
+          369
+        ],
+        [
+          369,
+          375
+        ]
+      ]
+    },
+    {
+      "alias": "failMemo",
+      "id": "02-fail-memo",
+      "names": [
+        "failMemoReplay",
+        "pathExists",
+        "newIdentitiesOf",
+        "culpritRecord",
+        "settleVerdict",
+        "readLogText",
+        "runTrain",
+        "admitInline",
+        "trainTick",
+        "trainSettled",
+        "idleWait",
+        "runGateFirst",
+        "queuedPublishJobId",
+        "runSingle",
+        "failMember",
+        "dropStoppedMembers",
+        "batchJob",
+        "retargetSyncMembers",
+        "targetConflictsFor",
+        "settleTrainSkip",
+        "buildBatchTrain",
+        "holdInconclusiveMembers",
+        "settleWithCulpritScan",
+        "runBatchOnce",
+        "landBaseRedTrain"
+      ],
+      "ranges": [
+        [
+          375,
+          385
+        ],
+        [
+          385,
+          398
+        ],
+        [
+          398,
+          413
+        ],
+        [
+          413,
+          424
+        ],
+        [
+          424,
+          465
+        ],
+        [
+          465,
+          477
+        ],
+        [
+          482,
+          509
+        ],
+        [
+          509,
+          517
+        ],
+        [
+          517,
+          523
+        ],
+        [
+          523,
+          528
+        ],
+        [
+          528,
+          533
+        ],
+        [
+          533,
+          573
+        ],
+        [
+          573,
+          585
+        ],
+        [
+          585,
+          598
+        ],
+        [
+          598,
+          612
+        ],
+        [
+          612,
+          674
+        ],
+        [
+          674,
+          686
+        ],
+        [
+          686,
+          718
+        ],
+        [
+          718,
+          733
+        ],
+        [
+          733,
+          766
+        ],
+        [
+          766,
+          823
+        ],
+        [
+          834,
+          878
+        ],
+        [
+          878,
+          992
+        ],
+        [
+          992,
+          1355
+        ],
+        [
+          1355,
+          1434
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "e0e7278dd405b514c660c09c2d698bb38d8417b2c3d537bf4aadac73bb545604",
+  "state": {
+    "bound": [
+      "revParse",
+      "revParseOrNull",
+      "mergeTree",
+      "isAncestor",
+      "runGitRaw",
+      "queue",
+      "state",
+      "syncLib",
+      "train",
+      "gate",
+      "proof",
+      "attribute",
+      "landingWindow",
+      "stats",
+      "triage",
+      "culprit",
+      "baseRed",
+      "syncCli",
+      "failureIdentity",
+      "batchRegeneration",
+      "boolFlag",
+      "intFlag",
+      "loadTargetLandingConfig",
+      "gatesHash",
+      "submit",
+      "mergeFirst",
+      "trainAsync",
+      "batchReconcile",
+      "settleContainedMembers",
+      "sweepBlockedContained",
+      "requeueRefusedTrain",
+      "INCONCLUSIVE_HOLD"
+    ],
+    "kinds": {
+      "ADMIT_MAX": "const",
+      "BATCH_WAIT_POLL_MS": "const",
+      "INCONCLUSIVE_HOLD": "const",
+      "attribute": "const",
+      "baseRed": "const",
+      "batchReconcile": "const",
+      "batchRegeneration": "const",
+      "boolFlag": "const",
+      "culprit": "const",
+      "deps": "let",
+      "failureIdentity": "const",
+      "fs": "const",
+      "gate": "const",
+      "gatesHash": "const",
+      "intFlag": "const",
+      "isAncestor": "const",
+      "landingWindow": "const",
+      "loadTargetLandingConfig": "const",
+      "mergeFirst": "const",
+      "mergeTree": "const",
+      "path": "const",
+      "proof": "const",
+      "queue": "const",
+      "requeueRefusedTrain": "const",
+      "revParse": "const",
+      "revParseOrNull": "const",
+      "runGitRaw": "const",
+      "settleContainedMembers": "const",
+      "state": "const",
+      "stats": "const",
+      "submit": "const",
+      "sweepBlockedContained": "const",
+      "syncCli": "const",
+      "syncLib": "const",
+      "train": "const",
+      "trainAsync": "const",
+      "triage": "const"
+    },
+    "mutable": [
+      "deps"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "BATCH_WAIT_POLL_MS",
+      "ADMIT_MAX"
+    ]
+  },
+  "target": 1125,
+  "version": 1
+}

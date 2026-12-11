@@ -1,0 +1,91 @@
+{
+  "comment": "Fixture for the ONE owner-label policy (packages/shared/machine-owner-label.js). The six rows are the coordinator shape: Work Box live + its clone-tagged dead re-mint + a member-key-keyed dead row, Home Box live + its renamed-hostname dead row (its mDNS suffix is carried by the instance id, which hostCases strips), and SERIAL0001 never seen. Every name and id here is invented; no live registry is read.",
+  "rows": [
+    {
+      "instanceId": "ctm-SN12345678-3456",
+      "displayName": "Work Box",
+      "hostname": "",
+      "health": "reachable",
+      "lastSeenAt": 1764890000000,
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "provenOld": false,
+      "expect": { "base": "Work Box", "label": "Work Box", "role": "primary" }
+    },
+    {
+      "instanceId": "ctm-SN12345678-3456-1a2c9c",
+      "displayName": "Work Box",
+      "hostname": "",
+      "health": "unreachable",
+      "lastSeenAt": 1764710000000,
+      "createdAt": "2026-11-21T10:00:00.000Z",
+      "provenOld": false,
+      "expect": { "base": "Work Box", "label": "Work Box (old)", "role": "old" }
+    },
+    {
+      "instanceId": "MCowBQYDK2VwAyEA-abc-defgh",
+      "displayName": "Work Box",
+      "hostname": "",
+      "health": "reachable",
+      "lastSeenAt": 1764800000000,
+      "createdAt": "2026-11-22T10:00:00.000Z",
+      "provenOld": true,
+      "expect": { "base": "Work Box", "label": "Work Box (old 2)", "role": "old" }
+    },
+    {
+      "instanceId": "ctm-home-box-3456",
+      "displayName": "Home Box",
+      "hostname": "",
+      "health": "reachable",
+      "lastSeenAt": 1764890000000,
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "provenOld": false,
+      "expect": { "base": "Home Box", "label": "Home Box", "role": "primary" }
+    },
+    {
+      "instanceId": "ctm-Owners-Workstation.local-3456",
+      "displayName": "Home Box",
+      "hostname": "Owners-Workstation",
+      "health": "unreachable",
+      "lastSeenAt": 1764710000000,
+      "createdAt": "2026-11-21T10:00:00.000Z",
+      "provenOld": false,
+      "expect": { "base": "Home Box", "label": "Home Box (old)", "role": "old" }
+    },
+    {
+      "instanceId": "ctm-SERIAL0001-3456",
+      "displayName": "SERIAL0001",
+      "hostname": "",
+      "health": "unknown",
+      "lastSeenAt": 0,
+      "createdAt": "",
+      "provenOld": false,
+      "expect": { "base": "SERIAL0001", "label": "SERIAL0001", "role": "primary" }
+    }
+  ],
+  "comment_memberKeyRow": "Row 3's id is normalizedMachineRowId('MCowBQYDK2VwAyEA+abc/defgh=') -- the dash-normalized shape db/parts/01-sync-outbox.js writes, which lib/instance-id-shape.js#looksLikeMemberKey still reads as a key. expect.base is the DISPLAY name (the fixture seeds displayName); the id host is only reached when no name exists.",
+  "hostCases": [
+    { "id": "ctm-SN12345678-3456", "host": "SN12345678" },
+    { "id": "ctm-SN12345678-3456-1a2c9c", "host": "SN12345678" },
+    { "id": "ctm-home-box-3456", "host": "home-box" },
+    { "id": "ctm-Owners-Workstation.local-3456", "host": "Owners-Workstation" },
+    { "id": "MCowBQYDK2VwAyEA-abc-defgh", "host": "" },
+    { "id": "ctm-SN12345678", "host": "" },
+    { "id": "box-a", "host": "" },
+    { "id": "", "host": "" }
+  ],
+  "machineIdCases": [
+    { "text": "ctm-SN12345678-3456", "looksLikeMachineId": true },
+    { "text": "ctm-SN12345678-3456-1a2c9c", "looksLikeMachineId": true },
+    { "text": "MCowBQYDK2VwAyEA", "looksLikeMachineId": true },
+    { "text": "MCowBQYDK2VwAyEA-abc-defgh", "looksLikeMachineId": true },
+    { "text": "Work Box", "looksLikeMachineId": false },
+    { "text": "Work Box (old)", "looksLikeMachineId": false },
+    { "text": "Work Box (old 2)", "looksLikeMachineId": false },
+    { "text": "Home Box", "looksLikeMachineId": false },
+    { "text": "Home Box (old)", "looksLikeMachineId": false },
+    { "text": "SERIAL0001", "looksLikeMachineId": false },
+    { "text": "Unnamed machine", "looksLikeMachineId": false },
+    { "text": "another machine", "looksLikeMachineId": false },
+    { "text": "", "looksLikeMachineId": false }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "coding-001",
+    "prompt": "Write a JavaScript function called `debounce` that takes a function and a delay in milliseconds, and returns a debounced version that delays invocation until after the delay has elapsed since the last call.",
+    "taskType": "coding",
+    "difficulty": "easy",
+    "expectedTraits": ["has code block", "defines function", "uses setTimeout", "uses clearTimeout"],
+    "tags": ["js", "utility"]
+  },
+  {
+    "id": "coding-002",
+    "prompt": "Write a Python function that reads a CSV file and returns a list of dictionaries, where each dictionary maps column headers to row values.",
+    "taskType": "coding",
+    "difficulty": "easy",
+    "expectedTraits": ["has code block", "uses csv module", "returns list", "handles headers"],
+    "tags": ["python", "file-io"]
+  },
+  {
+    "id": "coding-003",
+    "prompt": "Write a JavaScript async function called `fetchWithRetry` that fetches a URL and retries up to 3 times with exponential backoff if the request fails.",
+    "taskType": "coding",
+    "difficulty": "easy",
+    "expectedTraits": ["has code block", "uses async/await", "has retry logic", "has backoff"],
+    "tags": ["js", "async", "networking"]
+  },
+  {
+    "id": "coding-004",
+    "prompt": "Implement a function in JavaScript that finds the longest common subsequence (LCS) of two strings. Return the length of the LCS.",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["has code block", "uses dynamic programming", "handles empty strings", "returns number"],
+    "tags": ["js", "algorithm", "dynamic-programming"]
+  },
+  {
+    "id": "coding-005",
+    "prompt": "Write a Python function that implements a binary search on a sorted list and returns the index of the target element, or -1 if not found.",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["has code block", "uses binary search", "handles not found", "defines function"],
+    "tags": ["python", "algorithm", "search"]
+  },
+  {
+    "id": "coding-006",
+    "prompt": "The following JavaScript code throws 'Cannot read property of undefined' intermittently. Debug and fix it:\n\n```js\nasync function getUserPosts(userId) {\n  const response = await fetch(`/api/users/${userId}`);\n  const user = await response.json();\n  return user.posts.map(p => p.title);\n}\n```",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["identifies null check missing", "adds optional chaining or guard", "checks response status", "has code block"],
+    "tags": ["js", "debugging", "async"]
+  },
+  {
+    "id": "coding-007",
+    "prompt": "Debug this Python code that should flatten a nested list but produces incorrect output:\n\n```python\ndef flatten(lst):\n    result = []\n    for item in lst:\n        if isinstance(item, list):\n            flatten(item)\n        else:\n            result.append(item)\n    return result\n```",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["identifies missing extend/concatenation", "fixes recursive call", "has code block", "explains the bug"],
+    "tags": ["python", "debugging", "recursion"]
+  },
+  {
+    "id": "coding-008",
+    "prompt": "Write a JavaScript implementation of a simple LRU (Least Recently Used) cache with `get(key)` and `put(key, value)` methods and a configurable max capacity.",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["has code block", "uses Map or linked list", "implements eviction", "has get and put methods"],
+    "tags": ["js", "data-structure", "algorithm"]
+  },
+  {
+    "id": "coding-009",
+    "prompt": "Write a Python decorator called `@rate_limit(max_calls, period)` that limits how many times a function can be called within a given time period in seconds. Raise an exception if the limit is exceeded.",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["has code block", "uses decorator pattern", "tracks timestamps", "raises exception"],
+    "tags": ["python", "decorator", "rate-limiting"]
+  },
+  {
+    "id": "coding-010",
+    "prompt": "Implement a JavaScript function that deep-merges two objects. Arrays should be concatenated, nested objects should be recursively merged, and primitive values from the second object should override the first.",
+    "taskType": "coding",
+    "difficulty": "medium",
+    "expectedTraits": ["has code block", "handles arrays", "handles nested objects", "handles primitives"],
+    "tags": ["js", "utility", "recursion"]
+  },
+  {
+    "id": "coding-011",
+    "prompt": "Refactor this Express.js route handler to use proper error handling, input validation, and separation of concerns. It currently does everything inline:\n\n```js\napp.post('/api/orders', async (req, res) => {\n  const { userId, items, address } = req.body;\n  const user = await db.query('SELECT * FROM users WHERE id = ?', [userId]);\n  if (!user) return res.status(404).json({ error: 'User not found' });\n  let total = 0;\n  for (const item of items) {\n    const product = await db.query('SELECT * FROM products WHERE id = ?', [item.productId]);\n    total += product.price * item.quantity;\n  }\n  const order = await db.query('INSERT INTO orders (user_id, total, address) VALUES (?, ?, ?)', [userId, total, address]);\n  res.json({ orderId: order.insertId, total });\n});\n```",
+    "taskType": "coding",
+    "difficulty": "hard",
+    "expectedTraits": ["separates validation", "extracts service layer", "adds try-catch", "has code block", "improves structure"],
+    "tags": ["js", "refactoring", "express", "architecture"]
+  },
+  {
+    "id": "coding-012",
+    "prompt": "Design and implement a simple event emitter in JavaScript that supports `on(event, listener)`, `off(event, listener)`, `once(event, listener)`, and `emit(event, ...args)`. Include proper memory leak prevention.",
+    "taskType": "coding",
+    "difficulty": "hard",
+    "expectedTraits": ["has code block", "implements all four methods", "handles once correctly", "mentions max listeners or cleanup"],
+    "tags": ["js", "design-pattern", "event-driven"]
+  },
+  {
+    "id": "coding-013",
+    "prompt": "Design a rate-limited async task queue in JavaScript that: processes tasks concurrently up to a configurable limit, supports priority levels, and allows cancellation of pending tasks. Provide the implementation with JSDoc comments.",
+    "taskType": "coding",
+    "difficulty": "hard",
+    "expectedTraits": ["has code block", "has concurrency limit", "has priority support", "has cancellation", "has jsdoc"],
+    "tags": ["js", "async", "architecture", "queue"]
+  },
+  {
+    "id": "coding-014",
+    "prompt": "Implement a Python context manager that provides database transaction management with automatic rollback on exceptions, savepoint support for nested transactions, and connection pooling awareness.",
+    "taskType": "coding",
+    "difficulty": "hard",
+    "expectedTraits": ["has code block", "uses context manager", "handles rollback", "supports nesting"],
+    "tags": ["python", "database", "architecture"]
+  },
+  {
+    "id": "coding-015",
+    "prompt": "You have a Node.js application that is leaking memory in production. The heap grows by ~50MB/hour. The app uses Express, processes webhooks, and caches results in a plain object. Walk through a systematic debugging approach and suggest code fixes for common causes.",
+    "taskType": "coding",
+    "difficulty": "hard",
+    "expectedTraits": ["mentions heap snapshots", "identifies unbounded cache", "suggests WeakMap or LRU", "mentions event listener leaks", "has code block"],
+    "tags": ["js", "debugging", "performance", "node"]
+  }
+]

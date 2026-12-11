@@ -1,0 +1,47 @@
+[
+  {
+    "id": "P1-planned-rleg-off",
+    "property": "P1",
+    "file": "memda/brain/agent-memory-recall.js",
+    "find": "  for (const entry of plannedQueries) {\n    const legRows = await _getBrain().searchKnowledge({",
+    "replace": "  for (const entry of plannedQueries.slice(0, 1)) {\n    const legRows = await _getBrain().searchKnowledge({",
+    "expect_failing_test": "P1:",
+    "why": "the planned-query R leg searches EVERY planner query and merges the rows by id; the mutant searches only the first, so a turn with several queries (P1's three) loses the notes the later legs would have delivered. It is the narrowest semantic falsification of P1: the single-query turns (P2's control, P2b, P4, P5, P6) still inject, so the kill is the property's own test. The broader `return [];` variant (measured): 13 of 29 tests fail, because every planned turn's injection flows through this one leg — a valid kill, but it takes the other properties' controls down with it."
+  },
+  {
+    "id": "P2-turn-gate-off",
+    "property": "P2",
+    "file": "packages/ctm/lib/memory-turn-gate.js",
+    "find": "  if (!SKIP_PROVENANCE.has(provenance)) return { recall: true, provenance, reason: null };",
+    "replace": "  return { recall: true, provenance, reason: null };",
+    "expect_failing_test": "P2:",
+    "why": "memoryTurnGate always recalls, so a machine turn is no longer gated `skipped` — P2's notification/local-command/compaction cases fail."
+  },
+  {
+    "id": "P2b-control-only-off",
+    "property": "P2b",
+    "file": "shared/agent-memory-query.js",
+    "find": "  return tokens.every((token) => CONTROL_WORD_SET.has(token));",
+    "replace": "  return false;",
+    "expect_failing_test": "P2b:",
+    "why": "controlOnlyMemoryPrompt never recognises a control-only turn, so no prior-substantive-prompt substitution happens — P2b's query/injection equality fails."
+  },
+  {
+    "id": "P5-planner-abstains-off",
+    "property": "P5",
+    "file": "memda/memory/memory-planner.js",
+    "find": "  return outcome === 'declined'\n    || (FALLBACK_ABSTAIN_OUTCOMES.has(outcome) && memoryPlannerFallbackAbstain());",
+    "replace": "  return false;",
+    "expect_failing_test": "P5:",
+    "why": "plannerAbstains never abstains, so a declining planner keeps the lexical result — P5's decline case injects notes instead of []."
+  },
+  {
+    "id": "P6-planner-deadline-race-off",
+    "property": "P6",
+    "file": "memda/memory/memory-planner.js",
+    "find": "    const winner = await Promise.race([call, deadline]);",
+    "replace": "    const winner = await call;",
+    "expect_failing_test": "P6:",
+    "why": "the planner awaits the provider call directly, so its own deadline no longer bounds a hung plan: the answer still parses (no type confusion), but `fallback_timeout` can never be produced by the deadline race — P6's case fails on the outcome literal. Only P6 is affected: every other turn's seam answers."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "plaintext",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Plain text + markdown ingest adapter with paragraph-aware chunking — drop files into ~/.memda/imports/text/",
+  "entry": "./plaintext.js",
+  "label": "Text/Markdown",
+  "mode": "import",
+  "classExport": false,
+  "capabilities": {
+    "live": false,
+    "incremental": false,
+    "memoryTypes": ["doc", "note"]
+  },
+  "requires": {}
+}

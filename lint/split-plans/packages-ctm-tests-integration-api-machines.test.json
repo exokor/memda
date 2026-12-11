@@ -1,0 +1,487 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/api-machines.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          105,
+          109
+        ],
+        [
+          109,
+          114
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          166,
+          168
+        ],
+        [
+          168,
+          173
+        ],
+        [
+          173,
+          174
+        ],
+        [
+          174,
+          175
+        ],
+        [
+          175,
+          181
+        ],
+        [
+          181,
+          182
+        ],
+        [
+          182,
+          191
+        ],
+        [
+          191,
+          202
+        ],
+        [
+          202,
+          208
+        ],
+        [
+          208,
+          259
+        ],
+        [
+          259,
+          266
+        ],
+        [
+          266,
+          302
+        ],
+        [
+          302,
+          354
+        ],
+        [
+          354,
+          388
+        ],
+        [
+          388,
+          447
+        ],
+        [
+          447,
+          494
+        ],
+        [
+          494,
+          529
+        ],
+        [
+          529,
+          591
+        ],
+        [
+          591,
+          624
+        ],
+        [
+          624,
+          636
+        ],
+        [
+          636,
+          654
+        ],
+        [
+          654,
+          670
+        ],
+        [
+          670,
+          689
+        ],
+        [
+          689,
+          696
+        ],
+        [
+          696,
+          715
+        ],
+        [
+          715,
+          727
+        ],
+        [
+          727,
+          746
+        ],
+        [
+          746,
+          767
+        ],
+        [
+          767,
+          781
+        ],
+        [
+          781,
+          799
+        ],
+        [
+          799,
+          822
+        ],
+        [
+          822,
+          834
+        ],
+        [
+          834,
+          835
+        ],
+        [
+          884,
+          902
+        ],
+        [
+          902,
+          924
+        ],
+        [
+          924,
+          942
+        ],
+        [
+          942,
+          956
+        ],
+        [
+          956,
+          970
+        ],
+        [
+          970,
+          1004
+        ],
+        [
+          1004,
+          1073
+        ],
+        [
+          1073,
+          1106
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1106,
+          1129
+        ],
+        [
+          1129,
+          1183
+        ],
+        [
+          1215,
+          1246
+        ],
+        [
+          1246,
+          1274
+        ],
+        [
+          1274,
+          1298
+        ],
+        [
+          1298,
+          1321
+        ],
+        [
+          1321,
+          1356
+        ],
+        [
+          1356,
+          1370
+        ],
+        [
+          1370,
+          1382
+        ],
+        [
+          1432,
+          1458
+        ],
+        [
+          1458,
+          1491
+        ],
+        [
+          1491,
+          1507
+        ],
+        [
+          1507,
+          1555
+        ],
+        [
+          1555,
+          1577
+        ],
+        [
+          1577,
+          1604
+        ],
+        [
+          1604,
+          1645
+        ],
+        [
+          1645,
+          1685
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/api-machines.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "createFake",
+      "id": "01-create-fake",
+      "names": [
+        "createFakeDb",
+        "fakeRes",
+        "fakeReq",
+        "readJsonRequestBody",
+        "sendJsonResponse",
+        "configure",
+        "fetchWith",
+        "call",
+        "assertSelfHubBlock",
+        "previewHomes",
+        "exportFetchStub",
+        "previewRow",
+        "withCredential",
+        "modelsRow",
+        "boxAnswer",
+        "hubMemdaStub",
+        "boxAvailability",
+        "boxRoute",
+        "sweepBox"
+      ],
+      "ranges": [
+        [
+          23,
+          58
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          68,
+          81
+        ],
+        [
+          81,
+          100
+        ],
+        [
+          100,
+          105
+        ],
+        [
+          118,
+          132
+        ],
+        [
+          132,
+          140
+        ],
+        [
+          140,
+          147
+        ],
+        [
+          147,
+          166
+        ],
+        [
+          835,
+          845
+        ],
+        [
+          845,
+          864
+        ],
+        [
+          864,
+          872
+        ],
+        [
+          872,
+          884
+        ],
+        [
+          1183,
+          1203
+        ],
+        [
+          1203,
+          1215
+        ],
+        [
+          1382,
+          1398
+        ],
+        [
+          1398,
+          1410
+        ],
+        [
+          1410,
+          1414
+        ],
+        [
+          1414,
+          1432
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "59c4a1e42ea7724cfcdbbc3657473d1ed69d5f2ead53698e7635cc38fd75fcfd",
+  "state": {
+    "bound": [
+      "EventEmitter",
+      "getHttpAuthRule",
+      "authorize",
+      "dispatchApi",
+      "listRegisteredRoutes",
+      "machinesApi",
+      "registry",
+      "CREDENTIAL_VARS",
+      "savedCredentials",
+      "dataDir",
+      "savedDataDir",
+      "skillTransfer",
+      "COPY_HUB_ROW"
+    ],
+    "kinds": {
+      "COPY_HUB_ROW": "const",
+      "COPY_KEY": "const",
+      "CREDENTIAL_VARS": "const",
+      "EventEmitter": "const",
+      "SENTINEL_TOKEN": "const",
+      "T0": "const",
+      "assert": "const",
+      "authorize": "const",
+      "dataDir": "const",
+      "dispatchApi": "const",
+      "fs": "const",
+      "fsp": "const",
+      "getHttpAuthRule": "const",
+      "listRegisteredRoutes": "const",
+      "machinesApi": "const",
+      "os": "const",
+      "path": "const",
+      "registry": "const",
+      "savedCredentials": "const",
+      "savedDataDir": "const",
+      "skillTransfer": "const",
+      "test": "const",
+      "wpTmpDir": "let"
+    },
+    "mutable": [
+      "wpTmpDir"
+    ],
+    "pure": [
+      "test",
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "T0",
+      "SENTINEL_TOKEN",
+      "fsp",
+      "COPY_KEY"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

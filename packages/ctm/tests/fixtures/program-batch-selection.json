@@ -1,0 +1,152 @@
+{
+  "_source": {
+    "what": "A recorded `bin/test-plan.js` plan object: the selection receipt that `attribute()` reads. Taken from the tool's own `--json` output, not hand-authored.",
+    "command": "cd example-repo && node ../bin/test-plan.js --root .. --base HEAD --mode worktree --json",
+    "when": "example",
+    "producer": [
+      "bin/test-plan.js:667 builds the plan object ({ version, snapshot, changes, dispositions, ... })",
+      "bin/test-plan.js:577 attaches `selected.byReasons` to each disposition row",
+      "bin/test-plan.js:594 builds the path-bearing reason `{ manifest: <owner id>, via: <changed file> }`",
+      "bin/test-plan.js:704 prints the same rows one TSV line at a time for `--explain`"
+    ],
+    "why_not_the_gate_receipt": [
+      "The gate's own logs/<trainId>.selection.json (written by `write_gate_selection_out`, bin/test-gate.sh:114, path built at lib/landing/gate.js:226) was read first and cannot attribute: its `files.required` is a NUMBER and it carries phase verdicts / obligation identities, not a test -> path mapping.",
+      "So `attribute()` answers [] (ambiguous) for that shape and reads the test-plan shape below instead. Both are covered in tests/program-batch-verdict.test.js."
+    ],
+    "rows": "Four dispositions are copied verbatim: two `run` rows with path-bearing reasons (the shape), one `scheduled-broad-lane` row whose only reason is a fallback (no path -> unattributable), and one `run` row reached at depth 2-3 through lib/ migrations (a path that no lane hand-in owns).",
+    "trimmed": "Only `dispositions` and the `changes` entries those reasons name are kept; the other plan keys (inventories, uncertainty, graph, classes, caches, timings) are machine-level planning detail and are irrelevant to attribution.",
+    "paths": "Every path under the CTM project below is PROJECT-relative: the plan's repo-root prefix for that directory (the `example-repo/` this copy was taken under, which the export moves to `packages/ctm/`) has been stripped, and the reader (tests/program-batch-verdict.test.js) puts its own tree's prefix back from the ONE derivation of that directory name. So this file holds in both trees instead of intersecting to [] against a re-pointed test literal. `changes[]` is provenance only -- attribute() reads `dispositions[].file` and `reasons[].via` -- and its root-level entry (`bin/regen-golden.sh`) keeps the plan's repo-root spelling."
+  },
+  "version": 1,
+  "snapshot": {
+    "base": "HEAD",
+    "target": "HEAD",
+    "mode": "worktree",
+    "includes": [
+      "committed",
+      "staged",
+      "unstaged",
+      "untracked"
+    ]
+  },
+  "changes": [
+    { "status": "M", "to": "bin/regen-golden.sh" },
+    { "status": "M", "to": "lib/auth-rules.js" },
+    { "status": "M", "to": "lib/db-domain-tables.js" },
+    { "status": "M", "to": "lib/migrations/v64-program-store.js" },
+    { "status": "M", "to": "lib/program/batch-integrate.js" },
+    { "status": "M", "to": "lib/program/batch.js" },
+    { "status": "M", "to": "lib/program/store-read.js" },
+    { "status": "M", "to": "lib/storage/program-store.js" },
+    { "status": "M", "to": "tests/program-batch-integrate.test.js" },
+    { "status": "M", "to": "tests/program-batch.test.js" }
+  ],
+  "dispositions": [
+    {
+      "file": "tests/program-batch.test.js",
+      "project": "ctm",
+      "disposition": "run",
+      "reasons": [
+        {
+          "via": "lib/migrations/v64-program-store.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/program/batch.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/program/store-read.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/storage/program-store.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "tests/program-batch.test.js",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "file": "tests/program-batch-integrate.test.js",
+      "project": "ctm",
+      "disposition": "run",
+      "reasons": [
+        {
+          "via": "bin/regen-golden.sh",
+          "depth": 1,
+          "exec": true
+        },
+        {
+          "via": "lib/migrations/v64-program-store.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/program/batch.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/program/store-read.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/storage/program-store.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "lib/program/batch-integrate.js",
+          "depth": 0,
+          "read": true
+        },
+        {
+          "via": "tests/program-batch-integrate.test.js",
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "file": "tests/landing-gate-telemetry.test.js",
+      "project": "ctm",
+      "disposition": "scheduled-broad-lane",
+      "reasons": [
+        {
+          "fallback": "component",
+          "uncertaintyRef": "uncertainty"
+        }
+      ]
+    },
+    {
+      "file": "tests-e2e/host-adoption.test.js",
+      "project": "ctm",
+      "disposition": "run",
+      "reasons": [
+        {
+          "via": "lib/auth-rules.js",
+          "depth": 3
+        },
+        {
+          "via": "lib/db-domain-tables.js",
+          "depth": 3
+        },
+        {
+          "via": "lib/migrations/v64-program-store.js",
+          "depth": 3
+        },
+        {
+          "via": "lib/storage/program-store.js",
+          "depth": 2
+        }
+      ]
+    }
+  ]
+}

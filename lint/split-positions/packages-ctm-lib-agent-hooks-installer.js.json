@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/agent-hooks-installer.js",
+  "planSha256": "fd0a5dc37357cb22535183e27d9abbb47faa623484763e08a051df6b4d817596",
+  "files": {
+    "packages/ctm/lib/agent-hooks-installer/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:getPreset,PRESETS",
+          "lines": 27
+        },
+        {
+          "key": "const:codexExporterForm,isCtmNotifyText,patchCodexConfig,unpatchCodexConfig,stripTomlSection,backupCodexConfig,CODEX_HOOK_BINS",
+          "lines": 1
+        },
+        {
+          "key": "const:hookShimPath,ensureHookShim,hookShimState,removeHookShim",
+          "lines": 1
+        },
+        {
+          "key": "const:PLUGIN_SOURCE,MANAGED_LINE",
+          "lines": 1
+        },
+        {
+          "key": "const:createGeminiSettings,GEMINI_TIMEOUT_MS,GEMINI_MATCHER",
+          "lines": 1
+        },
+        {
+          "key": "const:CTM_ROOT",
+          "lines": 2
+        },
+        {
+          "key": "const:HOOK_BIN_DIR",
+          "lines": 1
+        },
+        {
+          "key": "const:readGeminiSettings,isOwnGeminiHook,patchGeminiSettings,unpatchGeminiSettings",
+          "lines": 5
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 24
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 3,
+          "surplus": 10
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        }
+      ]
+    },
+    "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:expandHome",
+          "lines": 8
+        },
+        {
+          "key": "fn:buildHookCommand",
+          "lines": 9
+        },
+        {
+          "key": "fn:ctmMarker",
+          "lines": 6
+        },
+        {
+          "key": "fn:planTerminalManagedAgent",
+          "lines": 14
+        },
+        {
+          "key": "fn:readFileErrorMessage",
+          "lines": 10
+        },
+        {
+          "key": "fn:safeReadFile",
+          "lines": 4
+        },
+        {
+          "key": "fn:safeReadFileAsync",
+          "lines": 3
+        },
+        {
+          "key": "fn:parseClaudeSettingsPayload",
+          "lines": 8
+        },
+        {
+          "key": "fn:readClaudeSettings",
+          "lines": 4
+        },
+        {
+          "key": "fn:readClaudeSettingsAsync",
+          "lines": 3
+        },
+        {
+          "key": "fn:patchClaudeSettings",
+          "lines": 24
+        },
+        {
+          "key": "fn:isOwnClaudeHook",
+          "lines": 10
+        },
+        {
+          "key": "fn:removeOwnClaudeHooks",
+          "lines": 13
+        },
+        {
+          "key": "fn:unpatchClaudeSettings",
+          "lines": 13
+        },
+        {
+          "key": "fn:readCursorHooks",
+          "lines": 14
+        },
+        {
+          "key": "fn:isOwnCursorHook",
+          "lines": 6
+        },
+        {
+          "key": "fn:patchCursorHooks",
+          "lines": 19
+        },
+        {
+          "key": "fn:unpatchCursorHooks",
+          "lines": 11
+        },
+        {
+          "key": "fn:backupCursorHooks",
+          "lines": 9
+        },
+        {
+          "key": "fn:readCodexConfig",
+          "lines": 11
+        },
+        {
+          "key": "fn:readOpencodePlugin",
+          "lines": 9
+        },
+        {
+          "key": "fn:planOpencodePlugin",
+          "lines": 26
+        },
+        {
+          "key": "fn:planInstall",
+          "lines": 63
+        },
+        {
+          "key": "fn:planUninstall",
+          "lines": 35
+        },
+        {
+          "key": "fn:applyPlan",
+          "lines": 25
+        },
+        {
+          "key": "fn:install",
+          "lines": 8
+        },
+        {
+          "key": "fn:uninstall",
+          "lines": 5
+        },
+        {
+          "key": "fn:collectOwnHooks",
+          "lines": 17
+        },
+        {
+          "key": "fn:hookStatus",
+          "lines": 68
+        },
+        {
+          "key": "fn:isInstalled",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        }
+      ]
+    }
+  }
+}

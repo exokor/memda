@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "entry": "packages/agent/bin/memory-judge-blind-check.js",
+  "kind": "cjs",
+  "planSha256": "0ffb70a56f1a9b125d402c57ca012974c151101429196acfac4d45b51c491083",
+  "state": "packages/agent/bin/memory-judge-blind-check/state.js",
+  "files": [
+    "packages/agent/bin/memory-judge-blind-check.js",
+    "packages/agent/bin/memory-judge-blind-check/state.js",
+    "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "packages/agent/bin/memory-judge-blind-check/init/01.js"
+  ],
+  "names": {
+    "clipText": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "parseIsoMs": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "evalRoot": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "isUnderEval": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "cohenKappa": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "consensusLabels": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "rateOf": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "scoreBlindCheck": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "fmtCi": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "fmtKappa": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "fmtCompare": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "formatReport": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "parseArgs": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "openBrainModuleReadonly": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "openBrainReadonly": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "openCalibrationBrain": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "defaultLedgerPath": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "turnReader": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "readKnowledge": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "hasJudgeMethodColumn": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "readJudgedVerdicts": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "memoryTypeOf": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "blindNoteText": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "mulberry32": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "sampleChronologicalStratified": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "readJsonl": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "writeJsonl": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "readKeyRowsOrUsage": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "buildMode": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "crossMode": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "scoreMode": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+    "yesClass": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "normalizeCalibrationLabels": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "sampleSizeFor": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "sampleIndices": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "kappaBinary": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "confusionOf": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "bootstrapKappaCi": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "kappaStats": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "estimateCharsPerItem": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "messagesChars": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "callCostUsd": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "usageTokens": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "parsePriceOpt": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "estimateLabelUsd": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "readEligibleItems": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "crossLabelForItem": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "makeCrossContext": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "replyTextOf": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "formatCalibrationReport": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "writeCalibration": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "checkpointHeader": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "checkpointMatches": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "readCheckpoint": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "appendCheckpoint": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "withRequestTimeout": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "calibrateMode": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "resolveOutDir": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+    "main": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "clipText",
+      "originalLine": 134
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "parseIsoMs",
+      "originalLine": 140
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "evalRoot",
+      "originalLine": 147
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "isUnderEval",
+      "originalLine": 152
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "cohenKappa",
+      "originalLine": 160
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "consensusLabels",
+      "originalLine": 181
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "rateOf",
+      "originalLine": 199
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "scoreBlindCheck",
+      "originalLine": 210
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "fmtCi",
+      "originalLine": 302
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "fmtKappa",
+      "originalLine": 308
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "fmtCompare",
+      "originalLine": 312
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "formatReport",
+      "originalLine": 318
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "parseArgs",
+      "originalLine": 361
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "openBrainModuleReadonly",
+      "originalLine": 403
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "openBrainReadonly",
+      "originalLine": 418
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "openCalibrationBrain",
+      "originalLine": 434
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "defaultLedgerPath",
+      "originalLine": 453
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "turnReader",
+      "originalLine": 458
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "readKnowledge",
+      "originalLine": 469
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "hasJudgeMethodColumn",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "readJudgedVerdicts",
+      "originalLine": 493
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "memoryTypeOf",
+      "originalLine": 517
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "blindNoteText",
+      "originalLine": 540
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "mulberry32",
+      "originalLine": 557
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "sampleChronologicalStratified",
+      "originalLine": 571
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "readJsonl",
+      "originalLine": 609
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "writeJsonl",
+      "originalLine": 616
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "readKeyRowsOrUsage",
+      "originalLine": 621
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "buildMode",
+      "originalLine": 641
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "crossMode",
+      "originalLine": 720
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/01-open-brain.js",
+      "name": "scoreMode",
+      "originalLine": 798
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "yesClass",
+      "originalLine": 818
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "normalizeCalibrationLabels",
+      "originalLine": 832
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "sampleSizeFor",
+      "originalLine": 847
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "sampleIndices",
+      "originalLine": 862
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "kappaBinary",
+      "originalLine": 876
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "confusionOf",
+      "originalLine": 893
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "bootstrapKappaCi",
+      "originalLine": 900
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "kappaStats",
+      "originalLine": 925
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "estimateCharsPerItem",
+      "originalLine": 936
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "messagesChars",
+      "originalLine": 944
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "callCostUsd",
+      "originalLine": 955
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "usageTokens",
+      "originalLine": 960
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "parsePriceOpt",
+      "originalLine": 970
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "estimateLabelUsd",
+      "originalLine": 978
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "readEligibleItems",
+      "originalLine": 995
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "crossLabelForItem",
+      "originalLine": 1024
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "makeCrossContext",
+      "originalLine": 1050
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "replyTextOf",
+      "originalLine": 1112
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "formatCalibrationReport",
+      "originalLine": 1119
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "writeCalibration",
+      "originalLine": 1149
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "checkpointHeader",
+      "originalLine": 1161
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "checkpointMatches",
+      "originalLine": 1170
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "readCheckpoint",
+      "originalLine": 1176
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "appendCheckpoint",
+      "originalLine": 1195
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "withRequestTimeout",
+      "originalLine": 1202
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "calibrateMode",
+      "originalLine": 1216
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "resolveOutDir",
+      "originalLine": 1512
+    },
+    {
+      "file": "packages/agent/bin/memory-judge-blind-check/parts/02-yes-class.js",
+      "name": "main",
+      "originalLine": 1522
+    }
+  ],
+  "oversize": []
+}

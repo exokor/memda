@@ -1,0 +1,204 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/session-standup.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          13,
+          1001
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1001,
+          1154
+        ],
+        [
+          1154,
+          1181
+        ],
+        [
+          1181,
+          1308
+        ],
+        [
+          1308,
+          1546
+        ],
+        [
+          1546,
+          1615
+        ],
+        [
+          1615,
+          1654
+        ],
+        [
+          1654,
+          1657
+        ],
+        [
+          1657,
+          1672
+        ],
+        [
+          1672,
+          1702
+        ],
+        [
+          1702,
+          1710
+        ],
+        [
+          1710,
+          1711
+        ],
+        [
+          1711,
+          1713
+        ],
+        [
+          1749,
+          1958
+        ],
+        [
+          1958,
+          2007
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          2007,
+          2063
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/session-standup.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pauthorityFor",
+      "id": "01-authority-for",
+      "names": [
+        "authorityFor",
+        "modelLedger",
+        "typedSession"
+      ],
+      "ranges": [
+        [
+          1713,
+          1717
+        ],
+        [
+          1717,
+          1727
+        ],
+        [
+          1727,
+          1749
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "f42afeb5ce26d79152851ddd1984747f46bec689cb8bc8e856cd7bc46896cd6e",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "classifySessionStandup",
+      "buildSessionStandupSnapshot",
+      "waitKindFromReason",
+      "waitProjection",
+      "standupActionForWait",
+      "KINDS",
+      "approvalRespondCapabilities",
+      "NOW",
+      "REQ",
+      "STATES",
+      "presentation",
+      "startupTaskPlaceholderSession",
+      "selectUnmatchedStartupTaskPlaceholders",
+      "OWNER_KEYS"
+    ],
+    "kinds": {
+      "KINDS": "const",
+      "NOW": "const",
+      "OWNER_KEYS": "const",
+      "REQ": "const",
+      "STATES": "const",
+      "approvalRespondCapabilities": "const",
+      "assert": "const",
+      "buildSessionStandupSnapshot": "const",
+      "classifySessionStandup": "const",
+      "describe": "const",
+      "it": "const",
+      "presentation": "const",
+      "selectUnmatchedStartupTaskPlaceholders": "const",
+      "standupActionForWait": "const",
+      "startupTaskPlaceholderSession": "const",
+      "waitKindFromReason": "const",
+      "waitProjection": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

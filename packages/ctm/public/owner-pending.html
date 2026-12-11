@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>CTM owner access pending</title>
+  <link rel="stylesheet" href="/css/owner-login.css?v=__CTM_ASSET_EPOCH__">
+  <script src="/js/owner-pending.js?v=__CTM_ASSET_EPOCH__" defer></script>
+</head>
+<body>
+  <main class="owner-card" aria-labelledby="page-title">
+    <a class="brand" href="/" aria-label="CTM home"><span class="brand-mark" aria-hidden="true">C</span><span>CTM</span></a>
+    <p class="eyebrow">Owner approval required</p>
+    <h1 id="page-title">Your sign-in is waiting for approval</h1>
+    <p class="intro">This Microsoft account is a candidate. It does not have CTM owner access yet.</p>
+    <p class="pending-guidance">On the CTM host, open <strong>Setup → Access → Owner sign-in (Microsoft)</strong> and approve this candidate. The local operator must choose the candidate explicitly.</p>
+    <dl class="identifiers" aria-label="Candidate reference">
+      <div><dt>Candidate</dt><dd id="owner-candidate-id">Not available</dd></div>
+      <div><dt>Enrollment</dt><dd id="owner-enrollment-id">Not available</dd></div>
+    </dl>
+    <p class="privacy-note">These references identify a pending request only. They do not grant access and cannot be used to approve an account.</p>
+    <div class="actions">
+      <a class="secondary-link" href="/setup.html">Open local CTM setup</a>
+      <a class="primary-link" id="owner-pending-sign-in" href="/owner-login.html">Return to sign in after approval</a>
+    </div>
+  </main>
+</body>
+</html>

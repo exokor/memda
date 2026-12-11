@@ -1,0 +1,442 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/worker-launch-env.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          37,
+          45
+        ],
+        [
+          45,
+          55
+        ],
+        [
+          77,
+          102
+        ],
+        [
+          102,
+          141
+        ],
+        [
+          141,
+          165
+        ],
+        [
+          165,
+          181
+        ],
+        [
+          181,
+          201
+        ],
+        [
+          201,
+          208
+        ],
+        [
+          208,
+          229
+        ],
+        [
+          229,
+          247
+        ],
+        [
+          247,
+          258
+        ],
+        [
+          258,
+          272
+        ],
+        [
+          272,
+          305
+        ],
+        [
+          305,
+          323
+        ],
+        [
+          323,
+          339
+        ],
+        [
+          339,
+          352
+        ],
+        [
+          352,
+          353
+        ],
+        [
+          353,
+          359
+        ],
+        [
+          359,
+          361
+        ],
+        [
+          377,
+          427
+        ],
+        [
+          427,
+          443
+        ],
+        [
+          443,
+          464
+        ],
+        [
+          464,
+          473
+        ],
+        [
+          482,
+          507
+        ],
+        [
+          507,
+          542
+        ],
+        [
+          542,
+          558
+        ],
+        [
+          588,
+          607
+        ],
+        [
+          607,
+          647
+        ],
+        [
+          647,
+          712
+        ],
+        [
+          712,
+          742
+        ],
+        [
+          742,
+          786
+        ],
+        [
+          786,
+          798
+        ],
+        [
+          798,
+          800
+        ],
+        [
+          800,
+          823
+        ],
+        [
+          823,
+          851
+        ],
+        [
+          851,
+          875
+        ],
+        [
+          875,
+          885
+        ],
+        [
+          885,
+          895
+        ],
+        [
+          895,
+          908
+        ],
+        [
+          908,
+          928
+        ],
+        [
+          928,
+          954
+        ],
+        [
+          954,
+          979
+        ],
+        [
+          979,
+          997
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          997,
+          1026
+        ],
+        [
+          1026,
+          1041
+        ],
+        [
+          1041,
+          1055
+        ],
+        [
+          1055,
+          1065
+        ],
+        [
+          1065,
+          1076
+        ],
+        [
+          1076,
+          1077
+        ],
+        [
+          1077,
+          1079
+        ],
+        [
+          1079,
+          1080
+        ],
+        [
+          1080,
+          1091
+        ],
+        [
+          1091,
+          1092
+        ],
+        [
+          1092,
+          1100
+        ],
+        [
+          1100,
+          1110
+        ],
+        [
+          1127,
+          1149
+        ],
+        [
+          1149,
+          1172
+        ],
+        [
+          1172,
+          1182
+        ],
+        [
+          1182,
+          1436
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/worker-launch-env.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "assertNo",
+      "id": "01-assert-no",
+      "names": [
+        "assertNoRuntimeTokenAlias",
+        "fakeToken",
+        "buildSpawnEnv",
+        "matrixCases",
+        "plantedCtmApiEnv",
+        "expectedClaudeSandboxBlock",
+        "matrixPostures",
+        "launchCtx"
+      ],
+      "ranges": [
+        [
+          55,
+          61
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          65,
+          77
+        ],
+        [
+          361,
+          377
+        ],
+        [
+          473,
+          482
+        ],
+        [
+          558,
+          563
+        ],
+        [
+          563,
+          588
+        ],
+        [
+          1110,
+          1127
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "975494dbeaea78005261476798b0f3f844b6f1ea5dc6cab796228a6531c63e3f",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "resolveCreateLaunchParams",
+      "resolveWorkerLaunchParams",
+      "sanitizeAnthropicAuth",
+      "sanitizeOpenAiAuth",
+      "sanitizeWorkerEnv",
+      "sanitizeInheritedAgentEnv",
+      "WORKER_STRIPPED_TOKEN_KEYS",
+      "WORKER_STRIPPED_CTM_API_KEYS",
+      "RUNTIME_GOAL_TOKEN_ENV_KEYS",
+      "WORKER_TOKEN_KEYS",
+      "WORKER_DENIED_TOOLS",
+      "DENIED_TOOLS_ARG",
+      "WORKER_CTM_API_KEYS",
+      "workerSandboxArgs",
+      "readLeadPosture",
+      "projectNativeModelArguments",
+      "INVALID_ARGS",
+      "SHIM_DIR",
+      "INHERITED_SENTINELS"
+    ],
+    "kinds": {
+      "DENIED_TOOLS_ARG": "const",
+      "FAKE_GH_TOKEN": "const",
+      "FAKE_INSTANCE_PATH": "const",
+      "FORBIDDEN_ENV_KEY_RE": "const",
+      "INHERITED_SENTINELS": "const",
+      "INVALID_ARGS": "const",
+      "RUNTIME_GOAL_TOKEN_ENV_KEYS": "const",
+      "SHIM_DIR": "const",
+      "TOKEN_RE": "const",
+      "WORKER_CTM_API_KEYS": "const",
+      "WORKER_DENIED_TOOLS": "const",
+      "WORKER_STRIPPED_CTM_API_KEYS": "const",
+      "WORKER_STRIPPED_TOKEN_KEYS": "const",
+      "WORKER_TOKEN_KEYS": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "launchEnvBackup": "let",
+      "path": "const",
+      "poisonedProcessEnvBackup": "let",
+      "projectNativeModelArguments": "const",
+      "readLeadPosture": "const",
+      "resolveCreateLaunchParams": "const",
+      "resolveWorkerLaunchParams": "const",
+      "sanitizeAnthropicAuth": "const",
+      "sanitizeInheritedAgentEnv": "const",
+      "sanitizeOpenAiAuth": "const",
+      "sanitizeWorkerEnv": "const",
+      "test": "const",
+      "workerSandboxArgs": "const"
+    },
+    "mutable": [
+      "poisonedProcessEnvBackup",
+      "launchEnvBackup"
+    ],
+    "pure": [
+      "assert",
+      "FORBIDDEN_ENV_KEY_RE",
+      "TOKEN_RE",
+      "path",
+      "FAKE_INSTANCE_PATH",
+      "FAKE_GH_TOKEN"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

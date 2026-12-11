@@ -1,0 +1,1243 @@
+{
+  "packages/ctm/tests-integration/apply-span-server-ingest.test.js": {
+    "row": "F-1",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "pollUntil sleeps a fixed 250 ms between probes :77-83; one-shot WS timer :40"
+  },
+  "packages/ctm/tests-integration/fs-watcher-async-scan.test.js": {
+    "row": "F-2",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "asserts max inter-tick gap of a real watcher loop; local poller :39-47"
+  },
+  "packages/ctm/tests-e2e/client-build-info-e2e.test.js": {
+    "row": "F-3",
+    "action": "KEEP_WATCH",
+    "site": "sun_path >104 B made hosts die listen EINVAL; fixed :14-24 \u2014 was never flaky"
+  },
+  "packages/ctm/tests-e2e/session-e2e.test.js": {
+    "row": "F-4",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "one-shot setTimeout reject on WS message :40,:55; recency assert :312",
+    "fixed": {
+      "commit": "c0de00000001",
+      "at": "2026-11-15T01:13:47.000Z",
+      "evidence": "heartbeat wait accepted a fresh idle row sampled before the first classified chunk; predicate now requires running; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests-integration/approval-verify-window-trailing-edge.test.js": {
+    "row": "F-5",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "worker waitForMessage one-shot deadline :18-20 races the verify-window expiry"
+  },
+  "packages/ctm/tests-integration/session-host-manager.test.js": {
+    "row": "F-6",
+    "action": "SPLIT_FILE",
+    "site": "1961 lines; wall-clock RPC sampling :1061-1069 beside PTY-spawn waits :304-324"
+  },
+  "packages/ctm/tests-e2e/attachment-teardown-e2e.test.js": {
+    "row": "F-7",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "fixed 1200 ms report gap :212-217; bare setTimeout(NO_CLOSE_WINDOW_MS) :235"
+  },
+  "packages/ctm/tests/headless-error-sink.test.js": {
+    "row": "F-8",
+    "action": "FIX_FIXTURE",
+    "site": "10\u00d7 EPIPE \u2014 worker written to after terminate(); 1000 ms router bound :13"
+  },
+  "packages/ctm/tests-integration/host-large-seed-spawn-latency.test.js": {
+    "row": "F-9",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "spawnMs < SPAWN_BUDGET_MS wall-clock assert :62-66"
+  },
+  "packages/ctm/tests-integration/server-boot-smoke.test.js": {
+    "row": "F-10",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "PORT = 6800 + random(400) :29; 7\u00d7 'does NOT use production port'"
+  },
+  "packages/ctm/tests-integration/db-owner-worker-client.test.js": {
+    "row": "F-11",
+    "action": "FIX_FIXTURE",
+    "site": "10 s WAL-admission busy-wait :142-147; _degradedUntil clock poke :310"
+  },
+  "packages/ctm/tests/codex-sgr-singlepass.test.js": {
+    "row": "F-12",
+    "action": "KEEP_WATCH",
+    "site": "zero async/timers; only the tier timeout can fail it (vm + source-slice cost)"
+  },
+  "packages/ctm/tests/terminal-bootstrap-client-wiring.test.js": {
+    "row": "F-13",
+    "action": "SPLIT_FILE",
+    "site": "2684-line source-regex file sharing mutable client-runtime fakes; :1162"
+  },
+  "packages/ctm/tests-e2e/ws-auth-ticket.test.js": {
+    "row": "F-14",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "listen(0)-then-close probe :28-34 TOCTOU; sibling assumed at ctmPort+1 :34"
+  },
+  "packages/ctm/tests-integration/host-socket-protocol.test.js": {
+    "row": "F-15",
+    "action": "FIX_FIXTURE",
+    "site": "mode assert 493 !== 384 (0o755 vs 0o600) :230-231 \u2014 umask race; :66"
+  },
+  "packages/ctm/tests/kernel-deadline-registry.test.js": {
+    "row": "F-16",
+    "action": "KEEP_WATCH",
+    "site": "wall/CPU now diagnostic-only :114-131"
+  },
+  "packages/ctm/tests/memda-ledger-bridge.test.js": {
+    "row": "F-17",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "single-setImmediate microtask-depth assumption :27-29"
+  },
+  "packages/ctm/tests/worktree-ui.test.js": {
+    "row": "F-18",
+    "action": "KEEP_WATCH",
+    "site": "fake clock deterministic :103-120; failure was retry-idempotency assert :388-395"
+  },
+  "packages/ctm/tests-integration/restored-scrollback-hydration-runtime.test.js": {
+    "row": "F-19",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "waitForPost one-shot 5000 ms timer :54-58"
+  },
+  "packages/ctm/tests-integration/scrollback-archive-http.test.js": {
+    "row": "F-20",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "PORT = 6700 + random(600) :27 overlaps the 6800/6900 ranges"
+  },
+  "packages/ctm/tests-integration/session-diagnostics-read-route.test.js": {
+    "row": "F-21",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "PORT = 6900 + random(300) :111; tmpdir named after it :112"
+  },
+  "packages/ctm/tests-integration/state-sync-frame-authority-foundations.test.js": {
+    "row": "F-22",
+    "action": "KEEP_WATCH \u2192 drop the 2 ms CPU bound",
+    "site": "p95 budget moved wall\u2192CPU :318-333; residual 2 ms bound :333"
+  },
+  "packages/ctm/tests/error-sink.test.js": {
+    "row": "F-23",
+    "action": "FIX_FIXTURE",
+    "site": "mutates process.env.CTM_ERROR_SINK in-test :214-228 with no afterEach restore"
+  },
+  "packages/ctm/tests/launch-plan-pool-progress-timeout.test.js": {
+    "row": "F-24",
+    "action": "KEEP_WATCH \u2192 drop elapsedMs assert :30",
+    "site": "mock timers already on :38/:71/:110"
+  },
+  "packages/ctm/tests-e2e/restart-guard-honesty.test.js": {
+    "row": "F-25",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "listen(0) probe :138 then restart-script spawn on it :159"
+  },
+  "packages/ctm/tests-integration/composer-probe-contract.test.js": {
+    "row": "F-26",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "'pool child silently dropped the probe' \u00d710; 1000 ms child-reply bound :146"
+  },
+  "packages/ctm/tests-integration/conversation-freeze-redesign.test.js": {
+    "row": "F-27",
+    "action": "KEEP_WATCH",
+    "site": "static client-source asserts; likely __phase-error"
+  },
+  "packages/ctm/tests-integration/flush-redraw-markers.test.js": {
+    "row": "F-28",
+    "action": "FIX_FIXTURE",
+    "site": "assert.ok(ms < 50) on a 1 MB classify, wall-clock hrtime :97-104 (H-1)"
+  },
+  "packages/ctm/tests-integration/request-zone-conformance.test.js": {
+    "row": "F-29",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "bind-probe-then-release :27-34, then spawn on it :117",
+    "fixed": {
+      "commit": "c0de00000002",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "same unsatisfiable Bind: banner wait (9 rows) fixed in the helper. NOT addressed: one pinned-restart readiness identity mismatch whose fix site is tests/helpers/server-fixture.js (pinned path checks identity once);"
+    }
+  },
+  "packages/ctm/tests-integration/restart-auto-resume.test.js": {
+    "row": "F-30",
+    "action": "FIX_FIXTURE",
+    "site": "killPort(PORT) teardown :150-151/:180-181 races the next file's lease"
+  },
+  "packages/ctm/tests-integration/restart-ledger-boot-and-diagnostics.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "restart POST raced boot restore (409 restore_in_progress); now waits for /api/instance/update-gate ok",
+    "fixed": {
+      "commit": "c0de00000003",
+      "at": "2026-11-30T23:27:37-08:00",
+      "evidence": "deflake 8/10 pass, 0 fail, 2 inconclusive (admission starved); also fixes the nightly export-layout red"
+    }
+  },
+  "packages/ctm/tests/agent-ui-approval-rearm.test.js": {
+    "row": "F-32",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "four bare await setTimeout(60) :91,:112,:151,:163"
+  },
+  "packages/ctm/tests/decide-approval.test.js": {
+    "row": "F-33",
+    "action": "FIX_FIXTURE",
+    "site": "module-scope let testParser tree-sitter WASM shared across 814 lines :62-66",
+    "fixed": {
+      "commit": "c0de00000004",
+      "at": "2026-11-13T05:19:19.000Z",
+      "evidence": "run receipts of the six runs: ~112/326 subtests failed on HOME-dependent \"a workspace path\" fixture expectations (ask vs allow) while attempt 2 of the same run passed 347/347; removed the ~-rooted fixtures. WASM-loader hypothesis disproved (loader byte-identical). At HEAD 360/360, deflake 5/5"
+    }
+  },
+  "packages/ctm/tests/main-loop-restart-regressions.test.js": {
+    "row": "F-34",
+    "action": "KEEP_WATCH",
+    "site": "ftsMaxHoldMs: 0 already neutralises the real clock :155-167"
+  },
+  "packages/ctm/tests/read-pool-admission.test.js": {
+    "row": "F-35",
+    "action": "KEEP_WATCH",
+    "site": "fixed sleep already replaced with waitUntil :74-79"
+  },
+  "packages/ctm/tests/runtime-event-buffer.test.js": {
+    "row": "F-36",
+    "action": "KEEP_WATCH",
+    "site": "half-open retry-timer ordering :55-69; real 10 ms sleep :101"
+  },
+  "packages/ctm/tests/terminal-projection-owner.test.js": {
+    "row": "F-37",
+    "action": "KEEP_WATCH",
+    "site": "Date.now pinned per test :79; comment :78 states the invariant"
+  },
+  "packages/ctm/tests-integration/formatted-history-projection-builder.test.js": {
+    "row": "F-38",
+    "action": "FIX_FIXTURE",
+    "site": "6+ mkdtempSync per file with no unlink :11,:26,:39,:54,:65,:78"
+  },
+  "packages/ctm/tests-integration/kernel-deadline-registry-performance.test.js": {
+    "row": "F-39",
+    "action": "FIX_FIXTURE",
+    "site": "assert.ok(wallMs < 100) :46 \u2014 sibling already switched to CPU time"
+  },
+  "packages/ctm/tests-integration/scrollback-archive-store.test.js": {
+    "row": "F-40",
+    "action": "KEEP_WATCH",
+    "site": "hrtime append budget :504-511, CPU-paired"
+  },
+  "packages/ctm/tests-integration/session-resource-sampler.test.js": {
+    "row": "F-41",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "real vmmap spawns + Date.now() TTL window :299-344"
+  },
+  "packages/ctm/tests-integration/conversation-discovery-churn.test.js": {
+    "row": "F-42",
+    "action": "INVESTIGATE_PRODUCT",
+    "site": "recurred 4 days after the discovery/watermark fix; tmpdir realpath fixture :41"
+  },
+  "packages/ctm/tests/models-route-groups-ui.test.js": {
+    "row": "F-43",
+    "action": "FIX_FIXTURE",
+    "site": "elapsed = Date.now() - started gate :407-409 (H-1)"
+  },
+  "packages/ctm/tests/state-sync-browser-qos-integration.test.js": {
+    "row": "F-44",
+    "action": "KEEP_WATCH",
+    "site": "no timers/I/O; recurred 1 day after fence change"
+  },
+  "packages/agent/tests-integration/coding-orchestrator.test.js": {
+    "row": "F-45",
+    "action": "KEEP_WATCH",
+    "site": "review:false override ran a real 6-12 s review; documented :2445-2451"
+  },
+  "packages/agent/tests-integration/coding-step-retry-resilience.test.js": {
+    "row": "F-46",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "mock timers + real setImmediate interleave arm streamStallMs :152-160"
+  },
+  "packages/agent/tests/turn-engine.test.js": {
+    "row": "F-47",
+    "action": "FIX_WITH_MOCK_TIMERS",
+    "site": "real delayMs: 60_000 backoff timers :225/:241; 500 ms local timer :573"
+  },
+  "packages/agent/tests/event-loop-monitor.test.js": {
+    "row": "F-48",
+    "action": "FIX_FIXTURE",
+    "site": "delay_ms >= 100 / maxMs >= 50 on the real loop :162,:186-189; use deterministicHistogram :24"
+  },
+  "packages/agent/tests-integration/action-memory-live-writer.test.js": {
+    "row": "F-49",
+    "action": "FIX_FIXTURE",
+    "site": "never-ready-owner test wraps a 4000 ms outer spawn timeout :295-334"
+  },
+  "packages/agent/tests/goal-controller-recovery.test.js": {
+    "row": "F-50",
+    "action": "FIX_FIXTURE",
+    "site": "before/after mutate MEMDA_MODEL_COMPLETION_AUTHORITY process-wide :16-20",
+    "fixed": {
+      "commit": "c0de00000005",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/agent/tests/scheduler.test.js": {
+    "row": "F-51",
+    "action": "SPLIT_FILE",
+    "site": "1452 lines mixing mock timers :448-467 with real Date.now() staleness math :700-775"
+  },
+  "packages/agent/tests/shell-semantic-analysis.test.js": {
+    "row": "F-52",
+    "action": "FIX_FIXTURE",
+    "site": "module-scope let testParser + lazy WASM require :13-17"
+  },
+  "packages/agent/tests-integration/cli-fallback-containment.test.js": {
+    "row": "F-53",
+    "action": "FIX_FIXTURE",
+    "site": "mkdtempSync fake-bin PATH shim :156 then real CLI spawn"
+  },
+  "packages/agent/tests-integration/coding-shell-abort.test.js": {
+    "row": "F-54",
+    "action": "KEEP_WATCH",
+    "site": "25 s pid-file poll :88-94, documented :259"
+  },
+  "packages/agent/tests-integration/event-loop-watchdog-thread.test.js": {
+    "row": "F-55",
+    "action": "FIX_WITH_WAITFOR",
+    "site": "await wait(200) then assert lateness_ms >= 50 :39-43"
+  },
+  "packages/agent/tests/tool-registry.test.js": {
+    "row": "F-56",
+    "action": "FIX_FIXTURE",
+    "site": "requires the coding-orchestrator singleton at module scope :6-8 and mutates the registry"
+  },
+  "packages/agent/tests-e2e/mcp-stdio-breaker.test.js": {
+    "row": "F-57",
+    "action": "FIX_FIXTURE (reservedPorts)",
+    "site": "listen(0) daemon :65 + child spawn :70 + per-response timeout :23"
+  },
+  "packages/agent/tests-integration/agent-fatal-startup.test.js": {
+    "row": "F-58",
+    "action": "FIX_FIXTURE",
+    "site": "spawnSync(agent.js) with no explicit timeout :16"
+  },
+  "packages/agent/tests-integration/agent-restart-breadcrumb.test.js": {
+    "row": "F-59",
+    "action": "FIX_FIXTURE",
+    "site": "spawnSync :26 + breadcrumb-line-ordering assumption :45-49"
+  },
+  "packages/agent/tests/agent-runners-utils-streaming.test.js": {
+    "row": "F-60",
+    "action": "FIX_FIXTURE",
+    "site": "spawns a child whose source embeds setTimeout :17"
+  },
+  "packages/agent/tests/dependency-scc-contract.test.js": {
+    "row": "F-61",
+    "action": "KEEP_WATCH",
+    "site": "pure static SCC contract"
+  },
+  "packages/ctm/tests/sync-push.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "_openDomainHandle takes the write lock with the receiver timeout, so the snapshot apply no longer loses to the boot-migration hold; no flaky run after t",
+    "fixed": {
+      "commit": "c0de00000006",
+      "at": "2026-11-06T20:29:55.000Z",
+      "evidence": "_openDomainHandle takes the write lock with the receiver timeout, so the snapshot apply no longer loses to the boot-migration hold; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests-integration/file-reference-resolver.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "a .git entry counts only when git would accept it (stray empty /tmp/.git made the repo-root check read absolute); no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000007",
+      "at": "2026-11-09T05:20:36.000Z",
+      "evidence": "a .git entry counts only when git would accept it (stray empty /tmp/.git made read absolute); no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests-integration/conversation-storage-auto-migration.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "legacy-db template under a run root deleted mid-run (ENOENT lstat); all flaky runs precede the fix",
+    "fixed": {
+      "commit": "c0de00000008",
+      "at": "2026-11-09T17:34:48.000Z",
+      "evidence": "legacy-db template under a run root deleted mid-run (ENOENT lstat); all flaky runs precede the fix"
+    }
+  },
+  "packages/ctm/tests-integration/phone-access-probes.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "hermetic HOME for the three children (live transcript ingest filled the db-owner high lane -> 500 in before()); no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000009",
+      "at": "2026-11-24T08:08:57-08:00",
+      "evidence": "the starved-poll / port-loss flakes fixed (then ); events at blobs (== fix^) / (== ^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests/hosted-sync-worker-session-scope.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "waitFor got timeoutMs:null under the bundle runner -> one poll (\"within nullms\"); c0de00000050 + c0de00000051 normalise it; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000a",
+      "at": "2026-11-13T02:58:11.000Z",
+      "evidence": "waitFor got timeoutMs:null under the bundle runner -> one poll (\"within nullms\"); + normalise it; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests-integration/sync-replica-discard-lock-wait.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "fixture lock holder used fail-fast timeoutMs 0 against the receiver's own brief hold; it now waits for the release; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000b",
+      "at": "2026-11-14T06:38:42.000Z",
+      "evidence": "fixture lock holder used fail-fast timeoutMs 0 against the receiver's own brief hold; it now waits for the release; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests/land-stats.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "a selection record without `at` dated by mtime was dropped by a Date.now() upper bound; lower bound only now; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000c",
+      "at": "2026-11-20T23:46:25-08:00",
+      "evidence": "land-stats hands cmdStats its landing root and stopped reading the host broker log (exit-hang cause removed); all 4 exit-hang events predate the fix on diverged lanes; green on main."
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/claude-tui-sticky-block.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "probe ignored the terminal-bootstrap-result seed route; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000d",
+      "at": "2026-11-03T19:02:08.000Z",
+      "evidence": "probe ignored the terminal-bootstrap-result seed route; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/hidden-render-storm.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "a pending tab-nav rAF from the seed absorbed the storm (hiddenCalls 0); waits for _tabNavRefreshPending === null; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000e",
+      "at": "2026-11-08T11:29:11.000Z",
+      "evidence": "a pending tab-nav rAF from the seed absorbed the storm (hiddenCalls 0); waits for _tabNavRefreshPending === null; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/reconnect.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "polled a transient indication after restart; MutationObserver witness armed before restart; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de0000000f",
+      "at": "2026-11-10T17:05:22.000Z",
+      "evidence": "polled a transient indication after restart; MutationObserver witness armed before restart; no flaky run after the fix"
+    }
+  },
+  "memda/tests-integration/mcp-client.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "fake daemon bound a leased port number (EADDRINUSE); binds 0 now; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000010",
+      "at": "2026-11-15T03:52:22.000Z",
+      "evidence": "fake daemon bound a leased port number (EADDRINUSE); binds 0 now; no flaky run after the fix"
+    }
+  },
+  "memda/tests-integration/mcp-gateway-config-reload.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "applied-file stamp replaces fs.watchFile first-stat baseline window (repro 3/3 -> 5/5); no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000011",
+      "at": "2026-11-07T03:27:51.000Z",
+      "evidence": "applied-file stamp replaces fs.watchFile first-stat baseline window (repro 3/3 -> 5/5); no flaky run after the fix"
+    }
+  },
+  "memda/tests-integration/brain-sync-v2.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "cleanup rmSync raced the audit stream close (ENOTEMPTY); maxRetries now; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000012",
+      "at": "2026-11-14T20:25:38.000Z",
+      "evidence": "cleanup rmSync raced the audit stream close (ENOTEMPTY); maxRetries now; no flaky run after the fix"
+    }
+  },
+  "memda/tests-integration/plugin-routes-http.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "before() probe-close-rebind port replaced by listen(0); no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000013",
+      "at": "2026-11-14T20:25:38.000Z",
+      "evidence": "before probe-close-rebind port replaced by listen(0); no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests-integration/reverse-reach-code.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "read links.json before the queued egressPort write (dial :null); waits for the persisted port; no flaky run after the fix",
+    "fixed": {
+      "commit": "c0de00000014",
+      "at": "2026-11-07T09:30:04.000Z",
+      "evidence": "read links.json before the queued egressPort write (dial :null); waits for the persisted port; no flaky run after the fix"
+    }
+  },
+  "packages/ctm/tests/land-hold.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "same-ms job ids ordered by random suffix; ids now 1 ms apart. every flaky run after the fix commit ran a tree whose touched files still had the pre-fix blobs (g",
+    "fixed": {
+      "commit": "c0de00000015",
+      "at": "2026-11-10T14:53:04.381Z",
+      "evidence": "same-ms job ids ordered by random suffix; ids now 1 ms apart. every flaky run after the fix commit ran a tree whose touched files still had the pre-fix blobs (git rev-parse <event.tree>:<path> == <fix>^:<path>), so `at` is the last such run"
+    }
+  },
+  "memda/tests-integration/project-detector.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "\"no git\" premise depended on ancestors of the fixture; withNoGit() interposes existsSync. every flaky run after the fix commit ran a tree whose touched files st",
+    "fixed": {
+      "commit": "c0de00000016",
+      "at": "2026-11-09T05:30:11.064Z",
+      "evidence": "\"no git\" premise depended on ancestors of the fixture; withNoGit interposes existsSync. every flaky run after the fix commit ran a tree whose touched files still had the pre-fix blobs (git rev-parse <event.tree>:<path> == <fix>^:<path>), so `at` is the last such run"
+    }
+  },
+  "packages/ctm/tests-integration/landing-fence-real-load.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "contended-run spawn guard was a flat 60 s idle-host slack while the runner is pinned to the saturated core; now derived from launcher bounds + measured pinned startup. Nested --no-broker runners no longer inherit the parent process-registry/broker env",
+    "fixed": {
+      "commit": "c0de00000017",
+      "at": "2026-12-01T03:01:15-08:00",
+      "evidence": "deflake 6/10 passed, 0 failed, 4 inconclusive (host-slot admission at load 27-55); per-run command 10/10 serially; closure UNKNOWN block removed"
+    }
+  },
+  "packages/ctm/tests-integration/api-sessions-delegate.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "pick-then-bind replaced by listen(0); the one post-fix run ran a pre-fix blob",
+    "fixed": {
+      "commit": "c0de00000018",
+      "at": "2026-11-13T09:54:53.000Z",
+      "evidence": "pick-then-bind replaced by listen(0); the one post-fix run ran a pre-fix blob"
+    }
+  },
+  "packages/ctm/tests-integration/status-hook-routes.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "first fetch() loaded the HTTP client inside the timed window; warm request before t0; the one post-fix run ran a pre-fix blob",
+    "fixed": {
+      "commit": "c0de00000019",
+      "at": "2026-11-13T08:01:10.000Z",
+      "evidence": "first fetch loaded the HTTP client inside the timed window; warm request before t0; the one post-fix run ran a pre-fix blob"
+    }
+  },
+  "packages/ctm/tests-integration/terminal-bootstrap-server.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "two Date.now() reads straddled a ms boundary (2999 vs 3000); VM clock frozen; one post-fix recurrence (below threshold)",
+    "fixed": {
+      "commit": "c0de0000001a",
+      "at": "2026-11-10T20:14:14.000Z",
+      "evidence": "two Date.now reads straddled a ms boundary (2999 vs 3000); VM clock frozen; one post-fix recurrence (below threshold)"
+    }
+  },
+  "packages/ctm/tests/landing-rewake-watch.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "link()-created lock (two winners) + rollup drained in its own after(); the one post-fix run was the run-root deletion signature",
+    "fixed": {
+      "commit": "c0de0000001b",
+      "at": "2026-11-06T20:29:55.000Z",
+      "evidence": "link-created lock (two winners) + rollup drained in its own after; the one post-fix run was the run-root deletion signature"
+    }
+  },
+  "packages/ctm/tests/agent-bundle-push.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "budgetSignal aborted at the batch POST makes the phase exact; the one post-fix run was run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TM",
+    "fixed": {
+      "commit": "c0de0000001c",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "budgetSignal aborted at the batch POST makes the phase exact; the one post-fix run was run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/ctm/tests-integration/runner-timeout.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "an earlier event = run-root deletion (see c0de00000063); a later event = the 20 s spawnSync hang guard (TM-5: a hang guard, not a verdict) fired under load before the ",
+    "fixed": {
+      "commit": "c0de0000001d",
+      "at": "2026-11-16T22:37:25.000Z",
+      "evidence": "an earlier event = run-root deletion (see ); a later event = the 20 s spawnSync hang guard (TM-5: a hang guard, not a verdict) fired under load before the runner killed the spin child; guard 90 s and no in-child rerun"
+    }
+  },
+  "packages/ctm/tests-integration/coding-agent-models.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelle",
+    "fixed": {
+      "commit": "c0de00000008",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/ctm/tests-integration/canonical-row-ownership-migration.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelle",
+    "fixed": {
+      "commit": "c0de00000008",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/ctm/tests/agent-bundle-store.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelle",
+    "fixed": {
+      "commit": "c0de00000008",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/ctm/tests/app-version-a4-sections.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelle",
+    "fixed": {
+      "commit": "c0de00000008",
+      "at": "2026-11-10T09:01:43.222Z",
+      "evidence": "run-root deletion (ENOENT mkdtemp/lstat/open/chmod under the inherited TMPDIR run root, \"disk I/O error\", \"directory does not exist\", or the whole file cancelled). stops a legacy-grammar sweep selecting a live root; the post-fix events all ran trees containing RUN_TMP_PREFIX (git grep), so the deleting actor was a still-running pre-fix process. The signature is absent from the whole machine flake store after (all files, 6+ days of gates); `at` is that last event"
+    }
+  },
+  "packages/ctm/tests-integration/status-hooks-integration.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "pick-then-bind fixture ports replaced by listen(0); runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaign seal refused only for shared-worktree sour",
+    "fixed": {
+      "commit": "c0de0000001e",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "pick-then-bind fixture ports replaced by listen(0);"
+    }
+  },
+  "packages/ctm/tests-integration/oauth-proxy-worker-live.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "pick-then-bind upstream fixture replaced by listen(0); runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaign seal refused only for shared-worktree s",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "pick-then-bind upstream fixture replaced by listen(0);"
+    }
+  },
+  "packages/ctm/tests-integration/fleet-apply.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "EADDRINUSE: startBoxServer binds 0 (two-winner lock fixed earlier by c0de00000066); runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaig",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "EADDRINUSE: startBoxServer binds 0 (two-winner lock fixed earlier by );"
+    }
+  },
+  "packages/ctm/tests/worker-replay.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "EADDRINUSE: fake-anthropic-face-server released its pickPort probe then re-bound; binds 0 now; runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaign",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "EADDRINUSE: fake-anthropic-face-server released its pickPort probe then re-bound; binds 0 now;"
+    }
+  },
+  "packages/ctm/tests-integration/server-fixture-child-exit.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "holder re-bound a released probe port; adopts pickPort()'s listening probe; runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaign seal refused only ",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "holder re-bound a released probe port; adopts pickPort's listening probe;"
+    }
+  },
+  "packages/ctm/tests-integration/phone-access-e2e.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "shared before(): pipe port picked, then bound 3 boots later (EADDRINUSE); pipe now binds 0 first. Runner 13/13 x3; deflake cannot run this file (the deflake sna",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "shared before: pipe port picked, then bound 3 boots later (EADDRINUSE); pipe now binds 0 first. Runner 13/13 x3; deflake cannot run this file (the deflake snapshot lacks that plugin's node_modules, so A never binds its ingress socket, with or without the fix)"
+    }
+  },
+  "packages/ctm/tests-integration/multi-machine-roundtrip.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "before() pinned B to a probe-released port -> readiness identity mismatch / cancelled steps; fixture now picks (identity-checked, retried). Runner 8/8. Step 4 p",
+    "fixed": {
+      "commit": "c0de00000020",
+      "at": "2026-11-20T17:14:20-08:00",
+      "evidence": "the parent's exit raced the child's IPC flush in tests/helpers/population-network-world.js, so a clean stop read as 'exited early'; both events ran helper blob == ^ on a lane lanes."
+    }
+  },
+  "packages/ctm/tests-integration/sync-two-instance.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "waitFor predicate threw on a null list (non-200) -> readers return []; before(): a host pinned to a probe-released port -> fixture-picked. NOT addressed: the",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "waitFor predicate threw on a null list (non-200) -> readers return []; before: a host pinned to a probe-released port -> fixture-picked. NOT addressed: the (exit-hang) row (2 events, last, no handle evidence) -- it re-reports if it recurs twice after this fix;"
+    }
+  },
+  "packages/ctm/tests-integration/cross-machine-session-context.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "one-shot hub-bridge call without waiting for the box->hub control link (hub_unreachable); waits for the link first; runner green and bash bin/deflake.sh <file> ",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "one-shot hub-bridge call without waiting for the box->hub control link (hub_unreachable); waits for the link first;"
+    }
+  },
+  "packages/ctm/tests/sessions-poke-fanout.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "200-turn setImmediate pump raced a real 1 ms restore timer; clock-driven waitFor; runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaign seal refused",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "200-turn setImmediate pump raced a real 1 ms restore timer; clock-driven waitFor;"
+    }
+  },
+  "packages/ctm/tests/hosted-sync-worker-resume.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "2000-turn setImmediate budget waited on real sweep I/O; awaits the new onSweep completion seam; runner green and bash bin/deflake.sh <file> 5 TALLY 5/5 (campaig",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "2000-turn setImmediate budget waited on real sweep I/O; awaits the new onSweep completion seam;"
+    }
+  },
+  "packages/ctm/tests-integration/remote-machine-create.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "one 20 s window drained 50 async startup-row retirements at load 24-41; drained per batch of 5, final read asserts all 50; runner green and bash bin/defl",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "one 20 s window drained 50 async startup-row retirements at load 24-41; drained per batch of 5, final read asserts all 50;"
+    }
+  },
+  "packages/ctm/tests-integration/conversation-sync-request-zone.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "helper waited for an exact clean Bind: banner that boot prints once with a \"(pending ...)\" suffix when the listener is late -> unsatisfiable; readiness is /api/",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "helper waited for an exact clean Bind: banner that boot prints once with a \"(pending ...)\" suffix when the listener is late -> unsatisfiable; readiness is /api/health;"
+    }
+  },
+  "packages/ctm/tests-integration/runner-timings.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "spawnSync 30 s wall-clock deadline decided the verdict at load 38 (status null = guard fired); deadline is now the tier hang guard",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "spawnSync 30 s wall-clock deadline decided the verdict at load 38 (status null = guard fired); deadline is now the tier hang guard"
+    }
+  },
+  "memda/tests-integration/server.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "predecessor telemetry child exit answered a fresh request (c0de00000068 scoped the settle); test now also waits for the retired child to exit. NOT address",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "predecessor telemetry child exit answered a fresh request (scoped the settle); test now also waits for the retired child to exit. NOT addressed: one whole-file cancellation (load class); runner 25/25"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/compact-banner-idle-signal.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "idle wait satisfied in the pre-first-output window, verdict re-read a live running row; status row driven (forceIdle); runner green and bash bin/deflake.sh <fil",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "idle wait satisfied in the pre-first-output window, verdict re-read a live running row; status row driven (forceIdle);"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/micro-flap-converge.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "session-list hydration rewrote meta to agentType shell, so the control measured a non-agent PTY (measured: escapeActive false, agentType shell in 2/5 pre-fix); ",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "session-list hydration rewrote meta to agentType shell, so the control measured a non-agent PTY (measured: escapeActive false, agentType shell in 2/5 pre-fix); agent identity re-asserted on the measurement tick. Pre-fix deflake 3/5, post-fix 5/5"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/saved-scrollback-release-truth.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "app row path re-armed sweep guards during the await; guards + stale anchor staged in one synchronous block with the sweep; runner green and bash bin/deflake.sh ",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "app row path re-armed sweep guards during the await; guards + stale anchor staged in one synchronous block with the sweep;"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/mobile-ergonomics.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "audit measured a transient label while the machines card history read was in flight; waits for the label to settle; runner green and bash bin/deflake.sh <file> ",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "audit measured a transient label while the machines card history read was in flight; waits for the label to settle;"
+    }
+  },
+  "packages/ctm/tests/rendering/scenarios/typing-under-compact-burst.spec.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "first key landed after the 400 KiB frame finished (frameBytes == frameTotal == 409600); the fixture frame opens only once the harness is armed (witness 262144 -",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "first key landed after the 400 KiB frame finished (frameBytes == frameTotal == 409600); the fixture frame opens only once the harness is armed (witness 262144 -> 32768 outstanding);"
+    }
+  },
+  "packages/ctm/tests-integration/landing-queue-abuse.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "metricLines JSON.parse of a torn final line from a SIGKILLed runner, and landEnv realpathSync racing a sibling test's cleanup of the shared run tmpdir; c0de00000069 tolerates the torn row and guards the realpath",
+    "fixed": {
+      "commit": "c0de00000021",
+      "at": "2026-11-20T01:31:11.000Z",
+      "evidence": "supersedes the record (its at= left the two events counted): tolerates a torn final metrics line (its own message cites the ledger row, thrown at line 229) and guards realpathSync; 10/10, file 70/70; all 4 counted events (11-10 x2, 11-18 x2) ran pre-fix trees -- the 11-18 pair is byte-identical to fix^"
+    }
+  },
+  "memda/tests/scheduler-dispatch-and-wake.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "cascade compared think start with a later ingest rerun; c0de0000006b captures ingest-finish at think run. The post-fix event ran tree 07a9c07 which still has th",
+    "fixed": {
+      "commit": "c0de00000022",
+      "at": "2026-11-08T03:20:13.929Z",
+      "evidence": "cascade compared think start with a later ingest rerun; captures ingest-finish at think run. The post-fix event ran tree which still has the pre-fix body; at = that event; 36/36 at HEAD"
+    }
+  },
+  "packages/ctm/tests/stop-compact-sweep.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "idle_ms checked against module-load NOW with a 1 s window",
+    "fixed": {
+      "commit": "c0de00000023",
+      "at": "2026-11-17T02:41:59.000Z",
+      "evidence": "idle_ms (real clock during the sweep) asserted within NOW+1 s of module load; two landing-verifier runs at load 13-14 exceeded it. Now bounded by the clock reads around the sweep; runner 21/21"
+    }
+  },
+  "packages/ctm/tests-integration/oauth-proxy-supervisor.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "cold-start lead-token adoption: a pickPortNumber() probe-then-close port could be rebound by a concurrent test that answers 200, so adoptLeadToken returned ok:true; c0de0000006e holds the dead port (H-8)",
+    "fixed": {
+      "commit": "c0de00000024",
+      "at": "2026-11-20T03:58:16.000Z",
+      "evidence": "holds the dead port instead of probing and closing it; both counted events ran pre-fix trees -- their file blobs carry no holdDeadPort, and the carrying commits are ancestors of the fix"
+    }
+  },
+  "packages/ctm/tests-integration/fs-watcher-provider-roots.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "flat root (memda): two unwrapped real fs.watch waits; c0de00000070 wraps both in whileHostFsEvents(t, ...) so a degraded-host delivery miss skips INCONCLUSIVE instead of reporting a host fault",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "wraps both flat-root waits in whileHostFsEvents; deflake 5/5; all 5 counted events (.. ) ran trees whose copy of the file has no whileHostFsEvents (pre-fix content), no event tree is a descendant of the fix"
+    }
+  },
+  "packages/ctm/tests-integration/hub-catalog-stream-parity.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "family A: two clock reads per row (c0de00000071); family B: the 60 s resource sample rewrote session-list row fields with no broadcast, so the hub catalog kept the pre-sample row (c0de00000072)",
+    "fixed": {
+      "commit": "c0de00000025",
+      "at": "2026-11-15T08:59:50.000Z",
+      "evidence": "adds one debounced broadcastSessionList per resource sample to server/parts/27-state-sync.js (deflake 10/10) on top of 's single clock read per row; the fix is in product code so the test file blob is unchanged -- all 5 counted events (/11) predate both commits and 's other carrying commit is a scratch tree, not a descendant"
+    }
+  },
+  "packages/ctm/tests-integration/model-proxy-face-selection.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "an unbounded testFetch let one starved request consume the integration tier's whole 300 s file budget and cancel the file; c0de00000050 adds guardedFetch (REQUEST_HANG_GUARD_MS) so a starved host fails at a NAMED request",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "adds the named per-request hang guard guardedFetch; the counted event is byte-identical to fix^ (no guardedFetch) and the tree is an unmerged gate worktree that predates the fix"
+    }
+  },
+  "packages/ctm/tests-integration/domain-split-backup-restore.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "teardown failures were swallowed, so a leftover process looked like a verdict; c0de00000050 names every teardown failure",
+    "fixed": {
+      "commit": "c0de0000001f",
+      "at": "2026-11-17T01:06:38.000Z",
+      "evidence": "names every teardown failure; all 3 counted events ran the pre-fix blob (identical to fix^), and the -carrying commit is a scratch split tree that predates the fix"
+    }
+  },
+  "packages/ctm/tests-e2e/agent-bundle-drift-reconcile.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "(exit-hang) waitFor bounded attempts, not time, so the per-attempt WS list probes summed past the 450 s silent-file stall kill; c0de00000074 adds waitForWithin, a per-request sendFrame bound and socket teardown",
+    "fixed": {
+      "commit": "c0de00000026",
+      "at": "2026-11-20T04:01:02.000Z",
+      "evidence": "bounds every wait by wall clock and every WS round trip; all 4 counted events (x3) ran trees whose file has no waitForWithin, and all four carrying commits () are ancestors of the fix"
+    }
+  },
+  "packages/ctm/tests/program-board-spend.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "(exit-hang) both post-c0de00000075 recurrences stalled after test 3 with the child in D state at 2 CPU-s: the fixture's temp SQLite writers fsynced every autocommit under host load ~30, past the runner's 30 s post-test-stall grace; c0de00000076 makes fixture writers journal_mode=MEMORY + synchronous=OFF, batches ledger rows in one transaction, and sets the pool startTimeoutMs to 10 s (under the 30 s grace)",
+    "fixed": {
+      "commit": "c0de00000027",
+      "at": "2026-11-21T18:03:56.000Z",
+      "evidence": "deflake 10/10 pass load=on (blob, file 35 s -> 10 s); the two later events ran trees whose file has no noFsync and stalled at the same point (after test 3, D state), which the prior fix did not cover"
+    }
+  },
+  "packages/ctm/tests/wake-census.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "the heap check measured uncollected heap growth around a 48 MB scan; c0de00000078 forced a GC per sample and c0de00000051 replaced the heap sample with a count of the fixture's own read path",
+    "fixed": {
+      "commit": "c0de00000028",
+      "at": "2026-11-20T01:31:11.000Z",
+      "evidence": "instruments the fixture's read path (instrumentTranscriptReads: one streaming reader, <=1 MB chunks, no whole-file read) after 's GC-per-sample still flaked at load 9.8-20.7; all 4 counted events ran trees whose file has no instrumentTranscriptReads, three of them () ancestors of the fix"
+    }
+  },
+  "packages/ctm/tests/program-em-resume.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "the test stubbed proxy.machineRouted before requiring lib/api/programs, so a bundle that had already loaded the table bypassed the stub; c0de0000007a evicts the split-owned modules for the stubbed load only",
+    "fixed": {
+      "commit": "c0de00000029",
+      "at": "2026-11-18T17:29:37.000Z",
+      "evidence": "fixes (deflake 10/10 in isolation, 23/23 in a bundle repro, red 22/23 before); all 4 counted events ran the pre-fix blob (identical to fix^), including whose tree is commit -- an ancestor of the fix, i.e. a lagging a lane-main worktree, not a post-fix recurrence"
+    }
+  },
+  "packages/ctm/tests-integration/test-gate-overlap-groups.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "the fixture's nested gate inherited this file's own slot reservation, which the outer runner holds whole, so nested admission exhausted after 120 s -> INCONCLUSIVE; c0de00000051 gives the two nested runs a private broker inside the world",
+    "fixed": {
+      "commit": "c0de0000002a",
+      "at": "2026-11-20T01:31:11.000Z",
+      "evidence": "(3/3; deflake cannot run this file -- its snapshot carries no create-memda node_modules); both counted events () ran the pre-fix blob (identical to fix^), carrying commits /, both ancestors of the fix"
+    }
+  },
+  "packages/ctm/tests/launch-model-pin-backfill.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "the test asserted a wall-time ratio between two different work mixes; c0de00000051 counts the bytes handed to the marker indexOf (~1.0x; the earlier per-line search is 255x) and keeps wall time as a diagnostic",
+    "fixed": {
+      "commit": "c0de0000002a",
+      "at": "2026-11-20T01:31:11.000Z",
+      "evidence": "replaces the 3x wall-time ratio with the byte count countMarkerSearch; 10/10 under load; both counted events ran a tree whose file has no countMarkerSearch; its carrying commit is an unmerged scratch commit"
+    }
+  },
+  "packages/ctm/tests/read-pool-client-start-settles.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "file pinned by c0de00000052: a worker that exits before ready made pool.start() reject outside try/finally and leak the started workers",
+    "fixed": {
+      "commit": "c0de0000002b",
+      "at": "2026-11-20T03:55:43.000Z",
+      "evidence": "created this file to pin the fixed contract (start bounds each worker start, logs and skips one that cannot come up, rejects only when none came up, after closing); its own two ledger events predate the fix and ran the pre-fix tree"
+    }
+  },
+  "packages/ctm/tests-integration/conversation-store-v2.test.js": {
+    "fixed": {
+      "commit": "c0de0000002c",
+      "at": "2026-11-25T21:01:17-08:00",
+      "evidence": "the truncate/fleet-list cases read host load-shedding as red; made them wait on the real condition. All 6 events ran on diverged lanes at the pre-fix blob (== fix^); 106/106 green on main."
+    }
+  },
+  "packages/ctm/tests-integration/dev-route-fixture.test.js": {
+    "fixed": {
+      "commit": "c0de0000002d",
+      "at": "2026-11-24T08:08:57-08:00",
+      "evidence": "red-fixer: the quarantined integration flakes stopped losing their broker ports; events ran at blob (== fix^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/fleet-session-lists.test.js": {
+    "fixed": {
+      "commit": "c0de0000002e",
+      "at": "2026-11-25T21:01:17-08:00",
+      "evidence": "fleet-list no longer reads host load-shedding as red; events at blob (== fix^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/lan-first-pair.test.js": {
+    "fixed": {
+      "commit": "c0de0000002f",
+      "at": "2026-11-21T17:29:00-08:00",
+      "evidence": "flake: lan-first-pair now leases its LAN and primary ports from its broker reservation; all 16 events predate the fix (latest ev blob == fix^); green on main."
+    }
+  },
+  "packages/ctm/tests-integration/owner-asks-three-instance.test.js": {
+    "fixed": {
+      "commit": "c0de00000030",
+      "at": "2026-11-23T16:22:59-08:00",
+      "evidence": "all 11 events ran on diverged lanes at pre-fix blob (== fix^); green on main."
+    }
+  },
+  "packages/ctm/tests-integration/population-readthrough.test.js": {
+    "fixed": {
+      "commit": "c0de00000031",
+      "at": "2026-11-21T18:27:58-08:00",
+      "evidence": "a leg cut at its deadline no longer reports less than that deadline; events at blob (== fix^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/reach-link-only-listing.test.js": {
+    "fixed": {
+      "commit": "c0de00000032",
+      "at": "2026-11-25T21:01:17-08:00",
+      "evidence": "fleet-list route no longer reads host load-shedding as red; events at blob (== fix^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/read-pool.test.js": {
+    "fixed": {
+      "commit": "c0de00000033",
+      "at": "2026-11-26T00:53:13-08:00",
+      "evidence": "host probes resynced with the launch-command wait; holds the burst; events at blob (== fix^) on a lane/a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/render-dev-server-identity.test.js": {
+    "fixed": {
+      "commit": "c0de00000034",
+      "at": "2026-11-27T23:56:09-08:00",
+      "evidence": "the render-dev spawn/port identity pins were updated; events at blob (== fix^) on a lane / a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/session-groups-api.test.js": {
+    "fixed": {
+      "commit": "c0de00000035",
+      "at": "2026-11-25T17:57:24-08:00",
+      "evidence": "session-groups reads replay a transient write-lock refusal so the first GET on a fresh DB is not a 503; events at blob (== fix^) on a lane/a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests-integration/usage-ledger-worker.test.js": {
+    "fixed": {
+      "commit": "c0de00000036",
+      "at": "2026-11-28T15:17:36-08:00",
+      "evidence": "the live-set dedup test waits for ticks instead of sleeping and the worker's scheduled chain stays out of the count; events at blob (== fix^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests/conversation-storage-rebuild-sliced.test.js": {
+    "fixed": {
+      "commit": "c0de00000037",
+      "at": "2026-11-23T19:27:51-08:00",
+      "evidence": "the fixtures now run in WAL (timing); events at blob (== fix^), earlier (== ^) on a lane/a lane/a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests/hub-bridge-peer.test.js": {
+    "fixed": {
+      "commit": "c0de00000038",
+      "at": "2026-11-24T01:09:18-08:00",
+      "evidence": "red-fixer: hub-bridge-peer awaits queued link events; all 4 events ran on diverged lanes (a lane / a lane) whose file blob predates the fix; green on main."
+    }
+  },
+  "packages/ctm/tests/landing-forward-topology.test.js": {
+    "fixed": {
+      "commit": "c0de00000039",
+      "at": "2026-11-28T16:43:31-08:00",
+      "evidence": "the topology test re-pins its op stubs in before so a bundle sibling's real ops cannot clobber them; events at blob (== fix^), earlier (== ^) on a lane lanes; green on main."
+    }
+  },
+  "packages/ctm/tests/model-proxy-handoff-compaction.test.js": {
+    "fixed": {
+      "commit": "c0de0000003a",
+      "at": "2026-11-28T18:12:52-08:00",
+      "evidence": "the test loads its own responses-face so a bundle sibling's cached copy cannot bypass the stub; all 10 events ran on a lane lanes at pre-fix blob (== fix^); green on main."
+    }
+  },
+  "packages/ctm/tests/owner-asks-relay-stamp.test.js": {
+    "fixed": {
+      "commit": "c0de0000003b",
+      "at": "2026-11-24T00:15:35-08:00",
+      "evidence": "relay-stamp drains its audit row before the reset; events on a lane lanes at blob (== ^); green on main."
+    }
+  },
+  "packages/ctm/tests/state-sync-client.test.js": {
+    "fixed": {
+      "commit": "c0de0000003c",
+      "at": "2026-11-28T20:43:13-08:00",
+      "evidence": "the test loads the projection writer first so a bundle sibling's stale global cannot shadow its stub; events on a lane/a lane lanes at blob (== fix^); green on main."
+    }
+  },
+  "memda/tests/scheduler-daily-backup-wiring.test.js": {
+    "fixed": {
+      "commit": "c0de0000003d",
+      "at": "2026-11-25T06:14:59-08:00",
+      "evidence": "bounds the hydration cap by the post-register clock, not a pre-register one; events on a lane lanes at blob (== fix^); green on main."
+    }
+  },
+  "memda/tests-integration/memory-file-native-stamp.test.js": {
+    "fixed": {
+      "commit": "c0de0000003e",
+      "at": "2026-11-29T14:26:52-08:00",
+      "evidence": "after removed the temp dir while the fire-and-forget write-audit close still wrote into it (ENOTEMPTY, artifact stack names the rmSync); rmTempDir retries that errno. Events on blob == main; 5/5 green after."
+    }
+  },
+  "packages/ctm/tests-integration/process-launch.test.js": {
+    "fixed": {
+      "commit": "c0de0000003f",
+      "at": "2026-11-29T14:26:52-08:00",
+      "evidence": "histogram.max is one worst gap and host preemption (load 15-41, 0-2 idle) inflated it; brokered sample is best of up to 3, the <20 ms bound unchanged. 5/5 green after."
+    }
+  },
+  "packages/ctm/tests-e2e/host-adoption.test.js": {
+    "fixed": {
+      "commit": "c0de00000040",
+      "at": "2026-11-29T14:26:52-08:00",
+      "evidence": "(dedicated) post-restart registry read was a direct listHostRecords behind a fire-and-forget write (0 !== 1); now waitForRegistryRecord. passed after."
+    }
+  },
+  "packages/ctm/tests-e2e/session-groups-flow.test.js": {
+    "fixed": {
+      "commit": "c0de00000040",
+      "at": "2026-11-29T14:26:52-08:00",
+      "evidence": "/ dereferenced a raw locator.boundingBox that is null when a frame lands between resolve and measure; now the file's waiting boxOf. / events ran pre-fix blobs on diverged lanes. 3/3 green after."
+    }
+  },
+  "packages/ctm/tests/hub-bridge-pending.test.js": {
+    "fixed": {
+      "commit": "c0de00000041",
+      "at": "2026-11-22T11:13:01-08:00",
+      "evidence": "all 5 exit-hang events ran on a tree that predates the file's first commit; only starved rows since; 5/5 green on main."
+    }
+  },
+  "packages/ctm/tests/external-lead-evidence.test.js": {
+    "fixed": {
+      "commit": "c0de00000042",
+      "at": "2026-11-23T17:38:14-08:00",
+      "evidence": "both events ran on a tree that predates the file's first commit; 3/3 green on main."
+    }
+  },
+  "packages/ctm/tests-integration/coordinator-reach-matrix.test.js": {
+    "fixed": {
+      "commit": "c0de00000043",
+      "at": "2026-11-29T15:04:50-08:00",
+      "evidence": "waited for B's machines row then asserted the separately written machine-pool.json membership unwaited (a past event failed there); the wait now requires both. 4/4 green after."
+    }
+  },
+  "packages/ctm/tests-slow/pool-uplink-e2e.test.js": {
+    "fixed": {
+      "commit": "c0de00000044",
+      "at": "2026-11-29T15:04:50-08:00",
+      "evidence": "-wire read the async-written reach/links.json once for lastAttachedAt after the in-memory live wait (both events failed that assert); now waits for the durable field."
+    }
+  },
+  "packages/ctm/tests-integration/owner-presence-pool.test.js": {
+    "fixed": {
+      "commit": "c0de00000045",
+      "at": "2026-11-29T15:04:50-08:00",
+      "evidence": "'s 5 s window for a two-hop WS frame timed out 3x at load 41-55 (<=0.9 idle); 20 s, still under the 30 s keepalive tick the elapsed-time discriminator uses."
+    }
+  },
+  "packages/ctm/tests-integration/remote-machine-proxy.test.js": {
+    "fixed": {
+      "commit": "c0de00000046",
+      "at": "2026-11-28T15:12:43-08:00",
+      "evidence": "read the hub's 10 s forward budget as the box verdict; re-probes until the box answers; both events ran init/02.js blob == ^."
+    }
+  },
+  "packages/ctm/tests-integration/pool-config-route.test.js": {
+    "fixed": {
+      "commit": "c0de00000047",
+      "at": "2026-11-29T15:46:58-08:00",
+      "evidence": "PUT /api/pool/config 500 was SqliteError 'no such table: pool_config_registers': the schema was ensured once per process, not per handle, so after the domain-split flip to core.db the write hit a file with no table; ensures per handle and makes applyIncoming never throw. 5/5 green, 18-boot stress 0/18 non-200."
+    }
+  },
+  "packages/ctm/tests/machine-registry-lan-repin.test.js": {
+    "fixed": {
+      "commit": "c0de00000048",
+      "at": "2026-11-29T16:57:44-08:00",
+      "evidence": "the pinned 2023 clock meant any host-resume stamp (real wall-clock) voided the whole sweep (results: []), the recorded and / texts; the sweep helper injects lastResumeAt: => 0. text reproduced verbatim by a scratch probe; 10/10 cache-off and 7/7 under --load after."
+    }
+  },
+  "packages/ctm/tests-integration/owner-asks-uplink-decide.test.js": {
+    "fixed": {
+      "commit": "c0de00000049",
+      "at": "2026-11-22T03:38:55-08:00",
+      "evidence": "all 8 keys failed at the before/reconnect wait for the hub's control link into an uplink-only box, which makes the hub open after one ordinary create; every counting run but one predates it; the one later run (load 28.7) is a single whole-file burst."
+    }
+  },
+  "packages/ctm/tests-integration/machine-pool-pairing.test.js": {
+    "fixed": {
+      "commit": "c0de00000045",
+      "at": "2026-11-29T15:04:50-08:00",
+      "evidence": "every in-window key has a named fix at or before the window end: the boot bursts ran the pre-fix server fixture (the pickPort cross-process race); the poke to the legacy stub predates the fix (poke only pool members; an A/B probe reproduces it pre-fix only); the secret-scan case (the atomic writer's .tmp read by the secret scan) was fixed separately. 3/3 green, 29/29."
+    }
+  },
+  "packages/ctm/tests-e2e/remote-machine-box-restart-browser.test.js": {
+    "fixed": {
+      "commit": "c0de0000004a",
+      "at": "2026-11-29T17:59:54-08:00",
+      "evidence": "failed 3/3 on main for two causes, both fixed: (1) on a restart that adopts the surviving PTY host no new marker pid can appear, so -2 now accepts the adopt path on live proof frames + the typed echo ; (2) a geometry claim/attach that raced the box's restore window got a terminal session-not-found with no re-drive, now held and replayed at insertion (lifecycle-wake-restore-window /3b red before, green after). e2e 2/2 after; 8/9 before (2)."
+    }
+  },
+  "packages/ctm/tests/native-subagent-runtime.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "fixed-turn settleIo(40) replaced by condition-driven settleIoUntil",
+    "fixed": {
+      "commit": "c0de0000004b",
+      "at": "2026-11-29T23:36:50-08:00",
+      "evidence": "all 8 flake rows ran the pre-fix settleIo(40) at test line 1120 and threw reading .items before the real-fs build landed; deflake 10/10"
+    }
+  },
+  "packages/ctm/tests/hub-bridge-ttl-grants-persist.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "recall reset() keeps covering an in-flight write",
+    "fixed": {
+      "commit": "c0de0000004c",
+      "at": "2026-11-29T23:21:57-08:00",
+      "evidence": "both events () predate the fix; deflake 10/10 on"
+    }
+  },
+  "packages/ctm/tests/hub-bridge-audit-store.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "a silent 10,003-append window crossed the 30 s post-test stall grace; now 238 larger rows",
+    "fixed": {
+      "commit": "c0de0000004d",
+      "at": "2026-11-30T23:28:20-08:00",
+      "evidence": "exit-hang events were a starved silent window (launcher kill diagnostic: no stray handle); deflake 10/10"
+    }
+  },
+  "packages/ctm/tests/oauth-proxy-supervisor-restart-backoff.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "adoption await blocked on a mocked setTimeout; startSettled pumps the fake clock",
+    "fixed": {
+      "commit": "c0de0000004e",
+      "at": "2026-11-30T23:28:20-08:00",
+      "evidence": "deflake 10/10 (second campaign; first was 5/10 pass, 5 inconclusive from load, 0 fail)"
+    }
+  },
+  "packages/ctm/tests/client-single-wall-clock.test.js": {
+    "row": "FIXED",
+    "action": "FIXED",
+    "site": "the test asserted across separate real-clock reads (5 ms window + strict equality); now fixed injected clocks",
+    "fixed": {
+      "commit": "c0de0000004f",
+      "at": "2026-12-01T00:11:48-08:00",
+      "evidence": "both recorded errors reproduced by probe (30 ms stall; tick between the two Date.now reads); deflake 10/10"
+    }
+  }
+}

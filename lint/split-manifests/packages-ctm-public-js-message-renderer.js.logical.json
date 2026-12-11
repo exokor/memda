@@ -1,0 +1,3709 @@
+{
+  "version": 1,
+  "owner": "packages/ctm/public/js/message-renderer.js",
+  "planSha256": "c680cc72abc1b1567e8c20d1e3c9a1f05e8c543b95f271115de45da516e4696b",
+  "sourceSha256": "f404906b39bbbe35bab708786eb14c6e26590ad0bc6732d12877c069e9e3e21e",
+  "planContentSha256": "9f782c47d615c1489c8e3532f1abb282f4cce143aba25a104e581f867f1a7f56",
+  "envelope": {
+    "opening": "(function () {",
+    "closing": "})();"
+  },
+  "coreFile": "packages/ctm/public/js/message-renderer/core.js",
+  "tailFile": "packages/ctm/public/js/message-renderer/init/04.js",
+  "statements": [
+    {
+      "id": "s0000",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 0,
+      "originalRange": [
+        33,
+        34
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "MR",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0001",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 1,
+      "originalRange": [
+        34,
+        36
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "MessageContract",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0002",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 2,
+      "originalRange": [
+        36,
+        37
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0003",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 3,
+      "originalRange": [
+        37,
+        40
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "TurnCards",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0004",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 4,
+      "originalRange": [
+        40,
+        41
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0005",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 5,
+      "originalRange": [
+        41,
+        43
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "TurnSteps",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0006",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 6,
+      "originalRange": [
+        43,
+        62
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0007",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 7,
+      "originalRange": [
+        62,
+        69
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0008",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 8,
+      "originalRange": [
+        69,
+        71
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_IMAGE_REF_EXT_RE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0009",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 9,
+      "originalRange": [
+        71,
+        72
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_IMAGE_ATTACHMENT_SAFE_ATTRS",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0010",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 10,
+      "originalRange": [
+        72,
+        73
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_SAFE_INLINE_IMAGE_DATA_RE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0011",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 11,
+      "originalRange": [
+        73,
+        83
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0012",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 12,
+      "originalRange": [
+        83,
+        93
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0013",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 13,
+      "originalRange": [
+        93,
+        116
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0014",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 14,
+      "originalRange": [
+        116,
+        122
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0015",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 15,
+      "originalRange": [
+        122,
+        127
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0016",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 16,
+      "originalRange": [
+        127,
+        133
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0017",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 17,
+      "originalRange": [
+        133,
+        143
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0018",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 18,
+      "originalRange": [
+        143,
+        149
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0019",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 19,
+      "originalRange": [
+        149,
+        157
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0020",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 20,
+      "originalRange": [
+        157,
+        171
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0021",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 21,
+      "originalRange": [
+        171,
+        189
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0022",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 22,
+      "originalRange": [
+        189,
+        241
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0023",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 23,
+      "originalRange": [
+        241,
+        250
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0024",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 24,
+      "originalRange": [
+        250,
+        268
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0025",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 25,
+      "originalRange": [
+        268,
+        307
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0026",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 26,
+      "originalRange": [
+        307,
+        314
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0027",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 27,
+      "originalRange": [
+        314,
+        321
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0028",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 28,
+      "originalRange": [
+        321,
+        325
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0029",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 29,
+      "originalRange": [
+        325,
+        327
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_userPromptMarkdown",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0030",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 30,
+      "originalRange": [
+        327,
+        331
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0031",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 31,
+      "originalRange": [
+        331,
+        337
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0032",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 32,
+      "originalRange": [
+        337,
+        345
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0033",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 33,
+      "originalRange": [
+        345,
+        349
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0034",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 34,
+      "originalRange": [
+        349,
+        368
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0035",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 35,
+      "originalRange": [
+        368,
+        372
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0036",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 36,
+      "originalRange": [
+        372,
+        378
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0037",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 37,
+      "originalRange": [
+        378,
+        384
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0038",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 38,
+      "originalRange": [
+        384,
+        390
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0039",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 39,
+      "originalRange": [
+        390,
+        402
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0040",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 40,
+      "originalRange": [
+        402,
+        427
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0041",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 41,
+      "originalRange": [
+        427,
+        437
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0042",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 42,
+      "originalRange": [
+        437,
+        446
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0043",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 43,
+      "originalRange": [
+        446,
+        492
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0044",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 44,
+      "originalRange": [
+        492,
+        500
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0045",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 45,
+      "originalRange": [
+        500,
+        508
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0046",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 46,
+      "originalRange": [
+        508,
+        514
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0047",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 47,
+      "originalRange": [
+        514,
+        523
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0048",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 48,
+      "originalRange": [
+        523,
+        528
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0049",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 49,
+      "originalRange": [
+        528,
+        532
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0050",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 50,
+      "originalRange": [
+        532,
+        536
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0051",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 51,
+      "originalRange": [
+        536,
+        540
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0052",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 52,
+      "originalRange": [
+        540,
+        544
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0053",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 53,
+      "originalRange": [
+        544,
+        554
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0054",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 54,
+      "originalRange": [
+        554,
+        595
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0055",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 55,
+      "originalRange": [
+        595,
+        700
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0056",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 56,
+      "originalRange": [
+        700,
+        721
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0057",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 57,
+      "originalRange": [
+        721,
+        746
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_MCP_RESULT_RE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0058",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 58,
+      "originalRange": [
+        746,
+        747
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_MCP_RAN_CODE_RE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0059",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 59,
+      "originalRange": [
+        747,
+        779
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0060",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 60,
+      "originalRange": [
+        779,
+        794
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0061",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 61,
+      "originalRange": [
+        794,
+        808
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0062",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 62,
+      "originalRange": [
+        808,
+        824
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0063",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 63,
+      "originalRange": [
+        824,
+        854
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0064",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 64,
+      "originalRange": [
+        854,
+        882
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_CODEX_WARNING_RULES",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0065",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 65,
+      "originalRange": [
+        882,
+        891
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0066",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 66,
+      "originalRange": [
+        891,
+        895
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0067",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 67,
+      "originalRange": [
+        895,
+        908
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0068",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 68,
+      "originalRange": [
+        908,
+        919
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0069",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 69,
+      "originalRange": [
+        919,
+        934
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0070",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 70,
+      "originalRange": [
+        934,
+        938
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0071",
+      "file": "packages/ctm/public/js/message-renderer/init/01.js",
+      "index": 71,
+      "originalRange": [
+        938,
+        956
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0072",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 72,
+      "originalRange": [
+        956,
+        963
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_KNOWN_META_KINDS",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0073",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 73,
+      "originalRange": [
+        963,
+        983
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0074",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 74,
+      "originalRange": [
+        983,
+        1009
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0075",
+      "file": "packages/ctm/public/js/message-renderer/parts/01-functions.js",
+      "index": 75,
+      "originalRange": [
+        1009,
+        1020
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0076",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 76,
+      "originalRange": [
+        1020,
+        1021
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0077",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 77,
+      "originalRange": [
+        1021,
+        1029
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0078",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 78,
+      "originalRange": [
+        1029,
+        1035
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0079",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 79,
+      "originalRange": [
+        1035,
+        1044
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0080",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 80,
+      "originalRange": [
+        1044,
+        1045
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0081",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 81,
+      "originalRange": [
+        1045,
+        1079
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0082",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 82,
+      "originalRange": [
+        1079,
+        1089
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0083",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 83,
+      "originalRange": [
+        1089,
+        1098
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0084",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 84,
+      "originalRange": [
+        1098,
+        1103
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0085",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 85,
+      "originalRange": [
+        1103,
+        1109
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0086",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 86,
+      "originalRange": [
+        1109,
+        1168
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0087",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 87,
+      "originalRange": [
+        1168,
+        1189
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0088",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 88,
+      "originalRange": [
+        1189,
+        1210
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0089",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 89,
+      "originalRange": [
+        1210,
+        1230
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0090",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 90,
+      "originalRange": [
+        1230,
+        1255
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_CSUM_STATUS",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0091",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 91,
+      "originalRange": [
+        1255,
+        1263
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_CSUM_INFO_NOTE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0092",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 92,
+      "originalRange": [
+        1263,
+        1278
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0093",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 93,
+      "originalRange": [
+        1278,
+        1352
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0094",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 94,
+      "originalRange": [
+        1352,
+        1359
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_TOOL_CARD_KINDS",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0095",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 95,
+      "originalRange": [
+        1359,
+        1366
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0096",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 96,
+      "originalRange": [
+        1366,
+        1375
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0097",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 97,
+      "originalRange": [
+        1375,
+        1390
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0098",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 98,
+      "originalRange": [
+        1390,
+        1399
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0099",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 99,
+      "originalRange": [
+        1399,
+        1410
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0100",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 100,
+      "originalRange": [
+        1410,
+        1426
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0101",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 101,
+      "originalRange": [
+        1426,
+        1440
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0102",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 102,
+      "originalRange": [
+        1440,
+        1449
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0103",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 103,
+      "originalRange": [
+        1449,
+        1470
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0104",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 104,
+      "originalRange": [
+        1470,
+        1519
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0105",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 105,
+      "originalRange": [
+        1519,
+        1538
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0106",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 106,
+      "originalRange": [
+        1538,
+        1575
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0107",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 107,
+      "originalRange": [
+        1575,
+        1596
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0108",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 108,
+      "originalRange": [
+        1596,
+        1629
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0109",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 109,
+      "originalRange": [
+        1629,
+        1638
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0110",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 110,
+      "originalRange": [
+        1638,
+        1690
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0111",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 111,
+      "originalRange": [
+        1690,
+        1710
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0112",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 112,
+      "originalRange": [
+        1710,
+        1769
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0113",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 113,
+      "originalRange": [
+        1769,
+        1781
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0114",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 114,
+      "originalRange": [
+        1781,
+        1785
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0115",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 115,
+      "originalRange": [
+        1785,
+        1811
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0116",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 116,
+      "originalRange": [
+        1811,
+        1821
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0117",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 117,
+      "originalRange": [
+        1821,
+        1829
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0118",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 118,
+      "originalRange": [
+        1829,
+        1834
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0119",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 119,
+      "originalRange": [
+        1834,
+        1850
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0120",
+      "file": "packages/ctm/public/js/message-renderer/init/02.js",
+      "index": 120,
+      "originalRange": [
+        1850,
+        1850
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_stampDisclosure",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0121",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 121,
+      "originalRange": [
+        1850,
+        1871
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0122",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 122,
+      "originalRange": [
+        1871,
+        1886
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0123",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 123,
+      "originalRange": [
+        1886,
+        1894
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0124",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 124,
+      "originalRange": [
+        1894,
+        1958
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0125",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 125,
+      "originalRange": [
+        1958,
+        1960
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_TOOL_TOKEN_RE",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0126",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 126,
+      "originalRange": [
+        1960,
+        1969
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0127",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 127,
+      "originalRange": [
+        1969,
+        1981
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0128",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 128,
+      "originalRange": [
+        1981,
+        1986
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0129",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 129,
+      "originalRange": [
+        1986,
+        1990
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0130",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 130,
+      "originalRange": [
+        1990,
+        2011
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0131",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 131,
+      "originalRange": [
+        2011,
+        2027
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0132",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 132,
+      "originalRange": [
+        2027,
+        2036
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0133",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 133,
+      "originalRange": [
+        2036,
+        2053
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0134",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 134,
+      "originalRange": [
+        2053,
+        2062
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0135",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 135,
+      "originalRange": [
+        2062,
+        2072
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0136",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 136,
+      "originalRange": [
+        2072,
+        2077
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0137",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 137,
+      "originalRange": [
+        2077,
+        2086
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0138",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 138,
+      "originalRange": [
+        2086,
+        2163
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0139",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 139,
+      "originalRange": [
+        2163,
+        2169
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0140",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 140,
+      "originalRange": [
+        2169,
+        2253
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0141",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 141,
+      "originalRange": [
+        2253,
+        2315
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0142",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 142,
+      "originalRange": [
+        2315,
+        2317
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0143",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 143,
+      "originalRange": [
+        2317,
+        2318
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0144",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 144,
+      "originalRange": [
+        2318,
+        2319
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0145",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 145,
+      "originalRange": [
+        2319,
+        2327
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0146",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 146,
+      "originalRange": [
+        2327,
+        2336
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_PLACEHOLDER_TEXT",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0147",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 147,
+      "originalRange": [
+        2336,
+        2341
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_NO_RECORD_REASON_TEXT",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0148",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 148,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0149",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 149,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0150",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 150,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0151",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 151,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0152",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 152,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0153",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 153,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0154",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 154,
+      "originalRange": [
+        2341,
+        2341
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0155",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 155,
+      "originalRange": [
+        2341,
+        2361
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0156",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 156,
+      "originalRange": [
+        2361,
+        2374
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0157",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 157,
+      "originalRange": [
+        2374,
+        2396
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0158",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 158,
+      "originalRange": [
+        2396,
+        2409
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0159",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 159,
+      "originalRange": [
+        2409,
+        2419
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0160",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 160,
+      "originalRange": [
+        2419,
+        2450
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0161",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 161,
+      "originalRange": [
+        2450,
+        2456
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0162",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 162,
+      "originalRange": [
+        2456,
+        2494
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0163",
+      "file": "packages/ctm/public/js/message-renderer/parts/02-functions.js",
+      "index": 163,
+      "originalRange": [
+        2494,
+        2529
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0164",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 164,
+      "originalRange": [
+        2529,
+        2556
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0165",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 165,
+      "originalRange": [
+        2556,
+        2578
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0166",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 166,
+      "originalRange": [
+        2578,
+        2580
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_MEMDA_ERROR_DEFAULT_BODY",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0167",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 167,
+      "originalRange": [
+        2580,
+        2588
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_MEMDA_REMEDIATION_HOSTS",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0168",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 168,
+      "originalRange": [
+        2588,
+        2601
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0169",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 169,
+      "originalRange": [
+        2601,
+        2657
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0170",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 170,
+      "originalRange": [
+        2657,
+        2778
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0171",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 171,
+      "originalRange": [
+        2778,
+        2800
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0172",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 172,
+      "originalRange": [
+        2800,
+        2814
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0173",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 173,
+      "originalRange": [
+        2814,
+        2892
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0174",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 174,
+      "originalRange": [
+        2892,
+        2931
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0175",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 175,
+      "originalRange": [
+        2931,
+        2935
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0176",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 176,
+      "originalRange": [
+        2935,
+        2946
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0177",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 177,
+      "originalRange": [
+        2946,
+        2983
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0178",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 178,
+      "originalRange": [
+        2983,
+        2993
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0179",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 179,
+      "originalRange": [
+        2993,
+        3003
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0180",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 180,
+      "originalRange": [
+        3003,
+        3013
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0181",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 181,
+      "originalRange": [
+        3013,
+        3037
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0182",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 182,
+      "originalRange": [
+        3037,
+        3060
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0183",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 183,
+      "originalRange": [
+        3060,
+        3077
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0184",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 184,
+      "originalRange": [
+        3077,
+        3118
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0185",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 185,
+      "originalRange": [
+        3118,
+        3147
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0186",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 186,
+      "originalRange": [
+        3147,
+        3192
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0187",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 187,
+      "originalRange": [
+        3192,
+        3233
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0188",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 188,
+      "originalRange": [
+        3233,
+        3242
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0189",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 189,
+      "originalRange": [
+        3242,
+        3269
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0190",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 190,
+      "originalRange": [
+        3269,
+        3313
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0191",
+      "file": "packages/ctm/public/js/message-renderer/init/03.js",
+      "index": 191,
+      "originalRange": [
+        3313,
+        3365
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0192",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 192,
+      "originalRange": [
+        3365,
+        3404
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0193",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 193,
+      "originalRange": [
+        3404,
+        3418
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_ROLES",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0194",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 194,
+      "originalRange": [
+        3418,
+        3431
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0195",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 195,
+      "originalRange": [
+        3431,
+        3452
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0196",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 196,
+      "originalRange": [
+        3452,
+        3459
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0197",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 197,
+      "originalRange": [
+        3459,
+        3466
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0198",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 198,
+      "originalRange": [
+        3466,
+        3483
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0199",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 199,
+      "originalRange": [
+        3483,
+        3487
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_headerlessCounts",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0200",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 200,
+      "originalRange": [
+        3487,
+        3490
+      ],
+      "declaration": {
+        "kind": "const",
+        "declarations": [
+          {
+            "name": "_headerlessReported",
+            "uninitialized": false
+          }
+        ]
+      },
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0201",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 201,
+      "originalRange": [
+        3490,
+        3501
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0202",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 202,
+      "originalRange": [
+        3501,
+        3518
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0203",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 203,
+      "originalRange": [
+        3518,
+        3519
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0204",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 204,
+      "originalRange": [
+        3519,
+        3524
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0205",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 205,
+      "originalRange": [
+        3524,
+        3543
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0206",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 206,
+      "originalRange": [
+        3543,
+        3592
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0207",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 207,
+      "originalRange": [
+        3592,
+        4008
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0208",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 208,
+      "originalRange": [
+        4008,
+        4014
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0209",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 209,
+      "originalRange": [
+        4014,
+        4018
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0210",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 210,
+      "originalRange": [
+        4018,
+        4034
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0211",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 211,
+      "originalRange": [
+        4034,
+        4043
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0212",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 212,
+      "originalRange": [
+        4043,
+        4052
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0213",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 213,
+      "originalRange": [
+        4052,
+        4063
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0214",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 214,
+      "originalRange": [
+        4063,
+        4074
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0215",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 215,
+      "originalRange": [
+        4074,
+        4083
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0216",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 216,
+      "originalRange": [
+        4083,
+        4090
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0217",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 217,
+      "originalRange": [
+        4090,
+        4119
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0218",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 218,
+      "originalRange": [
+        4119,
+        4123
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0219",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 219,
+      "originalRange": [
+        4123,
+        4128
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0220",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 220,
+      "originalRange": [
+        4128,
+        4133
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0221",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 221,
+      "originalRange": [
+        4133,
+        4138
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0222",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 222,
+      "originalRange": [
+        4138,
+        4143
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0223",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 223,
+      "originalRange": [
+        4143,
+        4147
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0224",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 224,
+      "originalRange": [
+        4147,
+        4170
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0225",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 225,
+      "originalRange": [
+        4170,
+        4180
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0226",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 226,
+      "originalRange": [
+        4180,
+        4225
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0227",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 227,
+      "originalRange": [
+        4225,
+        4231
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0228",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 228,
+      "originalRange": [
+        4231,
+        4238
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0229",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 229,
+      "originalRange": [
+        4238,
+        4244
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0230",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 230,
+      "originalRange": [
+        4244,
+        4249
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0231",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 231,
+      "originalRange": [
+        4249,
+        4267
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0232",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 232,
+      "originalRange": [
+        4267,
+        4315
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0233",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 233,
+      "originalRange": [
+        4315,
+        4338
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0234",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 234,
+      "originalRange": [
+        4338,
+        4355
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0235",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 235,
+      "originalRange": [
+        4355,
+        4360
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0236",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 236,
+      "originalRange": [
+        4360,
+        4368
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0237",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 237,
+      "originalRange": [
+        4368,
+        4378
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0238",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 238,
+      "originalRange": [
+        4378,
+        4387
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0239",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 239,
+      "originalRange": [
+        4387,
+        4478
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0240",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 240,
+      "originalRange": [
+        4478,
+        4521
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0241",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 241,
+      "originalRange": [
+        4521,
+        4550
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0242",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 242,
+      "originalRange": [
+        4550,
+        4592
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0243",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 243,
+      "originalRange": [
+        4592,
+        4614
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0244",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 244,
+      "originalRange": [
+        4614,
+        4626
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0245",
+      "file": "packages/ctm/public/js/message-renderer/parts/03-functions.js",
+      "index": 245,
+      "originalRange": [
+        4626,
+        4672
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0246",
+      "file": "packages/ctm/public/js/message-renderer/parts/04-functions.js",
+      "index": 246,
+      "originalRange": [
+        4672,
+        4728
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0247",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 247,
+      "originalRange": [
+        4728,
+        4734
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0248",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 248,
+      "originalRange": [
+        4734,
+        4735
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 0
+    },
+    {
+      "id": "s0249",
+      "file": "packages/ctm/public/js/message-renderer/init/04.js",
+      "index": 249,
+      "originalRange": [
+        4735,
+        4738
+      ],
+      "declaration": null,
+      "shorthands": [],
+      "propertyCounts": {},
+      "exportSeams": [],
+      "exportModuleCount": 2
+    }
+  ],
+  "strict": true,
+  "coreSkeletonSha256": "7f7c16dc37a43bd830dbea5b99e3ab81da4fc31d62393a27dd7d8fa271eaa82c"
+}

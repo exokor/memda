@@ -1,0 +1,15 @@
+# The Linux counterpart of launchd/local.ctm-memda-nightly-gate.plist. TEMPLATE, NOT AN INSTALLED
+# UNIT:
+# install-nightly-schedule.sh (this file's sibling in the entry-script directory) renders the ROOT
+# (main checkout), BIN_DIR (that directory of the main checkout) and NODE_BIN (the pinned node's
+# directory, from node-bin.sh) and installs it into ~/.config/systemd/user/. It runs the TICK,
+# not the gate: nightly-schedule.js decides whether a night is due (anacron-style) and keeps
+# health.json + the attempts ledger, exactly as under launchd. Label is deliberately
+# local.ctm-memda-nightly-gate, never com.ctm.* / com.memda.* (root CLAUDE.md).
+[Unit]
+Description=CTM/Memda nightly gate tick (runs the full-tier nightly when one is due)
+
+[Service]
+Type=oneshot
+ExecStart="@NODE_BIN@/node" "@BIN_DIR@/nightly-schedule.js" tick
+Environment="PATH=@NODE_BIN@:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"

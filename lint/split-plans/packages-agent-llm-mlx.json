@@ -1,0 +1,455 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/mlx.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          100
+        ],
+        [
+          738,
+          779
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/mlx",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "shutdownMlx",
+      "id": "01-shutdown-mlx",
+      "names": [
+        "shutdownMlxWorkers",
+        "execAsync",
+        "parsePositiveInt",
+        "cacheFresh",
+        "checkMlxAvailable",
+        "resolveInferenceTimeoutMs",
+        "resolveUsePersistentWorker",
+        "buildInferenceExecOptions",
+        "normalizeRegistryEntry"
+      ],
+      "ranges": [
+        [
+          8,
+          23
+        ],
+        [
+          100,
+          112
+        ],
+        [
+          112,
+          117
+        ],
+        [
+          117,
+          121
+        ],
+        [
+          121,
+          150
+        ],
+        [
+          150,
+          157
+        ],
+        [
+          157,
+          166
+        ],
+        [
+          166,
+          175
+        ],
+        [
+          175,
+          188
+        ]
+      ]
+    },
+    {
+      "alias": "normalizeTool",
+      "id": "02-normalize-tool",
+      "names": [
+        "resolveModelSpec",
+        "resolveModel",
+        "resolveMlxPython",
+        "normalizeToolSpec",
+        "normalizeToolCallFormat",
+        "buildToolContext",
+        "toolCallInput",
+        "renderToolCallJsonBlock",
+        "messageTextContent",
+        "renderToolResultMessage",
+        "renderMlxProviderMessages",
+        "prepareMessagesForMlxProvider",
+        "duplicateToolResultSignature",
+        "compactDuplicateToolResults",
+        "extractJsonObject",
+        "normalizeToolInput",
+        "relativizeBenchPath",
+        "normalizeGeneratedToolCall",
+        "parseLooseKeyValues",
+        "recoverGemmaToolCallSegment",
+        "recoverMalformedBareJsonToolCall",
+        "parseToolCallText",
+        "createMLXProvider"
+      ],
+      "ranges": [
+        [
+          188,
+          223
+        ],
+        [
+          223,
+          227
+        ],
+        [
+          227,
+          231
+        ],
+        [
+          231,
+          241
+        ],
+        [
+          241,
+          245
+        ],
+        [
+          245,
+          260
+        ],
+        [
+          260,
+          265
+        ],
+        [
+          265,
+          274
+        ],
+        [
+          274,
+          284
+        ],
+        [
+          284,
+          297
+        ],
+        [
+          297,
+          335
+        ],
+        [
+          335,
+          363
+        ],
+        [
+          363,
+          372
+        ],
+        [
+          372,
+          394
+        ],
+        [
+          394,
+          425
+        ],
+        [
+          425,
+          438
+        ],
+        [
+          438,
+          444
+        ],
+        [
+          444,
+          464
+        ],
+        [
+          464,
+          482
+        ],
+        [
+          482,
+          523
+        ],
+        [
+          523,
+          537
+        ],
+        [
+          537,
+          563
+        ],
+        [
+          563,
+          738
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "531d89a12a56b56bd7afc17ddd1a1c0e81c47262ee9e7defd04e6ffd2e38695f",
+  "state": {
+    "bound": [
+      "execFile",
+      "workerKey",
+      "sharedPool",
+      "guardProviderFactory",
+      "MLX_VENV",
+      "MLX_PYTHON",
+      "MEMDA_LOCAL_MODEL_ROOT",
+      "GEMMA_E4B_TOOLUSE_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_METADATA_PATH",
+      "GEMMA_E4B_TOOLUSE_V2_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_V2_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_V2_METADATA_PATH",
+      "GEMMA_E4B_TOOLUSE_V3_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_V3_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_V3_METADATA_PATH",
+      "GEMMA_E4B_TOOLUSE_V4_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_V4_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_V4_METADATA_PATH",
+      "GEMMA_E4B_TOOLUSE_V5_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_V5_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_V5_METADATA_PATH",
+      "GEMMA_E4B_TOOLUSE_V6_MODEL_DIR",
+      "GEMMA_E4B_TOOLUSE_V6_ADAPTER_PATH",
+      "GEMMA_E4B_TOOLUSE_V6_METADATA_PATH",
+      "MLX_AVAILABILITY_TTL_MS",
+      "MLX_MODEL_REGISTRY"
+    ],
+    "kinds": {
+      "GEMMA_E4B_QAT_REPO": "const",
+      "GEMMA_E4B_TOOLUSE_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_MODEL_ID": "const",
+      "GEMMA_E4B_TOOLUSE_V2_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V2_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V2_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_V2_MODEL_ID": "const",
+      "GEMMA_E4B_TOOLUSE_V3_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V3_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V3_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_V3_MODEL_ID": "const",
+      "GEMMA_E4B_TOOLUSE_V4_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V4_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V4_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_V4_MODEL_ID": "const",
+      "GEMMA_E4B_TOOLUSE_V5_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V5_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V5_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_V5_MODEL_ID": "const",
+      "GEMMA_E4B_TOOLUSE_V6_ADAPTER_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V6_METADATA_PATH": "const",
+      "GEMMA_E4B_TOOLUSE_V6_MODEL_DIR": "const",
+      "GEMMA_E4B_TOOLUSE_V6_MODEL_ID": "const",
+      "MLX_AVAILABILITY_TTL_MS": "const",
+      "MLX_MODEL_REGISTRY": "const",
+      "MLX_PYTHON": "const",
+      "MLX_VENV": "const",
+      "MEMDA_LOCAL_MODEL_ROOT": "const",
+      "_availabilityCache": "let",
+      "_availabilityInFlight": "let",
+      "execFile": "const",
+      "fs": "const",
+      "guardProviderFactory": "const",
+      "os": "const",
+      "path": "const",
+      "sharedPool": "const",
+      "workerKey": "const"
+    },
+    "mutable": [
+      "_availabilityCache",
+      "_availabilityInFlight"
+    ],
+    "pure": [
+      "path",
+      "os",
+      "fs",
+      "GEMMA_E4B_QAT_REPO",
+      "GEMMA_E4B_TOOLUSE_MODEL_ID",
+      "GEMMA_E4B_TOOLUSE_V2_MODEL_ID",
+      "GEMMA_E4B_TOOLUSE_V3_MODEL_ID",
+      "GEMMA_E4B_TOOLUSE_V4_MODEL_ID",
+      "GEMMA_E4B_TOOLUSE_V5_MODEL_ID",
+      "GEMMA_E4B_TOOLUSE_V6_MODEL_ID"
+    ]
+  },
+  "target": 623,
+  "version": 1
+}

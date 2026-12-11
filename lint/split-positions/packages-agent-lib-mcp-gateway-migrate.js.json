@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-gateway-migrate.js",
+  "planSha256": "ba53016661dd917d3ddb56a0e7190e68c48aa9ad624775981afe95a0f0e291c1",
+  "files": {
+    "packages/agent/lib/mcp-gateway-migrate/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:getMcpAutoConfigSkipReason",
+          "lines": 30
+        },
+        {
+          "key": "const:withClientConfigLock,captureClientConfigFile",
+          "lines": 1
+        },
+        {
+          "key": "const:writeGatewayConfigFile",
+          "lines": 1
+        },
+        {
+          "key": "const:_gatewayConfigPath,_liveDataRoot,_snapshotRoot",
+          "lines": 3
+        },
+        {
+          "key": "const:ClientConfigError,OPERATIONS,SECONDARY_CODES,SECONDARY_PHASES,admitThirdPartyMigrationTuple,applySourceEdits,asClient,attributionOptions,buildOwnershipManifest,deepEqualJson,creationBoundaryEvidence,entryEvidence,isClientConfigError,isPlainObject,isSupportedClaudeControl,isSupportedCodexControl,parseClientConfig,planEntryRestore,validateOwnershipManifest",
+          "lines": 4
+        },
+        {
+          "key": "const:BUILTIN_MANAGED_SERVERS",
+          "lines": 8
+        },
+        {
+          "key": "const:BUILTIN_SERVER_CLASS_DEFAULTS",
+          "lines": 2
+        },
+        {
+          "key": "const:CLAUDE_MIGRATION_TRANSPORT_FIELDS",
+          "lines": 5
+        },
+        {
+          "key": "const:CODEX_MIGRATION_TRANSPORT_FIELDS",
+          "lines": 1
+        },
+        {
+          "key": "const:CODEX_TRANSPORT_FIELDS",
+          "lines": 2
+        },
+        {
+          "key": "const:_CLEANUP_PHASE_SET",
+          "lines": 15
+        },
+        {
+          "key": "const:_CLEANUP_CODE_SET",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 23
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 25
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 17
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-gateway-migrate/parts/01-is-gateway.js": {
+      "blocks": [
+        {
+          "key": "fn:managedServers",
+          "lines": 1
+        },
+        {
+          "key": "fn:serverClassDefaults",
+          "lines": 1
+        },
+        {
+          "key": "fn:_home",
+          "lines": 4
+        },
+        {
+          "key": "fn:_claudeJsonPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:_codexTomlPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:_gatewayUrl",
+          "lines": 4
+        },
+        {
+          "key": "fn:_readTextSafe",
+          "lines": 8
+        },
+        {
+          "key": "fn:_parseJsonSpans",
+          "lines": 84
+        },
+        {
+          "key": "fn:_navigateJson",
+          "lines": 11
+        },
+        {
+          "key": "fn:_objectKeys",
+          "lines": 4
+        },
+        {
+          "key": "fn:_spanText",
+          "lines": 4
+        },
+        {
+          "key": "fn:_applySplices",
+          "lines": 12
+        },
+        {
+          "key": "fn:_isStdioCommandValue",
+          "lines": 12
+        },
+        {
+          "key": "fn:_claudeEntryKeyPaths",
+          "lines": 11
+        },
+        {
+          "key": "fn:_discoverClaudeJsonStrict",
+          "lines": 51
+        },
+        {
+          "key": "fn:_discoverClaudeJson",
+          "lines": 9
+        },
+        {
+          "key": "fn:_claudeScopes",
+          "lines": 10
+        },
+        {
+          "key": "fn:_discoverCodexTomlStrict",
+          "lines": 58
+        },
+        {
+          "key": "fn:_discoverCodexToml",
+          "lines": 6
+        },
+        {
+          "key": "fn:discoverMigratableServers",
+          "lines": 4
+        },
+        {
+          "key": "fn:_buildServerEntry",
+          "lines": 28
+        },
+        {
+          "key": "fn:_admitAffectedEntryControls",
+          "lines": 19
+        },
+        {
+          "key": "fn:buildGatewayConfig",
+          "lines": 43
+        },
+        {
+          "key": "fn:_atomicWriteFile",
+          "lines": 10
+        },
+        {
+          "key": "fn:_atomicWriteJson",
+          "lines": 4
+        },
+        {
+          "key": "fn:writeGatewayConfig",
+          "lines": 7
+        },
+        {
+          "key": "fn:readGatewayConfig",
+          "lines": 10
+        },
+        {
+          "key": "fn:_hashText",
+          "lines": 8
+        },
+        {
+          "key": "fn:_writeSnapshot",
+          "lines": 36
+        },
+        {
+          "key": "fn:_newestManifest",
+          "lines": 33
+        },
+        {
+          "key": "fn:_planClaudeMigration",
+          "lines": 47
+        },
+        {
+          "key": "fn:_planCodexMigration",
+          "lines": 60
+        },
+        {
+          "key": "fn:_isGatewayRouteUrl",
+          "lines": 14
+        },
+        {
+          "key": "fn:_isGatewayRoutedInClaudeText",
+          "lines": 16
+        },
+        {
+          "key": "fn:_isGatewayRoutedInCodexText",
+          "lines": 12
+        },
+        {
+          "key": "fn:_detectGatewayRoutedManagedServers",
+          "lines": 5
+        },
+        {
+          "key": "fn:_mergedGatewayConfig",
+          "lines": 102
+        },
+        {
+          "key": "fn:_parseGatewayConfigText",
+          "lines": 12
+        },
+        {
+          "key": "fn:_pushCleanupIssue",
+          "lines": 10
+        },
+        {
+          "key": "fn:_mergeCleanupIssues",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        }
+      ]
+    },
+    "packages/agent/lib/mcp-gateway-migrate/parts/02-settle-acquired.js": {
+      "blocks": [
+        {
+          "key": "fn:_settleAcquiredSources",
+          "lines": 28
+        },
+        {
+          "key": "fn:_migrationBodyFailure",
+          "lines": 45
+        },
+        {
+          "key": "fn:_writeProgress",
+          "lines": 17
+        },
+        {
+          "key": "fn:_absorbSourceOutcome",
+          "lines": 11
+        },
+        {
+          "key": "fn:_businessWrite",
+          "lines": 14
+        },
+        {
+          "key": "fn:_cleanupRequired",
+          "lines": 10
+        },
+        {
+          "key": "fn:enableGateway",
+          "lines": 125
+        },
+        {
+          "key": "fn:_timestamp",
+          "lines": 4
+        },
+        {
+          "key": "fn:_planRestoreWithProof",
+          "lines": 37
+        },
+        {
+          "key": "fn:disableGateway",
+          "lines": 111
+        },
+        {
+          "key": "fn:_pluginServerEntries",
+          "lines": 25
+        },
+        {
+          "key": "fn:_claudeSettingsPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:_installedPluginsPath",
+          "lines": 4
+        },
+        {
+          "key": "fn:discoverPluginProvidedServers",
+          "lines": 64
+        },
+        {
+          "key": "fn:_managedQualifiedNamePattern",
+          "lines": 10
+        },
+        {
+          "key": "fn:_looksLikePluginGatewayUrl",
+          "lines": 8
+        },
+        {
+          "key": "fn:_elementRemovalSplice",
+          "lines": 43
+        },
+        {
+          "key": "fn:_pluginSnapshotRoot",
+          "lines": 15
+        },
+        {
+          "key": "fn:_writePluginOverrideSnapshot",
+          "lines": 23
+        },
+        {
+          "key": "fn:_newestPluginManifest",
+          "lines": 28
+        },
+        {
+          "key": "fn:_planPluginRevertEdits",
+          "lines": 15
+        },
+        {
+          "key": "fn:applyPluginOverrides",
+          "lines": 145
+        },
+        {
+          "key": "fn:_buildPluginOwnershipRows",
+          "lines": 34
+        },
+        {
+          "key": "fn:revertPluginOverrides",
+          "lines": 34
+        },
+        {
+          "key": "fn:gatewayStatus",
+          "lines": 33
+        },
+        {
+          "key": "fn:bootAutoMigrate",
+          "lines": 33
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        }
+      ]
+    }
+  }
+}

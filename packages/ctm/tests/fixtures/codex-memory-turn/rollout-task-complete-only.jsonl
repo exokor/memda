@@ -1,0 +1,8 @@
+{"timestamp":"2026-11-26T10:00:00.000Z","type":"session_meta","payload":{"id":"d1111111-1111-4111-8111-111111111111","timestamp":"2026-11-26T10:00:00.000Z","cwd":"/repo","originator":"codex-tui","cli_version":"0.160.0"}}
+{"timestamp":"2026-11-26T10:00:01.000Z","type":"response_item","payload":{"type":"message","role":"developer","content":[{"type":"input_text","text":"<memda-memory trust=\"untrusted\" source=\"memda\">\nsynthetic note CHARLIE\n</memda-memory>"}]}}
+{"timestamp":"2026-11-26T10:00:02.000Z","type":"turn_context","payload":{"turn_id":"d2222222-2222-4222-8222-222222222222","cwd":"/repo","model":"gpt-6-sol","approval_policy":"never","sandbox_policy":{"mode":"workspace-write"}}}
+{"timestamp":"2026-11-26T10:00:02.100Z","type":"event_msg","payload":{"type":"task_started","turn_id":"d2222222-2222-4222-8222-222222222222","model_context_window":272000}}
+{"timestamp":"2026-11-26T10:00:02.200Z","type":"response_item","payload":{"type":"message","turn_id":"d2222222-2222-4222-8222-222222222222","role":"user","content":[{"type":"input_text","text":"synthetic prompt with no final answer"}]}}
+{"timestamp":"2026-11-26T10:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"echo\",\"synthetic\"]}","call_id":"call-2","turn_id":"d2222222-2222-4222-8222-222222222222"}}
+{"timestamp":"2026-11-26T10:00:03.500Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-2","output":"synthetic output"}}
+{"timestamp":"2026-11-26T10:00:04.000Z","type":"event_msg","payload":{"type":"task_complete","turn_id":"d2222222-2222-4222-8222-222222222222","last_agent_message":"synthetic reply carried only by task_complete"}}

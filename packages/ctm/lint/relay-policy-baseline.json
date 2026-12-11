@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "//": "Relay traffic: the peer-dial purpose budget. One row for each relay-dial site bin/relay-policy-lint.js reports that does NOT declare a registered purpose. Rows are keyed by file + enclosing function name, never by line, so an edit above a site does not churn them. `keep` = the flagged node declares no purpose of its own because the purpose genuinely arrives from the caller or through a spread — nothing is owed here. `pending` = a purpose is still owed on that dial path, and the reason says where. The count may only shrink: `ceiling` is the ratchet and --write-baseline refuses to grow it without --force. A row whose site no longer exists fails as stale. lib/box-replica-transport.js is NOT here: its dial declares `purpose: REPLICA_PURPOSE`, which the lint resolves through the file's string const (and through its pass-through `dial` alias, checked at the call site).",
+  "ceiling": 9,
+  "rows": [
+    {
+      "file": "lib/api/machine-directory-pairing.js",
+      "function": "_fetchJson",
+      "status": "pending",
+      "reason": "Other dial site: this helper builds its OWN init (method/headers/body/signal) and dials `peerFetch(url, init, …)` on the pinned path, so the dial declares no purpose and its callers (identity probe, join hand-off, roster, pairing push) pass none. Declare the purpose-registry entry `peer-path:` here (or at each caller) so the sender guard names it."
+    },
+    {
+      "file": "lib/api/sessions/init/01.js",
+      "function": "fetchImpl",
+      "status": "keep",
+      "reason": "Composition-root injection of the row-pinned fetch into remote-session-forward (`(url, init) => S.peerRowFetch(url, init)`); it forwards the caller's init unchanged, so the feature belongs to the forwarder's own dial. Another dial site."
+    },
+    {
+      "file": "lib/hub-bridge-demand.js",
+      "function": "call",
+      "status": "pending",
+      "reason": "Other dial site: the demand POST builds an inline init with no purpose. Add the purpose-registry entry matching the demand op — `hub-bridge:<op>` (2 GiB for landing.forward, 1 GiB for fs.put, the interactive row otherwise)."
+    },
+    {
+      "file": "lib/hub-bridge-demand.js",
+      "function": "verifyTargetIdentity",
+      "status": "pending",
+      "reason": "Other dial site: the target-manifest GET builds an inline init with no purpose. Add purpose:'sync-manifest' (purpose registry, control, 128 MiB/day)."
+    },
+    {
+      "file": "lib/machine-registry/parts/01-probe-agent.js",
+      "function": "_getJsonBox",
+      "status": "keep",
+      "reason": "Correct as-is: the purpose arrives through the `lqWiring.probeRequestInit(pathname)` spread (purpose registry: `probe-`/`sync-manifest`). The lint cannot read a spread, so the site is listed rather than changed. Another dial site."
+    },
+    {
+      "file": "lib/remote-machine-proxy.js",
+      "function": "_dialMachineRequest",
+      "status": "pending",
+      "reason": "Other dial site: the flagged dial is `peerFetch(…, options, …)` where `options` is the local `requestOptions` variable, so no literal purpose can be read here. That init carries `purpose` ONLY when the caller passed one (`forwardMachineHttp({ …, purpose })` — lib/phone-owner-route.js passes `session-forward:remote-submissions`); every other caller passes nothing. Name the purpose-registry feature at those callers (`peer-path:`/`session-forward:`)."
+    },
+    {
+      "file": "server/init/13.js",
+      "function": "fetch",
+      "status": "keep",
+      "reason": "Composition-root injection for the population transport (`(url, init) => S.peerRowFetch(url, init)`); it forwards the caller's init unchanged, so the feature belongs to the population dial. Another dial site."
+    },
+    {
+      "file": "server/init/13.js",
+      "function": "fetchImpl",
+      "status": "keep",
+      "reason": "Three composition-root injections of the row-pinned fetch (population-data, population-history and reach); each forwards its caller's init unchanged, so none declares a purpose of its own (they share one row: the key is file + function, not line). Another dial site."
+    },
+    {
+      "file": "server/parts/12-golive-preflight.js",
+      "function": "_fetchGolivePeerSummary",
+      "status": "pending",
+      "reason": "Other dial site: this function dials the peer manifest itself — `fetchImpl(`${peer.url}/api/sync/manifest`, { method: 'GET', headers, signal })` — with no purpose, so add purpose:'sync-manifest'. The lint flags the pass-through picker above it (`pinnedFetch = row ? (url, init) => S.peerRowFetch(url, init) : null`) and cannot see the dial itself, because it goes through the local `fetchImpl` alias."
+    }
+  ]
+}

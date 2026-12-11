@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/golive-plan.js",
+  "kind": "cjs",
+  "sourceSha256": "d57c851834827770d701fe42a58d6bf0bfcbe291932c4b8b64f763fb4bc62fe6",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/golive-plan",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "stateFilePath",
+        "defaultStepState",
+        "defaultState",
+        "loadState",
+        "saveState",
+        "recordEvidenceHistory",
+        "verified",
+        "pendingResult",
+        "failedResult",
+        "userAction",
+        "errMessage",
+        "safeCall",
+        "golivenBackupsDir",
+        "listGoliveSnapshots",
+        "snapshotTimestampMs",
+        "isoToSnapshotName",
+        "defaultCopyLiveDb",
+        "verifyPreflight",
+        "runPreflight",
+        "routerCheckScanNote",
+        "verifyRouterCheck",
+        "runRouterCheck",
+        "verifyIdentityLock",
+        "runIdentityLock",
+        "verifyPrivatePath",
+        "runPrivatePath",
+        "resolveTunnelDeps",
+        "verifyTunnelSignin",
+        "runTunnelSignin",
+        "verifyTunnelCreate",
+        "runTunnelCreate",
+        "verifyOriginLock",
+        "runOriginLock",
+        "verifyPairPasskey",
+        "runPairPasskey",
+        "priorStepsSettled",
+        "verifyAcceptance",
+        "runAcceptance",
+        "redactGolivePlanSteps",
+        "normalizeDeps",
+        "stepTitle",
+        "createGolivePlan"
+      ],
+      "ranges": [
+        [
+          57,
+          65
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          69,
+          80
+        ],
+        [
+          80,
+          102
+        ],
+        [
+          102,
+          108
+        ],
+        [
+          108,
+          114
+        ],
+        [
+          114,
+          122
+        ],
+        [
+          122,
+          126
+        ],
+        [
+          126,
+          130
+        ],
+        [
+          130,
+          134
+        ],
+        [
+          134,
+          138
+        ],
+        [
+          138,
+          147
+        ],
+        [
+          147,
+          155
+        ],
+        [
+          155,
+          170
+        ],
+        [
+          170,
+          179
+        ],
+        [
+          179,
+          183
+        ],
+        [
+          183,
+          186
+        ],
+        [
+          186,
+          221
+        ],
+        [
+          221,
+          293
+        ],
+        [
+          293,
+          310
+        ],
+        [
+          310,
+          326
+        ],
+        [
+          326,
+          352
+        ],
+        [
+          352,
+          390
+        ],
+        [
+          390,
+          402
+        ],
+        [
+          402,
+          458
+        ],
+        [
+          458,
+          469
+        ],
+        [
+          469,
+          506
+        ],
+        [
+          506,
+          546
+        ],
+        [
+          546,
+          560
+        ],
+        [
+          560,
+          599
+        ],
+        [
+          599,
+          609
+        ],
+        [
+          609,
+          645
+        ],
+        [
+          645,
+          660
+        ],
+        [
+          660,
+          688
+        ],
+        [
+          688,
+          695
+        ],
+        [
+          695,
+          703
+        ],
+        [
+          703,
+          760
+        ],
+        [
+          760,
+          766
+        ],
+        [
+          782,
+          802
+        ],
+        [
+          802,
+          814
+        ],
+        [
+          814,
+          821
+        ],
+        [
+          821,
+          960
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          34
+        ],
+        [
+          34,
+          46
+        ],
+        [
+          46,
+          51
+        ],
+        [
+          51,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          766,
+          782
+        ],
+        [
+          960,
+          971
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "atomicWriteFileSync",
+      "STEP_IDS",
+      "STEP_TITLES",
+      "STATUSES",
+      "GOLIVE_SNAPSHOT_FRESH_MS",
+      "STEP_HANDLERS"
+    ],
+    "pure": [
+      "path",
+      "fsDefault",
+      "MEMDA_TUNNEL_SIGNIN_TITLE",
+      "MAX_EVIDENCE_HISTORY",
+      "GOLIVE_SNAPSHOT_DIR_RE",
+      "GOLIVE_SNAPSHOT_RETAIN"
+    ],
+    "kinds": {
+      "path": "const",
+      "fsDefault": "const",
+      "atomicWriteFileSync": "const",
+      "STEP_IDS": "const",
+      "STEP_TITLES": "const",
+      "MEMDA_TUNNEL_SIGNIN_TITLE": "const",
+      "STATUSES": "const",
+      "MAX_EVIDENCE_HISTORY": "const",
+      "GOLIVE_SNAPSHOT_DIR_RE": "const",
+      "GOLIVE_SNAPSHOT_FRESH_MS": "const",
+      "GOLIVE_SNAPSHOT_RETAIN": "const",
+      "STEP_HANDLERS": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

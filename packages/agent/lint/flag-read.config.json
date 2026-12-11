@@ -1,0 +1,24 @@
+{
+  "projectRoot": "../../..",
+  "roots": [
+    "packages/agent",
+    "packages/shared/storage"
+  ],
+  "exclude": [
+    "packages/agent/tests",
+    "packages/agent/docs",
+    "packages/agent/node_modules",
+    "packages/agent/vendor",
+    "packages/agent/lint",
+    "packages/shared/storage/tests",
+    "packages/agent/tests-integration",
+    "packages/agent/tests-e2e",
+    "packages/agent/tests-slow"
+  ],
+  "prefixes": [
+    "CTM",
+    "MEMDA",
+    "MEMDA"
+  ],
+  "baselinePath": "flag-read-baseline.json"
+}

@@ -1,0 +1,949 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "file": "tests/mdm-kit.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "repo-root-join-lint requires binScript() for the bin dir (tools/ in the OSS layout), so the kit is required through it; the one module it resolves is declared here",
+      "resolves": [
+        "tools/mdm/mdm-kit.js"
+      ]
+    },
+    {
+      "file": "packages/agent/tests-integration/task-router.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the CTM project dir comes from bin/lib-repo-layout.js#projectDirs (never a literal), so the graph carries the edge to the broker this test drives (task-routing)",
+      "resolves": [
+        "packages/ctm/lib/agent-memory-broker.js"
+      ]
+    },
+    {
+      "file": "tools/bg-task-census.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "OSS layout: require(require.resolve('better-sqlite3', { paths: [<layout-derived agent dir>, <repo root>] })) -- an out-of-repo node_modules package found from this tree's own dirs (hoisted to the root in the export), so there is no in-repo JS resolves universe to declare."
+    },
+    {
+      "file": "tools/capability-census.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/dangling-global-lint/init/01.js",
+      "line": 89,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/dynamic-require-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/flag-reaper.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/flag-registry-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/flag-sweep.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/generate-model-identity-golden.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/generate-route-golden.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/generate-ws-golden.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/migrate.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/test-bundle-entry.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/test-hygiene-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/test-impact-graph.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tools/write-build-info.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/approval-delivery-truth-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/flip-read-census-preload.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/generate-ws-client-live-golden.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/generate-ws-client-wake-golden.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/occluding-dom-writer-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/render-ungated-lint.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/bin/run-test-suite.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/lib/feature-seam-health.js",
+      "line": 69,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/lib/server-config.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/lib/runtime-interaction-action-resolver.js",
+      "line": 37,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/lib/memda-deps-repair.js",
+      "line": 34,
+      "kind": "resolves",
+      "resolves": [
+        "tools/deps-doctor.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/lib/memda-supervisor.js",
+      "line": 48,
+      "kind": "resolves",
+      "resolves": [
+        "tools/deps-doctor.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/lib/memda-native-health.js",
+      "line": 187,
+      "kind": "resolves",
+      "resolves": [
+        "tools/deps-doctor.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/public/m/app.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/server/parts/07-dispatch-mobile.js",
+      "line": 15,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/telemetry.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/tests-e2e/mcp-gateway-services-status.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/memda-supervisor-deps-e2e.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/brand-window-key-inventory.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "The base-schema fixture loads the agent project's brain test helper and brain module through require(path.join(REPO_ROOT, resolveAgentDir(__dirname), ...)) -- a layout-derived computed specifier the static walk cannot follow (the tree renames the agent directory in the OSS export, so no literal may be spelled). Declared so the planner keeps the edge to the real modules in both layouts."
+    },
+    {
+      "file": "packages/ctm/tests-integration/approval-durable-answer.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/approval-rule-retirement-migration.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/capture-pty-sanitize.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-reconcile-budget.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/db-hardening.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "five require(path.join(repoRoot, \"lib\", \"db-integrity-probe\")) sites (re-added on main); declared so the graph carries the edge",
+      "resolves": [
+        "packages/ctm/lib/db-integrity-probe.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/tests-integration/desktop-fork-convert.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/freeze-telemetry-report.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/main-db-census.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/oauth-proxy-secret-lifecycle.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/llm/oauth-proxy-client-secret.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/tests-integration/main-write-caller-hint-lazy.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/mainloop-sync-io-lint.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/row-serializer-perf-equivalence.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/verify-frame-content-batched-walk.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/memda-history-catchup-churn.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/wp2-gate-meta.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests-integration/wp5-memda-import-liveness.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/apply-span.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/auth-rules.02.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/conv-foreground-failsoft.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/conversation-image-echo-turn.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/conversation-provenance-lint.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "lint test requiring a fixture by computed path; self-selects."
+    },
+    {
+      "file": "packages/ctm/tests/conversation-read-contract.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/conversation-storage-contract.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/ctm-session-owner-stub.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "Requires the REAL db.js through a resolved specifier so the unit-tier file can drive getCtmSessionOwnerRow against a cloned temp DB; same shape as tests/decide-approval.test.js"
+    },
+    {
+      "file": "packages/ctm/tests/decide-approval.test/init/01.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/decide-approval.test/init/03.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/error-sink.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/kernel-diag-log-characterization.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/lane-trial-checkpoint.test/init/01.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "The checkpoint door's Memda tool test loads the agent project's program-tools registry through require(path.join(resolveAgentDir(__dirname), 'lib', 'program-tools.js')). The agent project directory comes from shared/repo-root.js resolveAgentDir (bin/layout-literal-lint.js forbids spelling it), so the specifier is computed and the static walk cannot follow it. Declared so the planner keeps the edge to the real tool registry.",
+      "resolves": [
+        "packages/agent/lib/program-tools.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/tests/manual/codex-paste-burst-control.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/message-renderer-meta-cards.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/message-renderer-memda-error.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/network-guard-entrypoint-arming.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/render-parity.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/state-sync-receipt-test-hook.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/stream-view-prime.test/init/01.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/stream-view-prime.test/init/07.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/public/js/conversation-timeline-store.js"
+      ],
+      "note": "Explicit target of init/07's entry-relative forwarded require; the family ownership test derives its literal path and verifies execution reach."
+    },
+    {
+      "file": "packages/ctm/tests/terminal-input-facts-are-transport-only.server.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/turn-step-model.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/memda-checkpoint-read-cap.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/memda-checkpoint-text-cap.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/memda-history-catchup-contract.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/memda-session-rows-catchup-reconcile.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/memda-tool-card-fold.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/tests/typing-producer-schedule.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/shared/storage/schema-port.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "The runtime schema port moved out of the excluded shared/storage/dev tree into this public owner. Its two computed sites are the loadPgPool/loadDatabase fallbacks, require(require.resolve('pg'|'better-sqlite3', { paths: [...] })): out-of-repo node_modules trees, so there is no in-repo JS resolves universe to declare."
+    },
+    {
+      "file": "tests/bg-task-census.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "OSS layout: require(require.resolve('better-sqlite3', { paths: [<layout-derived agent dir>, <repo root>] })) -- an out-of-repo node_modules package found from this tree's own dirs (hoisted to the root in the export), so there is no in-repo JS resolves universe to declare."
+    },
+    {
+      "file": "tests/fixtures/split-file/roundtrip/run-fixture.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "tests/focused-select-drift-contracts.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/mcp-tool-annotations.js"
+      ],
+      "note": "The drift guard loads the agent project's tool-table annotation module and reads the module's require() children from the require cache. The agent directory comes from bin/lib-repo-layout.js#projectDirs (never a literal -- the OSS export renames it), so the specifier is computed and the static walk cannot follow it; declared so the planner keeps the edge to the real annotation module in both layouts (same shape as the memda/tests-integration/task-router.test.js entry)."
+    },
+    {
+      "file": "packages/agent/adapters/registry.js",
+      "line": 157,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/adapters/*.js"
+      ]
+    },
+    {
+      "file": "packages/agent/channels/registry.js",
+      "line": 147,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/channels/*.js"
+      ]
+    },
+    {
+      "file": "packages/agent/coding/hooks/plugin-loader.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/coding/prompt-capabilities.js",
+      "line": 648,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/coding/user-hooks.js",
+      "line": 134,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/lib/boot-preflight.js",
+      "line": 81,
+      "kind": "resolves",
+      "resolves": [
+        "tools/deps-doctor.js"
+      ]
+    },
+    {
+      "file": "packages/agent/llm/registry.js",
+      "line": 194,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/llm/*.js"
+      ]
+    },
+    {
+      "file": "packages/agent/scripts/db-optimize/migrate.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/scripts/db-optimize/recall-eval.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/scripts/probe-openai-tool-turn-effort.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/skills/_bundled/coding-agent/run.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/coding-orchestrator.js",
+        "packages/agent/brain.js",
+        "packages/agent/coding-context.js",
+        "packages/agent/coding/**/*.js"
+      ]
+    },
+    {
+      "file": "packages/agent/skills/_bundled/google-calendar/run.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/brain.js"
+      ]
+    },
+    {
+      "file": "packages/agent/skills/_bundled/gws-workspace/run.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/brain.js"
+      ]
+    },
+    {
+      "file": "packages/agent/tests-e2e/ctm-context-client.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/lib/github-session-context.js",
+        "packages/ctm/lib/api/github-account-sessions.js"
+      ],
+      "note": "Composed acceptance world: the test composition root loads the REAL CTM session-selector service and session-route factories through require(path.join(REPO_ROOT, projectDirs(REPO_ROOT).ctm, 'lib/github-session-context.js' | 'lib/api/github-account-sessions.js')) -- a layout-derived computed specifier the static walk cannot follow. Declared so the planner keeps the edge to both real modules. The fixture helper imports no CTM module (it receives these refs in options.ctm) and the installer regression test reads the module the production launch path already loaded from require.cache, so neither of those needs a declaration."
+    },
+    {
+      "file": "packages/agent/tests-e2e/local-model-keepalive.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-e2e/pressure-unload.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/agent-shell-env.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/agents-md-bootstrap.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-live-guard-wp18.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/deps-doctor.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/execution-grant-portability.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/foreground-contract.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/frontend-validator-capability-skip.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/gws-agent-routing-replay.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/gws-byo-profile.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/gws-profile-api-contract.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/host-capabilities.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/job-placement.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "OSS layout: require(require.resolve('acorn', { paths: [<layout-derived ctm dir>, <repo root>] })) -- an out-of-repo node_modules package found from this tree's own dirs (hoisted to the root in the export), so there is no in-repo JS resolves universe to declare."
+    },
+    {
+      "file": "packages/agent/tests-integration/mcp-session-memory.test/init/02.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/lib/conversation-store-v2.js"
+      ],
+      "note": "The CTM fixture builds its task-manager.db with the REAL conversation-store-v2 schema -- require(path.join(REPO_ROOT, projectDirs(REPO_ROOT).ctm, 'lib/conversation-store-v2')), a layout-derived computed specifier the static walk cannot follow. Declared so the planner keeps the edge to the real module (schema is never fabricated or copied)."
+    },
+    {
+      "file": "packages/agent/tests-integration/rule-host-hygiene.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/slack-api-cleared-alerts.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests-integration/slack-owner-repair.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/capability-declaration-parity.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/claude-cli-session-id-uuid.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/coding-stop-reason-coverage.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/coding-turn-budget.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/helpers/temp-brain-db.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/provider-message-guard.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/provider-transport.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/redrive-winnability.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/run-hermetic-lib.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/tests/wp6-verification-ladder-once.test.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/workers/mcp-gateway-process.js",
+      "line": 342,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/ctm/server/parts/07-dispatch-mobile.js",
+      "line": 15,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/channels/registry.js",
+      "line": 147,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/coding/prompt-capabilities.js",
+      "line": 648,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/coding/user-hooks.js",
+      "line": 134,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/llm/registry.js",
+      "line": 194,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/scripts/db-optimize/migrate.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/scripts/db-optimize/recall-eval.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/skills/_bundled/coding-agent/run.js",
+      "line": 0,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/skills/_bundled/google-calendar/run.js",
+      "line": 69,
+      "kind": "argument"
+    },
+    {
+      "file": "packages/agent/skills/_bundled/gws-workspace/run.js",
+      "line": 387,
+      "kind": "argument"
+    },
+    {
+      "file": "tests-integration/test-gate-plan-base.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/tests/helpers/detached-fixture-env.js"
+      ],
+      "note": "The fixture resolves the CTM helper through projectDirs().ctm in both source and export layouts; preserve the actual helper dependency in the test plan."
+    },
+    {
+      "file": "tests-integration/split-file-rebase.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "Loads actual graph and state-call fixture modules under generated temporary roots; no repository execution target can be named for those isolated copies."
+    },
+    {
+      "file": "packages/ctm/tests-integration/fleet-update-status.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/agent/brain/agent-memory.js",
+        "packages/agent/brain/agent-memory-recall.js",
+        "packages/agent/lib/mcp-usage.js",
+        "packages/agent/brain/current-state-memory.js"
+      ],
+      "note": "Cross-project production modules resolved through the canonical workspace layout; preserve static planner edges in both repository layouts."
+    },
+    {
+      "file": "packages/agent/tests-integration/helpers/agent-memory-history-replay-contracts.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/lib/agent-memory-broker.js"
+      ],
+      "note": "Cross-project production modules resolved through the canonical workspace layout; preserve static planner edges in both repository layouts."
+    },
+    {
+      "file": "tests-integration/gate-hooks-inconclusive.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "require(path.join(REPO_ROOT, \"tooling\", \"core-path\", \"fixture.js\")) only when the tree carries it: the nightly cases skip where the helper is absent. Computed so this test keeps no static require of a generated file (oss-isolation)."
+    },
+    {
+      "file": "packages/ctm/bin/frontend-source.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "V2 browser frontend API requires the caller-supplied physical CommonJS entry after exact manifest entry-role resolution; never compiles normalized logical text as deployed source."
+    },
+    {
+      "file": "packages/ctm/tests/source-slice-logical.test.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "Synthetic browser frontend fixture paths are generated under os.tmpdir and required to assert real Node cache/filename behavior; caller-created fixture arguments, not repository source discovery."
+    },
+    {
+      "file": "packages/shared/plugin-host/index/parts/02-run-credential.js",
+      "line": 96,
+      "kind": "argument",
+      "note": "Plugin host: activateOne() requires the plugin module path resolved from ~/.memda/config.json `plugins`, MEMDA_PLUGINS, or an in-tree <repo>/plugins/*/ directory (resolvePluginSpec / inTreePluginDirs). Plugins are not part of this package's require graph, so there is no in-repo resolves universe to declare."
+    },
+    {
+      "file": "tools/lint-result-store.js",
+      "line": 0,
+      "kind": "argument",
+      "note": "resolveWorkspaceRequire: require.resolve(<bare specifier parsed from a closure file>, { paths: [<that file's dir>] }) only RESOLVES (never loads) a script's own require edge, to keep a workspace-package file (its real path inside the repo, outside node_modules/) in the lint store's closure; the specifier is the scanned file's, so there is no fixed resolves universe to declare."
+    },
+    {
+      "file": "packages/installer/lib/plugins.js",
+      "line": 23,
+      "kind": "argument",
+      "note": "resolveEngine(source): require(candidate) loads the plugin-install engine of an INSTALLED core (source is the install directory, outside this tree), so there is no in-repo resolves universe to declare. Declared because bin/dynamic-require-lint.js scans the `installer` root -- the package the export ships as packages/installer."
+    },
+    {
+      "file": "packages/installer/lib/doctor.js",
+      "line": 170,
+      "kind": "argument",
+      "note": "resolvePluginHost(source): require(candidate) loads the plugin host of an INSTALLED core (source is the install directory, outside this tree) so the plugin-config-brand check asks the host's own legacyConfigHint rule; the dev-tree fallback is shared/plugin-host/index.js. Same seam as lib/plugins.js resolveEngine."
+    },
+    {
+      "file": "packages/installer/tests/cutover-agent-repoint.test.js",
+      "line": 319,
+      "kind": "argument",
+      "note": "The composition root loads the REAL CTM resume-cwd module through require(path.join(REPO_ROOT, projectDirs().ctm, 'lib', 'resume-cwd.js')) -- a layout-derived computed specifier the static walk cannot follow. Declared so the planner keeps the edge to the real module in both layouts."
+    },
+    {
+      "file": "packages/installer/tests/migrate-brain-sync-ids.test.js",
+      "line": 65,
+      "kind": "argument",
+      "note": "The test loads the REAL agent reader of the local brain origin id (brain/brain-sync-store localBrainInstanceId) through require(path.join(REPO_ROOT, AGENT_DIR, ...)), AGENT_DIR from projectDirs() -- a layout-derived computed specifier the static walk cannot follow. Declared so the planner keeps the edge to the real module in both layouts."
+    },
+    {
+      "file": "packages/ctm/tests/self-restart-agent-parity.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "One stored-prefs fixture is folded through Memda's real resolveDelegateArgs and its vendor ladder; the agent project directory comes from shared/repo-root.js resolveAgentDir (bin/layout-literal-lint.js forbids spelling it), so the two specifiers are computed and the static walk cannot follow them.",
+      "resolves": [
+        "packages/agent/llm/worker-delegate-args.js",
+        "packages/agent/llm/delegate-vendor-default.js"
+      ]
+    },
+    {
+      "file": "packages/ctm/tests/agent-memory-broker-deadline-arg.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "The ordering test loads Memda's planner budget through require(path.join(AGENT_DIR, 'memory', 'memory-planner.js')), AGENT_DIR from shared/repo-root.js resolveAgentDir (bin/layout-literal-lint.js forbids spelling the directory), so the specifier is computed and the static walk cannot follow it. Declared so the planner keeps the edge to the real planner module in both layouts.",
+      "resolves": [
+        "packages/agent/memory/memory-planner.js"
+      ]
+    },
+    {
+      "file": "tests-integration/bounded-group-drain.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the CTM project dir comes from bin/lib-repo-layout.js#projectDirs (never a literal), so the graph carries the edge to the restart-inhibitor registry this test reads (restart-no-interrupt)",
+      "resolves": [
+        "packages/ctm/lib/restart-inhibitors.js"
+      ]
+    },
+    {
+      "file": "tests/durable-job.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the CTM project dir comes from bin/lib-repo-layout.js#projectDirs (never a literal), so the graph carries the edge to the restart-inhibitor registry this test reads (restart-no-interrupt)",
+      "resolves": [
+        "packages/ctm/lib/restart-inhibitors.js"
+      ]
+    },
+    {
+      "file": "packages/installer/tests/migrate-github-profiles-carry.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the agent project dir comes from bin/lib-repo-layout.js#projectDirs (never a literal), so the graph carries the edge to the GitHub account store this test drives",
+      "resolves": [
+        "packages/agent/github/accounts.js"
+      ]
+    },
+    {
+      "file": "packages/installer/tests/migrate-github-accounts-carry.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the agent and ctm project dirs come from bin/lib-repo-layout.js#projectDirs (never a literal) so the run stays inside this checkout; the graph carries the edges to the GitHub account store this test loads and the cutover repair tool it runs",
+      "resolves": [
+        "packages/agent/github/accounts.js",
+        "packages/ctm/bin/repair-cutover-identity.js"
+      ]
+    },
+    {
+      "file": "packages/installer/tests/cutover-switch-landing-identity.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "note": "the ctm project dir comes from bin/lib-repo-layout.js#projectDirs (never a literal), so the test's path.join(REPO_ROOT, CTM_DIR, 'lib', 'machine-pool') is not statically analyzable; the graph carries the edge to the pool roster reader the switch's identity assertions use",
+      "resolves": [
+        "packages/ctm/lib/machine-pool.js"
+      ]
+    },
+    {
+      "file": "tests/helpers/fixture-tree.js",
+      "line": 123,
+      "kind": "argument",
+      "note": "resolveWorkspaceSpecifier: require.resolve(<specifier read from a fixture source file>, { paths: [<that file dir>] }) follows a workspace specifier (@memda/*) back into the repo for the closure walk; the specifier is data from the walked tree, so there is no fixed resolves universe. It resolves only, never loads."
+    },
+    {
+      "file": "tests/dev-refresh-copy.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/bin/conversation-storage-auto-migration-lib.js",
+        "packages/ctm/bin/conversation-storage-service-entry-lib.js",
+        "packages/ctm/lib/conversation-storage-migration-status.js"
+      ],
+      "note": "disk-leak-fixes: the dev refresh test loads the REAL conversation-storage-v2 migration modules through require(path.join(<resolveCtmDir()/projectBinDir()>, ...)) -- layout-literal-lint forbids spelling the CTM project or bin dir, so the specifier is computed. Declared so the planner keeps the edge to the real modules."
+    },
+    {
+      "file": "tests-integration/dev-refresh-journal.test.js",
+      "line": 0,
+      "kind": "resolves",
+      "resolves": [
+        "packages/ctm/bin/conversation-storage-auto-migration-lib.js",
+        "packages/ctm/bin/conversation-storage-service-entry-lib.js"
+      ],
+      "note": "disk-leak-fixes: the dev refresh test loads the REAL conversation-storage-v2 migration modules through require(path.join(<resolveCtmDir()/projectBinDir()>, ...)) -- layout-literal-lint forbids spelling the CTM project or bin dir, so the specifier is computed. Declared so the planner keeps the edge to the real modules."
+    }
+  ]
+}

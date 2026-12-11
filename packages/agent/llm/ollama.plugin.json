@@ -1,0 +1,23 @@
+{
+  "id": "ollama",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Local Ollama runtime (Apple Silicon flash-attention enabled)",
+  "entry": "./ollama.js",
+  "factoryExport": "createOllamaProvider",
+  "label": "Ollama (local)",
+  "defaultModel": "gemma4:e4b",
+  "modelPrefixes": [],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": false,
+    "thinking": true,
+    "streaming": true,
+    "local": true
+  },
+  "requires": {
+    "envOneOf": []
+  }
+}

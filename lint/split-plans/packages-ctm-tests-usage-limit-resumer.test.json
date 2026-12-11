@@ -1,0 +1,219 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/usage-limit-resumer.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          67
+        ],
+        [
+          67,
+          77
+        ],
+        [
+          145,
+          218
+        ],
+        [
+          218,
+          269
+        ],
+        [
+          269,
+          313
+        ],
+        [
+          313,
+          337
+        ],
+        [
+          337,
+          380
+        ],
+        [
+          380,
+          398
+        ],
+        [
+          398,
+          418
+        ],
+        [
+          418,
+          426
+        ],
+        [
+          426,
+          463
+        ],
+        [
+          463,
+          500
+        ],
+        [
+          500,
+          514
+        ],
+        [
+          514,
+          527
+        ],
+        [
+          527,
+          562
+        ],
+        [
+          562,
+          567
+        ],
+        [
+          567,
+          572
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          572,
+          1241
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/usage-limit-resumer.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmakeWorld",
+      "id": "01-make-world",
+      "names": [
+        "makeWorld",
+        "makeResumer"
+      ],
+      "ranges": [
+        [
+          77,
+          127
+        ],
+        [
+          127,
+          145
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "6ae6402a849e9ee0770e826626a34efb399258c63e3358176653795be07d470e",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "RESUME_BATCH",
+      "RESUME_GAP_MS",
+      "CONFIRM_MS",
+      "HUMAN_VETO_MS",
+      "RESET_GRACE_MS",
+      "SELF_CONTINUE_GRACE_MS",
+      "IDENTITY_POLL_MS",
+      "STEP",
+      "planSteps",
+      "createUsageLimitResumer",
+      "createUsageLimitEpisodes",
+      "episodeKeyOf",
+      "createUsageLimitService",
+      "createSessionViews",
+      "buildReadScreen",
+      "TICK_MIN_MS",
+      "LABEL_PREFIX",
+      "excerptLineOf",
+      "adapterFor",
+      "PLAIN",
+      "SELF"
+    ],
+    "kinds": {
+      "CONFIRM_MS": "const",
+      "HUMAN_VETO_MS": "const",
+      "IDENTITY_POLL_MS": "const",
+      "LABEL_PREFIX": "const",
+      "PLAIN": "const",
+      "RESET_GRACE_MS": "const",
+      "RESUME_BATCH": "const",
+      "RESUME_GAP_MS": "const",
+      "SELF": "const",
+      "SELF_CONTINUE_GRACE_MS": "const",
+      "STEP": "const",
+      "TICK_MIN_MS": "const",
+      "adapterFor": "const",
+      "assert": "const",
+      "buildReadScreen": "const",
+      "createSessionViews": "const",
+      "createUsageLimitEpisodes": "const",
+      "createUsageLimitResumer": "const",
+      "createUsageLimitService": "const",
+      "describe": "const",
+      "episodeKeyOf": "const",
+      "excerptLineOf": "const",
+      "planSteps": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

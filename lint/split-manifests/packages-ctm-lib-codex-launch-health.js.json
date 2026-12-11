@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-launch-health.js",
+  "kind": "cjs",
+  "planSha256": "2b2a557cd37e4523906042f5e0daa0a2b6fdf6f82749fafd2f1339b96c67bab7",
+  "state": "packages/ctm/lib/codex-launch-health/state.js",
+  "files": [
+    "packages/ctm/lib/codex-launch-health.js",
+    "packages/ctm/lib/codex-launch-health/state.js",
+    "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "packages/ctm/lib/codex-launch-health/init/01.js"
+  ],
+  "names": {
+    "isCodexCommand": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexHome": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "readText": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseTomlDottedKeySegments": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseTomlTableHeader": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "stripTomlComment": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseTomlScalar": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseCodexMcpServers": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexMcpConfigPath": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "readCodexMcpServers": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "stripAnsi": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "extractCodexMcpFailures": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "sanitizeFailureSample": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "getFailureState": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "setFailureState": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "recordCodexMcpFailuresFromOutput": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "pruneFailureState": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "isOptionalRemoteMcpServer": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "quarantineTtlForReason": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "remediationForFailure": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "describeDisabledMcpServers": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "shouldAutoDisableFailure": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "tomlBareKey": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexProjectTrustConfigArg": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "isProjectTrustDisabled": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "isCodexHttpTransportEnabled": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexHttpTransportConfigArgs": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "argsContainCodexModelProviderOverride": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexProxyProviderArgs": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexWorkerProviderArgs": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "argsUseOssProvider": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "applyCodexHttpTransportOverride": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "applyCodexLeadDirectToolArgs": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "argsContainProjectTrustOverride": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "applyProjectTrustOverride": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "argsContainMcpOverride": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "applyLearnedMcpFailureOverrides": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "missingRequiredMcpEnv": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "applyMissingMcpEnvOverrides": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseSkillMd": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "parseSkillDescription": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "shortenDescription": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "yamlDoubleQuoted": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "replaceSkillDescription": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "findSkillFiles": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "realpathOrSelf": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "uniqueExistingSkillRoots": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "codexSkillRepairRoots": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "skillRootSignature": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "skillRepairScanSignature": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "validateAndRepairCodexSkillCache": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "skillRepairRetryDelayMs": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "prepareCodexLaunch": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "mcpGatewayPortForProbe": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "httpProbeOk": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "defaultMcpGatewayProbe": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "defaultMemdaReadinessProbe": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "mcpReadinessGate": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+    "_resetCodexLaunchHealthState": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "isCodexCommand",
+      "originalLine": 33
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexHome",
+      "originalLine": 37
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "readText",
+      "originalLine": 44
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseTomlDottedKeySegments",
+      "originalLine": 48
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseTomlTableHeader",
+      "originalLine": 91
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "stripTomlComment",
+      "originalLine": 130
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseTomlScalar",
+      "originalLine": 157
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseCodexMcpServers",
+      "originalLine": 203
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexMcpConfigPath",
+      "originalLine": 244
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "readCodexMcpServers",
+      "originalLine": 251
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "stripAnsi",
+      "originalLine": 255
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "extractCodexMcpFailures",
+      "originalLine": 262
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "sanitizeFailureSample",
+      "originalLine": 293
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "getFailureState",
+      "originalLine": 305
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "setFailureState",
+      "originalLine": 314
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "recordCodexMcpFailuresFromOutput",
+      "originalLine": 324
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "pruneFailureState",
+      "originalLine": 345
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "isOptionalRemoteMcpServer",
+      "originalLine": 355
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "quarantineTtlForReason",
+      "originalLine": 360
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "remediationForFailure",
+      "originalLine": 367
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "describeDisabledMcpServers",
+      "originalLine": 382
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "shouldAutoDisableFailure",
+      "originalLine": 399
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "tomlBareKey",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexProjectTrustConfigArg",
+      "originalLine": 416
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "isProjectTrustDisabled",
+      "originalLine": 421
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "isCodexHttpTransportEnabled",
+      "originalLine": 426
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexHttpTransportConfigArgs",
+      "originalLine": 431
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "argsContainCodexModelProviderOverride",
+      "originalLine": 443
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexProxyProviderArgs",
+      "originalLine": 461
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexWorkerProviderArgs",
+      "originalLine": 489
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "argsUseOssProvider",
+      "originalLine": 508
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "applyCodexHttpTransportOverride",
+      "originalLine": 515
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "applyCodexLeadDirectToolArgs",
+      "originalLine": 534
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "argsContainProjectTrustOverride",
+      "originalLine": 548
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "applyProjectTrustOverride",
+      "originalLine": 558
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "argsContainMcpOverride",
+      "originalLine": 576
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "applyLearnedMcpFailureOverrides",
+      "originalLine": 585
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "missingRequiredMcpEnv",
+      "originalLine": 605
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "applyMissingMcpEnvOverrides",
+      "originalLine": 611
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseSkillMd",
+      "originalLine": 629
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "parseSkillDescription",
+      "originalLine": 641
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "shortenDescription",
+      "originalLine": 661
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "yamlDoubleQuoted",
+      "originalLine": 669
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "replaceSkillDescription",
+      "originalLine": 673
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "findSkillFiles",
+      "originalLine": 696
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "realpathOrSelf",
+      "originalLine": 720
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "uniqueExistingSkillRoots",
+      "originalLine": 724
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "codexSkillRepairRoots",
+      "originalLine": 738
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "skillRootSignature",
+      "originalLine": 747
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "skillRepairScanSignature",
+      "originalLine": 762
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "validateAndRepairCodexSkillCache",
+      "originalLine": 772
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "skillRepairRetryDelayMs",
+      "originalLine": 815
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "prepareCodexLaunch",
+      "originalLine": 824
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "mcpGatewayPortForProbe",
+      "originalLine": 886
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "httpProbeOk",
+      "originalLine": 891
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "defaultMcpGatewayProbe",
+      "originalLine": 917
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "defaultMemdaReadinessProbe",
+      "originalLine": 925
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "mcpReadinessGate",
+      "originalLine": 933
+    },
+    {
+      "file": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js",
+      "name": "_resetCodexLaunchHealthState",
+      "originalLine": 976
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,142 @@
+{
+  "_comment": "Heal-registry contract test. This is the checked-in inventory of every server-side self-heal in the state-sync/activation path, plus the reconciler ladder. tests/heal-registry-contract.test.js greps server.js + lib/state-sync/ for diagnostic-name literals matching the heal-ish pattern set (-heal, -autoheal, reconcile-action, force-, -recovery) and fails if a name shows up that is not listed in `diagnosticNames` below for SOME entry -- a future heal added outside the ladder (or a rename) shows up as a contract failure, not a silent gap.",
+  "_updateProcedure": "When you add or rename a diagnostic emitted by a self-heal in server.js or lib/state-sync/, add its literal name to the matching entry's `diagnosticNames` (or add a new entry if it is a genuinely new heal). Do NOT add a name just to silence the test -- if the identifier is not actually a rung of the attachment-reconciler ladder (lib/attachment-reconciler.js) or an explicitly-deleted legacy heal, that is the contract test doing its job; fix the wiring, not the manifest.",
+  "heals": [
+    {
+      "id": "lost-ack-sweep",
+      "description": "frame-emitter worker sweep: inFlightAge > stallMs sets ackSuppressed after 2 lost acks (rate-limit, not a heal action)",
+      "status": "legacy-retained",
+      "diagnosticNames": []
+    },
+    {
+      "id": "suppressed-re-probe",
+      "description": "frame-emitter worker: ackSuppressed re-probe keyframe (rate-limited)",
+      "status": "legacy-retained",
+      "diagnosticNames": []
+    },
+    {
+      "id": "rejected-epoch-bar",
+      "description": "frame-emitter: rejectedSurfaceEpoch latch -- blocks heals for that epoch permanently",
+      "status": "legacy-retained",
+      "diagnosticNames": []
+    },
+    {
+      "id": "forced-restore-hold-release",
+      "description": "REMOVED: the ack-stall watchdog no longer forces the restore hold open -- the hold already has its own bounded release (settle timer + backstop cap, lib/state-sync/restore-frame-hold.js). Entry kept as an audit trail.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "ack-stall-keyframe",
+      "description": "REMOVED: the ack-stall heal ladder (lib/state-sync/ack-stall-autoheal.js) is deleted -- the delivery path recovers on its own (the emitter forces a keyframe after 3s of a lost ack). Entry kept as an audit trail.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "heal-unpainted",
+      "description": "REMOVED: the keyframe rung this unpainted-timeout belonged to is deleted with the ack-stall heal ladder.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "reactivate",
+      "description": "REMOVED: the reactivate rung and armReactivateUnpaintedTimeout are deleted with the ack-stall heal ladder.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "fast-forward",
+      "description": "epoch-aware keyframe recomposition at the client's grid+identity; server.js effect shared by the sweep and the reconciler's fastForward rung",
+      "status": "reconciler-rung:fastForward",
+      "diagnosticNames": [
+        "state-sync-ack-stall-autoheal",
+        "reconciler-action"
+      ]
+    },
+    {
+      "id": "zombie-skip-escalate",
+      "description": "REMOVED: the zombie-skip-escalation ladder (lib/state-sync/zombie-heal-ladder.js) is deleted -- the delivery path never withholds frames for a hidden/gone client any more.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "zombie-unsubscribe",
+      "description": "REMOVED: same deletion as zombie-skip-escalate above -- applyZombieUnsubscribe survives only as attachment-teardown.js's own, unrelated departure-path helper.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "client-fence-4010",
+      "description": "REMOVED: the client fence (_fenceClient/_unfenceClient, ws._invalidBaseline/_fencedAt) and the 4010 close it could escalate to are deleted -- the fan-out never read the fence, so it was vestigial bookkeeping.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "forced-exhaustion-fence",
+      "description": "REMOVED: this terminal rung was already effectively dead code (lib/ack-stall-heal-state-episode.js's own comment); the ack-stall ladder it belonged to is now fully deleted.",
+      "status": "removed",
+      "diagnosticNames": []
+    },
+    {
+      "id": "reconcile-ladder",
+      "description": "lib/reconnect-reconcile-ladder.js visible-no-subscriber ladder",
+      "status": "legacy-retained",
+      "diagnosticNames": [
+        "reconnect-reconcile-action"
+      ]
+    },
+    {
+      "id": "geometry-converge",
+      "description": "_tryForceGeometryConvergence -- the only geometry mutation; now fired exclusively from the reconciler's converge-geometry rung via resolveWedgeRemediation",
+      "status": "reconciler-rung:geometry",
+      "diagnosticNames": [
+        "geometry-forced-convergence",
+        "reconnect-reconcile-action"
+      ]
+    },
+    {
+      "id": "projection-recovery",
+      "description": "REMOVED: lib/state-sync/frame-projection-recovery.js is deleted -- a projection failure is now diagnostic + skip + frame-undeliverable only, never a quarantine/recovery-keyframe. Entry kept (status: removed) as an audit trail rather than silently dropped; neither diagnostic name is emitted any more.",
+      "status": "removed",
+      "diagnosticNames": [
+        "terminal-frame-recovery-keyframe"
+      ]
+    },
+    {
+      "id": "v2-content-recovery",
+      "description": "REMOVED: the isV2ContentRecoveryConsumed diagnostic check in lib/ws/state-sync.js's handleKeyframeReq was diagnostic-only with no reader -- deleted. deliveredSurfaceEpoch itself still threads into contentRecoveryEpoch (lib/state-sync/pending-keyframe-registry.js still reads it), but this specific 'content-recovery-epoch-consumed' event is no longer emitted.",
+      "status": "removed",
+      "diagnosticNames": [
+        "content-recovery-epoch-consumed"
+      ]
+    },
+    {
+      "id": "reconciler-rungs",
+      "description": "lib/attachment-reconciler.js -- the ladder itself: fence-epoch / converge-geometry / fast-forward / teardown, one action per tick, shared jittered budget",
+      "status": "reconciler-rung:all",
+      "diagnosticNames": [
+        "reconciler-action",
+        "attachment-teardown-required"
+      ]
+    }
+  ],
+  "_outOfScopeComment": "Diagnostic names that pattern-match the heal-ish set but belong to a DIFFERENT subsystem entirely (not the state-sync/activation attachment ladder this manifest covers). Listed explicitly, with rationale, so the contract test stays honest about excluding them rather than silently widening its allowed set.",
+  "outOfScopeDiagnosticNames": [
+    {
+      "name": "codex-token-full-scan-recovery-failed",
+      "reason": "codex OAuth token full-scan repair (unrelated to terminal state-sync)"
+    },
+    {
+      "name": "remote-submission-heal-unmatched",
+      "reason": "phone prompt-submission durability heal found no matching prompt in the index or transcript tail (unrelated to terminal state-sync)"
+    },
+    {
+      "name": "source-recovery-environment-rejected",
+      "reason": "provider-history transition refuses recovery when the captured source environment owner does not match (unrelated to terminal state-sync)"
+    },
+    {
+      "name": "lead-source-recovery-resume-mismatch",
+      "reason": "provider-history transition refuses source relaunch when its resume identity does not match (unrelated to terminal state-sync)"
+    }
+  ]
+}

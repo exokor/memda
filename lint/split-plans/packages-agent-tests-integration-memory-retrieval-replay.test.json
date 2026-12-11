@@ -1,0 +1,435 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/memory-retrieval-replay.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          47,
+          49
+        ],
+        [
+          49,
+          77
+        ],
+        [
+          77,
+          89
+        ],
+        [
+          89,
+          96
+        ],
+        [
+          96,
+          102
+        ],
+        [
+          102,
+          102
+        ],
+        [
+          102,
+          102
+        ],
+        [
+          102,
+          104
+        ],
+        [
+          104,
+          104
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          105,
+          105
+        ],
+        [
+          105,
+          106
+        ],
+        [
+          106,
+          107
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          109,
+          110
+        ],
+        [
+          110,
+          110
+        ],
+        [
+          110,
+          111
+        ],
+        [
+          111,
+          112
+        ],
+        [
+          112,
+          114
+        ],
+        [
+          114,
+          118
+        ],
+        [
+          118,
+          121
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          122,
+          124
+        ],
+        [
+          124,
+          125
+        ],
+        [
+          125,
+          176
+        ],
+        [
+          176,
+          194
+        ],
+        [
+          194,
+          229
+        ],
+        [
+          229,
+          246
+        ],
+        [
+          246,
+          284
+        ],
+        [
+          284,
+          292
+        ],
+        [
+          292,
+          292
+        ],
+        [
+          292,
+          294
+        ],
+        [
+          294,
+          295
+        ],
+        [
+          295,
+          300
+        ],
+        [
+          300,
+          302
+        ],
+        [
+          302,
+          303
+        ],
+        [
+          303,
+          305
+        ],
+        [
+          305,
+          385
+        ],
+        [
+          385,
+          391
+        ],
+        [
+          391,
+          391
+        ],
+        [
+          391,
+          393
+        ],
+        [
+          393,
+          400
+        ],
+        [
+          400,
+          405
+        ],
+        [
+          405,
+          408
+        ],
+        [
+          408,
+          409
+        ],
+        [
+          409,
+          410
+        ],
+        [
+          419,
+          421
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          421,
+          987
+        ],
+        [
+          987,
+          1093
+        ],
+        [
+          1093,
+          1171
+        ],
+        [
+          1171,
+          1207
+        ],
+        [
+          1207,
+          1219
+        ],
+        [
+          1219,
+          1219
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1219,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/memory-retrieval-replay.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "psearchStub",
+      "id": "01-search-stub",
+      "names": [
+        "searchStub",
+        "fakeComplete",
+        "judgeStub"
+      ],
+      "ranges": [
+        [
+          20,
+          30
+        ],
+        [
+          30,
+          47
+        ],
+        [
+          410,
+          419
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d3c7a54aca556cbee11fff139d11ee881de590c3e3b199f4d3ce5aba7ea82449",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "replay",
+      "NOTE_TEXT",
+      "RECORDS",
+      "SCOPE",
+      "noteText",
+      "runner",
+      "corpus",
+      "metrics",
+      "stats",
+      "agentMemoryTools",
+      "shownIdOf",
+      "PLAN_NOTE",
+      "PLAN_TURN",
+      "shownLines",
+      "positionalAnswer",
+      "withholdAllStub",
+      "planStub",
+      "verifyStub",
+      "hangGuardMsFor",
+      "CORPUS_PATH",
+      "FLOORS_PATH",
+      "HANG_MS",
+      "SYNTHETIC",
+      "synthTurn",
+      "goldUseful",
+      "freezeMod",
+      "freezeBin",
+      "projectDirs",
+      "REPO_ROOT",
+      "readTurns",
+      "readManifest",
+      "capture",
+      "closeBrain",
+      "evalBin",
+      "evalMod"
+    ],
+    "kinds": {
+      "BASE_MS": "const",
+      "CORPUS_PATH": "const",
+      "FLOORS_PATH": "const",
+      "HANG_MS": "const",
+      "LEDGER_DDL": "const",
+      "LEDGER_INSERT": "const",
+      "NOTE_1": "const",
+      "NOTE_2": "const",
+      "NOTE_3": "const",
+      "NOTE_BODY": "const",
+      "NOTE_ID": "const",
+      "NOTE_TEXT": "const",
+      "PLAN_NOTE": "const",
+      "PLAN_TURN": "const",
+      "RECORDS": "const",
+      "REPO": "const",
+      "REPO_ROOT": "const",
+      "SCOPE": "const",
+      "SYNTHETIC": "const",
+      "after": "const",
+      "agentMemoryTools": "const",
+      "assert": "const",
+      "before": "const",
+      "capture": "const",
+      "closeBrain": "const",
+      "corpus": "const",
+      "crypto": "const",
+      "describe": "const",
+      "evalBin": "const",
+      "evalMod": "const",
+      "freezeBin": "const",
+      "freezeMod": "const",
+      "fs": "const",
+      "goldUseful": "const",
+      "hangGuardMsFor": "const",
+      "it": "const",
+      "metrics": "const",
+      "noteText": "const",
+      "os": "const",
+      "path": "const",
+      "planStub": "const",
+      "positionalAnswer": "const",
+      "projectDirs": "const",
+      "readManifest": "const",
+      "readTurns": "const",
+      "replay": "const",
+      "runner": "const",
+      "shownIdOf": "const",
+      "shownLines": "const",
+      "stats": "const",
+      "synthTurn": "const",
+      "verifyStub": "const",
+      "withholdAllStub": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "NOTE_1",
+      "NOTE_2",
+      "NOTE_3",
+      "fs",
+      "os",
+      "path",
+      "BASE_MS",
+      "REPO",
+      "NOTE_ID",
+      "NOTE_BODY",
+      "crypto",
+      "LEDGER_DDL",
+      "LEDGER_INSERT"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

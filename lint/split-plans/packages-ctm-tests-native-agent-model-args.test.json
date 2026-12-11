@@ -1,0 +1,252 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/native-agent-model-args.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          15,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          50
+        ],
+        [
+          50,
+          53
+        ],
+        [
+          53,
+          374
+        ],
+        [
+          374,
+          419
+        ],
+        [
+          419,
+          811
+        ],
+        [
+          811,
+          823
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          823,
+          1201
+        ],
+        [
+          1201,
+          1355
+        ],
+        [
+          1355,
+          1642
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1742,
+          3171
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          3171,
+          3266
+        ],
+        [
+          3266,
+          3385
+        ],
+        [
+          3385,
+          3400
+        ],
+        [
+          3400,
+          3586
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "ranges": [
+        [
+          3586,
+          4827
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "ranges": [
+        [
+          4827,
+          5502
+        ],
+        [
+          5502,
+          5764
+        ],
+        [
+          5764,
+          5793
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "ranges": [
+        [
+          5793,
+          5941
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/native-agent-model-args.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 23 alone holds 1430 lines, more than target 1000",
+    "init statement 28 alone holds 1242 lines, more than target 1000"
+  ],
+  "parts": [
+    {
+      "alias": "runLead",
+      "id": "01-run-lead",
+      "names": [
+        "runLeadRouteLaunch"
+      ],
+      "ranges": [
+        [
+          1642,
+          1742
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "cb6a92464c507b707f583bafe1cf45943f222afa264fa75ef62c502884411eda",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "beforeEach",
+      "hasExplicitNativeModelArg",
+      "injectNativeAgentModelArgs",
+      "nativeProviderForAgent",
+      "selectNativeAgentLaunchModel",
+      "extractResumeTarget",
+      "WORKER_MODEL_ALIAS",
+      "LATEST_QUALIFIED_CODEX_VERSION",
+      "CODEX_QUALIFIED_FLOOR",
+      "CODEX_COMPACTION_SCHEMA_RECEIPT",
+      "CODEX_NATIVE_SUBAGENT_DENY_ARGS"
+    ],
+    "kinds": {
+      "CODEX_COMPACTION_SCHEMA_RECEIPT": "const",
+      "CODEX_NATIVE_SUBAGENT_DENY_ARGS": "const",
+      "CODEX_QUALIFIED_FLOOR": "const",
+      "LATEST_QUALIFIED_CODEX_VERSION": "const",
+      "WORKER_MODEL_ALIAS": "const",
+      "assert": "const",
+      "beforeEach": "const",
+      "describe": "const",
+      "extractResumeTarget": "const",
+      "fs": "const",
+      "fsp": "const",
+      "hasExplicitNativeModelArg": "const",
+      "injectNativeAgentModelArgs": "const",
+      "it": "const",
+      "nativeProviderForAgent": "const",
+      "os": "const",
+      "path": "const",
+      "rawSourceTest": "const",
+      "selectNativeAgentLaunchModel": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "rawSourceTest",
+      "assert",
+      "fs",
+      "fsp",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+
+function usage() {
+  process.stderr.write([
+    'Usage:',
+    '  ctm-migrate export --url <ctm-url> --out <pack.json> [--token <token>] [--include-db] [--max-snapshot-bytes <bytes>]',
+    '  ctm-migrate import --url <ctm-url> --file <pack.json> [--token <token>] [--overwrite] [--metadata-only]',
+    '',
+  ].join('\n'));
+}
+
+function arg(name, fallback = '') {
+  const idx = process.argv.indexOf(`--${name}`);
+  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
+  return fallback;
+}
+
+function hasFlag(name) {
+  return process.argv.includes(`--${name}`);
+}
+
+function endpoint(pathname) {
+  const raw = String(arg('url') || process.env.CTM_URL || `http://127.0.0.1:${process.env.CTM_PORT || 3456}`).replace(/\/+$/, '');
+  return `${raw}${pathname}`;
+}
+
+function headers() {
+  const token = String(arg('token') || process.env.CTM_TOKEN || '').trim();
+  return {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+async function main() {
+  const cmd = process.argv[2];
+  if (!cmd || hasFlag('help')) {
+    usage();
+    process.exit(cmd ? 0 : 2);
+  }
+  if (cmd === 'export') {
+    const out = arg('out');
+    if (!out) {
+      usage();
+      process.exit(2);
+    }
+    const params = new URLSearchParams();
+    if (hasFlag('include-db')) params.set('include_db', '1');
+    const maxSnapshotBytes = arg('max-snapshot-bytes');
+    if (maxSnapshotBytes) params.set('max_snapshot_bytes', maxSnapshotBytes);
+    const suffix = params.toString() ? `?${params.toString()}` : '';
+    const res = await fetch(endpoint(`/api/instance/migrate/export${suffix}`), { headers: headers() });
+    const body = await res.json();
+    if (!res.ok || body.ok === false) throw new Error(body.error || `export_failed:${res.status}`);
+    fs.writeFileSync(out, `${JSON.stringify(body.pack, null, 2)}\n`, { mode: 0o600 });
+    process.stdout.write(JSON.stringify({ ok: true, out, sourceInstanceId: body.pack?.sourceInstanceId || '' }) + '\n');
+    return;
+  }
+  if (cmd === 'import') {
+    const file = arg('file');
+    if (!file) {
+      usage();
+      process.exit(2);
+    }
+    const pack = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const res = await fetch(endpoint('/api/instance/migrate/import'), {
+      method: 'POST',
+      headers: headers(),
+      body: JSON.stringify({ pack, overwrite: hasFlag('overwrite'), metadataOnly: hasFlag('metadata-only') }),
+    });
+    const body = await res.json();
+    if (!res.ok || body.ok === false) throw new Error(body.error || `import_failed:${res.status}`);
+    process.stdout.write(JSON.stringify(body) + '\n');
+    return;
+  }
+  usage();
+  process.exit(2);
+}
+
+main().catch((err) => {
+  process.stderr.write(`${err && err.stack ? err.stack : err}\n`);
+  process.exit(1);
+});

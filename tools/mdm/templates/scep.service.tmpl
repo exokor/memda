@@ -1,0 +1,20 @@
+[Unit]
+Description=Memda SCEP (micromdm/scep)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The SCEP challenge is read from the owner's 0600 EnvironmentFile (SCEP_CHALLENGE_PASSWORD); it is
+# never written into this unit.
+EnvironmentFile={{scepChallengeFile}}
+# Flags verified against micromdm/scep cmd/scepserver/scepserver.go:46-47,83 and README:49-76.
+# -depot holds ca.pem/ca.key. Loopback needs -http-addr 127.0.0.1:9001, NOT -port: -port always binds
+# ":<port>" on every interface (scepserver.go:83), and -http-addr with -port together is refused (:77-80).
+ExecStart={{scepBin}} -http-addr {{scepListen}} -depot {{scepDepot}}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

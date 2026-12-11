@@ -1,0 +1,261 @@
+{
+  "cap": 1500,
+  "entry": "lib/program/attention-sweeps.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          74
+        ],
+        [
+          74,
+          75
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          77,
+          85
+        ],
+        [
+          85,
+          88
+        ],
+        [
+          88,
+          99
+        ],
+        [
+          99,
+          111
+        ],
+        [
+          111,
+          121
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          179,
+          190
+        ],
+        [
+          190,
+          209
+        ],
+        [
+          228,
+          234
+        ],
+        [
+          1483,
+          1499
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "lib/program/attention-sweeps",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "conflictPark",
+      "id": "01-conflict-park",
+      "names": [
+        "conflictParkMs",
+        "parkedPathSummary",
+        "parkedConflictDetail",
+        "escalationDetail",
+        "escalationAgeMs",
+        "newestTimestampMs",
+        "pidAliveAllowingEperm",
+        "asRoots",
+        "watchedOrDelivered",
+        "readLandingDeliveredState",
+        "outcomeSettledAtMs",
+        "storedAttentionIsCurrent",
+        "createAttentionStore",
+        "createLandingEscalation"
+      ],
+      "ranges": [
+        [
+          122,
+          134
+        ],
+        [
+          134,
+          142
+        ],
+        [
+          142,
+          150
+        ],
+        [
+          150,
+          171
+        ],
+        [
+          171,
+          179
+        ],
+        [
+          209,
+          228
+        ],
+        [
+          234,
+          246
+        ],
+        [
+          246,
+          250
+        ],
+        [
+          250,
+          272
+        ],
+        [
+          272,
+          280
+        ],
+        [
+          280,
+          301
+        ],
+        [
+          301,
+          335
+        ],
+        [
+          335,
+          428
+        ],
+        [
+          428,
+          698
+        ]
+      ]
+    },
+    {
+      "alias": "createAttention",
+      "id": "02-create-attention",
+      "names": [
+        "createAttentionSweeps",
+        "createWaitersOf",
+        "createLandingReads",
+        "loadMarkHoldEscalated",
+        "loadParkConflictHold"
+      ],
+      "ranges": [
+        [
+          698,
+          1243
+        ],
+        [
+          1243,
+          1299
+        ],
+        [
+          1299,
+          1459
+        ],
+        [
+          1459,
+          1471
+        ],
+        [
+          1471,
+          1483
+        ]
+      ]
+    }
+  ],
+  "refusals": [
+    {
+      "code": "state-namespace-shadowed",
+      "detail": "statement 31 binds a local \"S\" that would capture the emitted state namespace (split it by hand)",
+      "line": 1299
+    }
+  ],
+  "sourceSha256": "428302b8cee4ca025e0ca29ad1bfebb5cf962c5e3b0856729250e25f84b0d2f3",
+  "state": {
+    "bound": [
+      "execFile",
+      "promisify",
+      "buildAttention",
+      "ATTENTION_ACT_DEADLINE_MS",
+      "ATTENTION_PROGRAM_ID",
+      "conflictFirstSince",
+      "formatAge",
+      "noticeTargetIsLocal",
+      "latestReports",
+      "listLanes",
+      "execFileAsync",
+      "TERMINAL_STATES",
+      "PARKED_STATE",
+      "OUTCOME_FRESH_GRACE_MS",
+      "STALE_JOB_MS"
+    ],
+    "kinds": {
+      "ATTENTION_ACT_DEADLINE_MS": "const",
+      "ATTENTION_PROGRAM_ID": "const",
+      "JOBS_DIR_TTL_MS": "const",
+      "OUTCOME_FRESH_GRACE_MS": "const",
+      "PARKED_CONFLICT_REASON": "const",
+      "PARKED_DETAIL_PATH_MAX": "const",
+      "PARKED_STATE": "const",
+      "STALE_JOB_MS": "const",
+      "TERMINAL_STATES": "const",
+      "buildAttention": "const",
+      "conflictFirstSince": "const",
+      "execFile": "const",
+      "execFileAsync": "const",
+      "formatAge": "const",
+      "fs": "const",
+      "latestReports": "const",
+      "listLanes": "const",
+      "noticeTargetIsLocal": "const",
+      "path": "const",
+      "promisify": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "PARKED_CONFLICT_REASON",
+      "PARKED_DETAIL_PATH_MAX",
+      "JOBS_DIR_TTL_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

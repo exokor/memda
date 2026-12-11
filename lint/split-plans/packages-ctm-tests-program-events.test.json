@@ -1,0 +1,435 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/program-events.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          97,
+          115
+        ],
+        [
+          115,
+          119
+        ],
+        [
+          119,
+          137
+        ],
+        [
+          137,
+          159
+        ],
+        [
+          159,
+          195
+        ],
+        [
+          221,
+          223
+        ],
+        [
+          223,
+          246
+        ],
+        [
+          246,
+          259
+        ],
+        [
+          259,
+          276
+        ],
+        [
+          276,
+          296
+        ],
+        [
+          296,
+          312
+        ],
+        [
+          312,
+          333
+        ],
+        [
+          333,
+          350
+        ],
+        [
+          350,
+          362
+        ],
+        [
+          362,
+          372
+        ],
+        [
+          372,
+          391
+        ],
+        [
+          391,
+          402
+        ],
+        [
+          402,
+          431
+        ],
+        [
+          431,
+          450
+        ],
+        [
+          450,
+          474
+        ],
+        [
+          474,
+          497
+        ],
+        [
+          497,
+          538
+        ],
+        [
+          538,
+          565
+        ],
+        [
+          565,
+          583
+        ],
+        [
+          583,
+          606
+        ],
+        [
+          606,
+          626
+        ],
+        [
+          626,
+          657
+        ],
+        [
+          657,
+          718
+        ],
+        [
+          718,
+          742
+        ],
+        [
+          742,
+          747
+        ],
+        [
+          760,
+          805
+        ],
+        [
+          805,
+          838
+        ],
+        [
+          838,
+          855
+        ],
+        [
+          855,
+          888
+        ],
+        [
+          888,
+          919
+        ],
+        [
+          919,
+          948
+        ],
+        [
+          948,
+          954
+        ],
+        [
+          954,
+          956
+        ],
+        [
+          970,
+          993
+        ],
+        [
+          993,
+          1015
+        ],
+        [
+          1015,
+          1042
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1042,
+          1061
+        ],
+        [
+          1061,
+          1073
+        ],
+        [
+          1073,
+          1089
+        ],
+        [
+          1089,
+          1109
+        ],
+        [
+          1109,
+          1116
+        ],
+        [
+          1116,
+          1127
+        ],
+        [
+          1127,
+          1134
+        ],
+        [
+          1134,
+          1142
+        ],
+        [
+          1163,
+          1198
+        ],
+        [
+          1198,
+          1210
+        ],
+        [
+          1210,
+          1233
+        ],
+        [
+          1233,
+          1265
+        ],
+        [
+          1265,
+          1278
+        ],
+        [
+          1278,
+          1315
+        ],
+        [
+          1315,
+          1338
+        ],
+        [
+          1338,
+          1363
+        ],
+        [
+          1363,
+          1399
+        ],
+        [
+          1399,
+          1438
+        ],
+        [
+          1438,
+          1458
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/program-events.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pworld",
+      "id": "01-world",
+      "names": [
+        "world",
+        "fakeClock",
+        "makeRouter",
+        "eventRows",
+        "deliveredLaneMessage",
+        "appendReport",
+        "addRuling",
+        "seenVersion",
+        "grantFixture",
+        "promisedStore"
+      ],
+      "ranges": [
+        [
+          38,
+          63
+        ],
+        [
+          63,
+          70
+        ],
+        [
+          70,
+          93
+        ],
+        [
+          93,
+          97
+        ],
+        [
+          195,
+          214
+        ],
+        [
+          214,
+          221
+        ],
+        [
+          747,
+          755
+        ],
+        [
+          755,
+          760
+        ],
+        [
+          956,
+          970
+        ],
+        [
+          1142,
+          1163
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "1b1053f1f48bf7b5f1e935a604d07961467d3f08f3cc5b65db41f0c832b5d9e3",
+  "state": {
+    "bound": [
+      "createProgramStore",
+      "createRulings",
+      "recordReport",
+      "createEventRouter",
+      "stageBeforeReport",
+      "stageChangeEvent",
+      "backoffMsFor",
+      "buildPrompt",
+      "EVENT_BACKOFF",
+      "EVENT_KINDS",
+      "LANDING_TERMINAL_STATES",
+      "OPEN_DBS",
+      "stageEventRows",
+      "FIXTURE_NOW_MS",
+      "MESSAGE_BODY_MAX",
+      "DELIVERY_TEXT_MAX"
+    ],
+    "kinds": {
+      "DELIVERY_TEXT_MAX": "const",
+      "Database": "const",
+      "EM": "const",
+      "EVENT_BACKOFF": "const",
+      "EVENT_KINDS": "const",
+      "FIXTURE_NOW_MS": "const",
+      "LANDING_TERMINAL_STATES": "const",
+      "MESSAGE_BODY_MAX": "const",
+      "OPEN_DBS": "const",
+      "SHA": "const",
+      "T0": "const",
+      "assert": "const",
+      "backoffMsFor": "const",
+      "buildPrompt": "const",
+      "createEventRouter": "const",
+      "createProgramStore": "const",
+      "createRulings": "const",
+      "recordReport": "const",
+      "stageBeforeReport": "const",
+      "stageChangeEvent": "const",
+      "stageEventRows": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "test",
+      "Database",
+      "EM",
+      "T0",
+      "SHA"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

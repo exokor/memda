@@ -1,0 +1,7040 @@
+[
+  {
+    "key": "missing_claude_transcript|this_instance|removed|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|removed||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|never_seen||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|this_instance|unknown||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|removed||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|never_seen||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|other_instance|unknown||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|removed||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|never_seen||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|restore|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|restore|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|trash|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|trash|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|store|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|store|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|store|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|fresh|none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|fresh|some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Claude can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown||none",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown||some",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_claude_transcript|unknown|unknown||unknown",
+    "msg": {
+      "code": "missing_claude_transcript",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|removed||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|never_seen||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|this_instance|unknown||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "this_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|removed||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|never_seen||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|other_instance|unknown||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "other_instance",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "This session was created on another CTM instance.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|removed||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "removed",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|never_seen||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "never_seen",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|restore|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|restore|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|restore|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "restore",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|trash|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|trash|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|trash|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "trash",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, but CTM kept a copy.",
+      "differentMachine": false,
+      "labels": [
+        "Restore and resume",
+        "Start fresh here"
+      ],
+      "primary": "Restore and resume"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|store|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|store|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|store|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM has no copy of the file.",
+      "differentMachine": false,
+      "labels": [
+        "Resume from stored history",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Resume from stored history"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|fresh|none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|fresh|some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown|fresh|unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "fresh",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "Codex can't find this session's transcript, and CTM saved none of it.",
+      "differentMachine": false,
+      "labels": [
+        "Start fresh here"
+      ],
+      "primary": "Start fresh here"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown||none",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown||some",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 3,
+        "total": 7,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "missing_codex_rollout|unknown|unknown||unknown",
+    "msg": {
+      "code": "missing_codex_rollout",
+      "origin": "unknown",
+      "localHistory": "unknown",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "CTM couldn't check this session's history.",
+      "differentMachine": false,
+      "labels": [
+        "Check again",
+        "Start fresh here"
+      ],
+      "primary": "Check again"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||native|none",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "native",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||native|some",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "native",
+      "storeTurns": {
+        "human": 2,
+        "total": 6,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||native|unknown",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "native",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||store|none",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||store|some",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 2,
+        "total": 6,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance||store|unknown",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "store",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance|||none",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance|||some",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 2,
+        "total": 6,
+        "known": true
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  },
+  {
+    "key": "agent_cli_not_found|this_instance|||unknown",
+    "msg": {
+      "code": "agent_cli_not_found",
+      "origin": "this_instance",
+      "localHistory": "",
+      "resumeRung": "",
+      "storeTurns": {
+        "human": 0,
+        "total": 0,
+        "known": false
+      },
+      "offerStoreFirst": false,
+      "trashPath": ""
+    },
+    "expect": {
+      "title": "The agent CLI isn\u2019t available on this host.",
+      "differentMachine": false,
+      "labels": [
+        "Retry now",
+        "Start fresh here",
+        "Open Conversation"
+      ],
+      "primary": "Retry now"
+    }
+  }
+]

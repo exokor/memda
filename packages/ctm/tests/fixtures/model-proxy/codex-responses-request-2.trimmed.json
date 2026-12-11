@@ -1,0 +1,23 @@
+{
+  "model": "gpt-example",
+  "instructions": "You are Codex, a coding agent. Follow the sample instructions for this workspace.",
+  "store": false,
+  "input": [
+    {
+      "type": "message",
+      "role": "user",
+      "content": [{ "type": "input_text", "text": "Run the sample command and report what it printed." }]
+    },
+    {
+      "type": "function_call",
+      "call_id": "call_sample_01",
+      "name": "exec_command",
+      "arguments": "{\"cmd\":\"ls\"}"
+    },
+    {
+      "type": "function_call_output",
+      "call_id": "call_sample_01",
+      "output": "sample.txt\nnotes.md"
+    }
+  ]
+}

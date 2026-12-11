@@ -1,0 +1,567 @@
+{
+  "cap": 1500,
+  "entry": "tests-integration/test-gate-summary.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          29
+        ],
+        [
+          120,
+          149
+        ],
+        [
+          174,
+          183
+        ],
+        [
+          183,
+          192
+        ],
+        [
+          192,
+          201
+        ],
+        [
+          201,
+          210
+        ],
+        [
+          210,
+          226
+        ],
+        [
+          264,
+          285
+        ],
+        [
+          285,
+          303
+        ],
+        [
+          311,
+          336
+        ],
+        [
+          336,
+          353
+        ],
+        [
+          353,
+          371
+        ],
+        [
+          371,
+          389
+        ],
+        [
+          389,
+          420
+        ],
+        [
+          420,
+          444
+        ],
+        [
+          444,
+          453
+        ],
+        [
+          453,
+          497
+        ],
+        [
+          497,
+          513
+        ],
+        [
+          513,
+          550
+        ],
+        [
+          550,
+          585
+        ],
+        [
+          585,
+          605
+        ],
+        [
+          605,
+          618
+        ],
+        [
+          618,
+          641
+        ],
+        [
+          641,
+          654
+        ],
+        [
+          654,
+          673
+        ],
+        [
+          673,
+          699
+        ],
+        [
+          699,
+          716
+        ],
+        [
+          716,
+          723
+        ],
+        [
+          723,
+          734
+        ],
+        [
+          734,
+          764
+        ],
+        [
+          764,
+          776
+        ],
+        [
+          798,
+          844
+        ],
+        [
+          844,
+          870
+        ],
+        [
+          870,
+          911
+        ],
+        [
+          911,
+          944
+        ],
+        [
+          944,
+          987
+        ],
+        [
+          987,
+          1003
+        ],
+        [
+          1003,
+          1020
+        ],
+        [
+          1020,
+          1040
+        ],
+        [
+          1040,
+          1057
+        ],
+        [
+          1057,
+          1085
+        ],
+        [
+          1085,
+          1100
+        ],
+        [
+          1100,
+          1112
+        ],
+        [
+          1112,
+          1112
+        ],
+        [
+          1112,
+          1112
+        ],
+        [
+          1112,
+          1114
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1151,
+          1167
+        ],
+        [
+          1167,
+          1177
+        ],
+        [
+          1177,
+          1230
+        ],
+        [
+          1230,
+          1247
+        ],
+        [
+          1247,
+          1261
+        ],
+        [
+          1261,
+          1271
+        ],
+        [
+          1338,
+          1359
+        ],
+        [
+          1359,
+          1396
+        ],
+        [
+          1396,
+          1427
+        ],
+        [
+          1427,
+          1454
+        ],
+        [
+          1454,
+          1580
+        ],
+        [
+          1580,
+          1646
+        ],
+        [
+          1697,
+          1756
+        ],
+        [
+          1756,
+          1768
+        ],
+        [
+          1768,
+          1789
+        ],
+        [
+          1789,
+          1816
+        ],
+        [
+          1816,
+          1840
+        ],
+        [
+          1840,
+          1853
+        ],
+        [
+          1853,
+          1876
+        ],
+        [
+          1893,
+          1926
+        ],
+        [
+          1926,
+          1976
+        ],
+        [
+          1976,
+          2065
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "tests-integration/test-gate-summary.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "prunSummary",
+      "id": "01-run-summary",
+      "names": [
+        "copySyntheticSupport",
+        "writeFixtureGitignore",
+        "runSummary",
+        "makeDagFixture",
+        "shQuote",
+        "writeDagPhasesFile",
+        "injectPhaseCommandConstructionFailure",
+        "assertPhaseCommandConstructionWasNotDispatched",
+        "gateFixtureEnv",
+        "runDagGate",
+        "waitForPaths",
+        "spawnDagGate",
+        "isAlive",
+        "waitUntilDead",
+        "makeNightlyStoreFixture",
+        "summaryScript",
+        "runSummaryResult",
+        "makeRenderInG2Fixture",
+        "gateReleaseBarrier",
+        "makePlannerBannerFixture",
+        "pathWithin",
+        "walkFiles",
+        "makeExternalEvidenceRoot",
+        "assertEvidenceRootRefusal",
+        "readGateFunction"
+      ],
+      "ranges": [
+        [
+          29,
+          41
+        ],
+        [
+          41,
+          55
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          59,
+          96
+        ],
+        [
+          96,
+          108
+        ],
+        [
+          108,
+          120
+        ],
+        [
+          149,
+          162
+        ],
+        [
+          162,
+          174
+        ],
+        [
+          226,
+          230
+        ],
+        [
+          230,
+          244
+        ],
+        [
+          244,
+          264
+        ],
+        [
+          303,
+          311
+        ],
+        [
+          776,
+          791
+        ],
+        [
+          791,
+          798
+        ],
+        [
+          1114,
+          1128
+        ],
+        [
+          1128,
+          1145
+        ],
+        [
+          1145,
+          1151
+        ],
+        [
+          1271,
+          1302
+        ],
+        [
+          1302,
+          1306
+        ],
+        [
+          1306,
+          1338
+        ],
+        [
+          1646,
+          1663
+        ],
+        [
+          1663,
+          1676
+        ],
+        [
+          1676,
+          1687
+        ],
+        [
+          1687,
+          1697
+        ],
+        [
+          1876,
+          1893
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d740b22d012b87d43e9ae63e1a1de47e30e120b00b03b0a3ab4d6ecc8520476f",
+  "state": {
+    "bound": [
+      "execFileSync",
+      "spawn",
+      "spawnSync",
+      "REPO_ROOT",
+      "LIB",
+      "GATE",
+      "LIB_CLASSES",
+      "TEST_PLAN",
+      "TEST_IMPACT_GRAPH",
+      "waitFor",
+      "isNodePhase",
+      "syntheticOverridePrefix",
+      "writeSyntheticScopes",
+      "sh",
+      "gitEnvFor",
+      "SYNTHETIC_SUPPORT_FILES",
+      "QUICK_STUBS"
+    ],
+    "kinds": {
+      "GATE": "const",
+      "LIB": "const",
+      "LIB_CLASSES": "const",
+      "NO_NIGHTLY_RECEIPT": "const",
+      "QUICK_STUBS": "const",
+      "RENDER_OWNER_HEAD": "const",
+      "REPO_ROOT": "const",
+      "SYNTHETIC_SUPPORT_FILES": "const",
+      "TEST_IMPACT_GRAPH": "const",
+      "TEST_PLAN": "const",
+      "assert": "const",
+      "execFileSync": "const",
+      "fs": "const",
+      "gitEnvFor": "const",
+      "isNodePhase": "const",
+      "os": "const",
+      "path": "const",
+      "resolveNightlyPaths": "let",
+      "sh": "const",
+      "spawn": "const",
+      "spawnSync": "const",
+      "syntheticOverridePrefix": "const",
+      "test": "const",
+      "waitFor": "const",
+      "writeNightlyReceipt": "let",
+      "writeSyntheticScopes": "const"
+    },
+    "mutable": [
+      "resolveNightlyPaths",
+      "writeNightlyReceipt"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "test",
+      "NO_NIGHTLY_RECEIPT",
+      "RENDER_OWNER_HEAD"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/hosted-sync-worker.js",
+  "kind": "cjs",
+  "planSha256": "a37f6bc7000560972b265a59b9d9686503630eb21c720fd7e76a1e6b4ae02dc2",
+  "state": "packages/ctm/lib/hosted-sync-worker/state.js",
+  "files": [
+    "packages/ctm/lib/hosted-sync-worker.js",
+    "packages/ctm/lib/hosted-sync-worker/state.js",
+    "packages/ctm/lib/hosted-sync-worker/parts/01-subscribe-resume.js",
+    "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+    "packages/ctm/lib/hosted-sync-worker/init/01.js"
+  ],
+  "names": {
+    "_subscribeResumeSweep": "packages/ctm/lib/hosted-sync-worker/parts/01-subscribe-resume.js",
+    "_noteSweep": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolvePopulation": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolvePopulationData": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolvePopulationHistory": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_populationConfigured": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolveLegacySyncAllowance": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_legacyPeerAdmitted": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolveHubRoleReconciler": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_reconcileHubRoleOnce": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolveSwitchReconciler": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_reconcileCoordinatorSwitchOnce": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_string": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "syncEnabledByConfig": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_authHeaders": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_probeHeaders": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_parsePeerTokenMap": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_isReachLinkedPeer": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_liveReachSessionIds": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_sessionScope": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_coordinatorRoster": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "parseSyncPeers": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_jsonFetch": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_peerIdentity": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_peerPinKey": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_persistPeerPin": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolvePeerInstanceId": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_entrySourceInstanceId": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_maxBatchBytes": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_localInstanceId": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "pollSyncPeerOnce": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_pushSnapshotOnce": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "pushSyncPeerOnce": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_failureDelayMs": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolveSelfInstanceId": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_probeDeps": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_errorSweepVerdict": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "createFleetDemandProbeContext": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_resolveSessionScope": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+    "_makeCatalogLeg": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+    "_sweepMachines": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+    "_startMachinesOnlyLoop": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+    "startHostedSyncWorker": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/01-subscribe-resume.js",
+      "name": "_subscribeResumeSweep",
+      "originalLine": 49
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_noteSweep",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolvePopulation",
+      "originalLine": 100
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolvePopulationData",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolvePopulationHistory",
+      "originalLine": 143
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_populationConfigured",
+      "originalLine": 167
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolveLegacySyncAllowance",
+      "originalLine": 178
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_legacyPeerAdmitted",
+      "originalLine": 197
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolveHubRoleReconciler",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_reconcileHubRoleOnce",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolveSwitchReconciler",
+      "originalLine": 261
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_reconcileCoordinatorSwitchOnce",
+      "originalLine": 277
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_string",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "syncEnabledByConfig",
+      "originalLine": 294
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_authHeaders",
+      "originalLine": 301
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_probeHeaders",
+      "originalLine": 314
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_parsePeerTokenMap",
+      "originalLine": 332
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_isReachLinkedPeer",
+      "originalLine": 358
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_liveReachSessionIds",
+      "originalLine": 373
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_sessionScope",
+      "originalLine": 396
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_coordinatorRoster",
+      "originalLine": 461
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "parseSyncPeers",
+      "originalLine": 479
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_jsonFetch",
+      "originalLine": 506
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_peerIdentity",
+      "originalLine": 520
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_peerPinKey",
+      "originalLine": 524
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_persistPeerPin",
+      "originalLine": 528
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolvePeerInstanceId",
+      "originalLine": 538
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_entrySourceInstanceId",
+      "originalLine": 565
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_maxBatchBytes",
+      "originalLine": 569
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_localInstanceId",
+      "originalLine": 574
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "pollSyncPeerOnce",
+      "originalLine": 579
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_pushSnapshotOnce",
+      "originalLine": 711
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "pushSyncPeerOnce",
+      "originalLine": 743
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_failureDelayMs",
+      "originalLine": 847
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolveSelfInstanceId",
+      "originalLine": 855
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_probeDeps",
+      "originalLine": 869
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_errorSweepVerdict",
+      "originalLine": 898
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "createFleetDemandProbeContext",
+      "originalLine": 921
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/02-resolve-population.js",
+      "name": "_resolveSessionScope",
+      "originalLine": 966
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+      "name": "_makeCatalogLeg",
+      "originalLine": 1007
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+      "name": "_sweepMachines",
+      "originalLine": 1080
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+      "name": "_startMachinesOnlyLoop",
+      "originalLine": 1265
+    },
+    {
+      "file": "packages/ctm/lib/hosted-sync-worker/parts/03-make-catalog.js",
+      "name": "startHostedSyncWorker",
+      "originalLine": 1320
+    }
+  ],
+  "oversize": []
+}

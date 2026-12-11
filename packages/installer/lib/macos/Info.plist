@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Memda.app template. __VERSION__ is substituted by lib/memda-app.js at build time. The file is
+     written OUTSIDE the bundle (as the launcher's launch.json is), never edited in place after signing. -->
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>com.memda.app</string>
+  <key>CFBundleName</key>
+  <string>Memda</string>
+  <key>CFBundleDisplayName</key>
+  <string>Memda</string>
+  <key>CFBundleExecutable</key>
+  <string>Memda</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <!-- Agent app: no Dock icon and no menu bar extra; launchd starts it. -->
+  <key>LSUIElement</key>
+  <true/>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>CFBundleShortVersionString</key>
+  <string>__VERSION__</string>
+  <key>CFBundleVersion</key>
+  <string>__VERSION__</string>
+  <!-- Usage strings shown in the TCC consent dialogs, keyed to the grants the launcher's descendants use. -->
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Memda sends and relays iMessages through Messages and creates calendar events and reminders.</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Memda reads your calendar and creates events and reminders you ask for.</string>
+  <key>NSRemindersFullAccessUsageDescription</key>
+  <string>Memda reads your calendar and creates events and reminders you ask for.</string>
+</dict>
+</plist>

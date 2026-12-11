@@ -1,0 +1,743 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/remote-machine-link.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          49
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          57
+        ],
+        [
+          57,
+          63
+        ],
+        [
+          63,
+          66
+        ],
+        [
+          66,
+          95
+        ],
+        [
+          95,
+          99
+        ],
+        [
+          99,
+          102
+        ],
+        [
+          102,
+          104
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          105,
+          105
+        ],
+        [
+          105,
+          105
+        ],
+        [
+          105,
+          105
+        ],
+        [
+          105,
+          110
+        ],
+        [
+          110,
+          111
+        ],
+        [
+          111,
+          117
+        ],
+        [
+          117,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          127,
+          131
+        ],
+        [
+          131,
+          133
+        ],
+        [
+          133,
+          134
+        ],
+        [
+          134,
+          135
+        ],
+        [
+          135,
+          167
+        ],
+        [
+          167,
+          172
+        ],
+        [
+          172,
+          188
+        ],
+        [
+          188,
+          189
+        ],
+        [
+          189,
+          190
+        ],
+        [
+          190,
+          192
+        ],
+        [
+          192,
+          213
+        ],
+        [
+          213,
+          217
+        ],
+        [
+          217,
+          219
+        ],
+        [
+          219,
+          220
+        ],
+        [
+          220,
+          220
+        ],
+        [
+          220,
+          220
+        ],
+        [
+          220,
+          221
+        ],
+        [
+          221,
+          226
+        ],
+        [
+          226,
+          228
+        ],
+        [
+          228,
+          230
+        ],
+        [
+          323,
+          326
+        ],
+        [
+          326,
+          332
+        ],
+        [
+          332,
+          336
+        ],
+        [
+          336,
+          344
+        ],
+        [
+          346,
+          347
+        ],
+        [
+          780,
+          795
+        ],
+        [
+          815,
+          821
+        ],
+        [
+          1334,
+          1349
+        ],
+        [
+          1435,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/remote-machine-link",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pconfigure",
+      "id": "01-configure",
+      "names": [
+        "configure",
+        "setDiagnosticsSink",
+        "_defaultMachineRow",
+        "_productionDeps",
+        "_d",
+        "_onRouteChange",
+        "_wireRouteChange",
+        "_newLink",
+        "linkFor",
+        "listLinks",
+        "openLink",
+        "_openKeyed",
+        "_dial",
+        "_onSocketGone",
+        "_noteHealth",
+        "_scheduleReconnect",
+        "_startHeartbeat",
+        "_stopHeartbeat",
+        "heartbeatTick",
+        "_forceReconnect",
+        "_onUpstreamFrame",
+        "_isReachLink",
+        "_onHello",
+        "_attachUpstream",
+        "_sendUpstream",
+        "_submitIo",
+        "_failSubmit",
+        "_routeAuthError",
+        "_routeReplyToOrigin",
+        "_deliverFrameDirect",
+        "_fanout",
+        "_hookSocketClose",
+        "viewSession",
+        "releaseViewer",
+        "releaseSocket",
+        "_maybeScheduleIdleClose",
+        "_clearIdleClose",
+        "holdPurpose",
+        "releaseLinkPurpose",
+        "heldPurposes",
+        "forward",
+        "interceptRelay",
+        "_reconcileView",
+        "_ensureViewerLink",
+        "installIntercept",
+        "closeLink",
+        "_report",
+        "hopRefusedCounters",
+        "_noteHopRefused",
+        "_refusePeerMirror",
+        "_reportUnroutedOnce",
+        "_resetForTests"
+      ],
+      "ranges": [
+        [
+          230,
+          235
+        ],
+        [
+          235,
+          243
+        ],
+        [
+          243,
+          255
+        ],
+        [
+          255,
+          312
+        ],
+        [
+          312,
+          323
+        ],
+        [
+          344,
+          345
+        ],
+        [
+          345,
+          346
+        ],
+        [
+          347,
+          394
+        ],
+        [
+          394,
+          404
+        ],
+        [
+          404,
+          408
+        ],
+        [
+          408,
+          423
+        ],
+        [
+          423,
+          451
+        ],
+        [
+          451,
+          506
+        ],
+        [
+          506,
+          522
+        ],
+        [
+          522,
+          540
+        ],
+        [
+          540,
+          552
+        ],
+        [
+          552,
+          560
+        ],
+        [
+          560,
+          567
+        ],
+        [
+          567,
+          583
+        ],
+        [
+          583,
+          598
+        ],
+        [
+          598,
+          685
+        ],
+        [
+          685,
+          706
+        ],
+        [
+          706,
+          780
+        ],
+        [
+          795,
+          802
+        ],
+        [
+          802,
+          815
+        ],
+        [
+          821,
+          824
+        ],
+        [
+          824,
+          831
+        ],
+        [
+          831,
+          858
+        ],
+        [
+          858,
+          900
+        ],
+        [
+          900,
+          948
+        ],
+        [
+          948,
+          971
+        ],
+        [
+          971,
+          989
+        ],
+        [
+          989,
+          1017
+        ],
+        [
+          1017,
+          1027
+        ],
+        [
+          1027,
+          1046
+        ],
+        [
+          1046,
+          1052
+        ],
+        [
+          1052,
+          1056
+        ],
+        [
+          1056,
+          1067
+        ],
+        [
+          1067,
+          1072
+        ],
+        [
+          1072,
+          1077
+        ],
+        [
+          1077,
+          1125
+        ],
+        [
+          1125,
+          1217
+        ],
+        [
+          1217,
+          1270
+        ],
+        [
+          1270,
+          1293
+        ],
+        [
+          1293,
+          1299
+        ],
+        [
+          1299,
+          1329
+        ],
+        [
+          1329,
+          1334
+        ],
+        [
+          1349,
+          1354
+        ],
+        [
+          1354,
+          1370
+        ],
+        [
+          1370,
+          1389
+        ],
+        [
+          1389,
+          1402
+        ],
+        [
+          1402,
+          1435
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "90ae1f9060b41aa294cf5c2244087c2f8ae309a12292ead965426f9eac2a252c",
+  "state": {
+    "bound": [
+      "registerWsPreDispatchHook",
+      "noteSessionListView",
+      "remoteMachineCreate",
+      "sendFrame",
+      "peerWire",
+      "relaySocketRetirement",
+      "FRAME_PROTOCOL_V1",
+      "FRAME_PROTOCOL_V2",
+      "projectFrameForProtocol",
+      "createCatalogLane",
+      "planViewReconcile",
+      "reassertViewOnStrayFrame",
+      "prewarmViewerLink",
+      "BACKOFF_BASE_MS",
+      "BACKOFF_CAP_MS",
+      "RELAY_TYPES",
+      "VIEW_TYPES",
+      "upstreamAttachFrames",
+      "_string",
+      "sessionIdsOf",
+      "_frameSessionId",
+      "GEOMETRY_INBOUND_TYPES",
+      "_carriesSocketGeneration",
+      "_toBoxHop",
+      "_toHubHop",
+      "_viewerKey",
+      "backoffDelayMs",
+      "wireLinkResumeRefresh",
+      "noteHelloNote",
+      "helloSeedWaitsForNote",
+      "isPeerSocket",
+      "hopRefusedLogLine",
+      "shouldLogHopRefused",
+      "resetHopRefusedThrottle",
+      "attachOriginStamp",
+      "linkUsage",
+      "catalogRequest",
+      "relaySubmit",
+      "createPendingOps",
+      "health",
+      "lqWiring",
+      "relayRecycle",
+      "retarget",
+      "reachLinks",
+      "createRelayDeliveryCounters",
+      "UNDELIVERED_REPORT_INTERVAL_MS",
+      "undeliveredCounters",
+      "upstreamRefusedCounters",
+      "_noteUndelivered",
+      "_noteUpstreamRefused",
+      "_sendToCtx",
+      "_sendFrame",
+      "resetRelayDeliveryCounters",
+      "createInputDroppedRouter",
+      "_routeInputDropped",
+      "createRelayInputLedger",
+      "relayInputReplayEnabled",
+      "linkState",
+      "relayInputRollup",
+      "relayTypingRollup",
+      "relayLinkRtt",
+      "relayHeldDiscard",
+      "_BOOT_NONCE",
+      "RELAYED_CONTENT_FRAME_TYPES",
+      "IDLE_CLOSE_MS",
+      "REPLY_TYPES",
+      "SUBMIT_TERMINAL_STATUSES",
+      "REMEMBER_TYPES",
+      "REPLY_FOR_REQUEST",
+      "CATALOG_TIMEOUT_MS",
+      "reviewSink",
+      "routeSink",
+      "noteOwnerAskLinkDown",
+      "setOwnerAskSink",
+      "relayDiag",
+      "_links",
+      "refreshLinksOnResume",
+      "_catalogLane",
+      "_pendingKey",
+      "_rememberPending",
+      "_takePending",
+      "_hopRefused"
+    ],
+    "kinds": {
+      "BACKOFF_BASE_MS": "const",
+      "BACKOFF_CAP_MS": "const",
+      "CATALOG_TIMEOUT_MS": "const",
+      "FRAME_PROTOCOL_V1": "const",
+      "FRAME_PROTOCOL_V2": "const",
+      "GEOMETRY_INBOUND_TYPES": "const",
+      "HEARTBEAT_MS": "const",
+      "IDLE_CLOSE_MS": "const",
+      "PENDING_MAX": "const",
+      "PENDING_SEND_MAX": "const",
+      "PENDING_TTL_MS": "const",
+      "PING_MISS_LIMIT": "const",
+      "RELAYED_CONTENT_FRAME_TYPES": "const",
+      "RELAY_TYPES": "const",
+      "REMEMBER_TYPES": "const",
+      "REPLY_FOR_REQUEST": "const",
+      "REPLY_TYPES": "const",
+      "SUBMIT_TERMINAL_STATUSES": "const",
+      "UNDELIVERED_REPORT_INTERVAL_MS": "const",
+      "VIEW_TYPES": "const",
+      "_BOOT_NONCE": "const",
+      "_carriesSocketGeneration": "const",
+      "_catalogLane": "const",
+      "_diagnosticsSink": "let",
+      "_frameSessionId": "const",
+      "_hopRefused": "const",
+      "_injected": "let",
+      "_links": "const",
+      "_noteUndelivered": "const",
+      "_noteUpstreamRefused": "const",
+      "_pendingKey": "const",
+      "_productionCache": "let",
+      "_relayInputLinkSerial": "let",
+      "_rememberPending": "const",
+      "_routeInputDropped": "const",
+      "_sendFrame": "const",
+      "_sendToCtx": "const",
+      "_string": "const",
+      "_takePending": "const",
+      "_toBoxHop": "const",
+      "_toHubHop": "const",
+      "_uninstallDiscard": "let",
+      "_uninstallIntercept": "let",
+      "_uninstallRecycle": "let",
+      "_unsubscribeRouteChange": "let",
+      "_viewerKey": "const",
+      "attachOriginStamp": "const",
+      "backoffDelayMs": "const",
+      "catalogRequest": "const",
+      "createCatalogLane": "const",
+      "createInputDroppedRouter": "const",
+      "createPendingOps": "const",
+      "createRelayDeliveryCounters": "const",
+      "createRelayInputLedger": "const",
+      "health": "const",
+      "helloSeedWaitsForNote": "const",
+      "hopRefusedLogLine": "const",
+      "isPeerSocket": "const",
+      "linkState": "const",
+      "linkUsage": "const",
+      "lqWiring": "const",
+      "noteHelloNote": "const",
+      "noteOwnerAskLinkDown": "const",
+      "noteSessionListView": "const",
+      "peerWire": "const",
+      "planViewReconcile": "const",
+      "prewarmViewerLink": "const",
+      "projectFrameForProtocol": "const",
+      "reachLinks": "const",
+      "reassertViewOnStrayFrame": "const",
+      "refreshLinksOnResume": "const",
+      "registerWsPreDispatchHook": "const",
+      "relayDiag": "const",
+      "relayHeldDiscard": "const",
+      "relayInputReplayEnabled": "const",
+      "relayInputRollup": "const",
+      "relayLinkRtt": "const",
+      "relayRecycle": "const",
+      "relaySocketRetirement": "const",
+      "relaySubmit": "const",
+      "relayTypingRollup": "const",
+      "remoteMachineCreate": "const",
+      "resetHopRefusedThrottle": "const",
+      "resetRelayDeliveryCounters": "const",
+      "retarget": "const",
+      "reviewSink": "const",
+      "routeSink": "const",
+      "sendFrame": "const",
+      "sessionIdsOf": "const",
+      "setOwnerAskSink": "const",
+      "shouldLogHopRefused": "const",
+      "undeliveredCounters": "const",
+      "upstreamAttachFrames": "const",
+      "upstreamRefusedCounters": "const",
+      "wireLinkResumeRefresh": "const"
+    },
+    "mutable": [
+      "_relayInputLinkSerial",
+      "_injected",
+      "_uninstallIntercept",
+      "_uninstallRecycle",
+      "_uninstallDiscard",
+      "_productionCache",
+      "_diagnosticsSink",
+      "_unsubscribeRouteChange"
+    ],
+    "pure": [
+      "PING_MISS_LIMIT",
+      "HEARTBEAT_MS",
+      "PENDING_TTL_MS",
+      "PENDING_MAX",
+      "PENDING_SEND_MAX"
+    ]
+  },
+  "target": 1500,
+  "version": 1
+}

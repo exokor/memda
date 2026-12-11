@@ -1,0 +1,405 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/landing-owner-merge.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          31,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          51
+        ],
+        [
+          51,
+          58
+        ],
+        [
+          58,
+          60
+        ],
+        [
+          66,
+          72
+        ],
+        [
+          372,
+          587
+        ],
+        [
+          587,
+          755
+        ],
+        [
+          755,
+          935
+        ],
+        [
+          935,
+          947
+        ],
+        [
+          968,
+          1126
+        ],
+        [
+          1126,
+          1164
+        ],
+        [
+          1178,
+          1185
+        ],
+        [
+          1257,
+          1360
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1360,
+          1529
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/landing-owner-merge.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pownerMerge",
+      "id": "01-owner-merge",
+      "names": [
+        "mkTmp",
+        "gitEnv",
+        "runGit",
+        "runOk",
+        "runLand",
+        "writeFile",
+        "tipOf",
+        "mkWorld",
+        "installGuard",
+        "branchAdvancingShared",
+        "checkout",
+        "linkedCheckout",
+        "indexBlobOf",
+        "checkoutState",
+        "attest",
+        "stubStart",
+        "stubStop",
+        "metricsRows",
+        "ownerMergeRows",
+        "receiptOf",
+        "seedMergedReceipt",
+        "jobState",
+        "seedJob",
+        "ownerMergeWithRacedTarget",
+        "mkFactsRepo",
+        "indexGenerator",
+        "writePinFixtures",
+        "mkPinWorld",
+        "probeDirOf",
+        "mainIndex"
+      ],
+      "ranges": [
+        [
+          60,
+          66
+        ],
+        [
+          72,
+          82
+        ],
+        [
+          82,
+          86
+        ],
+        [
+          86,
+          92
+        ],
+        [
+          92,
+          114
+        ],
+        [
+          114,
+          119
+        ],
+        [
+          119,
+          123
+        ],
+        [
+          123,
+          183
+        ],
+        [
+          183,
+          188
+        ],
+        [
+          188,
+          201
+        ],
+        [
+          201,
+          206
+        ],
+        [
+          206,
+          216
+        ],
+        [
+          216,
+          224
+        ],
+        [
+          224,
+          241
+        ],
+        [
+          241,
+          256
+        ],
+        [
+          256,
+          267
+        ],
+        [
+          267,
+          278
+        ],
+        [
+          278,
+          292
+        ],
+        [
+          292,
+          296
+        ],
+        [
+          296,
+          300
+        ],
+        [
+          300,
+          313
+        ],
+        [
+          313,
+          317
+        ],
+        [
+          317,
+          344
+        ],
+        [
+          344,
+          372
+        ],
+        [
+          947,
+          968
+        ],
+        [
+          1164,
+          1178
+        ],
+        [
+          1185,
+          1205
+        ],
+        [
+          1205,
+          1248
+        ],
+        [
+          1248,
+          1253
+        ],
+        [
+          1253,
+          1257
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b0855e672779858351fcb96668216cb4f6f45e48b907f6ae570473d6d3ec883a",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "after",
+      "spawnSync",
+      "sanitizedGitEnv",
+      "detachedFixtureNodeOptions",
+      "ownerMerge",
+      "commonDir",
+      "queue",
+      "readOwnerMergeFacts",
+      "REPO_ROOT",
+      "projectDirs",
+      "binScript",
+      "binDirName",
+      "resolveAgentDir",
+      "LAND",
+      "PIN_CHECKS",
+      "train",
+      "CTM_DIR",
+      "MEMDA_DIR",
+      "BIN_DIR",
+      "INDEX_REL",
+      "NOW",
+      "IDENTITY",
+      "tmpDirs",
+      "COUNT_LINT",
+      "PIN_CONFIG"
+    ],
+    "kinds": {
+      "BIN_DIR": "const",
+      "COUNT_LINT": "const",
+      "CTM_DIR": "const",
+      "IDENTITY": "const",
+      "INDEX_REL": "const",
+      "LAND": "const",
+      "NOW": "const",
+      "PIN_CHECKS": "const",
+      "PIN_CONFIG": "const",
+      "REPO_ROOT": "const",
+      "MEMDA_DIR": "const",
+      "after": "const",
+      "assert": "const",
+      "binDirName": "const",
+      "binScript": "const",
+      "commonDir": "const",
+      "describe": "const",
+      "detachedFixtureNodeOptions": "const",
+      "fs": "const",
+      "os": "const",
+      "ownerMerge": "const",
+      "path": "const",
+      "projectDirs": "const",
+      "queue": "const",
+      "readOwnerMergeFacts": "const",
+      "resolveAgentDir": "const",
+      "sanitizedGitEnv": "const",
+      "spawnSync": "const",
+      "test": "const",
+      "tmpDirs": "const",
+      "train": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

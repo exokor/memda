@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/usage-ledger/store.js",
+  "planSha256": "e5955ca52432d99f3cb14e844b555c5dece5f90af1bd2dbaf6dac809ac914271",
+  "files": {
+    "packages/ctm/lib/usage-ledger/store/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:applyUsageLedgerSchema",
+          "lines": 11
+        },
+        {
+          "key": "const:PRAGMAS",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        }
+      ]
+    },
+    "packages/ctm/lib/usage-ledger/store/parts/01-text-or.js": {
+      "blocks": [
+        {
+          "key": "fn:textOrNull",
+          "lines": 7
+        },
+        {
+          "key": "fn:textOrEmpty",
+          "lines": 3
+        },
+        {
+          "key": "fn:parseFactKey",
+          "lines": 12
+        },
+        {
+          "key": "fn:callParams",
+          "lines": 30
+        },
+        {
+          "key": "fn:promptParams",
+          "lines": 22
+        },
+        {
+          "key": "fn:spawnParams",
+          "lines": 9
+        },
+        {
+          "key": "fn:delegationParams",
+          "lines": 17
+        },
+        {
+          "key": "fn:attemptParams",
+          "lines": 17
+        },
+        {
+          "key": "fn:aliasParams",
+          "lines": 12
+        },
+        {
+          "key": "fn:agentParams",
+          "lines": 11
+        },
+        {
+          "key": "fn:reportedParams",
+          "lines": 10
+        },
+        {
+          "key": "fn:checkpointParams",
+          "lines": 16
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        }
+      ]
+    },
+    "packages/ctm/lib/usage-ledger/store/parts/02-open-usage.js": {
+      "blocks": [
+        {
+          "key": "fn:openUsageLedger",
+          "lines": 1289
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    }
+  }
+}

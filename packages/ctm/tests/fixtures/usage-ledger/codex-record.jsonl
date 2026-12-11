@@ -1,0 +1,5 @@
+{"type":"session_meta","timestamp":"2026-10-12T11:00:00.000Z","payload":{"session_id":"sess-root","id":"thread-root","source":{"subagent":{"thread_spawn":{"parent_thread_id":"thread-parent","depth":1,"agent_path":"/root/x","agent_nickname":"Example Agent the 2nd"}}},"thread_source":"subagent","agent_nickname":"Example Agent the 2nd","agent_path":"/root/x"}}
+{"type":"turn_context","timestamp":"2026-10-12T11:00:01.000Z","payload":{"turn_id":"turn-1","root_turn_id":"root-turn-1","model":"gpt-5.6-terra"}}
+{"type":"event_msg","timestamp":"2026-10-12T11:00:02.000Z","payload":{"type":"task_started","turn_attribution":{"turn_id":"turn-1","root_turn_id":"root-turn-1"}}}
+{"type":"event_msg","timestamp":"2026-10-12T11:00:03.000Z","payload":{"type":"user_message","message":"please do the thing"}}
+{"type":"token_usage_record","timestamp":"2026-10-12T11:00:05.000Z","payload":{"thread_id":"thread-root","turn_id":"turn-1","session_id":"sess-root","root_turn_id":"root-turn-1","response_id":"resp_1","usage":{"input_tokens":1000,"cached_input_tokens":800,"cache_write_input_tokens":100,"output_tokens":50,"reasoning_output_tokens":12,"total_tokens":1050}}}

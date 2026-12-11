@@ -1,0 +1,22 @@
+{
+  "id": "moonshot",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Moonshot / Kimi OpenAI-compatible API",
+  "entry": "./moonshot.js",
+  "factoryExport": "createMoonshotProvider",
+  "label": "Moonshot / Kimi",
+  "defaultModel": "kimi-k2.6",
+  "modelPrefixes": ["kimi-", "moonshot-"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": true,
+    "thinking": true,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["MOONSHOT_API_KEY"]
+  }
+}

@@ -1,0 +1,79 @@
+# gitleaks policy for this repository (CI runs `gitleaks detect --no-git --config .gitleaks.toml`).
+#
+# Extends the default ruleset; nothing is disabled globally. Allowlisting is deliberately narrow:
+#   - test fixtures: exact file paths, limited to the two rules that fire on obviously-fake values
+#     (generic-api-key, curl-auth-header); every other rule still applies to those files.
+#   - vendored xterm bundle and the model-facts seed (public model ids): exact path, one rule.
+#   - two non-test source files (freeze-census column key, index.html localStorage key constant and
+#     a keyboard-shortcut comment): exact path AND a regex on the matched text.
+# Paths are suffix-anchored ((?:^|/)...$) because gitleaks reports absolute paths when --source is not the cwd.
+# Real credentials never belong here: fix the code instead. Adding a path needs a reason in review.
+
+title = "memda OSS export"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake credentials in test fixtures (redaction/masking tests, synthetic keys); exact files, two rules only"
+condition = "AND"
+targetRules = ["generic-api-key", "curl-auth-header"]
+paths = [
+  '''(?:^|/)packages/ctm/tests-e2e/model-proxy-routing\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/agent-version-service\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/conversation-page-v4\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/microsoft-dev-tunnel-setup\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/runtime-approval-recorder\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/session-surface-preference\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/escalation-review\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/models-portkey-ui\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/rendering/scenarios/models-gateways\.spec\.js$''',
+  '''(?:^|/)packages/ctm/tests/rendering/scenarios/setup-network-access\.spec\.js$''',
+  '''(?:^|/)packages/ctm/tests/stream-view-prime\.test\.js$''',
+  '''(?:^|/)packages/shared/tests/plugin-host\.test\.js$''',
+  '''(?:^|/)tests-integration/test-runner-adapter-spawn\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/action-memory-live-writer\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/imessage-config-api\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/mcp-gateway-downstream\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/model-admin-gateway-summary\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/typesafe-provider\.test\.js$''',
+  '''(?:^|/)packages/agent/tests-integration/wp45-slack-read-capabilities\.test\.js$''',
+  '''(?:^|/)packages/agent/tests/coding-failure-kind\.test\.js$''',
+  '''(?:^|/)packages/agent/tests/provider-error\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/memda-cli-fallback-tool-live-parity\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/memda-progress-transcript-cli-fallback\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests/submission-blocker-truth\.03\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/machine-pool-routes\.test\.js$''',
+  '''(?:^|/)packages/ctm/tests-integration/relay-ingress\.test\.js$''',
+]
+
+[[allowlists]]
+description = "Minified vendored xterm bundle (false positive on identifiers)"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(?:^|/)packages/ctm/public/js/vendor/xterm-6\.0\.0-ctm\.js$''']
+
+[[allowlists]]
+description = "Public model identifiers used as source_key in the model-facts seed"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(?:^|/)packages/agent/data/model-facts\.seed\.json$''']
+
+[[allowlists]]
+description = "freeze-census column key frameSentP95Ms (not a secret)"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(?:^|/)packages/ctm/bin/freeze-census\.js$''']
+regexTarget = "line"
+regexes = ['''key:\s*.frameSentP95Ms.''']
+
+[[allowlists]]
+description = "index.html: localStorage key constant and a keyboard-shortcut comment"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''(?:^|/)packages/ctm/public/index\.html$''', '''(?:^|/)packages/ctm/public/js/dashboard/[^/]+\.js$''']
+regexTarget = "line"
+regexes = [
+  '''FDA_BANNER_DISMISS_KEY\s*=\s*.ctm_fda_banner''',
+  '''Direct surface access: Cmd/Ctrl\+Shift\+1''',
+]

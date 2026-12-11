@@ -1,0 +1,231 @@
+{
+  "projectRoot": "..",
+  "roots": [
+    "packages",
+    "tools",
+    "tests",
+    "lint",
+    "docs"
+  ],
+  "exclude": [
+    "node_modules",
+    ".git",
+    "vendor",
+    ".tags-run",
+    "*.min.js",
+    "*.map"
+  ],
+  "baselinePath": "design-tag-baseline.json",
+  "bareRefBaselinePath": "design-ref-baseline.json",
+  "functionalIds": [],
+  "bareRefSkipPaths": [
+    {
+      "path": "packages/agent/prompts/**",
+      "reason": "LLM prompt text that talks about design as a craft (a frontend-design guide), not a pointer at a private document"
+    },
+    {
+      "path": "tools/design-tag-lint.js",
+      "reason": "the detector's own source: its comments name the very phrases it looks for, so a row here is the pattern's definition, not a pointer"
+    },
+    {
+      "path": "tests/design-tag-lint.test.js",
+      "reason": "the detector's own test: it assembles the phrases it scans for at run time, so a row here is fixture scaffolding, not a pointer"
+    },
+    {
+      "path": "tools/pre-commit-hook.sh",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check, so its wording cannot be reworded"
+    },
+    {
+      "path": "packages/agent/memory/owner-rows.js",
+      "reason": "blocked by the real-life lint on a functional classifier keyword line, so its wording stays"
+    },
+    {
+      "path": "packages/agent/memory/writing-pack.js",
+      "reason": "blocked by the real-life lint on a functional classifier keyword line, so its wording stays"
+    },
+    {
+      "path": "tools/test-slot-broker/init/02.js",
+      "reason": "section of a broker-protocol pinned split entry; any byte change breaks the sha256 pin, so its wording stays"
+    }
+  ],
+  "bareRefAllow": [
+    {
+      "path": "packages/shared/job-kind.js",
+      "pattern": "\\bdesign\\s+doc",
+      "reason": "the job-type classifier's input pattern for a document-writing request, matched against user text; the phrase is data, not a pointer at a private document"
+    }
+  ],
+  "keptFiles": [
+    {
+      "path": "packages/agent/memory/owner-rows.js",
+      "reason": "blocked by the real-life lint on a functional classifier keyword line, so its remaining labels stay"
+    },
+    {
+      "path": "packages/agent/memory/writing-pack.js",
+      "reason": "blocked by the real-life lint on a functional classifier keyword line, so its remaining labels stay"
+    },
+    {
+      "path": "packages/agent/loops/backfill-phases.js",
+      "reason": "blocked by the real-life lint on a functional classifier keyword line, so its remaining labels stay"
+    },
+    {
+      "path": "packages/agent/runtime/benchmarks/coding-agent.json",
+      "reason": "reviewed evaluation catalog pinned by sha256 in a lint; any edit breaks the pin, so it is left untouched"
+    },
+    {
+      "path": "packages/agent/runtime/fixtures/express-basic-agent-001/test.js",
+      "reason": "reviewed evaluation asset pinned by sha256 in packages/agent/runtime/evaluation-assets.json; any edit breaks the pin"
+    },
+    {
+      "path": "packages/agent/runtime/fixtures/express-basic-agent-002/test.js",
+      "reason": "reviewed evaluation asset pinned by sha256 in packages/agent/runtime/evaluation-assets.json; any edit breaks the pin"
+    },
+    {
+      "path": "packages/agent/runtime/fixtures/express-basic-agent-004/test.js",
+      "reason": "reviewed evaluation asset pinned by sha256 in packages/agent/runtime/evaluation-assets.json; any edit breaks the pin"
+    },
+    {
+      "path": "packages/agent/runtime/fixtures/express-basic-agent-005/test.js",
+      "reason": "reviewed evaluation asset pinned by sha256 in packages/agent/runtime/evaluation-assets.json; any edit breaks the pin"
+    },
+    {
+      "path": "packages/agent/runtime/fixtures/express-basic-agent-006/test.js",
+      "reason": "reviewed evaluation asset pinned by sha256 in packages/agent/runtime/evaluation-assets.json; any edit breaks the pin"
+    },
+    {
+      "path": "packages/agent/tests/run-hermetic.js",
+      "reason": "test-broker protocol file pinned by sha256 in tools/test-broker-protocol.js; any edit breaks the pre-commit broker check"
+    },
+    {
+      "path": "packages/ctm/bin/run-test-suite.js",
+      "reason": "broker protocol sha256 pin (the CLIENT_PROTOCOL_OLD manifest); labels stay until the pin is moved by its owner"
+    },
+    {
+      "path": "tools/lint-parallel.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/lint-then-test.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/pre-commit-hook.sh",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); the hook is byte-pinned, so never edited"
+    },
+    {
+      "path": "tools/lib-test-env.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES)"
+    },
+    {
+      "path": "tools/with-test-slots.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); the test runner that hosts this lint's own test"
+    },
+    {
+      "path": "tools/test-admission-policy.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-admission-queue.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-broker-context.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-broker-protocol.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-gate.sh",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-logical-slot-mutation.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-process-launcher.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-process-registry.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-render-lane.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-resource-scheduler.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-broker/admission-log.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-broker/init/01.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-broker/init/02.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-broker/init/03.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-broker/parts/01-project-observed.js",
+      "reason": "broker protocol sha256 pin (test-broker-protocol.manifest.json REQUIRED_FILES); any byte change breaks the CLIENT_PROTOCOL_OLD check"
+    },
+    {
+      "path": "tools/test-slot-delegation/init/01.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-slot-delegation/parts/01-validate-descriptor.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-slot-delegation/parts/02-release-loan.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-runner-adapter/init/01.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-runner-adapter/parts/03-parse-config.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-process-launcher/child-registry.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-process-launcher/methods-b.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    },
+    {
+      "path": "tools/test-process-launcher/suite-helpers.js",
+      "reason": "section of a broker-protocol pinned split entry; editing it makes the pinned entry stale or moves its sha256 pin"
+    }
+  ],
+  "keptLines": [
+    {
+      "path": "packages/ctm/tests-integration/machine-pool-routes.test.js",
+      "line": 51,
+      "reason": "synthetic test secret; the label is only visible after decoding, and a re-encoded value trips the privacy secrets scan as a new API key"
+    },
+    {
+      "path": "packages/ctm/tests/models-identity-picker.test.js",
+      "line": 300,
+      "reason": "functional local-URL test value on a line the privacy scan blocks on any edit"
+    }
+  ],
+  "fixtures": [
+    "tests/fixtures/design-tag-lint/**"
+  ]
+}

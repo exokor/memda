@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Rendered by tools/mdm/mdm-kit.js. This kit NEVER runs it; the owner runs it after O-4.
+# Publishes the loopback MDM (/mdm) and SCEP (/scep) endpoints on the tailnet over HTTPS;
+# tailscale terminates TLS for {{publicHost}}.
+# Flags checked against `tailscale serve --help` (tailscale 1.104.5): --bg, --https <port>, --set-path <path>.
+set -euo pipefail
+tailscale serve --bg --https={{publicPort}} --set-path=/mdm http://{{nanomdmListen}}/mdm
+tailscale serve --bg --https={{publicPort}} --set-path=/scep http://{{scepListen}}/scep

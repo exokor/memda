@@ -1,0 +1,641 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/bin/memory-judge-blind-check.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          52
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          54,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          59
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          63,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          72
+        ],
+        [
+          72,
+          73
+        ],
+        [
+          73,
+          75
+        ],
+        [
+          75,
+          76
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          77,
+          83
+        ],
+        [
+          83,
+          84
+        ],
+        [
+          84,
+          86
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          87,
+          89
+        ],
+        [
+          89,
+          90
+        ],
+        [
+          90,
+          91
+        ],
+        [
+          91,
+          92
+        ],
+        [
+          92,
+          96
+        ],
+        [
+          96,
+          97
+        ],
+        [
+          97,
+          98
+        ],
+        [
+          98,
+          99
+        ],
+        [
+          99,
+          102
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          103,
+          106
+        ],
+        [
+          106,
+          107
+        ],
+        [
+          107,
+          108
+        ],
+        [
+          108,
+          127
+        ],
+        [
+          127,
+          131
+        ],
+        [
+          131,
+          132
+        ],
+        [
+          132,
+          133
+        ],
+        [
+          133,
+          134
+        ],
+        [
+          207,
+          210
+        ],
+        [
+          342,
+          360
+        ],
+        [
+          360,
+          361
+        ],
+        [
+          479,
+          482
+        ],
+        [
+          1154,
+          1161
+        ],
+        [
+          1556,
+          1563
+        ],
+        [
+          1563,
+          1628
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/bin/memory-judge-blind-check",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "openBrain",
+      "id": "01-open-brain",
+      "names": [
+        "clipText",
+        "parseIsoMs",
+        "evalRoot",
+        "isUnderEval",
+        "cohenKappa",
+        "consensusLabels",
+        "rateOf",
+        "scoreBlindCheck",
+        "fmtCi",
+        "fmtKappa",
+        "fmtCompare",
+        "formatReport",
+        "parseArgs",
+        "openBrainModuleReadonly",
+        "openBrainReadonly",
+        "openCalibrationBrain",
+        "defaultLedgerPath",
+        "turnReader",
+        "readKnowledge",
+        "hasJudgeMethodColumn",
+        "readJudgedVerdicts",
+        "memoryTypeOf",
+        "blindNoteText",
+        "mulberry32",
+        "sampleChronologicalStratified",
+        "readJsonl",
+        "writeJsonl",
+        "readKeyRowsOrUsage",
+        "buildMode",
+        "crossMode",
+        "scoreMode"
+      ],
+      "ranges": [
+        [
+          134,
+          140
+        ],
+        [
+          140,
+          147
+        ],
+        [
+          147,
+          152
+        ],
+        [
+          152,
+          160
+        ],
+        [
+          160,
+          181
+        ],
+        [
+          181,
+          199
+        ],
+        [
+          199,
+          207
+        ],
+        [
+          210,
+          302
+        ],
+        [
+          302,
+          308
+        ],
+        [
+          308,
+          312
+        ],
+        [
+          312,
+          318
+        ],
+        [
+          318,
+          342
+        ],
+        [
+          361,
+          403
+        ],
+        [
+          403,
+          418
+        ],
+        [
+          418,
+          434
+        ],
+        [
+          434,
+          453
+        ],
+        [
+          453,
+          458
+        ],
+        [
+          458,
+          469
+        ],
+        [
+          469,
+          479
+        ],
+        [
+          482,
+          493
+        ],
+        [
+          493,
+          517
+        ],
+        [
+          517,
+          540
+        ],
+        [
+          540,
+          557
+        ],
+        [
+          557,
+          571
+        ],
+        [
+          571,
+          609
+        ],
+        [
+          609,
+          616
+        ],
+        [
+          616,
+          621
+        ],
+        [
+          621,
+          641
+        ],
+        [
+          641,
+          720
+        ],
+        [
+          720,
+          798
+        ],
+        [
+          798,
+          818
+        ]
+      ]
+    },
+    {
+      "alias": "pyesClass",
+      "id": "02-yes-class",
+      "names": [
+        "yesClass",
+        "normalizeCalibrationLabels",
+        "sampleSizeFor",
+        "sampleIndices",
+        "kappaBinary",
+        "confusionOf",
+        "bootstrapKappaCi",
+        "kappaStats",
+        "estimateCharsPerItem",
+        "messagesChars",
+        "callCostUsd",
+        "usageTokens",
+        "parsePriceOpt",
+        "estimateLabelUsd",
+        "readEligibleItems",
+        "crossLabelForItem",
+        "makeCrossContext",
+        "replyTextOf",
+        "formatCalibrationReport",
+        "writeCalibration",
+        "checkpointHeader",
+        "checkpointMatches",
+        "readCheckpoint",
+        "appendCheckpoint",
+        "withRequestTimeout",
+        "calibrateMode",
+        "resolveOutDir",
+        "main"
+      ],
+      "ranges": [
+        [
+          818,
+          832
+        ],
+        [
+          832,
+          847
+        ],
+        [
+          847,
+          862
+        ],
+        [
+          862,
+          876
+        ],
+        [
+          876,
+          893
+        ],
+        [
+          893,
+          900
+        ],
+        [
+          900,
+          925
+        ],
+        [
+          925,
+          936
+        ],
+        [
+          936,
+          944
+        ],
+        [
+          944,
+          955
+        ],
+        [
+          955,
+          960
+        ],
+        [
+          960,
+          970
+        ],
+        [
+          970,
+          978
+        ],
+        [
+          978,
+          995
+        ],
+        [
+          995,
+          1024
+        ],
+        [
+          1024,
+          1050
+        ],
+        [
+          1050,
+          1112
+        ],
+        [
+          1112,
+          1119
+        ],
+        [
+          1119,
+          1149
+        ],
+        [
+          1149,
+          1154
+        ],
+        [
+          1161,
+          1170
+        ],
+        [
+          1170,
+          1176
+        ],
+        [
+          1176,
+          1195
+        ],
+        [
+          1195,
+          1202
+        ],
+        [
+          1202,
+          1216
+        ],
+        [
+          1216,
+          1512
+        ],
+        [
+          1512,
+          1522
+        ],
+        [
+          1522,
+          1556
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ea0ddb28bcd2f2595fc582c78e77b4ee6ebd4b5b6ae30b5571c6be42a90a9606",
+  "state": {
+    "bound": [
+      "judge",
+      "isTargetRelevant",
+      "RELEVANCE_LABELS",
+      "wilsonInterval",
+      "resolveCtmDataDir",
+      "defaultBrainDbPath",
+      "CTM_DB_FILENAME",
+      "EXIT",
+      "BINARY_LABELS",
+      "CALIBRATION_LABELS",
+      "NEED_LABELS",
+      "REQUEST_TIMEOUT",
+      "USAGE",
+      "round1",
+      "round3",
+      "round4",
+      "round6",
+      "bin",
+      "VALUE_FLAGS",
+      "MODE_FLAGS",
+      "CHECKPOINT_MATCH_KEYS"
+    ],
+    "kinds": {
+      "BINARY_LABELS": "const",
+      "CALIBRATION_LABELS": "const",
+      "CHECKPOINT_KIND": "const",
+      "CHECKPOINT_MATCH_KEYS": "const",
+      "CROSS_MAX_TOKENS": "const",
+      "CROSS_NEED_MAX_TOKENS": "const",
+      "CROSS_TIMEOUT_MS": "const",
+      "CTM_DB_FILENAME": "const",
+      "D6_KAPPA_FLOOR": "const",
+      "DATA_EVAL_SUBDIR": "const",
+      "DEFAULT_CI_RESAMPLES": "const",
+      "DEFAULT_DAYS": "const",
+      "DEFAULT_JUDGE_METHOD": "const",
+      "DEFAULT_MAX_REQUESTS": "const",
+      "DEFAULT_MIN_PER_LABEL": "const",
+      "DEFAULT_N": "const",
+      "DEFAULT_REQUEST_TIMEOUT_MS": "const",
+      "DEFAULT_SEED": "const",
+      "DEFAULT_SPEND_CAP_USD": "const",
+      "EST_CHARS_PER_TOKEN": "const",
+      "EST_USD_PER_1K_TOKENS": "const",
+      "EXIT": "const",
+      "KEY_FILE": "const",
+      "MANIFEST_FILE": "const",
+      "MIN_CHECK_N": "const",
+      "MODE_FLAGS": "const",
+      "NEED_LABELS": "const",
+      "PACKET_FILE": "const",
+      "PROGRESS_EVERY": "const",
+      "RELEVANCE_LABELS": "const",
+      "REQUEST_TIMEOUT": "const",
+      "SAMPLE_RATE_MAX": "const",
+      "SAMPLE_RATE_MIN": "const",
+      "USAGE": "const",
+      "VALUE_FLAGS": "const",
+      "bin": "const",
+      "defaultBrainDbPath": "const",
+      "fs": "const",
+      "isTargetRelevant": "const",
+      "judge": "const",
+      "path": "const",
+      "resolveCtmDataDir": "const",
+      "round1": "const",
+      "round3": "const",
+      "round4": "const",
+      "round6": "const",
+      "wilsonInterval": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "DATA_EVAL_SUBDIR",
+      "PACKET_FILE",
+      "KEY_FILE",
+      "MANIFEST_FILE",
+      "DEFAULT_N",
+      "DEFAULT_SEED",
+      "DEFAULT_MAX_REQUESTS",
+      "D6_KAPPA_FLOOR",
+      "MIN_CHECK_N",
+      "SAMPLE_RATE_MIN",
+      "SAMPLE_RATE_MAX",
+      "DEFAULT_MIN_PER_LABEL",
+      "DEFAULT_SPEND_CAP_USD",
+      "DEFAULT_DAYS",
+      "DEFAULT_CI_RESAMPLES",
+      "DEFAULT_REQUEST_TIMEOUT_MS",
+      "PROGRESS_EVERY",
+      "CHECKPOINT_KIND",
+      "EST_CHARS_PER_TOKEN",
+      "EST_USD_PER_1K_TOKENS",
+      "CROSS_MAX_TOKENS",
+      "CROSS_TIMEOUT_MS",
+      "CROSS_NEED_MAX_TOKENS",
+      "DEFAULT_JUDGE_METHOD"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

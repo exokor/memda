@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/peer-transport.js",
+  "planSha256": "91e34e67c3322ff86e0ed1f4d3522cd45088825e079a7bcd27e33d6b8cf33103",
+  "files": {
+    "packages/ctm/lib/peer-transport/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:Readable",
+          "lines": 50
+        },
+        {
+          "key": "const:isPrivateLanIPv4",
+          "lines": 5
+        },
+        {
+          "key": "const:peerErrorStatus",
+          "lines": 1
+        },
+        {
+          "key": "const:directAgent,egressProxyActive",
+          "lines": 4
+        },
+        {
+          "key": "const:peerKeepAliveEnabled",
+          "lines": 4
+        },
+        {
+          "key": "const:lqWiring",
+          "lines": 1
+        },
+        {
+          "key": "const:PEER_TRANSPORT_CODES",
+          "lines": 20
+        },
+        {
+          "key": "const:PIN_HANDSHAKE_BUDGET",
+          "lines": 18
+        },
+        {
+          "key": "const:HANDSHAKE_SCHEMES",
+          "lines": 13
+        },
+        {
+          "key": "const:KEEPALIVE_PREBUFFER_MAX_BYTES",
+          "lines": 23
+        },
+        {
+          "key": "const:LAN_KEY_PROOF_MAX_BYTES",
+          "lines": 4
+        },
+        {
+          "key": "const:LAN_KEY_PROOF_BUDGET",
+          "lines": 2
+        },
+        {
+          "key": "const:presentedSpki",
+          "lines": 11
+        },
+        {
+          "key": "let:_tunnelDialer",
+          "lines": 13
+        },
+        {
+          "key": "const:_FAILURE_RANK",
+          "lines": 10
+        },
+        {
+          "key": "const:_socketPath",
+          "lines": 7
+        },
+        {
+          "key": "const:_socketConnectMs",
+          "lines": 1
+        },
+        {
+          "key": "let:_peerRequestLog",
+          "lines": 4
+        },
+        {
+          "key": "const:_keepAliveAgents",
+          "lines": 6
+        },
+        {
+          "key": "const:dropKeepAliveAgentsForOrigin",
+          "lines": 3
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 46
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 43
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 4,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 9,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 10,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 18
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 11,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 20
+        },
+        {
+          "kind": "drop",
+          "ri": 21,
+          "di": 12,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 13,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 23,
+          "di": 14,
+          "surplus": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 24,
+          "di": 15,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 25,
+          "di": 16,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 26,
+          "di": 17,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 27,
+          "di": 18,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 28,
+          "di": 19,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 29,
+          "di": 20,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 30
+        },
+        {
+          "kind": "drop",
+          "ri": 31,
+          "di": 21,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 38
+        },
+        {
+          "kind": "drop",
+          "ri": 39,
+          "di": 22,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 43
+        }
+      ]
+    },
+    "packages/ctm/lib/peer-transport/parts/01-note-socket.js": {
+      "blocks": [
+        {
+          "key": "fn:pinHandshakeCeilingMs",
+          "lines": 6
+        },
+        {
+          "key": "fn:connectBudgetMs",
+          "lines": 18
+        },
+        {
+          "key": "fn:transportError",
+          "lines": 4
+        },
+        {
+          "key": "fn:certificateSpkiSha256",
+          "lines": 23
+        },
+        {
+          "key": "fn:_pinMismatchFields",
+          "lines": 13
+        },
+        {
+          "key": "fn:_parse",
+          "lines": 8
+        },
+        {
+          "key": "fn:_originOf",
+          "lines": 12
+        },
+        {
+          "key": "fn:_normalizeFingerprint",
+          "lines": 5
+        },
+        {
+          "key": "fn:_headerValue",
+          "lines": 29
+        },
+        {
+          "key": "fn:carriesPeerCredential",
+          "lines": 6
+        },
+        {
+          "key": "fn:isPrivateLanHost",
+          "lines": 9
+        },
+        {
+          "key": "fn:pinFor",
+          "lines": 28
+        },
+        {
+          "key": "fn:spkiPinFor",
+          "lines": 21
+        },
+        {
+          "key": "fn:_pinFields",
+          "lines": 13
+        },
+        {
+          "key": "fn:_pinMatches",
+          "lines": 10
+        },
+        {
+          "key": "fn:rowForOrigin",
+          "lines": 35
+        },
+        {
+          "key": "fn:createRowPinnedFetch",
+          "lines": 27
+        },
+        {
+          "key": "fn:checkPinnedIdentity",
+          "lines": 17
+        },
+        {
+          "key": "fn:setTunnelDialer",
+          "lines": 10
+        },
+        {
+          "key": "fn:_failureRank",
+          "lines": 6
+        },
+        {
+          "key": "fn:_mostSpecificFailure",
+          "lines": 13
+        },
+        {
+          "key": "fn:_destroyQuietly",
+          "lines": 8
+        },
+        {
+          "key": "fn:_startPinnedAttempt",
+          "lines": 55
+        },
+        {
+          "key": "fn:_racePinned",
+          "lines": 91
+        },
+        {
+          "key": "fn:_pinnedCreateConnection",
+          "lines": 70
+        },
+        {
+          "key": "fn:_isLanDial",
+          "lines": 10
+        },
+        {
+          "key": "fn:pinnedDialOptions",
+          "lines": 36
+        },
+        {
+          "key": "fn:_fetchLikeResponse",
+          "lines": 65
+        },
+        {
+          "key": "fn:_webStreamOf",
+          "lines": 15
+        },
+        {
+          "key": "fn:_isWebStreamBody",
+          "lines": 9
+        },
+        {
+          "key": "fn:_pinnedDirectAgent",
+          "lines": 16
+        },
+        {
+          "key": "fn:_noteSocketPath",
+          "lines": 9
+        },
+        {
+          "key": "fn:_noteSocketConnect",
+          "lines": 8
+        },
+        {
+          "key": "fn:_purposeOf",
+          "lines": 6
+        },
+        {
+          "key": "fn:_setPeerRequestLogForTests",
+          "lines": 5
+        },
+        {
+          "key": "fn:_bodyByteLength",
+          "lines": 8
+        },
+        {
+          "key": "fn:keepAliveEnabled",
+          "lines": 5
+        },
+        {
+          "key": "fn:_destroyAgentQuietly",
+          "lines": 8
+        },
+        {
+          "key": "fn:pinnedKeepAliveAgent",
+          "lines": 85
+        },
+        {
+          "key": "fn:dropPinnedAgents",
+          "lines": 21
+        },
+        {
+          "key": "fn:dropPinnedAgentsForRow",
+          "lines": 9
+        },
+        {
+          "key": "fn:_keepAliveAgentForTests",
+          "lines": 6
+        },
+        {
+          "key": "fn:_resetKeepAliveForTests",
+          "lines": 6
+        },
+        {
+          "key": "fn:_pinnedFetch",
+          "lines": 191
+        },
+        {
+          "key": "fn:peerFetch",
+          "lines": 42
+        },
+        {
+          "key": "fn:peerWsOptions",
+          "lines": 18
+        },
+        {
+          "key": "fn:boundedPeerWsOptions",
+          "lines": 26
+        },
+        {
+          "key": "fn:fetchLanKeyProof",
+          "lines": 113
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        }
+      ]
+    }
+  }
+}

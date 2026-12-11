@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-link.js",
+  "planSha256": "e27b8901f01d4675d5946dc5fd8f902e6b579907df06058fd92cd19e2d1da3ff",
+  "files": {
+    "packages/ctm/lib/remote-machine-link/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:registerWsPreDispatchHook",
+          "lines": 48
+        },
+        {
+          "key": "const:noteSessionListView",
+          "lines": 0
+        },
+        {
+          "key": "const:remoteMachineCreate",
+          "lines": 1
+        },
+        {
+          "key": "const:sendFrame",
+          "lines": 1
+        },
+        {
+          "key": "const:peerWire",
+          "lines": 1
+        },
+        {
+          "key": "const:relaySocketRetirement",
+          "lines": 1
+        },
+        {
+          "key": "const:FRAME_PROTOCOL_V1,FRAME_PROTOCOL_V2,projectFrameForProtocol",
+          "lines": 4
+        },
+        {
+          "key": "const:createCatalogLane",
+          "lines": 6
+        },
+        {
+          "key": "const:planViewReconcile,reassertViewOnStrayFrame,prewarmViewerLink",
+          "lines": 3
+        },
+        {
+          "key": "const:BACKOFF_BASE_MS,BACKOFF_CAP_MS,RELAY_TYPES,VIEW_TYPES,upstreamAttachFrames,_string,sessionIdsOf,_frameSessionId,GEOMETRY_INBOUND_TYPES,_carriesSocketGeneration,_toBoxHop,_toHubHop,_viewerKey,backoffDelayMs,wireLinkResumeRefresh,noteHelloNote,helloSeedWaitsForNote,isPeerSocket,hopRefusedLogLine,shouldLogHopRefused,resetHopRefusedThrottle,attachOriginStamp",
+          "lines": 6
+        },
+        {
+          "key": "const:linkUsage",
+          "lines": 4
+        },
+        {
+          "key": "const:catalogRequest",
+          "lines": 3
+        },
+        {
+          "key": "const:relaySubmit",
+          "lines": 2
+        },
+        {
+          "key": "const:createPendingOps",
+          "lines": 1
+        },
+        {
+          "key": "assign:health",
+          "lines": 0
+        },
+        {
+          "key": "const:lqWiring",
+          "lines": 0
+        },
+        {
+          "key": "const:relayRecycle",
+          "lines": 0
+        },
+        {
+          "key": "const:retarget",
+          "lines": 5
+        },
+        {
+          "key": "const:reachLinks",
+          "lines": 1
+        },
+        {
+          "key": "const:createRelayDeliveryCounters",
+          "lines": 6
+        },
+        {
+          "key": "const:UNDELIVERED_REPORT_INTERVAL_MS,undeliveredCounters,upstreamRefusedCounters,_noteUndelivered,_noteUpstreamRefused,_sendToCtx,_sendFrame,resetRelayDeliveryCounters",
+          "lines": 1
+        },
+        {
+          "key": "const:createInputDroppedRouter",
+          "lines": 0
+        },
+        {
+          "key": "const:_routeInputDropped",
+          "lines": 0
+        },
+        {
+          "key": "const:createRelayInputLedger,relayInputReplayEnabled",
+          "lines": 0
+        },
+        {
+          "key": "assign:linkState",
+          "lines": 0
+        },
+        {
+          "key": "const:relayInputRollup",
+          "lines": 0
+        },
+        {
+          "key": "const:relayTypingRollup",
+          "lines": 0
+        },
+        {
+          "key": "const:relayLinkRtt",
+          "lines": 0
+        },
+        {
+          "key": "const:relayHeldDiscard",
+          "lines": 0
+        },
+        {
+          "key": "const:_BOOT_NONCE",
+          "lines": 0
+        },
+        {
+          "key": "let:_relayInputLinkSerial",
+          "lines": 0
+        },
+        {
+          "key": "const:RELAYED_CONTENT_FRAME_TYPES",
+          "lines": 4
+        },
+        {
+          "key": "const:IDLE_CLOSE_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:REPLY_TYPES",
+          "lines": 34
+        },
+        {
+          "key": "const:SUBMIT_TERMINAL_STATUSES",
+          "lines": 5
+        },
+        {
+          "key": "const:REMEMBER_TYPES",
+          "lines": 16
+        },
+        {
+          "key": "const:REPLY_FOR_REQUEST",
+          "lines": 25
+        },
+        {
+          "key": "const:CATALOG_TIMEOUT_MS",
+          "lines": 4
+        },
+        {
+          "key": "let:_injected",
+          "lines": 2
+        },
+        {
+          "key": "let:_uninstallIntercept",
+          "lines": 1
+        },
+        {
+          "key": "let:_uninstallRecycle",
+          "lines": 0
+        },
+        {
+          "key": "let:_uninstallDiscard",
+          "lines": 0
+        },
+        {
+          "key": "let:_productionCache",
+          "lines": 1
+        },
+        {
+          "key": "let:_diagnosticsSink",
+          "lines": 5
+        },
+        {
+          "key": "const:reviewSink",
+          "lines": 2
+        },
+        {
+          "key": "const:routeSink,noteOwnerAskLinkDown,setOwnerAskSink",
+          "lines": 2
+        },
+        {
+          "key": "const:relayDiag",
+          "lines": 3
+        },
+        {
+          "key": "const:_links",
+          "lines": 6
+        },
+        {
+          "key": "const:refreshLinksOnResume",
+          "lines": 4
+        },
+        {
+          "key": "let:_unsubscribeRouteChange",
+          "lines": 8
+        },
+        {
+          "key": "stmt:_wireRouteChange();",
+          "lines": 1
+        },
+        {
+          "key": "const:_catalogLane",
+          "lines": 15
+        },
+        {
+          "key": "const:_pendingKey,_rememberPending,_takePending",
+          "lines": 6
+        },
+        {
+          "key": "const:_hopRefused",
+          "lines": 15
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 65
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 33
+        },
+        {
+          "kind": "drop",
+          "ri": 34,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 35,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 38
+        },
+        {
+          "kind": "drop",
+          "ri": 39,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 40,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 41,
+          "di": 5,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 58
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 59
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 60
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-link/parts/01-configure.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 5
+        },
+        {
+          "key": "fn:setDiagnosticsSink",
+          "lines": 8
+        },
+        {
+          "key": "fn:_defaultMachineRow",
+          "lines": 12
+        },
+        {
+          "key": "fn:_productionDeps",
+          "lines": 57
+        },
+        {
+          "key": "fn:_d",
+          "lines": 11
+        },
+        {
+          "key": "fn:_onRouteChange",
+          "lines": 1
+        },
+        {
+          "key": "fn:_wireRouteChange",
+          "lines": 1
+        },
+        {
+          "key": "fn:_newLink",
+          "lines": 47
+        },
+        {
+          "key": "fn:linkFor",
+          "lines": 10
+        },
+        {
+          "key": "fn:listLinks",
+          "lines": 4
+        },
+        {
+          "key": "fn:openLink",
+          "lines": 15
+        },
+        {
+          "key": "fn:_openKeyed",
+          "lines": 28
+        },
+        {
+          "key": "fn:_dial",
+          "lines": 55
+        },
+        {
+          "key": "fn:_onSocketGone",
+          "lines": 16
+        },
+        {
+          "key": "fn:_noteHealth",
+          "lines": 18
+        },
+        {
+          "key": "fn:_scheduleReconnect",
+          "lines": 12
+        },
+        {
+          "key": "fn:_startHeartbeat",
+          "lines": 8
+        },
+        {
+          "key": "fn:_stopHeartbeat",
+          "lines": 7
+        },
+        {
+          "key": "fn:heartbeatTick",
+          "lines": 16
+        },
+        {
+          "key": "fn:_forceReconnect",
+          "lines": 15
+        },
+        {
+          "key": "fn:_onUpstreamFrame",
+          "lines": 87
+        },
+        {
+          "key": "fn:_isReachLink",
+          "lines": 21
+        },
+        {
+          "key": "fn:_onHello",
+          "lines": 74
+        },
+        {
+          "key": "fn:_attachUpstream",
+          "lines": 7
+        },
+        {
+          "key": "fn:_sendUpstream",
+          "lines": 13
+        },
+        {
+          "key": "fn:_submitIo",
+          "lines": 3
+        },
+        {
+          "key": "fn:_failSubmit",
+          "lines": 7
+        },
+        {
+          "key": "fn:_routeAuthError",
+          "lines": 27
+        },
+        {
+          "key": "fn:_routeReplyToOrigin",
+          "lines": 42
+        },
+        {
+          "key": "fn:_deliverFrameDirect",
+          "lines": 48
+        },
+        {
+          "key": "fn:_fanout",
+          "lines": 23
+        },
+        {
+          "key": "fn:_hookSocketClose",
+          "lines": 18
+        },
+        {
+          "key": "fn:viewSession",
+          "lines": 29
+        },
+        {
+          "key": "fn:releaseViewer",
+          "lines": 10
+        },
+        {
+          "key": "fn:releaseSocket",
+          "lines": 19
+        },
+        {
+          "key": "fn:_maybeScheduleIdleClose",
+          "lines": 6
+        },
+        {
+          "key": "fn:_clearIdleClose",
+          "lines": 4
+        },
+        {
+          "key": "fn:holdPurpose",
+          "lines": 11
+        },
+        {
+          "key": "fn:releaseLinkPurpose",
+          "lines": 5
+        },
+        {
+          "key": "fn:heldPurposes",
+          "lines": 5
+        },
+        {
+          "key": "fn:forward",
+          "lines": 48
+        },
+        {
+          "key": "fn:interceptRelay",
+          "lines": 92
+        },
+        {
+          "key": "fn:_reconcileView",
+          "lines": 53
+        },
+        {
+          "key": "fn:_ensureViewerLink",
+          "lines": 23
+        },
+        {
+          "key": "fn:installIntercept",
+          "lines": 6
+        },
+        {
+          "key": "fn:closeLink",
+          "lines": 30
+        },
+        {
+          "key": "fn:_report",
+          "lines": 5
+        },
+        {
+          "key": "fn:hopRefusedCounters",
+          "lines": 5
+        },
+        {
+          "key": "fn:_noteHopRefused",
+          "lines": 16
+        },
+        {
+          "key": "fn:_refusePeerMirror",
+          "lines": 19
+        },
+        {
+          "key": "fn:_reportUnroutedOnce",
+          "lines": 13
+        },
+        {
+          "key": "fn:_resetForTests",
+          "lines": 33
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        }
+      ]
+    }
+  }
+}

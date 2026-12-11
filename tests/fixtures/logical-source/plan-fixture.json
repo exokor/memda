@@ -1,0 +1,114 @@
+{
+  "cap": 1500,
+  "entry": "app/entry.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          19
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "app/entry",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmovedFn",
+      "id": "01-moved-fn",
+      "names": [
+        "movedFn"
+      ],
+      "ranges": [
+        [
+          8,
+          13
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "c4e949a439369211c1166cff5014af0fb750152cf684d8922283335b7c3befe4",
+  "state": {
+    "bound": [
+      "cfg",
+      "exported",
+      "parseApproval",
+      "scaleApproval",
+      "scaleBase"
+    ],
+    "kinds": {
+      "INIT_MARKER": "const",
+      "cfg": "const",
+      "exported": "const",
+      "parseApproval": "const",
+      "partLabel": "const",
+      "retryCount": "let",
+      "scaleApproval": "const",
+      "scaleBase": "const"
+    },
+    "mutable": [
+      "retryCount"
+    ],
+    "pure": [
+      "INIT_MARKER",
+      "partLabel"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

@@ -1,0 +1,128 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+function arg(name, fallback = '') {
+  const idx = process.argv.indexOf(`--${name}`);
+  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
+  return fallback;
+}
+
+function baseUrl() {
+  const raw = String(arg('url') || process.env.CTM_DEADMAN_URL || process.env.CTM_PUBLIC_ORIGIN || `http://127.0.0.1:${process.env.CTM_PORT || 3456}`).trim();
+  try {
+    const url = new URL(raw);
+    url.username = '';
+    url.password = '';
+    url.search = '';
+    url.hash = '';
+    return url.toString().replace(/\/+$/, '');
+  } catch {
+    return raw.replace(/\/+$/, '');
+  }
+}
+
+function redactedUrl(raw) {
+  try {
+    const url = new URL(raw);
+    url.username = '';
+    url.password = '';
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (/token|secret|password|key/i.test(key)) url.searchParams.set(key, '<redacted>');
+    }
+    return url.toString();
+  } catch {
+    return '';
+  }
+}
+
+function redactText(value) {
+  return String(value || '')
+    .replace(/(https?:\/\/)[^@\s/]+:[^@\s/]+@/gi, '$1')
+    .replace(/([?&](?:token|secret|password|key)=)[^&\s]+/gi, '$1<redacted>');
+}
+
+function statusFile() {
+  const explicit = String(arg('status-file') || process.env.CTM_DEADMAN_STATUS_FILE || '').trim();
+  if (explicit) return explicit;
+  const dataDir = String(process.env.CTM_DATA_DIR || process.env.MEMDA_DATA_DIR || '').trim()
+    || path.join(os.homedir(), '.memda', 'data');
+  return path.join(dataDir, 'ctm-deadman-status.json');
+}
+
+function writeStatus(payload) {
+  const target = statusFile();
+  try {
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, `${JSON.stringify(payload, null, 2)}\n`, { mode: 0o600 });
+  } catch {}
+}
+
+async function fetchJson(url, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    let body = {};
+    try { body = await res.json(); } catch {}
+    return { ok: res.ok && body.ok !== false, status: res.status, body };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function notify(webhookUrl, payload, timeoutMs) {
+  if (!webhookUrl) return { sent: false };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    return { sent: true, ok: res.ok, status: res.status };
+  } catch (err) {
+    return { sent: true, ok: false, error: redactText(err.message) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+(async () => {
+  const url = baseUrl();
+  const timeoutMs = Math.max(1000, Number(arg('timeout-ms') || process.env.CTM_DEADMAN_TIMEOUT_MS || 8000) || 8000);
+  const webhookUrl = String(arg('webhook') || process.env.CTM_DEADMAN_WEBHOOK_URL || '').trim();
+  const checkedAt = new Date().toISOString();
+  let livez = null;
+  let readyz = null;
+  let error = '';
+  try {
+    livez = await fetchJson(`${url}/livez`, timeoutMs);
+    readyz = await fetchJson(`${url}/readyz`, timeoutMs);
+  } catch (err) {
+    error = redactText(err.message || String(err));
+  }
+  const ok = !!(livez?.ok && readyz?.ok);
+  const payload = {
+    ok,
+    checkedAt,
+    url: redactedUrl(url),
+    livez,
+    readyz,
+    error,
+  };
+  if (!ok) payload.notification = await notify(webhookUrl, payload, timeoutMs);
+  writeStatus(payload);
+  process.stdout.write(`${JSON.stringify(payload, null, 2)}\n`);
+  process.exit(ok ? 0 : 2);
+})().catch((err) => {
+  const message = redactText(err && err.stack ? err.stack : err);
+  writeStatus({ ok: false, checkedAt: new Date().toISOString(), error: message });
+  process.stderr.write(`${message}\n`);
+  process.exit(2);
+});

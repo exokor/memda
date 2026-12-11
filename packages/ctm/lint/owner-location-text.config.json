@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "projectRoot": "../../..",
+  "rules": [
+    {
+      "id": "owner-location-text",
+      "doc": "Help text must not guess the owner's location.",
+      "roots": [
+        "packages/agent/mcp-contract",
+        "packages/agent/skills",
+        "packages/ctm/lib/program",
+        "packages/ctm/public/js"
+      ],
+      "phrases": [
+        "driving this session",
+        "normally the hub",
+        "owner sits at",
+        "|| 'hub'"
+      ],
+      "allowFiles": []
+    },
+    {
+      "id": "authority-column",
+      "doc": "The two claimed authority columns.",
+      "roots": ["."],
+      "phrases": ["claimed_actor", "claimed_source"],
+      "allowFiles": [
+        {
+          "file": "packages/ctm/lib/prompt-origin-stamp.js",
+          "reason": "the provenance primitive: it mints, honours and labels the claimed columns."
+        },
+        {
+          "file": "packages/ctm/lib/migrations/v81-prompt-provenance.js",
+          "reason": "the v81 migration that creates the columns and its registry rows."
+        },
+        {
+          "file": "packages/ctm/lib/api/prompt-provenance.js",
+          "reason": "the GET /api/prompt-provenance/:sessionId read route, whose columns include the claimed pair."
+        },
+        {
+          "file": "packages/ctm/lib/owner-evidence-rows.js",
+          "reason": "the single signed-chain owner-authority consumer (a deliberate exception)."
+        },
+        {
+          "file": "packages/installer/lib/migrate/column-classes.json",
+          "reason": "the installer's column-class registry: it names every migrated column, not an authority consumer (an addition to the original consumer list)."
+        }
+      ]
+    }
+  ]
+}

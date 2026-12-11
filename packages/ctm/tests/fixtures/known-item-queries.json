@@ -1,0 +1,247 @@
+[
+  {
+    "id": "known-item-1",
+    "kind": "positive",
+    "query": "memda main",
+    "title": "memda main",
+    "decoyTitle": "memda coding",
+    "decoyBody": "merged the memda branch to main",
+    "note": "exact multi-token title match ranks first"
+  },
+  {
+    "id": "known-item-2",
+    "kind": "positive",
+    "query": "images",
+    "title": "Images archive",
+    "decoyTitle": "upload debugging",
+    "decoyBody": "images were attached to the prompt",
+    "note": "stem match on a title leading token ranks first"
+  },
+  {
+    "id": "known-item-3",
+    "kind": "positive",
+    "query": "model training",
+    "title": "model training",
+    "decoyTitle": "evaluation",
+    "decoyBody": "the model training run completed",
+    "note": "exact multi-token title match ranks first"
+  },
+  {
+    "id": "known-item-4",
+    "kind": "positive",
+    "query": "/publish",
+    "title": "/publish",
+    "decoyTitle": "release workflow",
+    "decoyBody": "use publish after the checks",
+    "note": "slash-command normalization"
+  },
+  {
+    "id": "known-item-5",
+    "kind": "positive",
+    "query": "fix login?",
+    "title": "Fix login?",
+    "decoyTitle": "authentication notes",
+    "decoyBody": "please fix login before release",
+    "note": "trailing punctuation normalization"
+  },
+  {
+    "id": "known-item-6",
+    "kind": "positive",
+    "query": "\"release notes\"",
+    "title": "Release notes",
+    "decoyTitle": "documentation",
+    "decoyBody": "write the release notes today",
+    "note": "quoted query normalization"
+  },
+  {
+    "id": "known-item-7",
+    "kind": "positive",
+    "query": "caf\u00e9 plan",
+    "title": "Cafe\u0301 plan",
+    "decoyTitle": "venue",
+    "decoyBody": "the caf\u00e9 plan needs review",
+    "note": "NFD and diacritic normalization"
+  },
+  {
+    "id": "known-item-8",
+    "kind": "positive",
+    "query": "build pipeline",
+    "title": "Build   pipeline",
+    "decoyTitle": "CI output",
+    "decoyBody": "the build pipeline is green",
+    "note": "whitespace normalization"
+  },
+  {
+    "id": "known-item-9",
+    "kind": "positive",
+    "query": "memda main",
+    "title": "main memda",
+    "decoyTitle": "branch merge",
+    "decoyBody": "memda main was deployed",
+    "note": "order-insensitive near title"
+  },
+  {
+    "id": "known-item-10",
+    "kind": "positive",
+    "query": "fix login",
+    "title": "\uff26\uff49\uff58\u3000\uff2c\uff4f\uff47\uff49\uff4e",
+    "decoyTitle": "auth trace",
+    "decoyBody": "fix login in the mobile app",
+    "note": "full-width normalization"
+  },
+  {
+    "id": "known-item-11",
+    "kind": "positive",
+    "query": "database lock",
+    "title": "database lock",
+    "decoyTitle": "sqlite work",
+    "decoyBody": "database lock timing analysis",
+    "note": "exact technical title"
+  },
+  {
+    "id": "known-item-12",
+    "kind": "positive",
+    "query": "agent upgrades",
+    "title": "Agent upgrades",
+    "decoyTitle": "coding agents",
+    "decoyBody": "agent upgrades run in parallel",
+    "note": "case normalization"
+  },
+  {
+    "id": "known-item-13",
+    "kind": "positive",
+    "query": "resume session",
+    "title": "Resume session",
+    "decoyTitle": "terminal recovery",
+    "decoyBody": "resume session after restart",
+    "note": "exact operational title"
+  },
+  {
+    "id": "known-item-14",
+    "kind": "positive",
+    "query": "weather today",
+    "title": "Weather today",
+    "decoyTitle": "forecast tool",
+    "decoyBody": "weather today is clear",
+    "note": "exact natural-language title"
+  },
+  {
+    "id": "known-item-15",
+    "kind": "positive",
+    "query": "search ranking",
+    "title": "Search ranking",
+    "decoyTitle": "retrieval research",
+    "decoyBody": "search ranking needs deterministic tiers",
+    "note": "exact two-token title match"
+  },
+  {
+    "id": "known-item-21",
+    "kind": "positive",
+    "query": "test",
+    "title": "tests",
+    "decoyTitle": "Security vulnerability review for test runner",
+    "decoyBody": "run the test again please",
+    "note": "1-token stem-exact must beat a 6-token word match and a body hit"
+  },
+  {
+    "id": "known-item-22",
+    "kind": "positive",
+    "query": "image",
+    "title": "Images archive",
+    "decoyTitle": "Image upload debugging session notes",
+    "decoyBody": "the image was attached",
+    "note": "stem word match, shorter title wins"
+  },
+  {
+    "id": "known-item-23",
+    "kind": "positive",
+    "query": "sec",
+    "title": "Security review: test runner adapter",
+    "decoyTitle": "Second pass on the parser and the tokenizer rewrite",
+    "decoyBody": "sec is short for seconds",
+    "note": "prefix grade; decoy title has \"second\" (also prefix) \u2014 the target's fewer tokens keeps it unambiguous under the coverage formula"
+  },
+  {
+    "id": "known-item-24",
+    "kind": "positive",
+    "query": "evaluation",
+    "title": "evaluation",
+    "decoyTitle": "Evaluation harness design",
+    "decoyBody": "the evaluation run finished",
+    "note": "exact title match beats a same-stem longer title"
+  },
+  {
+    "id": "known-item-25",
+    "kind": "positive",
+    "query": "resume codex",
+    "title": "codex resume",
+    "decoyTitle": "resume the codex session later",
+    "decoyBody": "codex resume flag stripped",
+    "note": "stem-exact over reorder beats word grade"
+  },
+  {
+    "id": "known-item-26",
+    "kind": "positive",
+    "query": "sample-ux-2",
+    "title": "sample-ux-2 merge",
+    "decoyTitle": "sample-ux-20 rollout",
+    "decoyBody": "merged sample-ux-2 into main",
+    "note": "hyphenated identifier: no stemming; exact token beats prefix"
+  },
+  {
+    "id": "negative-body-1",
+    "kind": "negative",
+    "query": "auth boundary",
+    "title": "xauth xboundary notes",
+    "targetBody": "the auth boundary rejects stale credentials",
+    "note": "strong body must beat a contains-title (title tokens carry an x- prefix so query terms match as substrings, not whole words)"
+  },
+  {
+    "id": "negative-body-2",
+    "kind": "negative",
+    "query": "mobile retry",
+    "title": "xmobile xretry archive",
+    "targetBody": "mobile retry persists the queued reply",
+    "note": "strong body must beat a contains-title (title tokens carry an x- prefix so query terms match as substrings, not whole words)"
+  },
+  {
+    "id": "negative-body-3",
+    "kind": "negative",
+    "query": "provider route",
+    "title": "xprovider xroute catalog",
+    "targetBody": "provider route selection prefers direct access",
+    "note": "strong body must beat a contains-title (title tokens carry an x- prefix so query terms match as substrings, not whole words)"
+  },
+  {
+    "id": "negative-body-4",
+    "kind": "negative",
+    "query": "scroll position",
+    "title": "xscroll xposition ideas",
+    "targetBody": "scroll position remains stable during streaming",
+    "note": "strong body must beat a contains-title (title tokens carry an x- prefix so query terms match as substrings, not whole words)"
+  },
+  {
+    "id": "negative-body-5",
+    "kind": "negative",
+    "query": "image upload",
+    "title": "ximage xupload history",
+    "targetBody": "image upload retries after a transient failure",
+    "note": "strong body must beat a contains-title (title tokens carry an x- prefix so query terms match as substrings, not whole words)"
+  },
+  {
+    "id": "negative-body-6",
+    "kind": "negative",
+    "query": "auth token",
+    "title": "unauthorized detokenized cache",
+    "targetBody": "auth token verification confirms access",
+    "note": "MESSAGE_STRONG 92 still beats a contains-grade title (TITLE 90)"
+  },
+  {
+    "id": "negative-body-7",
+    "kind": "negative-title-word",
+    "query": "auth token",
+    "title": "auth token rotation policy",
+    "targetBody": "auth token verification confirms access",
+    "note": "a whole-word title match (TITLE_WORD 94) beats a strong body match (MESSAGE_STRONG 92)"
+  }
+]

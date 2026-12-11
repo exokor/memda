@@ -1,0 +1,756 @@
+{
+  "contract": 1,
+  "episodes": [
+    {
+      "hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "identityKey": "lint\u0000memda-lint\u0000node ../bin/test-hygiene-lint.js --config lint/test-hygiene.config.json",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000memda-lint\u0000node ../bin/test-hygiene-lint.js --config lint/test-hygiene.config.json",
+        "phase": "memda-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "2222222222222222222222222222222222222222222222222222222222222222",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/landing-verifier-nonblocking.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "5555555555555555555555555555555555555555",
+      "members": [
+        {
+          "id": "commit-555555555555",
+          "jobId": null,
+          "tip": "5555555555555555555555555555555555555555"
+        }
+      ],
+      "pathTouchers": {
+        "memda/docs/INDEX.html": [
+          "commit-555555555555"
+        ],
+        "owner-voice-documents": [
+          "commit-555555555555"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/landing-verifier-nonblocking.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/landing-verifier-nonblocking.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/landing-verifier-nonblocking.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "423c6e7df21a5c0b5b723a2acd27c4caf71a4675265d531b5d80f92cf66a06a5",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/dsh-context-truth.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/dsh-context-truth.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/dsh-context-truth.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/dsh-context-truth.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "4a0d41d978fc7e3e5412f3e04dc075a77777bbc30b87bc20baef995c37ad7683",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/terminal-bootstrap-deferred-serves-snapshot.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "5555555555555555555555555555555555555555",
+      "members": [
+        {
+          "id": "commit-555555555555",
+          "jobId": null,
+          "tip": "5555555555555555555555555555555555555555"
+        }
+      ],
+      "pathTouchers": {
+        "memda/docs/INDEX.html": [
+          "commit-555555555555"
+        ],
+        "owner-voice-documents": [
+          "commit-555555555555"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/terminal-bootstrap-deferred-serves-snapshot.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/terminal-bootstrap-deferred-serves-snapshot.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/terminal-bootstrap-deferred-serves-snapshot.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "4bb2f072f5da52c7ede8f180082b80ad7d5286de212501798f7a71464f0e0b26",
+      "identityKey": "lint\u0000ctm-lint\u0000node ../bin/test-timing-lint.js --project-root . --baseline lint/test-timing-baseline.json",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000ctm-lint\u0000node ../bin/test-timing-lint.js --project-root . --baseline lint/test-timing-baseline.json",
+        "phase": "ctm-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "505fdbc7648644a2252ab2ab38c701ab269c6c5f7f767dacf3c4c522c3d1bc55",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/resume-preflight-observability.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "5555555555555555555555555555555555555555",
+      "members": [
+        {
+          "id": "commit-555555555555",
+          "jobId": null,
+          "tip": "5555555555555555555555555555555555555555"
+        }
+      ],
+      "pathTouchers": {
+        "memda/docs/INDEX.html": [
+          "commit-555555555555"
+        ],
+        "owner-voice-documents": [
+          "commit-555555555555"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/resume-preflight-observability.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/resume-preflight-observability.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/resume-preflight-observability.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "6f5c8fca08c8aee14f05ab8200d994a9a282423403143af36229a175eee6195a",
+      "identityKey": "test\u0000\u0000memda/tests/runtime-worker-criticality-coverage.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        },
+        {
+          "id": "01m000000000000000",
+          "jobId": "01m000000000000000",
+          "tip": "1111111111111111111111111111111111111111"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000memda/tests/runtime-worker-criticality-coverage.test.js",
+        "phase": "",
+        "file": "memda/tests/runtime-worker-criticality-coverage.test.js",
+        "cases": [],
+        "paths": [
+          "memda/tests/runtime-worker-criticality-coverage.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "quarantine",
+        "reason": "untouched"
+      }
+    },
+    {
+      "hash": "79da898e2edc90100d24e2185daa1e0f2c7c40463f9a0010f72d0eefe403ddcb",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/landing-contained-settle.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/landing-contained-settle.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/landing-contained-settle.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/landing-contained-settle.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "79f276930aabf57b8c4303808b8d08928869351bc400ed80b1a292b427f90373",
+      "identityKey": "test\u0000\u0000memda/tests/dependency-scc-contract.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000memda/tests/dependency-scc-contract.test.js",
+        "phase": "",
+        "file": "memda/tests/dependency-scc-contract.test.js",
+        "cases": [],
+        "paths": [
+          "memda/tests/dependency-scc-contract.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "cb2c8c89bd19ca65387bd2bdfdae9edd96db39ff3ce1ca18b4f94bfe5e60cda8",
+      "identityKey": "lint\u0000memda-lint\u0000node ../bin/layout-literal-lint.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000memda-lint\u0000node ../bin/layout-literal-lint.js",
+        "phase": "memda-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "ce1e245d089f66cda2113ac594506f053c1a9bc5c1d66286d05822cc51d5ea85",
+      "identityKey": "node ../bin/file-size-lint.js --config lint/file-size.config.json",
+      "base": "4444444444444444444444444444444444444444",
+      "tip": null,
+      "members": [],
+      "pathTouchers": {},
+      "unit": {
+        "kind": "phase",
+        "identityKey": "node ../bin/file-size-lint.js --config lint/file-size.config.json",
+        "phase": "",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "recaptured": "This episode's only unit is `phase` (file: null), so the red names no test-file unit; a `code_red` request with zero test-file units degrades to `fix_forward` with reason `main_red_no_units` (the `main_red` request kind is kept, so no id changes).",
+      "expected": {
+        "action": "fix_forward",
+        "reason": "main_red_no_units"
+      }
+    },
+    {
+      "hash": "d409a41865406333432b8caddb5accbbec2e21d8dffe5f9fc61fc38c508e21f1",
+      "identityKey": "lint\u0000memda-lint\u0000node ../bin/dependency-lint.js --config lint/dependency-rules.json",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000memda-lint\u0000node ../bin/dependency-lint.js --config lint/dependency-rules.json",
+        "phase": "memda-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "e41a4f0dc92171c3fae721dd3fa14d46c20174c300d8e0d75b88e6f1f7a25c55",
+      "identityKey": "lint\u0000ctm-lint\u0000node ../bin/tier-placement-lint.js --config lint/test-tier.config.json",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000ctm-lint\u0000node ../bin/tier-placement-lint.js --config lint/test-tier.config.json",
+        "phase": "ctm-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "ebabbc79437b34b684df55ca3462637a37f144c388848d686589651ff53bf503",
+      "identityKey": "test\u0000\u0000packages/ctm/tests/remote-status-peer-auth.test.js",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "test",
+        "identityKey": "test\u0000\u0000packages/ctm/tests/remote-status-peer-auth.test.js",
+        "phase": "",
+        "file": "packages/ctm/tests/remote-status-peer-auth.test.js",
+        "cases": [],
+        "paths": [
+          "packages/ctm/tests/remote-status-peer-auth.test.js"
+        ],
+        "reason": null,
+        "loadAttributed": false
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    },
+    {
+      "hash": "3333333333333333333333333333333333333333333333333333333333333333",
+      "identityKey": "lint\u0000ctm-lint\u0000node bin/round3-target-lint.js --config lint/round3-targets.json",
+      "base": "3333333333333333333333333333333333333333",
+      "tip": "2222222222222222222222222222222222222222",
+      "members": [
+        {
+          "id": "commit-222222222222",
+          "jobId": null,
+          "tip": "2222222222222222222222222222222222222222"
+        }
+      ],
+      "pathTouchers": {
+        "bin/landing-ref-guard.sh": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/docs/INDEX.html": [
+          "commit-222222222222"
+        ],
+        "landing-queue-followups": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/state.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/sync.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/lib/landing/train.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-mirror-guard.test.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-sync.test/init/01.js": [
+          "commit-222222222222"
+        ],
+        "packages/ctm/tests-integration/landing-target-move-mutex.test.js": [
+          "commit-222222222222"
+        ]
+      },
+      "unit": {
+        "kind": "lint",
+        "identityKey": "lint\u0000ctm-lint\u0000node bin/round3-target-lint.js --config lint/round3-targets.json",
+        "phase": "ctm-lint",
+        "file": null,
+        "cases": [],
+        "paths": []
+      },
+      "expected": {
+        "action": "revert",
+        "reason": "single_member"
+      }
+    }
+  ]
+}

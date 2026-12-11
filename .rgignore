@@ -1,0 +1,10 @@
+# ripgrep ignore file.
+#
+# Worktree checkouts created under these directories (git worktree add
+# targets used by CTM/Memda automation) can multiply repo-wide `rg` hits
+# with stale duplicates. This file only affects interactive `rg`
+# invocations — the repo's own lint scripts (bin/*-lint.js) use
+# fs.readdirSync/explicit roots, never `rg`, so they are unaffected.
+.worktrees/
+.claude/worktrees/
+.memda/worktrees/

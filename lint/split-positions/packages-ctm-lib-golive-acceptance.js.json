@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/golive-acceptance.js",
+  "planSha256": "9ff53e89b5547a84263e4b2a81929142d09ba219b56e1e477346083bba849e53",
+  "files": {
+    "packages/ctm/lib/golive-acceptance/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:requiredCheckIdsFor,wanAcceptanceOutcome,acceptanceStepResult",
+          "lines": 19
+        },
+        {
+          "key": "const:CHECK_IDS",
+          "lines": 13
+        },
+        {
+          "key": "const:CHECKS",
+          "lines": 11
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 16
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 4,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        }
+      ]
+    },
+    "packages/ctm/lib/golive-acceptance/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:redactSecrets",
+          "lines": 25
+        },
+        {
+          "key": "fn:withTimeout",
+          "lines": 33
+        },
+        {
+          "key": "fn:makeCheck",
+          "lines": 8
+        },
+        {
+          "key": "fn:pass",
+          "lines": 4
+        },
+        {
+          "key": "fn:fail",
+          "lines": 4
+        },
+        {
+          "key": "fn:skipped",
+          "lines": 4
+        },
+        {
+          "key": "fn:errMessage",
+          "lines": 4
+        },
+        {
+          "key": "fn:doFetch",
+          "lines": 17
+        },
+        {
+          "key": "fn:toWsUrl",
+          "lines": 10
+        },
+        {
+          "key": "fn:defaultWsProbe",
+          "lines": 85
+        },
+        {
+          "key": "fn:defaultAdminProbe",
+          "lines": 5
+        },
+        {
+          "key": "fn:checkPublicUnauthApiRejected",
+          "lines": 35
+        },
+        {
+          "key": "fn:checkPublicStaticBootstrapOk",
+          "lines": 20
+        },
+        {
+          "key": "fn:checkPublicWsTicketRequired",
+          "lines": 31
+        },
+        {
+          "key": "fn:checkInstanceIdentityMatch",
+          "lines": 29
+        },
+        {
+          "key": "fn:checkScopedTokenLimits",
+          "lines": 41
+        },
+        {
+          "key": "fn:checkRevocationClosesAccess",
+          "lines": 23
+        },
+        {
+          "key": "fn:checkPrivatePathAlive",
+          "lines": 20
+        },
+        {
+          "key": "fn:checkWanExposureScan",
+          "lines": 23
+        },
+        {
+          "key": "fn:runGoliveAcceptance",
+          "lines": 37
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        }
+      ]
+    }
+  }
+}

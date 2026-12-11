@@ -1,0 +1,27 @@
+{
+  "fixtureVersion": 1,
+  "description": "red fixture (spec item 1). Redacted shape of a session-host adopted onto an older build: it keeps answering getViewportText with writesPending:true and no contractVersion, forever. Under the OLD contract this silently retries 3 preflight samples and lands `unavailable` with no reason. Under the NEW (host-contract-aware) contract it must collapse to exactly one host_contract_mismatch sample and stop.",
+  "sessionId": "c0de0016",
+  "provider": "codex",
+  "samples": [
+    { "contractVersion": null, "text": "", "fp": "fpA1", "writesPending": true, "missing": false },
+    { "contractVersion": null, "text": "", "fp": "fpA1", "writesPending": true, "missing": false },
+    { "contractVersion": null, "text": "", "fp": "fpA1", "writesPending": true, "missing": false }
+  ],
+  "expectedAfterFix": {
+    "reasonCode": "host_contract_mismatch",
+    "sampleCalls": 1,
+    "logLines": 1,
+    "deliveryBlockedFrames": 1,
+    "keystrokes": 0,
+    "furtherSamples": 0
+  },
+  "expectedAtBase": {
+    "reasonCode": null,
+    "outcome": "unavailable",
+    "sampleCalls": 3,
+    "keystrokes": 0,
+    "silent": true,
+    "note": "the pre-fix ledger shape: allow / not_sent / headless_writes_pending / 3 / unavailable"
+  }
+}

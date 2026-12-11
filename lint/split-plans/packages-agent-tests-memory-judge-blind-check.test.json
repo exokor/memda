@@ -1,0 +1,448 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests/memory-judge-blind-check.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          47,
+          133
+        ],
+        [
+          133,
+          147
+        ],
+        [
+          190,
+          236
+        ],
+        [
+          236,
+          246
+        ],
+        [
+          246,
+          272
+        ],
+        [
+          297,
+          344
+        ],
+        [
+          344,
+          380
+        ],
+        [
+          397,
+          407
+        ],
+        [
+          407,
+          429
+        ],
+        [
+          429,
+          456
+        ],
+        [
+          465,
+          472
+        ],
+        [
+          472,
+          482
+        ],
+        [
+          482,
+          494
+        ],
+        [
+          494,
+          505
+        ],
+        [
+          505,
+          515
+        ],
+        [
+          515,
+          524
+        ],
+        [
+          524,
+          534
+        ],
+        [
+          534,
+          540
+        ],
+        [
+          624,
+          626
+        ],
+        [
+          649,
+          661
+        ],
+        [
+          661,
+          699
+        ],
+        [
+          699,
+          714
+        ],
+        [
+          714,
+          732
+        ],
+        [
+          732,
+          752
+        ],
+        [
+          752,
+          763
+        ],
+        [
+          763,
+          775
+        ],
+        [
+          775,
+          788
+        ],
+        [
+          788,
+          800
+        ],
+        [
+          800,
+          819
+        ],
+        [
+          884,
+          918
+        ],
+        [
+          918,
+          939
+        ],
+        [
+          939,
+          979
+        ],
+        [
+          979,
+          1002
+        ],
+        [
+          1002,
+          1040
+        ],
+        [
+          1040,
+          1069
+        ],
+        [
+          1111,
+          1144
+        ],
+        [
+          1144,
+          1179
+        ],
+        [
+          1179,
+          1194
+        ],
+        [
+          1194,
+          1224
+        ],
+        [
+          1224,
+          1240
+        ],
+        [
+          1240,
+          1257
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1257,
+          1278
+        ],
+        [
+          1278,
+          1300
+        ],
+        [
+          1300,
+          1318
+        ],
+        [
+          1318,
+          1323
+        ],
+        [
+          1323,
+          1349
+        ],
+        [
+          1349,
+          1371
+        ],
+        [
+          1371,
+          1400
+        ],
+        [
+          1400,
+          1421
+        ],
+        [
+          1421,
+          1439
+        ],
+        [
+          1439,
+          1462
+        ],
+        [
+          1462,
+          1481
+        ],
+        [
+          1481,
+          1501
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/tests/memory-judge-blind-check.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pstubComplete",
+      "id": "01-stub-complete",
+      "names": [
+        "tmpDir",
+        "writeJsonl",
+        "readJsonl",
+        "collector",
+        "buildFixture",
+        "snapshotEnv",
+        "restoreEnv",
+        "liveDataFixture",
+        "scoreViaMain",
+        "runMain",
+        "calibrationFixture",
+        "stubComplete",
+        "runCalibration",
+        "calibDeps",
+        "registerModel",
+        "providerError",
+        "pricingFixture",
+        "stubCompleteWithUsage",
+        "neededFirstFixture",
+        "needDecider",
+        "needArgv"
+      ],
+      "ranges": [
+        [
+          25,
+          30
+        ],
+        [
+          35,
+          40
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          43,
+          47
+        ],
+        [
+          147,
+          190
+        ],
+        [
+          272,
+          275
+        ],
+        [
+          275,
+          281
+        ],
+        [
+          281,
+          297
+        ],
+        [
+          380,
+          397
+        ],
+        [
+          456,
+          465
+        ],
+        [
+          540,
+          598
+        ],
+        [
+          598,
+          617
+        ],
+        [
+          617,
+          624
+        ],
+        [
+          626,
+          632
+        ],
+        [
+          632,
+          644
+        ],
+        [
+          644,
+          649
+        ],
+        [
+          819,
+          868
+        ],
+        [
+          868,
+          884
+        ],
+        [
+          1069,
+          1101
+        ],
+        [
+          1101,
+          1106
+        ],
+        [
+          1106,
+          1111
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "6700b1c8e5da39dd67b3d4c0f0946255252d14fe0580ecb415ad15996b26d15a",
+  "state": {
+    "bound": [
+      "test",
+      "after",
+      "cli",
+      "cloneDb",
+      "ensureTemplate",
+      "judge",
+      "RUBRIC",
+      "cleanups",
+      "GUARD_ENV_KEYS",
+      "CALIB_NOW"
+    ],
+    "kinds": {
+      "CALIB_NOW": "const",
+      "GUARD_ENV_KEYS": "const",
+      "PIN": "const",
+      "RUBRIC": "const",
+      "after": "const",
+      "assert": "const",
+      "cleanups": "const",
+      "cli": "const",
+      "cloneDb": "const",
+      "ensureTemplate": "const",
+      "fs": "const",
+      "judge": "const",
+      "os": "const",
+      "path": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "PIN"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

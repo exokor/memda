@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/claude-desktop-sessions.js",
+  "kind": "cjs",
+  "planSha256": "90941f09e152ca65f9f8dd2cc30769122af36a87240f1d17c285951c9ef631ab",
+  "state": "packages/ctm/lib/claude-desktop-sessions/state.js",
+  "files": [
+    "packages/ctm/lib/claude-desktop-sessions.js",
+    "packages/ctm/lib/claude-desktop-sessions/state.js",
+    "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "packages/ctm/lib/claude-desktop-sessions/init/01.js"
+  ],
+  "names": {
+    "memoForDir": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "pruneMemoToSeen": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "pruneDirMemos": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "isDisabled": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "getAppSupportDirs": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "expandHome": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "virtualSessionPath": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseVirtualSessionPath": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "isVirtualSessionPath": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "sourcePathForStat": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "listSessionFileEntries": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "listSessions": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "scanSessions": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "abortError": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "createScanSliceController": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "statProviderCacheFile": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readReactQuerySessionsSliced": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readCacheConversationsSliced": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "scanSessionsSliced": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "getSession": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "installPublishedSnapshot": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "loadPublishedSnapshotFile": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "clearPublishedSnapshot": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "getPublishedGeneration": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "getSessionFromVirtualPath": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseSessionFile": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "getMessages": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "toClaudeCodeEntries": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "materializeForkTranscript": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readReactQuerySessions": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseReactQuerySessionsFromLdb": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readCacheConversations": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseCacheConversationFile": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "extractJsonFromCacheBuffer": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "findFirstJsonishByte": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseFirstJsonValue": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "normalizeCacheJson": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseConversationListsFromReactQueryText": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "normalizeConversationObject": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "normalizeMessages": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "normalizeRole": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "extractMessageText": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "extractContentText": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "mergeSession": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readSstableEntries": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "decodeBlockHandle": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readBlock": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "parseBlockEntries": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "readVarint": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "snappyDecompress": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "decodeDomStorageValue": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "decodeUtf16be": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "findJsonValueEnd": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "cleanText": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "makeTitle": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "isUuid": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "statSource": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "cloneSession": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+    "clonePublishedSession": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "memoForDir",
+      "originalLine": 44
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "pruneMemoToSeen",
+      "originalLine": 54
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "pruneDirMemos",
+      "originalLine": 61
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "isDisabled",
+      "originalLine": 68
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "getAppSupportDirs",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "expandHome",
+      "originalLine": 96
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "virtualSessionPath",
+      "originalLine": 102
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseVirtualSessionPath",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "isVirtualSessionPath",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "sourcePathForStat",
+      "originalLine": 125
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "listSessionFileEntries",
+      "originalLine": 130
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "listSessions",
+      "originalLine": 145
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "scanSessions",
+      "originalLine": 150
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "abortError",
+      "originalLine": 194
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "createScanSliceController",
+      "originalLine": 202
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "statProviderCacheFile",
+      "originalLine": 219
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readReactQuerySessionsSliced",
+      "originalLine": 224
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readCacheConversationsSliced",
+      "originalLine": 252
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "scanSessionsSliced",
+      "originalLine": 279
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "getSession",
+      "originalLine": 318
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "installPublishedSnapshot",
+      "originalLine": 325
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "loadPublishedSnapshotFile",
+      "originalLine": 340
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "clearPublishedSnapshot",
+      "originalLine": 401
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "getPublishedGeneration",
+      "originalLine": 405
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "getSessionFromVirtualPath",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseSessionFile",
+      "originalLine": 414
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "getMessages",
+      "originalLine": 466
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "toClaudeCodeEntries",
+      "originalLine": 479
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "materializeForkTranscript",
+      "originalLine": 497
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readReactQuerySessions",
+      "originalLine": 530
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseReactQuerySessionsFromLdb",
+      "originalLine": 562
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readCacheConversations",
+      "originalLine": 576
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseCacheConversationFile",
+      "originalLine": 606
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "extractJsonFromCacheBuffer",
+      "originalLine": 629
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "findFirstJsonishByte",
+      "originalLine": 659
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseFirstJsonValue",
+      "originalLine": 667
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "normalizeCacheJson",
+      "originalLine": 675
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseConversationListsFromReactQueryText",
+      "originalLine": 695
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "normalizeConversationObject",
+      "originalLine": 719
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "normalizeMessages",
+      "originalLine": 751
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "normalizeRole",
+      "originalLine": 770
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "extractMessageText",
+      "originalLine": 778
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "extractContentText",
+      "originalLine": 784
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "mergeSession",
+      "originalLine": 798
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readSstableEntries",
+      "originalLine": 832
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "decodeBlockHandle",
+      "originalLine": 855
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readBlock",
+      "originalLine": 863
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "parseBlockEntries",
+      "originalLine": 872
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "readVarint",
+      "originalLine": 895
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "snappyDecompress",
+      "originalLine": 907
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "decodeDomStorageValue",
+      "originalLine": 954
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "decodeUtf16be",
+      "originalLine": 961
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "findJsonValueEnd",
+      "originalLine": 973
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "cleanText",
+      "originalLine": 1001
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "makeTitle",
+      "originalLine": 1006
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "isUuid",
+      "originalLine": 1012
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "statSource",
+      "originalLine": 1016
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "cloneSession",
+      "originalLine": 1028
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "name": "clonePublishedSession",
+      "originalLine": 1035
+    }
+  ],
+  "oversize": []
+}

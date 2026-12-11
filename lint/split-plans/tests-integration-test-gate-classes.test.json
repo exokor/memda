@@ -1,0 +1,588 @@
+{
+  "cap": 1500,
+  "entry": "tests-integration/test-gate-classes.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          35
+        ],
+        [
+          35,
+          42
+        ],
+        [
+          237,
+          259
+        ],
+        [
+          312,
+          374
+        ],
+        [
+          374,
+          390
+        ],
+        [
+          390,
+          415
+        ],
+        [
+          415,
+          429
+        ],
+        [
+          429,
+          449
+        ],
+        [
+          449,
+          476
+        ],
+        [
+          476,
+          505
+        ],
+        [
+          505,
+          521
+        ],
+        [
+          521,
+          542
+        ],
+        [
+          542,
+          565
+        ],
+        [
+          565,
+          573
+        ],
+        [
+          589,
+          610
+        ],
+        [
+          610,
+          630
+        ],
+        [
+          630,
+          660
+        ],
+        [
+          660,
+          681
+        ],
+        [
+          681,
+          704
+        ],
+        [
+          704,
+          730
+        ],
+        [
+          730,
+          818
+        ],
+        [
+          818,
+          834
+        ],
+        [
+          834,
+          851
+        ],
+        [
+          851,
+          866
+        ],
+        [
+          866,
+          880
+        ],
+        [
+          880,
+          889
+        ],
+        [
+          889,
+          898
+        ],
+        [
+          898,
+          928
+        ],
+        [
+          928,
+          956
+        ],
+        [
+          956,
+          969
+        ],
+        [
+          994,
+          1037
+        ],
+        [
+          1037,
+          1059
+        ],
+        [
+          1059,
+          1072
+        ],
+        [
+          1072,
+          1081
+        ],
+        [
+          1081,
+          1095
+        ],
+        [
+          1095,
+          1105
+        ],
+        [
+          1105,
+          1127
+        ],
+        [
+          1127,
+          1143
+        ],
+        [
+          1143,
+          1158
+        ],
+        [
+          1158,
+          1188
+        ],
+        [
+          1188,
+          1207
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1207,
+          1260
+        ],
+        [
+          1260,
+          1288
+        ],
+        [
+          1288,
+          1342
+        ],
+        [
+          1342,
+          1391
+        ],
+        [
+          1391,
+          1452
+        ],
+        [
+          1452,
+          1484
+        ],
+        [
+          1484,
+          1531
+        ],
+        [
+          1531,
+          1562
+        ],
+        [
+          1562,
+          1616
+        ],
+        [
+          1616,
+          1673
+        ],
+        [
+          1673,
+          1686
+        ],
+        [
+          1686,
+          1702
+        ],
+        [
+          1702,
+          1715
+        ],
+        [
+          1715,
+          1751
+        ],
+        [
+          1751,
+          1775
+        ],
+        [
+          1775,
+          1780
+        ],
+        [
+          1780,
+          1828
+        ],
+        [
+          1828,
+          1863
+        ],
+        [
+          1863,
+          1935
+        ],
+        [
+          1935,
+          1953
+        ],
+        [
+          1953,
+          1977
+        ],
+        [
+          1977,
+          2003
+        ],
+        [
+          2003,
+          2017
+        ],
+        [
+          2017,
+          2018
+        ],
+        [
+          2018,
+          2019
+        ],
+        [
+          2143,
+          2164
+        ],
+        [
+          2164,
+          2181
+        ],
+        [
+          2181,
+          2199
+        ],
+        [
+          2199,
+          2214
+        ],
+        [
+          2214,
+          2224
+        ],
+        [
+          2224,
+          2265
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "tests-integration/test-gate-classes.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "writeFixture",
+      "id": "01-write-fixture",
+      "names": [
+        "copySyntheticSupport",
+        "writeFixtureGitignore",
+        "makeGateFixture",
+        "selectedDiscovery",
+        "writeSelectedSummary",
+        "commitChange",
+        "makeForwardingGateFixture",
+        "writePhasesFile",
+        "shellQuote",
+        "runGate",
+        "assertSyntheticCoverage",
+        "cleanLockDir",
+        "readArgvCapture",
+        "writeFixtureFile",
+        "writeSlowFixture",
+        "portableGitStub",
+        "makeBlogDemoStopWorld",
+        "writeProcessCommand",
+        "writeListeners",
+        "readCallLog",
+        "runBlogDemoStop"
+      ],
+      "ranges": [
+        [
+          42,
+          54
+        ],
+        [
+          54,
+          68
+        ],
+        [
+          68,
+          115
+        ],
+        [
+          115,
+          124
+        ],
+        [
+          124,
+          138
+        ],
+        [
+          138,
+          152
+        ],
+        [
+          152,
+          221
+        ],
+        [
+          221,
+          233
+        ],
+        [
+          233,
+          237
+        ],
+        [
+          259,
+          272
+        ],
+        [
+          272,
+          302
+        ],
+        [
+          302,
+          306
+        ],
+        [
+          306,
+          312
+        ],
+        [
+          573,
+          579
+        ],
+        [
+          579,
+          589
+        ],
+        [
+          969,
+          994
+        ],
+        [
+          2019,
+          2116
+        ],
+        [
+          2116,
+          2120
+        ],
+        [
+          2120,
+          2126
+        ],
+        [
+          2126,
+          2130
+        ],
+        [
+          2130,
+          2143
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "946e36c78a2d32cb6cd6130d265a2be18f756fd746555eaec9522b858ec4efaf",
+  "state": {
+    "bound": [
+      "test",
+      "execFileSync",
+      "spawn",
+      "REPO_ROOT",
+      "GATE",
+      "LIB_SUMMARY",
+      "LIB_CLASSES",
+      "PRE_COMMIT_HOOK",
+      "TEST_PLAN",
+      "TEST_IMPACT_GRAPH",
+      "commitReferencesExist",
+      "resolveCommitReferences",
+      "sanitizedGitEnv",
+      "waitFor",
+      "isNodePhase",
+      "syntheticOverridePrefix",
+      "writeSyntheticScopes",
+      "LOCK_DIR",
+      "sh",
+      "gitEnvFor",
+      "SYNTHETIC_SUPPORT_FILES",
+      "FAST_STUBS",
+      "BLOG_DEMO_STOP"
+    ],
+    "kinds": {
+      "BLOG_DEMO_STOP": "const",
+      "CTM_SLOW_HELPER": "const",
+      "FAST_STUBS": "const",
+      "GATE": "const",
+      "GHOST_GATEWAY_PID": "const",
+      "GHOST_LAUNCHER_PID": "const",
+      "LIB_CLASSES": "const",
+      "LIB_SUMMARY": "const",
+      "LOCK_DIR": "const",
+      "OLD_TEST_GATE_REV": "const",
+      "PRE_COMMIT_HOOK": "const",
+      "REPO_ROOT": "const",
+      "SYNTHETIC_SUPPORT_FILES": "const",
+      "TEST_IMPACT_GRAPH": "const",
+      "TEST_PLAN": "const",
+      "assert": "const",
+      "commitReferencesExist": "const",
+      "execFileSync": "const",
+      "fs": "const",
+      "gitEnvFor": "const",
+      "isNodePhase": "const",
+      "os": "const",
+      "path": "const",
+      "resolveCommitReferences": "const",
+      "sanitizedGitEnv": "const",
+      "sh": "const",
+      "spawn": "const",
+      "syntheticOverridePrefix": "const",
+      "test": "const",
+      "waitFor": "const",
+      "writeSyntheticScopes": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "OLD_TEST_GATE_REV",
+      "CTM_SLOW_HELPER",
+      "GHOST_LAUNCHER_PID",
+      "GHOST_GATEWAY_PID"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

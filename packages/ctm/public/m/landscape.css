@@ -1,0 +1,649 @@
+/* Phone landscape layout (the decision table,
+   the CSS, and the acceptance sites it covers).
+ *
+ * Compact-height layout for the phone session view: the chrome (header, view switch, bands, screen
+ * strip and composer) moves into a LEFT side panel, and the transcript fills the right column at FULL
+ * height. A landscape screen is wide, so the room is found BESIDE the transcript, not above
+ * it — shaving the stacked header and composer cannot reach the 0.97 share this layout needs. CSS
+ * only: no DOM moves and no JS. (The composer already has its own status
+ * row and 44 px controls; this builds on it and does not undo it.)
+ *
+ * ONE query, and NOTHING outside it: portrait is untouched by construction, and a landscape
+ * tablet (>= 744 px tall) never matches — the repo's tablet block starts at min-height 650 px
+ * (app.css:6527). New rules live HERE, not in app.css; every rule is scoped to the #detail-view ID,
+ * never the shared `.detail-view` class ( #review-view carries that class with different children and
+ * keeps its own flex layout). The ONE app.css change is the --transcript-pad-bottom variable on
+ * `.detail-messages` (the Show less dock needs it); everything landscape lives in this file.
+ *
+ * The panel. `#detail-view.active` is a two-column grid: column 1 is
+ * --landscape-panel-w: clamp(240px, 32vw, 300px) and holds, top to bottom, the header, the view
+ * switch, the hidden-unless-active bands, the two phone-presence chips, a `1fr` spacer, the screen
+ * strip and the composer. Column 2 is minmax(0, 1fr) and holds `.detail-timeline-shell` at
+ * `grid-row: 1 / -1` — the scroller keeps the whole viewport height.
+ *
+ * Gutters. The left inset stays as #detail-view's own `padding-left` and is painted in the PANEL
+ * colour (#detail-view.active's background). The right inset moves to the shell's `padding-right` and
+ * is painted in the transcript colour (the shell's background). Each inset is spent exactly once —
+ * applying env() twice double-pads. The bottom inset rides the scroller's padding-bottom
+ * and the composer's own bottom padding.
+ *
+ * Composer focus. `#detail-view.active:has(> #detail-composer:focus-within)` puts the composer at
+ * `grid-column: 1 / -1` on the last row and shrinks the shell to `grid-row: 1 / -2`, so the editor gets
+ * the full width while typing. The composer is never hidden (anti-goal).
+ *
+ * Header in the panel. Two lines: (1) back (44x44) + the title, ellipsised on one line; (2) the
+ * path/meta toggle + the status chip. `.detail-title-block` is `display: contents`, so its own two
+ * children (h2 + meta toggle) become grid items of the topbar and can take their own lines — no DOM
+ * move. The view switch (By prompt / Full log) is a full-panel-width two-segment row (row 2) below it.
+ *
+ * Jump cluster. `.composer .scroll-nav` is `position: fixed` at the transcript's bottom right
+ * (view right inset + 12 px), and returns to `position: absolute; bottom: calc(100% + 12px)` above the
+ * full-width composer while it is focused. `.composer` creates NO containing block for fixed
+ * descendants in this query (no transform / filter / backdrop-filter / contain / will-change — checked),
+ * and #detail-view's `overflow: hidden` does not clip a viewport-fixed box, so the rule is enough.
+ *
+ * There is no baseline: this must pass with zero exemptions (bin/mobile-css-floor-lint.js). */
+
+/* The one-time "Add to
+   Home Screen" hint is `display: none` EVERYWHERE except the compact-landscape panel, where the query
+   below shows it. This base rule is deliberately OUTSIDE the query (not in app.css): portrait is
+   byte-for-byte unchanged, and the element's only other state — `hidden`, set by
+   public/m/home-screen-hint.js's UA/standalone/storage gate — is also none. Selector is the ID, so it
+   never leaks to `#review-view`, which shares the `.detail-view` class. */
+#phone-home-screen-hint {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Release the 680 px cap of the 720–899.98 px block (app.css:6445-6525) and spend the whole
+     width. */
+  .mobile-app {
+    max-width: none;
+    margin: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .app-topbar,
+  .app-main,
+  .bottom-nav {
+    left: 0;
+    right: 0;
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  /* The session view keeps only the LEFT sensor-housing inset as its own padding, painted
+     in the panel colour (the .active rule below sets the background). The RIGHT inset now belongs to
+     the timeline shell (see the shell rule), so #detail-view's own padding-right is 0 — the inset is
+     spent exactly once. The home/More shell surfaces keep app.css's own 16 px side
+     gutter, undisturbed. */
+  #detail-view {
+    padding-left: env(safe-area-inset-left);
+    padding-right: 0;
+  }
+
+  .app-topbar {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  /* The
+     compact topbar must actually BE --app-topbar-h tall, not merely declare it. app.css keeps the
+     portrait chrome — `padding: calc(12px + env(safe-area-inset-top)) 16px 12px` over the
+     two-line eyebrow + title — so the bar painted its bottom over
+     #app-main's fixed top: the Home stat tiles lost their top border (that check missed this because
+     it measured #app-main's box, not the visible part — the spec now measures the visible part).
+     The compact topbar: the eyebrow rides INLINE before the title, the title is one
+     ellipsised line, and the vertical padding collapses to the sensor inset alone. The side
+     gutter and the >= 44 px Live/refresh targets are untouched; the title stays >= 12 px. */
+  .app-topbar {
+    height: calc(var(--app-topbar-h) + env(safe-area-inset-top));
+    min-height: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: 0;
+    align-items: center;
+  }
+
+  .app-topbar > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .app-topbar .app-kicker {
+    display: inline;
+    margin-right: 6px;
+  }
+
+  .app-topbar #app-title {
+    display: inline;
+    margin-top: 0;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  #app-main,
+  .bottom-nav {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+
+  /* The home/More shell uses a compact topbar and nav, with the nav labels inline beside
+     their icons (the iOS compact tab-bar shape). --app-topbar-h/--nav-h are app.css's own vars, declared
+     on `:root, html[data-theme="dark"]` (app.css:1-24) — the attribute selector outranks a bare `:root`,
+     so this override must name `html[data-theme]` too to win the cascade (landscape.css is linked
+     after app.css). Overriding them inside this one query keeps the change compact-height only. */
+  :root,
+  html[data-theme] {
+    --app-topbar-h: 48px;
+    --nav-h: 52px;
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  /* Under compact height the model sheet (and its in-session variant) caps just inside the
+     viewport instead of the portrait vh caps (app.css:5944-5946, app.css:7342-7346). */
+  .model-picker-sheet,
+  .model-picker-sheet.is-session {
+    max-height: calc(100dvh - 16px);
+  }
+
+  #detail-view {
+    left: 0;
+    right: 0;
+    width: 100%;
+    transform: none;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  /* The session view is a two-column grid — the panel (column 1) beside the
+     transcript (column 2). Rows: header (1), view switch (2), the four hidden-unless-active bands
+     (3–6), the two phone-presence chips (7–8), the `1fr` spacer (9), the screen strip (10) and the
+     composer (11). The 1fr spacer eats the slack, so the strip and composer are pinned to the bottom
+     of the panel and the transcript keeps the whole height. `background: var(--bg-elev)` paints the
+     panel AND the left gutter — there is no portrait-dependent gradient strip any more. */
+  #detail-view.active {
+    --landscape-panel-w: clamp(240px, 32vw, 300px);
+    /* The jump row's distance from the
+       transcript's bottom edge in compact landscape; the cluster below reads it, and the
+       docked Show less aligns to it. Its portrait value is 12px (the fallback in both readers). */
+    --jump-row-bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: var(--landscape-panel-w) minmax(0, 1fr);
+     /* header, view switch, six band rows (fold, alert, grants, controls, chip, chip), 1fr spacer,
+        strip, composer.
+        An `auto` row is resolved at its item's
+        intrinsic contribution and then shrunk when the panel is over-subscribed, so a row can end up
+        SMALLER than its item's content and the item paints over its neighbour. With
+        #detail-alert + #detail-controls + the screen strip visible the topbar's rows shrank below
+        their content: .detail-topbar (its own two 44 px rows) painted #detail-back off the top of
+        the screen, and its meta line over the view switch, so `document.elementFromPoint` at the
+        centre of "By prompt" returned the topbar's own node (hitsBad: back, byPrompt). Forcing
+        `align-content: start` left every row unchanged, so this is the track sizing, not the content
+        distribution: the four protected rows
+        (header, view switch, screen strip, composer) are sized with `max-content`, whose max track
+        sizing function is not `auto` and is therefore never a target of the shortage distribution,
+        while the six band rows keep a shrinkable `minmax(0, auto)` track, so the BANDS absorb the
+        shortage and scroll inside themselves. */
+    grid-template-rows: max-content max-content minmax(0, auto) minmax(0, auto) minmax(0, auto)
+      minmax(0, auto) minmax(0, auto) minmax(0, auto) minmax(0, 1fr) max-content max-content;
+    align-content: stretch;
+    padding-right: 0;
+    background: var(--bg-elev);
+  }
+
+  /* The panel column. Every panel child takes column 1, and each is given its own row below so
+     nothing auto-places into the transcript column. The two .file-picker-input nodes are
+     `position: fixed`, so they are out of flow and never grid items. */
+  #detail-view.active > :is(.detail-topbar, #detail-timeline-toggle, #detail-fold, #detail-alert,
+    #program-grant-cards, #detail-controls, #detail-live-paused, #detail-tunnel-economy,
+    #phone-screen-banner, #detail-composer) {
+    grid-column: 1;
+  }
+
+  #detail-view.active > .detail-topbar { grid-row: 1; }
+  #detail-view.active > #detail-timeline-toggle { grid-row: 2; }
+  #detail-view.active > #detail-fold { grid-row: 3; }
+  #detail-view.active > #detail-alert { grid-row: 4; }
+  #detail-view.active > #program-grant-cards { grid-row: 5; }
+  #detail-view.active > #detail-controls { grid-row: 6; }
+  /* Rows 7–8: phone-presence.js inserts #detail-live-paused and #detail-tunnel-economy
+     as direct children of #detail-view (phone-presence.js:141/168, before the transcript's wrapper).
+     Each keeps its own row in the panel; they can never land over the transcript. */
+  #detail-view.active > #detail-live-paused { grid-row: 7; }
+  #detail-view.active > #detail-tunnel-economy { grid-row: 8; }
+  /* NOTE (negative-line arithmetic): `grid-row: -1` starts at the LAST explicit line, i.e. the
+     first IMPLICIT row — it put the composer in a 12th, implicit track and the shell's `1 / -1` then
+     stopped one row short of it. The last two explicit tracks are
+     `-3` (strip) and `-2` (composer); the 11 explicit rows are covered by the shell's `1 / -1`. */
+  #detail-view.active > #phone-screen-banner { grid-row: -3; }
+  #detail-view.active > #detail-composer { grid-row: -2; }
+
+  /* The transcript shell is the WHOLE of column 2, rows 1..-1 — full viewport height.
+     The shell carries the RIGHT inset as its padding-right and paints it in the transcript colour, so
+     the right gutter reads as transcript and no text sits in it. `min-height: 0` lets the inner
+     scroller shrink. */
+  #detail-view.active > .detail-timeline-shell {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-height: 0;
+    padding-right: env(safe-area-inset-right);
+    background: var(--bg);
+  }
+
+  /* The bottom inset rides the scroller's own padding (--transcript-pad-bottom is app.css's own
+     .detail-messages padding-bottom, the Show less dock needs it), spent exactly once — the strip and the
+     composer carry their own bottom padding. */
+  #detail-view.active > .detail-timeline-shell #detail-messages {
+    padding-bottom: calc(var(--transcript-pad-bottom, 32px) + env(safe-area-inset-bottom));
+  }
+
+  /* While the composer is focused it spans both columns on the last row, and the shell gives up
+     that row (`grid-row: 1 / -2`). The composer is never hidden in any orientation (anti-goal).
+     Spanning `1 / -1` used to make
+     the focused composer run to `innerWidth`, because the RIGHT inset no longer lives on #detail-view
+     (its `padding-right` is 0, above) — the shell's `padding-right` carries it, and in this state
+     the shell has given that last row up (`grid-row: 1 / -2`), so nothing spent the inset here. The
+     composer carries it itself, as a MARGIN so its border box stops at `innerWidth - env(...)`; the
+     gutter it leaves is painted by #detail-view.active's own panel colour, the same way the panel's
+     LEFT gutter is — each side inset is still spent exactly once. */
+  #detail-view.active:has(> #detail-composer:focus-within) > #detail-composer {
+    grid-column: 1 / -1;
+    margin-right: env(safe-area-inset-right);
+  }
+
+  #detail-view.active:has(> #detail-composer:focus-within) > .detail-timeline-shell {
+    grid-row: 1 / -2;
+  }
+
+  /* Defensive: any future direct child the stylesheet does not name still takes
+     the PANEL column, never a cell over the transcript. The old rule kept it full width above the
+     scroller; in the two-column layout the scroller is in column 2, so a full-width band would cover
+     it — column 1 is the safe landing. */
+  #detail-view.active > :not(.detail-timeline-shell):not(.detail-topbar):not(#detail-timeline-toggle):not(#detail-fold):not(#detail-alert):not(#program-grant-cards):not(#detail-controls):not(#detail-live-paused):not(#detail-tunnel-economy):not(#phone-screen-banner):not(#phone-home-screen-hint):not(#detail-composer) {
+    grid-column: 1;
+  }
+
+  /* The one-time "Add to Home Screen" hint lives in the panel's own
+     `1fr` SPACER row (row 9 — between the last band row, 8, and the screen strip, 10), pinned to that
+     row's BOTTOM edge, i.e. just above #phone-screen-banner and #detail-composer. It is column 1 ONLY
+     (the list above names it so the defensive rule cannot re-place it), so it can never cover the
+     transcript in column 2.
+
+     WHY IT CANNOT GROW THE ROWS: row 9 is `minmax(0, 1fr)` — a fixed 0 minimum, so the track is sized
+     by the container's free space and NEVER by this item's content. `max-height: 100%` caps
+     the card at its own grid area, so if the copy is taller than the cell the card SCROLLS inside the
+     row (`overflow-y: auto`) instead of growing it, painting over the band above or the strip below, or
+     pushing the composer off screen. The card is a ROW: the whole copy (no line-clamp — the EM requires
+     the pairing sentence to be readable) beside the always-visible 44x44 "Got it". A card taller than
+     the cell scrolls inside the row, and the row — and the composer — does not move. */
+  #detail-view.active > #phone-home-screen-hint:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    grid-column: 1;
+    grid-row: 9;
+    align-self: end;
+    max-height: 100%;
+    overflow: hidden auto;
+    margin: 0 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius, 12px);
+    background: var(--bg-elev);
+    color: var(--fg-muted);
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  /* The copy is the quiet card voice, wrapping anywhere so one long unbroken run cannot widen the
+     panel. It is NOT line-clamped: the whole sentence — including the pairing note the EM requires —
+     must be readable (the check is scrollHeight <= clientHeight + 1). */
+  #detail-view.active > #phone-home-screen-hint .phone-home-screen-hint-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #detail-view.active > #phone-home-screen-hint .phone-home-screen-hint-copy strong {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* "Got it" — a >= 44x44 target (lint/mobile-css-floor.config.json), the same pill the panel's other
+     quiet actions use, never a jump-pill weight or an alert. */
+  #detail-view.active > #phone-home-screen-hint .phone-home-screen-hint-dismiss {
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fg);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* The header is two lines INSIDE the panel. Line 1 is the 44x44 back button and the
+     title, ellipsised on one line; line 2 is the path/meta toggle and the status chip. The
+     `.detail-title-block` wrapper is `display: contents`, so the h2 and the meta toggle inside it
+     become grid items of the topbar and take their own lines — no DOM move. */
+  #detail-view.active > .detail-topbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "back title title"
+      "meta meta status";
+    align-items: center;
+    align-content: center;
+    gap: 2px 6px;
+    min-height: 0;
+    height: auto;
+    padding: 4px 8px;
+  }
+
+  /* Line 1, left: the back control is a clean 44x44 target; its text label is dropped, the glyph stays. */
+  #detail-view.active > .detail-topbar .detail-back-btn {
+    grid-area: back;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  #detail-view.active > .detail-topbar .detail-back-label {
+    display: none;
+  }
+
+  /* Line 1, right: the title, one ellipsised line. */
+  #detail-view.active > .detail-topbar .detail-title-block {
+    display: contents;
+  }
+
+  #detail-view.active > .detail-topbar .detail-title-block h2 {
+    grid-area: title;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.2;
+    align-self: center;
+  }
+
+  /* Line 2, left: the path/meta toggle — a >= 44 px target, its own line, no portrait negative margin.
+     V1 (kept): the path ellipsises first and stays on one line. */
+  #detail-view.active > .detail-topbar .detail-meta-toggle {
+    grid-area: meta;
+    justify-self: start;
+    flex: 0 1 auto;
+    min-width: 44px;
+    max-width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 2px;
+  }
+
+  /* Line 2, right: the status chip. */
+  #detail-view.active > .detail-topbar .detail-topbar-actions {
+    grid-area: status;
+    justify-self: end;
+    min-width: 0;
+  }
+
+  /* The hidden-toggle state: in the old one-column grid the toggle shared row 1 (column 2), so hiding
+     it left the topbar to span both columns for a full-width header. In the two-column layout the
+     toggle has its own full-width row (row 2) and the topbar is always the panel column, so the rule
+     now keeps the topbar in column 1 — it must NEVER span the transcript. Kept as an explicit
+     statement of the state. */
+  #detail-view.active:not(:has(> #detail-timeline-toggle:not([hidden]))) > .detail-topbar {
+    grid-column: 1;
+  }
+
+  /* The view switch is a full-panel-width two-segment row under the header (row 2, column 1). */
+  #detail-view.active > #detail-timeline-toggle {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  #detail-view.active > #detail-timeline-toggle .timeline-layout-segment {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0 10px;
+    /* Keep each segment label on ONE line (the panel is only 240–300 px wide). */
+    white-space: nowrap;
+  }
+
+  /* Rows 3–8 — the hidden-unless-active bands (each is 0 when hidden, their default here). They own
+     the shrinkable `minmax(0, auto)` tracks, so when the panel is over-subscribed THEY absorb the
+     shortage instead of the header / view switch / strip / composer shrinking. At compact
+     height each band is capped and scrolls internally (40 dvh) so a tall alert / controls / grant cards
+     / fold cannot push the composer out of the panel.
+     `min-height: 0; overflow: auto` alone is not
+     enough. A collapsed grid item floors its CONTENT box at 0 but its PADDING and BORDER still paint, so
+     a band in a 0-height track still draws a box of exactly `padding-block + border-block` — that box, not the
+     text, was what painted the alert over the screen strip below it. Compact landscape therefore keeps
+     only the INLINE frame (the notice/card inside #detail-controls carries its own 5 px 12 px + hairline;
+     #detail-alert keeps its 16 px inline padding), so a collapsed band's box is exactly 0 px. */
+  #detail-view.active > #detail-fold,
+  #detail-view.active > #detail-alert,
+  #detail-view.active > #program-grant-cards,
+  #detail-view.active > #detail-controls,
+  #detail-view.active > #detail-live-paused,
+  #detail-view.active > #detail-tunnel-economy {
+    max-height: 40dvh;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  #detail-view.active > #detail-fold,
+  #detail-view.active > #detail-alert,
+  #detail-view.active > #program-grant-cards,
+  #detail-view.active > #detail-controls {
+    padding-block: 0;
+    border-block-end-width: 0;
+  }
+  /* The two presence chips (rows 7–8) are app.css pills (`border: 1px solid var(--line)` +
+     `border-radius: 999px`) whose block border would likewise survive at 1 + 1 px in a collapsed row;
+     the block border moves to an inset OUTLINE so the pill still reads as an outlined pill when it has
+     room and paints nothing at all when its row is collapsed. */
+  #detail-view.active > #detail-live-paused,
+  #detail-view.active > #detail-tunnel-economy {
+    border-block-width: 0;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+
+  /* The session-control band (`#detail-controls`) is the ONE band
+     that is legitimately non-empty on a real session — the "Asleep on <machine>" / "Inactive session"
+     card. It renders through the ONE notice foundation (`applyNotice` →
+     `.phone-notice--banner`, wake-status.js:223) or the older fallback markup (`.control-copy` +
+     `.control-btn`, wake-status.js:244). A previous pass dropped the 3 + 3 px block padding and the 1 px
+     block border into the rule above, so the band's box is its own content (the inner
+     `.phone-notice--banner` card keeps its own 5 px 12 px + hairline). Nothing outside geometry
+     changes: no text, no JS, no button behaviour, and the explanation is complete in portrait (this
+     leaves portrait untouched). The 44 px action is the tap floor of lint/mobile-css-floor.config.json
+     and the 12 px type is its font floor.
+
+     The clipped-label defect, repaired here. A previous pass had compacted the copy to
+     ONE nowrap flex row, and that row is what cut the label: the copy column was narrower than the
+     title's `flex: 0 0 auto` box, so it painted past its own `overflow: hidden` column, and the
+     detail, `flex: 0 1 auto` with `min-width: 0`, was shrunk to clientWidth 0 sitting at
+     exactly the action's left edge — the "collides with the Activate button" case. An ellipsised
+     label is still a clipped label, so the copy is simply no longer forced onto one line: the band
+     takes the notice foundation's OWN narrow-column shape (session-chrome.css:79) — the copy
+     gets the panel width on its own row, where every line wraps whole at the panel edge, and the
+     44 px action drops to the row below it. The band therefore grows to its two natural rows instead
+     of losing text. The budget pin in mobile-landscape.spec.js (`<= 52`, from the one-line era) is
+     no longer reachable without clipping and has to move to the natural-row ceilings — that file's
+     owner holds it.
+     The band keeps the `overflow-y: auto` from the rule above, so an over-subscribed panel still
+     squeezes it and scrolls it inside itself rather than painting it over a neighbour. */
+  #detail-view.active > #detail-controls {
+    padding: 0 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Notice path (the live one): the copy is the wrapping stack the foundation already draws —
+     title, then detail/status/note, each its own line, wrapping at the panel edge. No `nowrap`, no
+     ellipsis, no clipping. */
+  #detail-view.active > #detail-controls > .phone-notice-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  #detail-view.active > #detail-controls > .phone-notice-copy > .phone-notice-title,
+  #detail-view.active > #detail-controls > .phone-notice-copy > .phone-notice-detail,
+  #detail-view.active > #detail-controls > .phone-notice-copy > .phone-notice-status,
+  #detail-view.active > #detail-controls > .phone-notice-copy > .phone-notice-note {
+    flex: none;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  /* The action keeps its own 44 px row under the copy (the same stacked shape used at 319.98 px),
+     so both the copy and the target are whole. */
+  #detail-view.active > #detail-controls > .phone-notice-actions {
+    margin-top: 6px;
+    justify-content: flex-start;
+  }
+
+  /* When the panel is over-subscribed the band scrolls inside itself (its row shrinks),
+     and the fallback copy pushed the 44 px action below the band's box, under the screen
+     strip (elementFromPoint hit the strip). The copy may scroll; the tap target stays pinned to the band's
+     bottom edge, on the band's own background so scrolled copy passes under it, not through it. */
+  #detail-view.active > #detail-controls > .phone-notice-actions,
+  #detail-view.active > #detail-controls > .control-btn {
+    position: sticky;
+    bottom: 0;
+    background: inherit;
+  }
+
+  /* Fallback path (only reached when public/m/session-chrome.js did not load — wake-status.js keeps the
+     older markup for a bare module sandbox): the same wrapping copy over the same 44 px action. */
+  #detail-view.active > #detail-controls > .control-copy {
+    display: block;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  #detail-view.active > #detail-controls > .control-copy strong,
+  #detail-view.active > #detail-controls > .control-copy span {
+    display: block;
+    margin-top: 0;
+    min-width: 0;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  #detail-view.active > #detail-controls > .control-copy strong { margin-bottom: 2px; }
+
+  /* Row 10: the screen strip sits above the composer in the panel, with a small gutter, and its
+     Open action stays a 44 px tap target. */
+  #detail-view.active > #phone-screen-banner {
+    align-self: center;
+    margin: 2px 8px;
+    padding: 4px 8px;
+  }
+
+  #detail-view.active > #phone-screen-banner .phone-screen-banner-open {
+    min-height: 44px;
+  }
+
+  /* The composer row is one size down here — 44 px instead of 52
+     — so the send column shrinks with the controls it holds, and the status row keeps the base rule's
+     0 px gap (`gap: 0 6px`, the column gap unchanged). The composer sits in the panel unless it
+     is focused, when it spans the full width. */
+  #detail-view.active > #detail-composer {
+    padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+    gap: 0 6px;
+    grid-template-columns: minmax(0, 1fr) auto 44px;
+  }
+
+  #detail-view.active #detail-composer .composer-editor {
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* The wrapping placeholder, and why the editor takes its compact min-height. The base
+     rule paints the hint as `content: attr(data-placeholder)` (app.css:4185) in an ordinary inline box,
+     so the editor's own `white-space: pre-wrap` wrapped it inside the panel column: the hint took two
+     lines and the empty composer grew taller than its floor. A hint is one line: it
+     stays on one line and ellipsises instead, which floors the empty editor at exactly its 44 px
+     `min-height` at every compact viewport. Typed text is untouched — only
+     the `:empty` hint changes, so a real reply still wraps and grows upward, the intended mode.
+
+     The editor's base right padding is also dead space in this composer — the panel row is
+     `minmax(0, 1fr) auto 44px`, so the dictation mic (`#detail-mic-slot`) and Send are their own
+     columns, not overlays inside the editor — and it was what squeezed the hint's layout box. Compacted
+     to the same 13 px as the left side, the hint reads whole and typed text wraps where the reader
+     expects it to. The editor's own box is set by its grid column, so the mic/Send columns do not move. */
+  #detail-view.active #detail-composer .composer-editor {
+    padding-right: 13px;
+  }
+
+  #detail-view.active #detail-composer .composer-editor:empty::before {
+    display: block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The mic and Send are 44 x 44 in compact landscape — the same square, on the same
+     bottom line, one size down from portrait. Scoped by ID so it outranks the base rule's
+     `:where(.composer) .memda-dictation-mic`. */
+  #detail-view.active #detail-composer :is(.memda-dictation-mic, .send-btn) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  /* An empty status line takes no height; with text it keeps its full text and wraps. */
+  #detail-view.active .composer-status:empty {
+    min-height: 0;
+  }
+
+  /* The jump cluster leaves the (now panel-dwelling) composer and docks to
+     the TRANSCRIPT's bottom right — fixed to the viewport, right inset + 12 px, bottom inset + 12 px
+     (plus the keyboard offset). While the composer is focused it goes back above the full-width
+     composer. `.composer` creates no containing block for fixed descendants here (no transform /
+     filter / backdrop-filter / contain / will-change), so `position: fixed` is viewport-relative;
+     #detail-view's `overflow: hidden` does not clip a viewport-fixed box. The module and the DOM are
+     unchanged — only the box moves. The bottom offset is the panel-scoped `--jump-row-bottom`
+     (#detail-view.active, above) so the Show less dock can align to the same value; the 12 px
+     fallback is the portrait value. */
+  .composer .scroll-nav {
+    position: fixed;
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(var(--jump-row-bottom, 12px) + var(--mobile-keyboard-offset, 0px));
+  }
+
+  #detail-view.active:has(> #detail-composer:focus-within) .composer .scroll-nav {
+    position: absolute;
+    bottom: calc(100% + 12px);
+  }
+}

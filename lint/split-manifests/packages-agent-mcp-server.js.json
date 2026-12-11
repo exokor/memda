@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "entry": "packages/agent/mcp-server.js",
+  "kind": "cjs",
+  "planSha256": "e5b3c91f5f5fa0297ebda138e97fe766a9740566203257ed5b80a83d47716a5b",
+  "state": "packages/agent/mcp-server/state.js",
+  "files": [
+    "packages/agent/mcp-server.js",
+    "packages/agent/mcp-server/state.js",
+    "packages/agent/mcp-server/parts/01-env-flag.js",
+    "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "packages/agent/mcp-server/parts/03-route-wall.js",
+    "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "packages/agent/mcp-server/parts/05-format-source.js",
+    "packages/agent/mcp-server/init/01.js"
+  ],
+  "names": {
+    "_envFlag": "packages/agent/mcp-server/parts/01-env-flag.js",
+    "canOffloadMcpLookupToWorker": "packages/agent/mcp-server/parts/01-env-flag.js",
+    "mcpPerfLogsEnabled": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "ensureMcpBrainReadDb": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "maybeRunMcpToolInWorker": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "normalizeMcpWorkerFailure": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "buildDegradedLookupContext": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "buildDegradedContextHint": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "buildIdentityResolutionCtx": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "annotateWorkerRoutesWithIdentity": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "_setDelegateVerifyLlmCallerForTests": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "_maybeVerifyChosenIdentity": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "executeTool": "packages/agent/mcp-server/parts/02-build-degraded.js",
+    "routeMemdaQuery": "packages/agent/mcp-server/parts/03-route-wall.js",
+    "lookupMemdaContext": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "normalizeAspects": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "compactSnippet": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "classifySourceError": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "sourceStatus": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "safeBrainSearchMemories": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "searchMemdaMemories": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "evidenceFromMemory": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "evidenceFromKnowledge": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "profileAspectEvidence": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "buildUserProfile": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "routeConfidence": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "shouldIncludeProfile": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "buildContextHint": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "toolListUsedMemda": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "answerShowsMemoryMiss": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "buildPostflightCheck": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "inferEntityName": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "searchEntitiesForContext": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "safeSearchEntitiesForContext": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "clampLimit": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "clampMilliseconds": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "lookupSourceTimeouts": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "withMcpDeadline": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "formatMemoryResult": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "stripRank": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "safeCtmSessionContext": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "safeCtmContextPack": "packages/agent/mcp-server/parts/04-evidence-from.js",
+    "assertJsonlPath": "packages/agent/mcp-server/parts/05-format-source.js",
+    "formatSourceAdapter": "packages/agent/mcp-server/parts/05-format-source.js",
+    "isSessionMemory": "packages/agent/mcp-server/parts/05-format-source.js",
+    "parseMetadata": "packages/agent/mcp-server/parts/05-format-source.js",
+    "sessionMemoryTriggerMatch": "packages/agent/mcp-server/parts/05-format-source.js",
+    "formatSessionMemory": "packages/agent/mcp-server/parts/05-format-source.js",
+    "contextMemorySummaries": "packages/agent/mcp-server/parts/05-format-source.js",
+    "formatSourceRecord": "packages/agent/mcp-server/parts/05-format-source.js",
+    "collectDirectSessionPage": "packages/agent/mcp-server/parts/05-format-source.js",
+    "directSessionResult": "packages/agent/mcp-server/parts/05-format-source.js",
+    "stabilizeMcpResultBytes": "packages/agent/mcp-server/parts/05-format-source.js",
+    "compactSourceDiagnostic": "packages/agent/mcp-server/parts/05-format-source.js",
+    "inferSourceId": "packages/agent/mcp-server/parts/05-format-source.js",
+    "compactFilesEdited": "packages/agent/mcp-server/parts/05-format-source.js",
+    "memorySessionPage": "packages/agent/mcp-server/parts/05-format-source.js",
+    "writeDiaryEntry": "packages/agent/mcp-server/parts/05-format-source.js",
+    "readDiaryEntries": "packages/agent/mcp-server/parts/05-format-source.js",
+    "formatDiaryContent": "packages/agent/mcp-server/parts/05-format-source.js",
+    "arrayOfStrings": "packages/agent/mcp-server/parts/05-format-source.js",
+    "sanitizeToken": "packages/agent/mcp-server/parts/05-format-source.js",
+    "reconnectBrain": "packages/agent/mcp-server/parts/05-format-source.js",
+    "readBody": "packages/agent/mcp-server/parts/05-format-source.js",
+    "jsonResponse": "packages/agent/mcp-server/parts/05-format-source.js",
+    "readMcpResource": "packages/agent/mcp-server/parts/05-format-source.js",
+    "memoryRoutingPromptText": "packages/agent/mcp-server/parts/05-format-source.js",
+    "readMcpPrompt": "packages/agent/mcp-server/parts/05-format-source.js",
+    "buildToolResourceLinks": "packages/agent/mcp-server/parts/05-format-source.js",
+    "handleMcpMessage": "packages/agent/mcp-server/parts/05-format-source.js",
+    "handleMcp": "packages/agent/mcp-server/parts/05-format-source.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/mcp-server/parts/01-env-flag.js",
+      "name": "_envFlag",
+      "originalLine": 81
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/01-env-flag.js",
+      "name": "canOffloadMcpLookupToWorker",
+      "originalLine": 89
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "mcpPerfLogsEnabled",
+      "originalLine": 100
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "ensureMcpBrainReadDb",
+      "originalLine": 108
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "maybeRunMcpToolInWorker",
+      "originalLine": 119
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "normalizeMcpWorkerFailure",
+      "originalLine": 140
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "buildDegradedLookupContext",
+      "originalLine": 151
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "buildDegradedContextHint",
+      "originalLine": 187
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "buildIdentityResolutionCtx",
+      "originalLine": 276
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "annotateWorkerRoutesWithIdentity",
+      "originalLine": 315
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "_setDelegateVerifyLlmCallerForTests",
+      "originalLine": 356
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "_maybeVerifyChosenIdentity",
+      "originalLine": 357
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/02-build-degraded.js",
+      "name": "executeTool",
+      "originalLine": 388
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/03-route-wall.js",
+      "name": "routeMemdaQuery",
+      "originalLine": 1106
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "lookupMemdaContext",
+      "originalLine": 1248
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "normalizeAspects",
+      "originalLine": 1511
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "compactSnippet",
+      "originalLine": 1520
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "classifySourceError",
+      "originalLine": 1525
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "sourceStatus",
+      "originalLine": 1547
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "safeBrainSearchMemories",
+      "originalLine": 1559
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "searchMemdaMemories",
+      "originalLine": 1582
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "evidenceFromMemory",
+      "originalLine": 1668
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "evidenceFromKnowledge",
+      "originalLine": 1683
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "profileAspectEvidence",
+      "originalLine": 1697
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "buildUserProfile",
+      "originalLine": 1738
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "routeConfidence",
+      "originalLine": 1773
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "shouldIncludeProfile",
+      "originalLine": 1781
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "buildContextHint",
+      "originalLine": 1792
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "toolListUsedMemda",
+      "originalLine": 1874
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "answerShowsMemoryMiss",
+      "originalLine": 1879
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "buildPostflightCheck",
+      "originalLine": 1886
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "inferEntityName",
+      "originalLine": 1921
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "searchEntitiesForContext",
+      "originalLine": 1951
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "safeSearchEntitiesForContext",
+      "originalLine": 1973
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "clampLimit",
+      "originalLine": 1994
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "clampMilliseconds",
+      "originalLine": 2000
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "lookupSourceTimeouts",
+      "originalLine": 2006
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "withMcpDeadline",
+      "originalLine": 2024
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "formatMemoryResult",
+      "originalLine": 2051
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "stripRank",
+      "originalLine": 2064
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "safeCtmSessionContext",
+      "originalLine": 2070
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/04-evidence-from.js",
+      "name": "safeCtmContextPack",
+      "originalLine": 2078
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "assertJsonlPath",
+      "originalLine": 2086
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "formatSourceAdapter",
+      "originalLine": 2096
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "isSessionMemory",
+      "originalLine": 2108
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "parseMetadata",
+      "originalLine": 2120
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "sessionMemoryTriggerMatch",
+      "originalLine": 2129
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "formatSessionMemory",
+      "originalLine": 2138
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "contextMemorySummaries",
+      "originalLine": 2174
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "formatSourceRecord",
+      "originalLine": 2181
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "collectDirectSessionPage",
+      "originalLine": 2217
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "directSessionResult",
+      "originalLine": 2357
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "stabilizeMcpResultBytes",
+      "originalLine": 2389
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "compactSourceDiagnostic",
+      "originalLine": 2401
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "inferSourceId",
+      "originalLine": 2413
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "compactFilesEdited",
+      "originalLine": 2419
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "memorySessionPage",
+      "originalLine": 2426
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "writeDiaryEntry",
+      "originalLine": 2541
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "readDiaryEntries",
+      "originalLine": 2589
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "formatDiaryContent",
+      "originalLine": 2617
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "arrayOfStrings",
+      "originalLine": 2635
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "sanitizeToken",
+      "originalLine": 2641
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "reconnectBrain",
+      "originalLine": 2645
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "readBody",
+      "originalLine": 2655
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "jsonResponse",
+      "originalLine": 2672
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "readMcpResource",
+      "originalLine": 2681
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "memoryRoutingPromptText",
+      "originalLine": 2745
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "readMcpPrompt",
+      "originalLine": 2752
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "buildToolResourceLinks",
+      "originalLine": 2790
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "handleMcpMessage",
+      "originalLine": 2825
+    },
+    {
+      "file": "packages/agent/mcp-server/parts/05-format-source.js",
+      "name": "handleMcp",
+      "originalLine": 2895
+    }
+  ],
+  "oversize": []
+}

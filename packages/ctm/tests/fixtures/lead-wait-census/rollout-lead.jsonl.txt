@@ -1,0 +1,55 @@
+{"timestamp":"2026-10-02T09:00:00.000Z","ordinal":1,"type":"session_meta","payload":{"id":"01a00000-0000-7000-8000-000000000001","cwd":"/repo"}}
+{"timestamp":"2026-10-02T09:00:01.000Z","ordinal":2,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"rg -n SECRET-MARKER-123 lib\"}","call_id":"c-read-1"}}
+{"timestamp":"2026-10-02T09:00:02.000Z","ordinal":3,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-1","output":"lib/x.js:3: SECRET-MARKER-123 = 1"}}
+{"timestamp":"2026-10-02T09:00:03.000Z","ordinal":4,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":10}}}}
+{"timestamp":"2026-10-02T09:00:04.000Z","ordinal":5,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"cat README.md\"}","call_id":"c-read-2"}}
+{"timestamp":"2026-10-02T09:00:05.000Z","ordinal":6,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-2","output":"# fixture readme"}}
+{"timestamp":"2026-10-02T09:00:06.000Z","ordinal":7,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":20}}}}
+{"timestamp":"2026-10-02T09:00:07.000Z","ordinal":8,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"rg -n alpha lib\"}","call_id":"c-read-3"}}
+{"timestamp":"2026-10-02T09:00:08.000Z","ordinal":9,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-3","output":"lib/a.js:1: alpha"}}
+{"timestamp":"2026-10-02T09:00:09.000Z","ordinal":10,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":30}}}}
+{"timestamp":"2026-10-02T09:00:10.000Z","ordinal":11,"type":"response_item","payload":{"type":"function_call","name":"apply_patch","arguments":"{\"patch\":\"*** Begin Patch\"}","call_id":"c-edit-1"}}
+{"timestamp":"2026-10-02T09:00:11.000Z","ordinal":12,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-edit-1","output":"Done"}}
+{"timestamp":"2026-10-02T09:00:12.000Z","ordinal":13,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":40}}}}
+{"timestamp":"2026-10-02T09:00:13.000Z","ordinal":14,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"sed -n 1,20p lib/x.js\"}","call_id":"c-read-4"}}
+{"timestamp":"2026-10-02T09:00:14.000Z","ordinal":15,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-4","output":"const a = 1;"}}
+{"timestamp":"2026-10-02T09:00:15.000Z","ordinal":16,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":50}}}}
+{"timestamp":"2026-10-02T09:00:16.000Z","ordinal":17,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"grep -n beta lib\"}","call_id":"c-read-5"}}
+{"timestamp":"2026-10-02T09:00:17.000Z","ordinal":18,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-5","output":"lib/b.js:2: beta"}}
+{"timestamp":"2026-10-02T09:00:18.000Z","ordinal":19,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":60}}}}
+{"timestamp":"2026-10-02T09:00:19.000Z","ordinal":20,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"npm run test\"}","call_id":"c-test-1"}}
+{"timestamp":"2026-10-02T09:00:20.000Z","ordinal":21,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-test-1","output":"pass 3"}}
+{"timestamp":"2026-10-02T09:00:21.000Z","ordinal":22,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":70}}}}
+{"timestamp":"2026-10-02T09:00:22.000Z","ordinal":23,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"rg -n gamma lib\"}","call_id":"c-read-6"}}
+{"timestamp":"2026-10-02T09:00:23.000Z","ordinal":24,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-6","output":"lib/c.js:4: gamma"}}
+{"timestamp":"2026-10-02T09:00:24.000Z","ordinal":25,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":80}}}}
+{"timestamp":"2026-10-02T09:00:25.000Z","ordinal":26,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"cat package.json\"}","call_id":"c-read-7"}}
+{"timestamp":"2026-10-02T09:00:26.000Z","ordinal":27,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-7","output":"{}"}}
+{"timestamp":"2026-10-02T09:00:27.000Z","ordinal":28,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":90}}}}
+{"timestamp":"2026-10-02T09:00:28.000Z","ordinal":29,"type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"ls -la lib\"}","call_id":"c-read-8"}}
+{"timestamp":"2026-10-02T09:00:29.000Z","ordinal":30,"type":"response_item","payload":{"type":"function_call_output","call_id":"c-read-8","output":"total 3"}}
+{"timestamp":"2026-10-02T09:00:30.000Z","ordinal":31,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":100}}}}
+{"timestamp":"2026-10-02T09:05:00.000Z","ordinal":32,"type":"response_item","payload":{"type":"function_call","name":"sleep","arguments":"{\"duration_ms\":30000}","call_id":"w-sleep-1"}}
+{"timestamp":"2026-10-02T09:05:30.000Z","ordinal":33,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-sleep-1","output":"slept 30s"}}
+{"timestamp":"2026-10-02T09:05:31.000Z","ordinal":34,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-1","input":"const r = await tools.write_stdin({session_id: \"s1\", yield_time_ms: 1000, chars: \"\"});\ntext(r.output);\n// @exec: {\"yield_time_ms\":1000}"}}
+{"timestamp":"2026-10-02T09:05:32.000Z","ordinal":35,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-1","output":"Script running with cell ID 42"}}
+{"timestamp":"2026-10-02T09:05:33.000Z","ordinal":36,"type":"response_item","payload":{"type":"function_call","name":"wait","arguments":"{\"cell_id\":42}","call_id":"w-wait-42"}}
+{"timestamp":"2026-10-02T09:05:34.000Z","ordinal":37,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-wait-42","output":"still running\n{\"session_id\":\"s1\",\"output\":\"\"}"}}
+{"timestamp":"2026-10-02T09:06:00.000Z","ordinal":38,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-2","input":"const r = await tools.mcp__memda__memda_worker_wait({worker_id: \"w1\", wait_ms: 30000});\ntext(r.output);"}}
+{"timestamp":"2026-10-02T09:06:01.000Z","ordinal":39,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-2","output":"Script running with cell ID 43"}}
+{"timestamp":"2026-10-02T09:06:02.000Z","ordinal":40,"type":"response_item","payload":{"type":"function_call","name":"wait","arguments":"{\"cell_id\":43}","call_id":"w-wait-43"}}
+{"timestamp":"2026-10-02T09:06:03.000Z","ordinal":41,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-wait-43","output":"{\"woke_on\":\"timeout\"}"}}
+{"timestamp":"2026-10-02T09:07:00.000Z","ordinal":42,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-3","input":"const r = await tools.mcp__memda__memda_worker_status({worker_id: \"w1\"});\ntext(r.output);"}}
+{"timestamp":"2026-10-02T09:07:01.000Z","ordinal":43,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-3","output":"{\"status\":\"report_ready\"}"}}
+{"timestamp":"2026-10-02T09:08:00.000Z","ordinal":44,"type":"response_item","payload":{"type":"function_call","name":"wait_agent","arguments":"{\"agent_id\":\"a1\",\"wait_ms\":30000}","call_id":"w-agent-1"}}
+{"timestamp":"2026-10-02T09:08:30.000Z","ordinal":45,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-agent-1","output":"timed out after 30s"}}
+{"timestamp":"2026-10-02T09:09:00.000Z","ordinal":46,"type":"response_item","payload":{"type":"function_call","name":"write_stdin","arguments":"{\"session_id\":\"s1\",\"chars\":\"\"}","call_id":"w-stdin-1"}}
+{"timestamp":"2026-10-02T09:09:01.000Z","ordinal":47,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-stdin-1","output":"{\"exit_code\":0,\"session_id\":\"s1\",\"output\":\"ok\"}"}}
+{"timestamp":"2026-10-02T09:10:00.000Z","ordinal":48,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-mixed","input":"const a = await tools.write_stdin({session_id: \"s1\", chars: \"\"});\nconst b = await tools.mcp__memda__memda_worker_wait({worker_id: \"w1\"});\ntext(a.output + b.output);"}}
+{"timestamp":"2026-10-02T09:10:01.000Z","ordinal":49,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-mixed","output":"Script running with cell ID 44"}}
+{"timestamp":"2026-10-02T09:10:02.000Z","ordinal":50,"type":"response_item","payload":{"type":"function_call","name":"wait","arguments":"{\"cell_id\":44}","call_id":"w-wait-44"}}
+{"timestamp":"2026-10-02T09:10:03.000Z","ordinal":51,"type":"response_item","payload":{"type":"function_call_output","call_id":"w-wait-44","output":"{\"exit_code\":0}"}}
+{"timestamp":"2026-10-02T09:11:00.000Z","ordinal":52,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-work","input":"const a = await tools.write_stdin({session_id: \"s1\", chars: \"\"});\nconst b = await tools.exec_command({\"cmd\":\"ls\"});\ntext(a.output + b.output);"}}
+{"timestamp":"2026-10-02T09:11:01.000Z","ordinal":53,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-work","output":"[\"a\",\"b\"]"}}
+{"timestamp":"2026-10-02T09:12:00.000Z","ordinal":54,"type":"response_item","payload":{"type":"custom_tool_call","name":"exec","call_id":"w-exec-chars","input":"await tools.write_stdin({session_id: \"s1\", chars: \"y\\n\"});"}}
+{"timestamp":"2026-10-02T09:12:01.000Z","ordinal":55,"type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"w-exec-chars","output":"ok"}}

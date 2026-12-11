@@ -1,0 +1,497 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests/mcp-integration-tombstone.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          66,
+          85
+        ],
+        [
+          85,
+          94
+        ],
+        [
+          94,
+          118
+        ],
+        [
+          118,
+          143
+        ],
+        [
+          143,
+          153
+        ],
+        [
+          153,
+          179
+        ],
+        [
+          179,
+          189
+        ],
+        [
+          189,
+          195
+        ],
+        [
+          224,
+          234
+        ],
+        [
+          234,
+          261
+        ],
+        [
+          261,
+          273
+        ],
+        [
+          273,
+          314
+        ],
+        [
+          314,
+          335
+        ],
+        [
+          344,
+          362
+        ],
+        [
+          362,
+          381
+        ],
+        [
+          381,
+          394
+        ],
+        [
+          394,
+          435
+        ],
+        [
+          435,
+          456
+        ],
+        [
+          456,
+          467
+        ],
+        [
+          467,
+          478
+        ],
+        [
+          478,
+          510
+        ],
+        [
+          510,
+          525
+        ],
+        [
+          525,
+          544
+        ],
+        [
+          544,
+          571
+        ],
+        [
+          571,
+          596
+        ],
+        [
+          596,
+          628
+        ],
+        [
+          628,
+          656
+        ],
+        [
+          656,
+          721
+        ],
+        [
+          721,
+          742
+        ],
+        [
+          742,
+          764
+        ],
+        [
+          764,
+          816
+        ],
+        [
+          816,
+          841
+        ],
+        [
+          841,
+          867
+        ],
+        [
+          867,
+          903
+        ],
+        [
+          903,
+          911
+        ],
+        [
+          911,
+          942
+        ],
+        [
+          942,
+          980
+        ],
+        [
+          980,
+          989
+        ],
+        [
+          989,
+          990
+        ],
+        [
+          990,
+          992
+        ],
+        [
+          1045,
+          1047
+        ],
+        [
+          1175,
+          1181
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1217,
+          1260
+        ],
+        [
+          1260,
+          1277
+        ],
+        [
+          1277,
+          1334
+        ],
+        [
+          1334,
+          1363
+        ],
+        [
+          1363,
+          1414
+        ],
+        [
+          1414,
+          1458
+        ],
+        [
+          1458,
+          1487
+        ],
+        [
+          1487,
+          1526
+        ],
+        [
+          1526,
+          1562
+        ],
+        [
+          1562,
+          1626
+        ],
+        [
+          1672,
+          1692
+        ],
+        [
+          1692,
+          1725
+        ],
+        [
+          1725,
+          1748
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests/mcp-integration-tombstone.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "ptmpHome",
+      "id": "01-tmp-home",
+      "names": [
+        "tmpHome",
+        "seedBaseFixture",
+        "writeTombstones",
+        "opts",
+        "byTool",
+        "assertTomlShape",
+        "codexOpts",
+        "parseFails",
+        "loadOwnAuthority",
+        "readOwnershipSeam",
+        "writeOwnReceipt",
+        "readOwnManifest",
+        "managedRuntimeSeam",
+        "ownAuthorityApi",
+        "installPaths",
+        "writeManagedInstall",
+        "writeFlatPayload",
+        "withFlatPayload",
+        "flatScriptOf",
+        "withInstall",
+        "codexHooksFixture"
+      ],
+      "ranges": [
+        [
+          41,
+          45
+        ],
+        [
+          45,
+          52
+        ],
+        [
+          52,
+          58
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          62,
+          66
+        ],
+        [
+          195,
+          220
+        ],
+        [
+          220,
+          224
+        ],
+        [
+          335,
+          344
+        ],
+        [
+          992,
+          1010
+        ],
+        [
+          1010,
+          1045
+        ],
+        [
+          1047,
+          1068
+        ],
+        [
+          1068,
+          1077
+        ],
+        [
+          1077,
+          1136
+        ],
+        [
+          1136,
+          1143
+        ],
+        [
+          1143,
+          1158
+        ],
+        [
+          1158,
+          1175
+        ],
+        [
+          1181,
+          1191
+        ],
+        [
+          1191,
+          1202
+        ],
+        [
+          1202,
+          1206
+        ],
+        [
+          1206,
+          1217
+        ],
+        [
+          1626,
+          1672
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ab6997e66727ffbe076b8124ab0a85a8f039bd88fbc2e513a3763edd5a8c5c97",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "detectMcpIntegrations",
+      "ensureAgentMemoryInstructions",
+      "ensureMcpIntegrations",
+      "readMcpTombstones",
+      "memdaMcpStdioConfig",
+      "memdaMcpStdioScript",
+      "STDIO_PROXY_CALLER_ENV",
+      "ENV_VARS_LINE",
+      "parseClientConfig",
+      "applySourceEdits",
+      "isClientConfigError",
+      "isSupportedCodexControl",
+      "ClientConfigError",
+      "creationBoundaryEvidence",
+      "entryEvidence",
+      "planEntryRestore",
+      "validateOwnershipManifest",
+      "buildOwnershipManifest",
+      "OPERATIONS",
+      "SCHEMA_VERSION",
+      "entryMatchesEmitted",
+      "OWN_AUTHORITY_FILENAME",
+      "FLAT_CONTROL_NAMES"
+    ],
+    "kinds": {
+      "ClientConfigError": "const",
+      "ENV_VARS_LINE": "const",
+      "FLAT_CONTROL_NAMES": "const",
+      "OPERATIONS": "const",
+      "OWN_AUTHORITY_FILENAME": "const",
+      "RAW_NODE": "const",
+      "SCHEMA_VERSION": "const",
+      "STDIO_PROXY_CALLER_ENV": "const",
+      "after": "const",
+      "applySourceEdits": "const",
+      "assert": "const",
+      "before": "const",
+      "buildOwnershipManifest": "const",
+      "creationBoundaryEvidence": "const",
+      "crypto": "const",
+      "detectMcpIntegrations": "const",
+      "ensureAgentMemoryInstructions": "const",
+      "ensureMcpIntegrations": "const",
+      "entryEvidence": "const",
+      "entryMatchesEmitted": "const",
+      "fs": "const",
+      "isClientConfigError": "const",
+      "isSupportedCodexControl": "const",
+      "locksDir": "let",
+      "os": "const",
+      "parseClientConfig": "const",
+      "path": "const",
+      "planEntryRestore": "const",
+      "prevLocksDir": "let",
+      "readMcpTombstones": "const",
+      "test": "const",
+      "validateOwnershipManifest": "const",
+      "vm": "const",
+      "memdaMcpStdioConfig": "const",
+      "memdaMcpStdioScript": "const"
+    },
+    "mutable": [
+      "prevLocksDir",
+      "locksDir"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "vm",
+      "crypto",
+      "RAW_NODE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

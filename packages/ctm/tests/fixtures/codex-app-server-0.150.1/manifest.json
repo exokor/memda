@@ -1,0 +1,28 @@
+{
+  "sourceRepo": "https://github.com/openai/codex",
+  "sourceCommit": "dde85b435b16994f956bce08e5fb796ed94c27fd",
+  "generatedAt": "2026-09-02T06:41:42.975Z",
+  "generatorScript": "bin/generate-codex-approval-fixtures.js",
+  "fixtures": [
+    {
+      "typeName": "ReviewDecision",
+      "file": "ReviewDecision.json",
+      "sourceFile": "codex-rs/app-server-protocol/schema/typescript/ReviewDecision.ts"
+    },
+    {
+      "typeName": "CommandExecutionApprovalDecision",
+      "file": "CommandExecutionApprovalDecision.json",
+      "sourceFile": "codex-rs/app-server-protocol/schema/typescript/v2/CommandExecutionApprovalDecision.ts"
+    },
+    {
+      "typeName": "FileChangeApprovalDecision",
+      "file": "FileChangeApprovalDecision.json",
+      "sourceFile": "codex-rs/app-server-protocol/schema/typescript/v2/FileChangeApprovalDecision.ts"
+    },
+    {
+      "typeName": "PermissionsRequestApprovalResponse",
+      "file": "PermissionsRequestApprovalResponse.json",
+      "sourceFile": "codex-rs/app-server-protocol/schema/typescript/v2/PermissionsRequestApprovalResponse.ts"
+    }
+  ]
+}

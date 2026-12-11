@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-commit-kernel.js",
+  "kind": "cjs",
+  "planSha256": "c5aabd30d207e1d517f3e1fabc7edba27bad77e746cb7e5a25945b5688aedbc8",
+  "state": "packages/ctm/lib/conversation-commit-kernel/state.js",
+  "files": [
+    "packages/ctm/lib/conversation-commit-kernel.js",
+    "packages/ctm/lib/conversation-commit-kernel/state.js",
+    "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+    "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js",
+    "packages/ctm/lib/conversation-commit-kernel/init/01.js"
+  ],
+  "names": {
+    "_projectionSourceHwmEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "memdaLineageGroup": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_projectionAuthority": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "isChronologicalOrderKeyEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "chronologicalOrderBy": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_hash": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_stableRowUuid": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_contentHash": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_rowMeta": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "classifyConversationRowKind": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_orderKey": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_validate": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_inject": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "orderKeyMigrationEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexBoundedLoadEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_cursorDecoupleEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_isCanonicalOrderKey": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_memdaOrdinalCeiling": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_orderKeyLaunderGuardBlockedCount": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_resetOrderKeyLaunderGuardBlockedCountForTest": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_normalizedOrderKey": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_legacyBackfillIdentityKey": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "seedConversationOrderKeyMigrationDebt": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_loadReindexRows": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexBoundary": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexDense": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_recordReindexDebt": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_resolveInlineMaxRows": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_nextAppendIndex": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_maybeReindexDense": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_tableExists": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_hasOpenTranscriptGap": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexAtomicDrainEnabled": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_giantSessionRowCap": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_giantSessionIdleMs": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_quarantineThreshold": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_rowCountForSession": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_recordReindexFailure": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_drainConversationReindexDebtAtomic": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_readReindexCompletionStats": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_completeReindexDebt": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexDebtSnapshotMatches": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_readReindexPlanProgress": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_deletePreparedPlanRows": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_prepareReindexSlice": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "_reindexDebtCounts": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+    "drainConversationReindexDebt": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+    "_drainConversationReindexDebtStaged": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+    "repairConversationOrderKeys": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+    "commitConversationDelta": "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js",
+    "activateConversationSourceGeneration": "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_projectionSourceHwmEnabled",
+      "originalLine": 20
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "memdaLineageGroup",
+      "originalLine": 33
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_projectionAuthority",
+      "originalLine": 37
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "isChronologicalOrderKeyEnabled",
+      "originalLine": 43
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "chronologicalOrderBy",
+      "originalLine": 69
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_hash",
+      "originalLine": 73
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_stableRowUuid",
+      "originalLine": 77
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_contentHash",
+      "originalLine": 87
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_rowMeta",
+      "originalLine": 98
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "classifyConversationRowKind",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_orderKey",
+      "originalLine": 122
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_validate",
+      "originalLine": 136
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_inject",
+      "originalLine": 169
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "orderKeyMigrationEnabled",
+      "originalLine": 175
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexBoundedLoadEnabled",
+      "originalLine": 180
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_cursorDecoupleEnabled",
+      "originalLine": 189
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_isCanonicalOrderKey",
+      "originalLine": 198
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_memdaOrdinalCeiling",
+      "originalLine": 218
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_orderKeyLaunderGuardBlockedCount",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_resetOrderKeyLaunderGuardBlockedCountForTest",
+      "originalLine": 234
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_normalizedOrderKey",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_legacyBackfillIdentityKey",
+      "originalLine": 263
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "seedConversationOrderKeyMigrationDebt",
+      "originalLine": 267
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_loadReindexRows",
+      "originalLine": 330
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexBoundary",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexDense",
+      "originalLine": 359
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_recordReindexDebt",
+      "originalLine": 454
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_resolveInlineMaxRows",
+      "originalLine": 501
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_nextAppendIndex",
+      "originalLine": 511
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_maybeReindexDense",
+      "originalLine": 524
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_tableExists",
+      "originalLine": 602
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_hasOpenTranscriptGap",
+      "originalLine": 606
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexAtomicDrainEnabled",
+      "originalLine": 612
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_giantSessionRowCap",
+      "originalLine": 619
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_giantSessionIdleMs",
+      "originalLine": 624
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_quarantineThreshold",
+      "originalLine": 634
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_rowCountForSession",
+      "originalLine": 639
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_recordReindexFailure",
+      "originalLine": 644
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_drainConversationReindexDebtAtomic",
+      "originalLine": 669
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_readReindexCompletionStats",
+      "originalLine": 808
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_completeReindexDebt",
+      "originalLine": 815
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexDebtSnapshotMatches",
+      "originalLine": 854
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_readReindexPlanProgress",
+      "originalLine": 867
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_deletePreparedPlanRows",
+      "originalLine": 882
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_prepareReindexSlice",
+      "originalLine": 890
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/01-functions.js",
+      "name": "_reindexDebtCounts",
+      "originalLine": 1024
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+      "name": "drainConversationReindexDebt",
+      "originalLine": 1050
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+      "name": "_drainConversationReindexDebtStaged",
+      "originalLine": 1082
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/02-functions.js",
+      "name": "repairConversationOrderKeys",
+      "originalLine": 1398
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js",
+      "name": "commitConversationDelta",
+      "originalLine": 1419
+    },
+    {
+      "file": "packages/ctm/lib/conversation-commit-kernel/parts/03-functions.js",
+      "name": "activateConversationSourceGeneration",
+      "originalLine": 2158
+    }
+  ],
+  "oversize": []
+}

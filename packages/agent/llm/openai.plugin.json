@@ -1,0 +1,22 @@
+{
+  "id": "openai",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "OpenAI GPT + reasoning models",
+  "entry": "./openai.js",
+  "factoryExport": "createOpenAIProvider",
+  "label": "OpenAI",
+  "defaultModel": "gpt-5.5",
+  "modelPrefixes": ["gpt-", "o1", "o2", "o3", "o4"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": true,
+    "thinking": false,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["OPENAI_API_KEY"]
+  }
+}

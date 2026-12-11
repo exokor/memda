@@ -1,0 +1,1245 @@
+{
+  "version": 1,
+  "note": "tools/repo-root-join-lint.js grandfathered sites (file, base expression, segment, count). Shrink only; a new literal repo-root join fails.",
+  "sites": [
+    {
+      "file": "tools/bg-task-census.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/capability-census.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/deps-doctor.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/doc-status-lint.js",
+      "base": "opts.repoRoot",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/flag-reaper.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 3,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/flaky-report.js",
+      "base": "root",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/generate-feature-manifest.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/generate-model-identity-golden.js",
+      "base": "ROOT",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/lib-test-env.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "gate/test infrastructure on a declared __dirname repo-root binding the held path-literal rule proves; converting it forces a broad gate -- burn down separately"
+    },
+    {
+      "file": "tools/migrate.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 3,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/regen-model-facts-seed.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/routing-authority-lint.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/setup.js",
+      "base": "ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tools/split-rerun-eligibility.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 1,
+      "keep": "pre-existing on main (landed after the lint was written); move to binScript()/resolveBinDir() or the layout table (bin/lib-repo-layout.js)"
+    },
+    {
+      "file": "packages/ctm/bin/claude-hook.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "hook bridge: bundled local helpers only (tests-integration/status-hook-routes.test.js pins its require list); an inline __dirname walk the held path-literal rule proves"
+    },
+    {
+      "file": "packages/ctm/lib/coding-cli-skill-installer.js",
+      "base": "CTM_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/lib/skill-autocomplete.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/lib/memda-native-health.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/lib/memda-supervisor.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/server.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/login-tripwire.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/open-url-headless.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/memda-auth.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/memda-supervisor-deps-e2e.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/memda-supervisor-deps-e2e.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-e2e/memda-supervisor.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/answer-owner-lint-cli.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/api-projects-rows.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/api-skills-install-cli.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/conversation-storage-migration-status.test.js",
+      "base": "repo",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/ctm-deps-preflight.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/ctm-dev-cleanup.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/ctm-dev-launcher.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/dal-parity.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/dangling-global-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/db-access-boundaries.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/ddl-outside-runner-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/deployment-plan-render.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/doc-index-fresh.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/doc-status-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/file-size-lint-meta.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/flag-lint-meta.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/flag-registry-lint-meta.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 4,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/hub-bridge-box.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-ref-guard.test.js",
+      "base": "CTM_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/landing-sync.test.js",
+      "base": "CTM_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/mcp-auth-remediation.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 5,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/migrate-cli.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/migrate-cli.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/qualify-codex.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/run-test-suite-parent-watchdog.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/setup-network-config.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/silent-catch-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/status-hook-routes.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/transcript-open-lint-meta.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests-integration/memda-native-health.test.js",
+      "base": "APP_ROOT",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests-integration/worktree-gc.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/agent-bundle-codex-install.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/agent-cli-single-resolver.test.js",
+      "base": "CTM",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/causal-boundary-registration.test.js",
+      "base": "ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/coding-cli-skill-installer.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/ctm-update-memda-parity.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/deflake-mktemp-template.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/domain-tagging-gate.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/feature-manifest-approval-agent.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/helpers/provider-transition-quality-runner.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/helpers/memda-sync-stub.js",
+      "base": "WORKTREE_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/hermetic-agent-launch-guard.test.js",
+      "base": "worktreeRoot",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/host-fseventsd-sampler.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/landing-sync-push-sites.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/managed-skills-boot.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/owner-write-safety.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/session-analysis-memory.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/storage-direct-shadow.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/subagent-pick.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/memda-failure-kind-coverage.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/memda-supervisor-agent-dir.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/memda-supervisor-agent-dir.test.js",
+      "base": "ctmDir",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/worker-failure-classify.test.js",
+      "base": "ctmRoot",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/ctm/tests/ws-client-live-golden.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/ctm/tests/ws-client-wake-golden.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/shared/model-pricing.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/shared/tests/model-pricing.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests-integration/dependency-lint-scanner.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/flake-store-concurrency.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/fseventsd-report.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/gate-hooks-inconclusive.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests-integration/ledger-merge-drivers.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/nightly-install.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/nightly-receipt-status.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/nightly-receipt-storage.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/nightly-schedule.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests-integration/nightly-schedule.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/nightly-worktree-lifecycle.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/node-bin-bootstrap.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/parent-watchdog-orphan-at-start.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/pre-commit-index-state.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests-integration/real-cli-spawn-lint.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-file-count-lint.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-gate-red-attribution.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-gate-red-attribution.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-impact-graph.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-impact-graph.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests-integration/test-impact-graph.test.js",
+      "base": "sourceRoot",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-process-launcher.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 4,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test.js",
+      "base": "INTEGRATION_REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-result-cache.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests-integration/test-slot-broker-admission-churn.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/admission-exit-code.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 4,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/admission-exit-code.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests/baseline-relocation.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 3,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/bg-task-census.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/bg-task-census.test.js",
+      "base": "__dirname",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests/capability-census.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/capability-manifest-lint.test.js",
+      "base": "root",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/capability-manifest-lint.test.js",
+      "base": "root",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests/check-isolated-commit.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/check-isolated-commit.test.js",
+      "base": "path.resolve(__dirname, '..')",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/deploy-box.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/durable-job.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/file-size-lint.test.js",
+      "base": "path.resolve(__dirname, '..')",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/flaky-nightly-check.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/gate-phase-selection.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/gate-toolchain-hermetic.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/generate-feature-manifest.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "pre-existing on main (landed after the lint was written); move to binScript()/resolveBinDir() or the layout table (bin/lib-repo-layout.js)"
+    },
+    {
+      "file": "tests/helpers/deflake-fixture.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/host-precondition.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/landing-rule-lint.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/ledger-merge-driver.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/lint-model-facts.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/lint-parallel.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/lint-shared-copy-parity.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/lint-then-test.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/logical-source.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/source-pin-lint.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/source-pin-lint.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests/split-file-browser.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/split-file-ledgers.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/split-file-node-test.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/split-file-plan.test.js",
+      "base": "ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/split-file-verify.test.js",
+      "base": "REPO",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-browser-selection-shards.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-exit-tripwire.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-gate-fail-fast.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-gate-render-edited.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-hygiene-lint.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-process-launcher.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-process-launcher.test.js",
+      "base": "fixture.repoRoot",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "tests/test-run-tmpdir-ownership.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "tests/test-timing-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-e2e/mcp-gateway-generation.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/agents-md-bootstrap.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/brain-corrupt-recovery.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/brain.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 2,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/ddl-outside-runner-lint.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/delegate-skill-templates.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/delegate-skill-templates.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/deps-doctor.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/doc-index-fresh.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/doc-index-fresh.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/llm/portkey.test.js",
+      "base": "ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/model-identity-golden-generator-db-fold.test.js",
+      "base": "REPO_ROOT",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/model-identity-golden-generator-db-fold.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/no-ctm-require.test.js",
+      "base": "repoRoot",
+      "segment": "tools",
+      "count": 0,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/no-ctm-require.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests-integration/run-hermetic-parent-watchdog.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/silent-catch-directory-ceilings.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests-integration/verification-ladder.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 1,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests/db-migration-runner-mirror.test.js",
+      "base": "REPO_ROOT",
+      "segment": "packages/agent",
+      "count": 0,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests/dependency-scc-contract.test.js",
+      "base": "repoRoot",
+      "segment": "packages/agent",
+      "count": 3,
+      "keep": "agent package dir: no layout resolver on this branch (bin/lib-repo-layout.js not landed); the export maps it only under a literal or provably repo-root base -- move to the layout table when it lands"
+    },
+    {
+      "file": "packages/agent/tests/run-changed.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests/run-hermetic-env.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests/run-hermetic-lib.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 2,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests/run-hermetic.js",
+      "base": "root",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests/telemetry-default.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "test-side join on a declared or evaluable repo-root binding (the held path-literal rule proves the base); burn down to binScript()/resolveBinDir()"
+    },
+    {
+      "file": "packages/agent/tests/telemetry-endpoint-profile.test.js",
+      "base": "__dirname",
+      "segment": "tools",
+      "count": 1,
+      "keep": "pre-existing on main (landed after the lint was written); move to binScript()/resolveBinDir() or the layout table (bin/lib-repo-layout.js)"
+    }
+  ]
+}

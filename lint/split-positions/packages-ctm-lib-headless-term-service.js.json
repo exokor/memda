@@ -1,0 +1,1561 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/headless-term-service.js",
+  "planSha256": "9aad2f8b22db9976a8b70aca7282291981959ad57f0fda4961a20f7b81b3ec70",
+  "files": {
+    "packages/ctm/lib/headless-term-service/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:Terminal",
+          "lines": 40
+        },
+        {
+          "key": "stmt:require('../public/js/xterm-ctm-patches').installResizeInvariantPatch(Terminal);",
+          "lines": 0
+        },
+        {
+          "key": "const:SerializeAddon",
+          "lines": 1
+        },
+        {
+          "key": "const:fingerprintRows,EMPTY_FINGERPRINT",
+          "lines": 1
+        },
+        {
+          "key": "const:getVisibleRows",
+          "lines": 1
+        },
+        {
+          "key": "const:detectApproval,detectApprovalWithProvider",
+          "lines": 2
+        },
+        {
+          "key": "const:evaluateWaitState",
+          "lines": 1
+        },
+        {
+          "key": "const:validateWidget",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_SNAPSHOT_SCROLLBACK_ROWS,MIRROR_FOREGROUND_ROWS,MIRROR_BACKGROUND_ROWS,MIRROR_TRIM_STEP_ROWS,MIRROR_TRIM_MAX_ROWS_PER_SWEEP,MIRROR_RIGHTSIZE_ENABLED,normalizeSnapshotScrollbackRows",
+          "lines": 1
+        },
+        {
+          "key": "const:createFrameEmitter",
+          "lines": 1
+        },
+        {
+          "key": "const:_stateSyncNoteOutput,_stateSyncIsFlooding,_stateSyncSettleDelay",
+          "lines": 2
+        },
+        {
+          "key": "const:serializeRow,serializeRowState,wrapRowAnsi,ROW_DIGEST_ALGORITHM",
+          "lines": 1
+        },
+        {
+          "key": "const:createPaintedRowRecorder,_observePaintedRows,_paintedStatus",
+          "lines": 1
+        },
+        {
+          "key": "const:paintedStore",
+          "lines": 1
+        },
+        {
+          "key": "const:PAINTED_TRACE_MAX",
+          "lines": 0
+        },
+        {
+          "key": "const:createScrollbackArchive",
+          "lines": 1
+        },
+        {
+          "key": "const:attachCapture,assertTrimHookReachable",
+          "lines": 1
+        },
+        {
+          "key": "const:_mirrorStatusSeamProof",
+          "lines": 0
+        },
+        {
+          "key": "const:attachAltEnterObserver",
+          "lines": 0
+        },
+        {
+          "key": "const:mirrorModesOfTerm,attachMirrorModeProbe",
+          "lines": 0
+        },
+        {
+          "key": "const:applySeedPushOut",
+          "lines": 0
+        },
+        {
+          "key": "const:_mirrorRawTrim",
+          "lines": 1
+        },
+        {
+          "key": "const:mouseTrackingOfTerm,mouseEncodingOfTerm",
+          "lines": 5
+        },
+        {
+          "key": "const:coalesceSyncFrames,_stateSyncDataHasSynchronizedOutput,_stateSyncDataClearsScrollback",
+          "lines": 1
+        },
+        {
+          "key": "const:providerPromptMarker",
+          "lines": 1
+        },
+        {
+          "key": "const:_typingWorkerStages",
+          "lines": 1
+        },
+        {
+          "key": "const:composerSnapshotFromTerm,boundedBufferTokens",
+          "lines": 1
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:createPendingClientRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:createApprovalTrailingRecheck",
+          "lines": 1
+        },
+        {
+          "key": "const:composeTerminalBootstrapResult,truncateBootstrapAnsi,keyframeBootstrapAnsi",
+          "lines": 1
+        },
+        {
+          "key": "const:createInFlightOps",
+          "lines": 1
+        },
+        {
+          "key": "let:postMessage",
+          "lines": 2
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 1
+        },
+        {
+          "key": "let:_opStampBuffer",
+          "lines": 7
+        },
+        {
+          "key": "let:_opTable",
+          "lines": 1
+        },
+        {
+          "key": "const:_inFlightOps",
+          "lines": 2
+        },
+        {
+          "key": "const:VERIFY_FAIL_COOLDOWN_MS",
+          "lines": 13
+        },
+        {
+          "key": "const:terminals",
+          "lines": 3
+        },
+        {
+          "key": "const:_cursorNormalizationDiagnosticAt",
+          "lines": 1
+        },
+        {
+          "key": "const:pendingStateSyncClients",
+          "lines": 6
+        },
+        {
+          "key": "const:_recentlyDestroyedSessions",
+          "lines": 1
+        },
+        {
+          "key": "const:_keyframeRequestStatusIdentity",
+          "lines": 9
+        },
+        {
+          "key": "let:_scrollbackArchive",
+          "lines": 10
+        },
+        {
+          "key": "const:_getPaintedRowStore",
+          "lines": 3
+        },
+        {
+          "key": "const:_setPaintedRowStoreForTests,paintedRowStoreEnabled",
+          "lines": 1
+        },
+        {
+          "key": "stmt:if (_captureEnabled()) {",
+          "lines": 13
+        },
+        {
+          "key": "const:STATE_SYNC_SCROLLBACK_ROWS",
+          "lines": 10
+        },
+        {
+          "key": "const:STATE_SYNC_FRAME_MIN_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:STATE_SYNC_FRAME_MAX_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:STATE_SYNC_SCROLL_OUT_MAX",
+          "lines": 1
+        },
+        {
+          "key": "const:STATE_SYNC_SETTLE_MS",
+          "lines": 4
+        },
+        {
+          "key": "const:STATE_SYNC_SYNC_SETTLE_MS",
+          "lines": 11
+        },
+        {
+          "key": "const:STATE_SYNC_INPUT_PRIORITY_HOLD_MS",
+          "lines": 5
+        },
+        {
+          "key": "const:STATE_SYNC_INPUT_SETTLE_MS",
+          "lines": 4
+        },
+        {
+          "key": "const:STATE_SYNC_INPUT_MAX_WAIT_MS",
+          "lines": 4
+        },
+        {
+          "key": "const:STATE_SYNC_RECENT_SCROLLBACK_CLEAR_SNAPSHOT_MS",
+          "lines": 4
+        },
+        {
+          "key": "const:_stateSyncViewers",
+          "lines": 3
+        },
+        {
+          "key": "const:_stateSyncEmitter",
+          "lines": 58
+        },
+        {
+          "key": "const:_stateSyncFlushTimers",
+          "lines": 1
+        },
+        {
+          "key": "let:_stateSyncClock",
+          "lines": 1
+        },
+        {
+          "key": "const:_stateSyncFlood",
+          "lines": 1
+        },
+        {
+          "key": "const:_stateSyncPendingClearScrollback",
+          "lines": 1
+        },
+        {
+          "key": "const:STATE_SYNC_INFLIGHT_STALL_MS",
+          "lines": 12
+        },
+        {
+          "key": "const:STATE_SYNC_INFLIGHT_STALL_FLOOR_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:_stalledSessionWarnings",
+          "lines": 9
+        },
+        {
+          "key": "const:_inflightRecovered",
+          "lines": 9
+        },
+        {
+          "key": "stmt:if (_stateSyncEmitter) {",
+          "lines": 68
+        },
+        {
+          "key": "const:_stateSyncNudgeSuppressed",
+          "lines": 8
+        },
+        {
+          "key": "const:_stateSyncNudgeTimers",
+          "lines": 1
+        },
+        {
+          "key": "const:STATE_SYNC_SYNC_HOLD_MAX_MS",
+          "lines": 11
+        },
+        {
+          "key": "const:_gateMissLog",
+          "lines": 4
+        },
+        {
+          "key": "const:approvalTrailingRecheck",
+          "lines": 5
+        },
+        {
+          "key": "const:writeQueues",
+          "lines": 20
+        },
+        {
+          "key": "const:_writeStallCounts",
+          "lines": 13
+        },
+        {
+          "key": "const:opQueues",
+          "lines": 4
+        },
+        {
+          "key": "const:_yieldToLoop",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 40
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 0,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 37
+        },
+        {
+          "kind": "drop",
+          "ri": 38,
+          "di": 1,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 39,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 40,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 41,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 44
+        },
+        {
+          "kind": "drop",
+          "ri": 45,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 47
+        },
+        {
+          "kind": "drop",
+          "ri": 48,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 49,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 58
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 59
+        },
+        {
+          "kind": "drop",
+          "ri": 60,
+          "di": 8,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 61
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 62
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 63
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 64
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 65
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 66
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 67
+        },
+        {
+          "kind": "pair",
+          "si": 59,
+          "ri": 68
+        },
+        {
+          "kind": "pair",
+          "si": 60,
+          "ri": 69
+        },
+        {
+          "kind": "pair",
+          "si": 61,
+          "ri": 70
+        },
+        {
+          "kind": "pair",
+          "si": 62,
+          "ri": 71
+        },
+        {
+          "kind": "pair",
+          "si": 63,
+          "ri": 72
+        },
+        {
+          "kind": "pair",
+          "si": 64,
+          "ri": 73
+        },
+        {
+          "kind": "drop",
+          "ri": 74,
+          "di": 9,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 75,
+          "di": 10,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 65,
+          "ri": 76
+        },
+        {
+          "kind": "drop",
+          "ri": 77,
+          "di": 11,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 78,
+          "di": 12,
+          "surplus": 7
+        },
+        {
+          "kind": "pair",
+          "si": 66,
+          "ri": 79
+        },
+        {
+          "kind": "pair",
+          "si": 67,
+          "ri": 80
+        },
+        {
+          "kind": "pair",
+          "si": 68,
+          "ri": 81
+        },
+        {
+          "kind": "pair",
+          "si": 69,
+          "ri": 82
+        },
+        {
+          "kind": "pair",
+          "si": 70,
+          "ri": 83
+        },
+        {
+          "kind": "drop",
+          "ri": 84,
+          "di": 13,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 71,
+          "ri": 85
+        },
+        {
+          "kind": "pair",
+          "si": 72,
+          "ri": 86
+        },
+        {
+          "kind": "drop",
+          "ri": 87,
+          "di": 14,
+          "surplus": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 88,
+          "di": 15,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 73,
+          "ri": 89
+        },
+        {
+          "kind": "drop",
+          "ri": 90,
+          "di": 16,
+          "surplus": 9
+        },
+        {
+          "kind": "pair",
+          "si": 74,
+          "ri": 91
+        },
+        {
+          "kind": "drop",
+          "ri": 92,
+          "di": 17,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 93,
+          "di": 18,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 75,
+          "ri": 94
+        },
+        {
+          "kind": "pair",
+          "si": 76,
+          "ri": 95
+        },
+        {
+          "kind": "drop",
+          "ri": 96,
+          "di": 19,
+          "surplus": 8
+        },
+        {
+          "kind": "pair",
+          "si": 77,
+          "ri": 97
+        }
+      ]
+    },
+    "packages/ctm/lib/headless-term-service/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:setOpStampBuffer",
+          "lines": 5
+        },
+        {
+          "key": "fn:_opCode",
+          "lines": 6
+        },
+        {
+          "key": "fn:_sid32",
+          "lines": 7
+        },
+        {
+          "key": "fn:_stampOp",
+          "lines": 16
+        },
+        {
+          "key": "fn:_clearOp",
+          "lines": 11
+        },
+        {
+          "key": "fn:postTransport",
+          "lines": 10
+        },
+        {
+          "key": "fn:_pruneRecentlyDestroyedSessions",
+          "lines": 7
+        },
+        {
+          "key": "fn:_noteRecentlyDestroyedSession",
+          "lines": 12
+        },
+        {
+          "key": "fn:_deliverKeyframeRequest",
+          "lines": 37
+        },
+        {
+          "key": "fn:_getScrollbackArchive",
+          "lines": 4
+        },
+        {
+          "key": "fn:_setScrollbackArchiveForTests",
+          "lines": 3
+        },
+        {
+          "key": "fn:_captureEnabled",
+          "lines": 3
+        },
+        {
+          "key": "fn:_rememberPendingStateSyncClient",
+          "lines": 23
+        },
+        {
+          "key": "fn:createStallWarningRegistry",
+          "lines": 70
+        },
+        {
+          "key": "fn:_boundedStateSyncEnvMs",
+          "lines": 10
+        },
+        {
+          "key": "fn:_stateSyncViewerKey",
+          "lines": 3
+        },
+        {
+          "key": "fn:boundedActivationResponseText",
+          "lines": 3
+        },
+        {
+          "key": "fn:_noteInflightRecovered",
+          "lines": 27
+        },
+        {
+          "key": "fn:_stateSyncNudgeEnter",
+          "lines": 11
+        },
+        {
+          "key": "fn:_stateSyncNudgeExit",
+          "lines": 6
+        },
+        {
+          "key": "fn:_stateSyncFramesSuppressed",
+          "lines": 5
+        },
+        {
+          "key": "fn:_stateSyncSynchronizedOutputOpen",
+          "lines": 5
+        },
+        {
+          "key": "fn:_stateSyncMidSyncHold",
+          "lines": 29
+        },
+        {
+          "key": "fn:_stateSyncScheduleHeldEmit",
+          "lines": 28
+        },
+        {
+          "key": "fn:_noteWorkerTypingStage",
+          "lines": 13
+        },
+        {
+          "key": "fn:_pendingTypingInteractionIds",
+          "lines": 8
+        },
+        {
+          "key": "fn:_noteWorkerTypingStagePending",
+          "lines": 5
+        },
+        {
+          "key": "fn:_noteEmitRefusedGate",
+          "lines": 8
+        },
+        {
+          "key": "fn:_stateSyncOnMirrorWrite",
+          "lines": 89
+        },
+        {
+          "key": "fn:_stateSyncReset",
+          "lines": 9
+        },
+        {
+          "key": "fn:_destroySessionState",
+          "lines": 12
+        },
+        {
+          "key": "fn:getOrCreate",
+          "lines": 115
+        },
+        {
+          "key": "fn:_ensureLiveEvidenceTerm",
+          "lines": 11
+        },
+        {
+          "key": "fn:_writeLiveEvidence",
+          "lines": 20
+        },
+        {
+          "key": "fn:_trackCursor",
+          "lines": 19
+        },
+        {
+          "key": "fn:_temporalGateOk",
+          "lines": 10
+        },
+        {
+          "key": "fn:_gateApproval",
+          "lines": 38
+        },
+        {
+          "key": "fn:_debugLinesFromText",
+          "lines": 7
+        },
+        {
+          "key": "fn:_logGateMiss",
+          "lines": 20
+        },
+        {
+          "key": "fn:_approvalOutputHasHint",
+          "lines": 5
+        },
+        {
+          "key": "fn:getVisibleText",
+          "lines": 11
+        },
+        {
+          "key": "fn:getFullText",
+          "lines": 18
+        },
+        {
+          "key": "fn:getViewportText",
+          "lines": 12
+        },
+        {
+          "key": "fn:viewportFingerprint",
+          "lines": 25
+        },
+        {
+          "key": "fn:_writeHeadlessSync",
+          "lines": 13
+        },
+        {
+          "key": "fn:_stateSyncDataCompletesSynchronizedOutput",
+          "lines": 5
+        },
+        {
+          "key": "fn:enqueueWrite",
+          "lines": 87
+        },
+        {
+          "key": "fn:normalizeQueueWaitTimeoutMs",
+          "lines": 1
+        },
+        {
+          "key": "fn:_awaitQueueBounded",
+          "lines": 17
+        },
+        {
+          "key": "fn:_createPaintedRecorder",
+          "lines": 8
+        },
+        {
+          "key": "fn:_stateSyncMapIdentity",
+          "lines": 15
+        },
+        {
+          "key": "fn:_stateSyncLineSource",
+          "lines": 14
+        },
+        {
+          "key": "fn:_stateSyncPackedEqual",
+          "lines": 15
+        },
+        {
+          "key": "fn:_observePaintedSettled",
+          "lines": 12
+        },
+        {
+          "key": "fn:_paintedNudgeAllows",
+          "lines": 12
+        },
+        {
+          "key": "fn:_observePainted",
+          "lines": 5
+        },
+        {
+          "key": "fn:_stateSyncRowUnchanged",
+          "lines": 5
+        },
+        {
+          "key": "fn:_stateSyncCachedRow",
+          "lines": 24
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 57
+        }
+      ]
+    },
+    "packages/ctm/lib/headless-term-service/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:enqueueSessionOp",
+          "lines": 25
+        },
+        {
+          "key": "fn:projectDrawableCursor",
+          "lines": 27
+        },
+        {
+          "key": "fn:_noteCursorNormalization",
+          "lines": 42
+        },
+        {
+          "key": "fn:extractGridFromTerm",
+          "lines": 111
+        },
+        {
+          "key": "fn:extractGrid",
+          "lines": 5
+        },
+        {
+          "key": "fn:_writeParsed",
+          "lines": 4
+        },
+        {
+          "key": "fn:_extractBootstrapReplayGrid",
+          "lines": 31
+        },
+        {
+          "key": "fn:_mirrorVisibility",
+          "lines": 17
+        },
+        {
+          "key": "fn:_shrinkMirrorStep",
+          "lines": 91
+        },
+        {
+          "key": "fn:_shrinkMirror",
+          "lines": 25
+        },
+        {
+          "key": "fn:_restoreMirror",
+          "lines": 13
+        },
+        {
+          "key": "fn:_applyMirrorSizeForVisibility",
+          "lines": 21
+        },
+        {
+          "key": "fn:trimMirrors",
+          "lines": 58
+        },
+        {
+          "key": "fn:getFrameEmitterSessionCount",
+          "lines": 3
+        },
+        {
+          "key": "fn:_liveEvidenceBytes",
+          "lines": 13
+        },
+        {
+          "key": "fn:getMirrorsReport",
+          "lines": 38
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        }
+      ]
+    },
+    "packages/ctm/lib/headless-term-service/parts/03-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:handleMessage",
+          "lines": 1092
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/lib/headless-term-service/parts/04-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:dispatchHeadlessMessage",
+          "lines": 23
+        },
+        {
+          "key": "fn:bindHeadlessTerminalService",
+          "lines": 95
+        },
+        {
+          "key": "fn:hasTerminal",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        }
+      ]
+    }
+  }
+}

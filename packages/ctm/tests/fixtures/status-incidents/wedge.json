@@ -1,0 +1,22 @@
+{
+ "name": "WEDGE",
+ "description": "Turn start, one tool activity, then nothing for 11 min, process alive. Stalled at >= stallMs after the last agent evidence.",
+ "provider": "claude-code",
+ "events": [
+  {
+   "t": 0,
+   "kind": "agent:turn-start",
+   "source": "hook-start"
+  },
+  {
+   "t": 5000,
+   "kind": "agent:tool-activity",
+   "source": "pretool"
+  }
+ ],
+ "expect": {
+  "runningAtMs": 300000,
+  "stalledFromMs": 605000,
+  "stalledAtMs": 660000
+ }
+}

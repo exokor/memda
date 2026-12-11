@@ -1,0 +1,542 @@
+{
+  "cap": 1500,
+  "entry": "packages/installer/lib/migrate/files.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          36,
+          39
+        ],
+        [
+          39,
+          45
+        ],
+        [
+          45,
+          49
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          51,
+          59
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          63,
+          65
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          210,
+          230
+        ],
+        [
+          230,
+          236
+        ],
+        [
+          783,
+          788
+        ],
+        [
+          788,
+          789
+        ],
+        [
+          789,
+          790
+        ],
+        [
+          790,
+          799
+        ],
+        [
+          981,
+          1005
+        ],
+        [
+          1142,
+          1172
+        ],
+        [
+          1172,
+          1175
+        ],
+        [
+          1175,
+          1179
+        ],
+        [
+          1179,
+          1183
+        ],
+        [
+          1183,
+          1185
+        ],
+        [
+          1270,
+          1280
+        ],
+        [
+          1499,
+          1501
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/installer/lib/migrate/files",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "parchiveDst",
+      "id": "01-archive-dst",
+      "names": [
+        "archiveDst",
+        "actionKind",
+        "escapeRegExp",
+        "globToRegExp",
+        "globMatch",
+        "readdirIfExists",
+        "resolveAction",
+        "brainPlan",
+        "readdirForPlan",
+        "appendAll",
+        "walkGlobFiles",
+        "nestedPlan",
+        "planFiles",
+        "familiesToObject",
+        "sumCounters"
+      ],
+      "ranges": [
+        [
+          65,
+          72
+        ],
+        [
+          72,
+          84
+        ],
+        [
+          84,
+          88
+        ],
+        [
+          90,
+          100
+        ],
+        [
+          100,
+          104
+        ],
+        [
+          104,
+          113
+        ],
+        [
+          113,
+          125
+        ],
+        [
+          125,
+          210
+        ],
+        [
+          236,
+          244
+        ],
+        [
+          244,
+          254
+        ],
+        [
+          254,
+          277
+        ],
+        [
+          277,
+          392
+        ],
+        [
+          392,
+          589
+        ],
+        [
+          589,
+          604
+        ],
+        [
+          604,
+          613
+        ]
+      ]
+    },
+    {
+      "alias": "pisInside",
+      "id": "02-is-inside",
+      "names": [
+        "isInside",
+        "assertWritable",
+        "isRegularFileSync",
+        "lstatExists",
+        "manifestRel",
+        "recordedDone",
+        "sha256Of",
+        "recordCopy",
+        "snapshotEntry",
+        "copyEntry",
+        "childName",
+        "copyDir",
+        "parseJson",
+        "reserialize",
+        "assignKey",
+        "transformConfigJson",
+        "transformMcpGatewayJson",
+        "transformGwsAccountMapJson",
+        "transformBrainIdentityJson",
+        "dotenvProcessOwnedClass",
+        "mapDotenvValue",
+        "transformDotenv",
+        "isPathLike",
+        "mapPathLeaves",
+        "transformRecentSessionsCacheJson",
+        "renameRecordKey",
+        "transformSessionMetaJsonl",
+        "runTransformer",
+        "writeTransformed",
+        "applyFiles",
+        "markReached",
+        "regularFilesUnder",
+        "accountFiles",
+        "formatJsonlIdentifiers",
+        "formatBrandDirs",
+        "formatDotenvProcessOwned"
+      ],
+      "ranges": [
+        [
+          613,
+          618
+        ],
+        [
+          618,
+          628
+        ],
+        [
+          628,
+          639
+        ],
+        [
+          639,
+          650
+        ],
+        [
+          650,
+          656
+        ],
+        [
+          656,
+          675
+        ],
+        [
+          675,
+          679
+        ],
+        [
+          679,
+          684
+        ],
+        [
+          684,
+          742
+        ],
+        [
+          742,
+          783
+        ],
+        [
+          799,
+          818
+        ],
+        [
+          818,
+          857
+        ],
+        [
+          857,
+          868
+        ],
+        [
+          868,
+          876
+        ],
+        [
+          876,
+          883
+        ],
+        [
+          883,
+          910
+        ],
+        [
+          910,
+          938
+        ],
+        [
+          938,
+          960
+        ],
+        [
+          960,
+          981
+        ],
+        [
+          1005,
+          1033
+        ],
+        [
+          1033,
+          1044
+        ],
+        [
+          1044,
+          1106
+        ],
+        [
+          1106,
+          1119
+        ],
+        [
+          1119,
+          1134
+        ],
+        [
+          1134,
+          1142
+        ],
+        [
+          1185,
+          1194
+        ],
+        [
+          1194,
+          1270
+        ],
+        [
+          1280,
+          1291
+        ],
+        [
+          1291,
+          1335
+        ],
+        [
+          1335,
+          1406
+        ],
+        [
+          1406,
+          1428
+        ],
+        [
+          1428,
+          1450
+        ],
+        [
+          1450,
+          1467
+        ],
+        [
+          1467,
+          1478
+        ],
+        [
+          1478,
+          1487
+        ],
+        [
+          1487,
+          1499
+        ]
+      ]
+    },
+    {
+      "alias": "ptranslateOverlay",
+      "id": "03-translate-overlay",
+      "names": [
+        "translateOverlayJson",
+        "translateOverlayLayer",
+        "translateOverlayContainer",
+        "keyCarriesBrand",
+        "writeOverlayFile"
+      ],
+      "ranges": [
+        [
+          1,
+          260
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "71a871206147e49e660550d57f3d79038691af99564ced98699981eb82946aaf",
+  "state": {
+    "bound": [
+      "CURRENT",
+      "LEGACY",
+      "hasSqliteMagic",
+      "snapshotDatabase",
+      "openReadOnly",
+      "countBrandCells",
+      "UnreadableDatabaseError",
+      "FRESH_INSTALL_ONLY_KEYS",
+      "dataDirKeySet",
+      "ownsProcessKeySet",
+      "DATA_DIR_REASON",
+      "OWNED_PROCESS_REASON",
+      "codexPlan",
+      "codexHomeDirs",
+      "isCodexSecretPath",
+      "planSessionsConsolidation",
+      "sessionsClashIndex",
+      "pinnedDataDirPlan",
+      "planPinnedDirAdoption",
+      "databaseSidecars",
+      "excludeMigratedDatabase",
+      "mergePinnedPaths",
+      "copyFileHashed",
+      "openDirForWrite",
+      "withWritableDir",
+      "unlinkIfPresent",
+      "MAX_TRANSFORM_BYTES",
+      "ACTION_KINDS",
+      "globCache",
+      "UNREADABLE_DIR_CODES",
+      "brandDirName",
+      "BRAND_DIR_NAMES",
+      "LEGACY_SESSION_AGENT_KINDS",
+      "LEGACY_RECORD_KEY",
+      "TRANSFORMERS"
+    ],
+    "kinds": {
+      "ACTION_KINDS": "const",
+      "ARCHIVE_DIR_NAME": "const",
+      "BRAND_DIR_NAMES": "const",
+      "CURRENT": "const",
+      "DATA_DIR_NAME": "const",
+      "DATA_DIR_REASON": "const",
+      "DOTENV_ASSIGNMENT": "const",
+      "FRESH_INSTALL_ONLY_KEYS": "const",
+      "JSONL_VERSION_TAG": "const",
+      "LEGACY": "const",
+      "LEGACY_RECORD_KEY": "const",
+      "LEGACY_SESSION_AGENT_KINDS": "const",
+      "MAX_TRANSFORM_BYTES": "const",
+      "NESTED_GLOB_MAX_DEPTH": "const",
+      "OWNED_PROCESS_REASON": "const",
+      "PROJECT_ENTRY_PREFIX": "const",
+      "PROJECT_ENTRY_SUFFIX": "const",
+      "SESSION_META_TYPE": "const",
+      "TAG_TOKEN": "const",
+      "TRANSFORMERS": "const",
+      "UNREADABLE_DIR_CODES": "const",
+      "UnreadableDatabaseError": "const",
+      "brandDirName": "const",
+      "codexHomeDirs": "const",
+      "codexPlan": "const",
+      "copyFileHashed": "const",
+      "countBrandCells": "const",
+      "crypto": "const",
+      "dataDirKeySet": "const",
+      "databaseSidecars": "const",
+      "excludeMigratedDatabase": "const",
+      "fs": "const",
+      "globCache": "const",
+      "hasSqliteMagic": "const",
+      "isCodexSecretPath": "const",
+      "mergePinnedPaths": "const",
+      "openDirForWrite": "const",
+      "openReadOnly": "const",
+      "ownsProcessKeySet": "const",
+      "path": "const",
+      "pinnedDataDirPlan": "const",
+      "planPinnedDirAdoption": "const",
+      "planSessionsConsolidation": "const",
+      "sessionsClashIndex": "const",
+      "snapshotDatabase": "const",
+      "unlinkIfPresent": "const",
+      "withWritableDir": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto",
+      "fs",
+      "path",
+      "DATA_DIR_NAME",
+      "ARCHIVE_DIR_NAME",
+      "NESTED_GLOB_MAX_DEPTH",
+      "PROJECT_ENTRY_PREFIX",
+      "PROJECT_ENTRY_SUFFIX",
+      "DOTENV_ASSIGNMENT",
+      "SESSION_META_TYPE",
+      "JSONL_VERSION_TAG",
+      "TAG_TOKEN"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

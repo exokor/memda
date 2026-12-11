@@ -1,0 +1,9 @@
+{
+  "cwd": ".",
+  "claude": {
+    "core": { "tokensEst": 48500 },
+    "none": { "tokensEst": 35000 },
+    "full": { "tokensEst": 60000 }
+  },
+  "note": "Ceilings in estimated tokens (bytes/3.8) for the repo root, per mcp_profile; bin/context-budget.js --check fails above ceiling x 1.05. Lower them as the work lands; raise only in an isolated commit (G-6)."
+}

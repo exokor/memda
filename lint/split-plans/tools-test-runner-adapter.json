@@ -1,0 +1,497 @@
+{
+  "cap": 1500,
+  "entry": "tools/test-runner-adapter.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          52
+        ],
+        [
+          1764,
+          1777
+        ],
+        [
+          1803,
+          1835
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "tools/test-runner-adapter",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "loadCache",
+      "id": "01-load-cache",
+      "names": [
+        "loadCacheGraph",
+        "classificationLookupFile",
+        "inferLane",
+        "resourceRequestFor",
+        "deriveFileSpec",
+        "backgroundBrokerOwner",
+        "annotateCacheEligibility",
+        "bundleResourcesFor",
+        "medianOfDurations",
+        "planBundles",
+        "buildUnitBundleEntries",
+        "legacyAttemptVerdict",
+        "shadowCompareAttemptVerdict",
+        "readJsonIfPresent",
+        "writeJsonAtomic",
+        "resolveTree",
+        "gatePreflightError",
+        "realCheckoutName",
+        "changedPathsFromPlan",
+        "changedTestFilesForProject",
+        "planDispositionsByRepoFile",
+        "normalizeFailureText",
+        "failureTextFor",
+        "classifyHarnessFailure",
+        "groupHasMembers",
+        "groupLimit",
+        "defaultPath",
+        "canonicalizeImmediateResultParent",
+        "normalizeConcurrency",
+        "attemptsFor",
+        "exitHangDetail",
+        "stuckChildLine",
+        "gitOne",
+        "attributeRedFailures",
+        "printResult",
+        "observeRejectedBoundaryPromise"
+      ],
+      "ranges": [
+        [
+          52,
+          78
+        ],
+        [
+          78,
+          83
+        ],
+        [
+          83,
+          95
+        ],
+        [
+          95,
+          106
+        ],
+        [
+          106,
+          154
+        ],
+        [
+          154,
+          162
+        ],
+        [
+          162,
+          179
+        ],
+        [
+          179,
+          196
+        ],
+        [
+          196,
+          203
+        ],
+        [
+          203,
+          275
+        ],
+        [
+          275,
+          284
+        ],
+        [
+          284,
+          309
+        ],
+        [
+          309,
+          322
+        ],
+        [
+          322,
+          326
+        ],
+        [
+          326,
+          333
+        ],
+        [
+          333,
+          345
+        ],
+        [
+          345,
+          352
+        ],
+        [
+          352,
+          370
+        ],
+        [
+          370,
+          390
+        ],
+        [
+          390,
+          397
+        ],
+        [
+          397,
+          406
+        ],
+        [
+          406,
+          420
+        ],
+        [
+          420,
+          427
+        ],
+        [
+          427,
+          455
+        ],
+        [
+          455,
+          464
+        ],
+        [
+          464,
+          472
+        ],
+        [
+          472,
+          477
+        ],
+        [
+          477,
+          496
+        ],
+        [
+          496,
+          504
+        ],
+        [
+          504,
+          516
+        ],
+        [
+          516,
+          542
+        ],
+        [
+          542,
+          561
+        ],
+        [
+          561,
+          575
+        ],
+        [
+          575,
+          702
+        ],
+        [
+          702,
+          795
+        ],
+        [
+          795,
+          816
+        ]
+      ]
+    },
+    {
+      "alias": "readDelegated",
+      "id": "02-read-delegated",
+      "names": [
+        "readDelegatedSummaryProof",
+        "delegatedSummaryProofClean",
+        "readDelegatedCloseProof",
+        "markChangedFromPlan",
+        "runProjectTestFiles"
+      ],
+      "ranges": [
+        [
+          816,
+          842
+        ],
+        [
+          842,
+          849
+        ],
+        [
+          849,
+          888
+        ],
+        [
+          888,
+          918
+        ],
+        [
+          918,
+          1755
+        ]
+      ]
+    },
+    {
+      "alias": "parseConfig",
+      "id": "03-parse-config",
+      "names": [
+        "parseConfigArg",
+        "runAdapterCli"
+      ],
+      "ranges": [
+        [
+          1755,
+          1764
+        ],
+        [
+          1777,
+          1803
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "1e67e21ac08c460401fa25c6ea2015f1efaf746c2b2eb3fa47ab773a051d53c0",
+  "state": {
+    "bound": [
+      "execFileSync",
+      "spawnSync",
+      "flakyLedgerLib",
+      "testGroupsLib",
+      "quarantineLib",
+      "platformSkipsLib",
+      "fileTimeoutMsFor",
+      "tierForFile",
+      "createRunTmpRoot",
+      "childLauncherEnv",
+      "ChildProcessRegistry",
+      "PARENT_PROCESS_REGISTRY_ENV",
+      "TestProcessLauncher",
+      "classifyHarnessAttribution",
+      "digestFiles",
+      "hasCompleteTapSummary",
+      "attemptCause",
+      "TestResourceScheduler",
+      "HostSlotBroker",
+      "hostPortBlockDir",
+      "isAdmissionError",
+      "ADMISSION_EXIT_CODE",
+      "formatAdmissionFailure",
+      "DESCRIPTOR_ENV",
+      "decodeDescriptor",
+      "validateDescriptor",
+      "DelegatedSlotBroker",
+      "resolveBrokerContext",
+      "contextEnv",
+      "gitLayout",
+      "writeTestResultAtomic",
+      "gateCoverage",
+      "graphLib",
+      "digestLib",
+      "resultCacheLib",
+      "tmpLeakGuard",
+      "splitRerunForSpecs",
+      "markChangedTests",
+      "splitRerunOf",
+      "extractFailureMessage",
+      "PROJECTS",
+      "ACTUAL_TOOLCHAIN_IDENTITY",
+      "unknownCacheInputs",
+      "cacheSourceKnown",
+      "closureSourceKnown",
+      "undeclaredClosureReads",
+      "slash",
+      "projectFile",
+      "cacheDescriptorFor"
+    ],
+    "kinds": {
+      "ACTUAL_TOOLCHAIN_IDENTITY": "const",
+      "ADMISSION_EXIT_CODE": "const",
+      "ChildProcessRegistry": "const",
+      "DESCRIPTOR_ENV": "const",
+      "DelegatedSlotBroker": "const",
+      "HostSlotBroker": "const",
+      "PARENT_PROCESS_REGISTRY_ENV": "const",
+      "PROJECTS": "const",
+      "TestProcessLauncher": "const",
+      "TestResourceScheduler": "const",
+      "attemptCause": "const",
+      "cacheDescriptorFor": "const",
+      "cacheSourceKnown": "const",
+      "childLauncherEnv": "const",
+      "classifyHarnessAttribution": "const",
+      "closureSourceKnown": "const",
+      "contextEnv": "const",
+      "createRunTmpRoot": "const",
+      "crypto": "const",
+      "decodeDescriptor": "const",
+      "digestFiles": "const",
+      "digestLib": "const",
+      "execFileSync": "const",
+      "extractFailureMessage": "const",
+      "fileTimeoutMsFor": "const",
+      "flakyLedgerLib": "const",
+      "formatAdmissionFailure": "const",
+      "fs": "const",
+      "gateCoverage": "const",
+      "gitLayout": "const",
+      "graphLib": "const",
+      "hasCompleteTapSummary": "const",
+      "hostPortBlockDir": "const",
+      "isAdmissionError": "const",
+      "markChangedTests": "const",
+      "os": "const",
+      "path": "const",
+      "platformSkipsLib": "const",
+      "projectFile": "const",
+      "quarantineLib": "const",
+      "resolveBrokerContext": "const",
+      "resultCacheLib": "const",
+      "slash": "const",
+      "spawnSync": "const",
+      "splitRerunForSpecs": "const",
+      "splitRerunOf": "const",
+      "testGroupsLib": "const",
+      "tierForFile": "const",
+      "tmpLeakGuard": "const",
+      "undeclaredClosureReads": "const",
+      "unknownCacheInputs": "const",
+      "validateDescriptor": "const",
+      "writeTestResultAtomic": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

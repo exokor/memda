@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/model-catalog.js",
+  "planSha256": "063164c7cd3e8ef60a60d122df8ba6cce9951f5bc35dca0dcf5233749f33f63a",
+  "files": {
+    "packages/agent/llm/model-catalog/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:codingCapabilityReason,codingCapabilityReasonWithNegativeCache,isNonCodingModel,normalizeCapabilities",
+          "lines": 2
+        },
+        {
+          "key": "const:connectionKind,connectionLabel",
+          "lines": 1
+        },
+        {
+          "key": "const:modelFactsCore",
+          "lines": 9
+        },
+        {
+          "key": "const:resolveReasoningControl,intersectReasoningControls",
+          "lines": 1
+        },
+        {
+          "key": "const:routeRankPolicyStage",
+          "lines": 1
+        },
+        {
+          "key": "const:reasoningParamsForRoute,routeReasoningLevels,routeModelReasoningLevels",
+          "lines": 2
+        },
+        {
+          "key": "const:KNOWN_MAKER_TYPES,canonicalModelId,canonicalProviderType,makerLabel,normalizeRouteModelIdentity,orderRoutes,rowIdentity,stripSessionModelAlias",
+          "lines": 1
+        },
+        {
+          "key": "const:PROVIDER_LABELS",
+          "lines": 17
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 15
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        }
+      ]
+    },
+    "packages/agent/llm/model-catalog/parts/01-build-coding.js": {
+      "blocks": [
+        {
+          "key": "fn:buildCodingModelCatalog",
+          "lines": 78
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/agent/llm/model-catalog/parts/02-display-name.js": {
+      "blocks": [
+        {
+          "key": "fn:sharedNegativeCacheOpts",
+          "lines": 19
+        },
+        {
+          "key": "fn:buildSessionModelCatalog",
+          "lines": 72
+        },
+        {
+          "key": "fn:groupSessionRows",
+          "lines": 77
+        },
+        {
+          "key": "fn:contextWindowForPreferred",
+          "lines": 34
+        },
+        {
+          "key": "fn:compareRoutes",
+          "lines": 15
+        },
+        {
+          "key": "fn:regionRankOf",
+          "lines": 7
+        },
+        {
+          "key": "fn:sessionModelEntry",
+          "lines": 49
+        },
+        {
+          "key": "fn:publicSessionRoute",
+          "lines": 19
+        },
+        {
+          "key": "fn:normalizeProviderEntry",
+          "lines": 10
+        },
+        {
+          "key": "fn:normalizeSessionProvider",
+          "lines": 35
+        },
+        {
+          "key": "fn:inferSessionCapabilities",
+          "lines": 14
+        },
+        {
+          "key": "fn:parseCapabilitiesObject",
+          "lines": 12
+        },
+        {
+          "key": "fn:displayNameForSessionModel",
+          "lines": 12
+        },
+        {
+          "key": "fn:displayNameFromCanonicalModelId",
+          "lines": 15
+        },
+        {
+          "key": "fn:titleWords",
+          "lines": 8
+        },
+        {
+          "key": "fn:titleToken",
+          "lines": 7
+        },
+        {
+          "key": "fn:routeRank",
+          "lines": 17
+        },
+        {
+          "key": "fn:catalogRouteRank",
+          "lines": 4
+        },
+        {
+          "key": "fn:routeAvailabilityState",
+          "lines": 7
+        },
+        {
+          "key": "fn:providerSort",
+          "lines": 5
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        }
+      ]
+    },
+    "packages/agent/llm/model-catalog/parts/03-manifest-models.js": {
+      "blocks": [
+        {
+          "key": "fn:manifestModelsForProvider",
+          "lines": 13
+        },
+        {
+          "key": "fn:normalizeCatalogModel",
+          "lines": 32
+        },
+        {
+          "key": "fn:codingCatalogReason",
+          "lines": 19
+        },
+        {
+          "key": "fn:mergePurposes",
+          "lines": 11
+        },
+        {
+          "key": "fn:isVersionedModel",
+          "lines": 4
+        },
+        {
+          "key": "fn:wireModelId",
+          "lines": 12
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        }
+      ]
+    }
+  }
+}

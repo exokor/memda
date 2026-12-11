@@ -1,0 +1,44 @@
+{
+  "_comment": "The sites are the hand-written style lists, each counted by tools/style-literals-lint.js. The count may fall (remove an entry, or take a list out of the verdict) and may not rise; the recorded counts live in style-literals-baseline.json, whose only update path is --update-baseline in its own isolated commit.",
+  "version": 1,
+  "projectRoot": "..",
+  "baselinePath": "style-literals-baseline.json",
+  "reason": "A hand-written list may not decide a verdict without a measurement. These are the lists marked hand-written after the replay over a representative usage text. The count is a ratchet, not a target.",
+  "watch": {
+    "_comment": "Applies only inside the files named by `sites`, and only to a name that is not already a site and not exempted below. A name matching the pattern that is NOT style vocabulary is exempted with a reason -- never renamed to dodge the pattern.",
+    "pattern": "_(?:WORDS|ISMS|KEYWORDS|PHRASES|EMOJI|RE)$",
+    "exempt": [
+      {
+        "file": "lib/writing-check.js",
+        "name": "SENTENCE_SPLIT_RE",
+        "why": "sentence segmentation for countAnchors, not style vocabulary -- it decides no verdict"
+      },
+      {
+        "file": "lib/writing-check.js",
+        "name": "ANCHOR_IGNORE_WORDS",
+        "why": "the first person and the weekday/month names that a capital letter must not turn into a fact (the anchor count) -- not style vocabulary"
+      },
+      {
+        "file": "lib/writing-metrics.js",
+        "name": "SENTENCE_SPLIT_RE",
+        "why": "sentence segmentation for the metrics themselves, not style vocabulary"
+      },
+      {
+        "file": "lib/writing-metrics.js",
+        "name": "QUOTE_SPAN_RE",
+        "why": "quoted-span segmentation (the inner text, never the marks), not style vocabulary"
+      }
+    ]
+  },
+  "sites": [
+    { "file": "lib/writing-check.js", "name": "AI_ISMS" },
+    { "file": "lib/writing-check.js", "name": "NOT_ONLY_PATTERN" },
+    { "file": "lib/writing-check.js", "name": "APPENDIX_HEAD_RE" },
+    { "file": "lib/writing-check.js", "name": "APPENDIX_RULE_RE" },
+    { "file": "lib/writing-check.js", "name": "CHATTER_RE" },
+    { "file": "lib/writing-metrics.js", "name": "WARM_WORDS" },
+    { "file": "lib/writing-metrics.js", "name": "WARM_PHRASES" },
+    { "file": "lib/writing-metrics.js", "name": "WARM_EMOJI" },
+    { "file": "memory/writing-pack.js", "name": "GENRE_KEYWORDS" }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/client.js",
+  "planSha256": "2a14c0ef0536524911f443581d0f591668b0f4b75bc59c9b77d83c66e1d9da81",
+  "files": {
+    "packages/agent/llm/client/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:DEFAULT_TIER_MODELS",
+          "lines": 2
+        },
+        {
+          "key": "const:providerRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:isPortkeyProviderConfig,effectiveAuthMethod,isPortkeyIntegrationRow,portkeyRequestHeaders",
+          "lines": 1
+        },
+        {
+          "key": "const:withProviderMessageGuard",
+          "lines": 1
+        },
+        {
+          "key": "const:withStreamFallback",
+          "lines": 1
+        },
+        {
+          "key": "const:withUsageAccounting",
+          "lines": 1
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:withRuntimeExecutionSignal",
+          "lines": 1
+        },
+        {
+          "key": "const:LOCAL_PROVIDER_TYPES",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_PROVIDER_HEALTH_FAILURE_TYPES",
+          "lines": 9
+        },
+        {
+          "key": "let:_defaultClient",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 38
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        }
+      ]
+    },
+    "packages/agent/llm/client/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:normalizeProviderType",
+          "lines": 8
+        },
+        {
+          "key": "fn:createClient",
+          "lines": 34
+        },
+        {
+          "key": "fn:getDefaultProviderType",
+          "lines": 21
+        },
+        {
+          "key": "fn:getDefaultModel",
+          "lines": 18
+        },
+        {
+          "key": "fn:getDefaultModelForProvider",
+          "lines": 5
+        },
+        {
+          "key": "fn:getDefaultAuthMethod",
+          "lines": 17
+        },
+        {
+          "key": "fn:resolveCompatibleModel",
+          "lines": 7
+        },
+        {
+          "key": "fn:_modelMatchesProvider",
+          "lines": 10
+        },
+        {
+          "key": "fn:_configFromProviderRow",
+          "lines": 14
+        },
+        {
+          "key": "fn:_resolveProviderRowCandidate",
+          "lines": 40
+        },
+        {
+          "key": "fn:_resolvePrimaryDefault",
+          "lines": 146
+        },
+        {
+          "key": "fn:_notifyDefaultFallback",
+          "lines": 52
+        },
+        {
+          "key": "fn:_notifyDefaultExhausted",
+          "lines": 30
+        },
+        {
+          "key": "fn:_clearDefaultRoutingNotice",
+          "lines": 4
+        },
+        {
+          "key": "fn:_recordDefaultProviderHealthFailure",
+          "lines": 31
+        },
+        {
+          "key": "fn:_recordDefaultProviderHealthOk",
+          "lines": 14
+        },
+        {
+          "key": "fn:_defaultProviderModelCircuitBlocks",
+          "lines": 29
+        },
+        {
+          "key": "fn:_resolveHealthAwareIsDown",
+          "lines": 15
+        },
+        {
+          "key": "fn:getDefaultClient",
+          "lines": 74
+        },
+        {
+          "key": "fn:_getProviderKeyFromDb",
+          "lines": 16
+        },
+        {
+          "key": "fn:_hasProviderConnectionConfig",
+          "lines": 10
+        },
+        {
+          "key": "fn:_applyProviderEnvConfig",
+          "lines": 40
+        },
+        {
+          "key": "fn:getProviderRuntimeConfig",
+          "lines": 10
+        },
+        {
+          "key": "fn:getProviderRuntimeRow",
+          "lines": 16
+        },
+        {
+          "key": "fn:_getProviderConfigFromDb",
+          "lines": 33
+        },
+        {
+          "key": "fn:resetDefaultClient",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        }
+      ]
+    }
+  }
+}

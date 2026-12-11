@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-catalog.js",
+  "kind": "cjs",
+  "planSha256": "ec6671ebc917eb7bab98cc59b210e58421cf042d63daf7451bc3e4f4acc16a81",
+  "state": "packages/ctm/lib/remote-machine-catalog/state.js",
+  "files": [
+    "packages/ctm/lib/remote-machine-catalog.js",
+    "packages/ctm/lib/remote-machine-catalog/state.js",
+    "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js",
+    "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "packages/ctm/lib/remote-machine-catalog/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js",
+    "configureProduction": "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js",
+    "_peer": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_string": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_productionDeps": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_localSessionLookup": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_localInstanceIdFn": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_ownerLineageFn": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_ledgerOwnerFn": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_localMirrorLookup": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_d": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_dropHealthSubscription": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_ensureHealthSubscription": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_report": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_lastGoodEnabled": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_lastGoodPath": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_lastGoodLog": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_cappedRows": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_noteLastGood": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_scheduleLastGoodWrite": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_writeLastGoodFile": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "loadLastGood": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "lastGoodFor": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_cancelLastGoodWrite": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "machineRows": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_enabledMachines": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_findMachine": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "isLocalOwnerId": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "machineTagInputs": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_fenceEnabled": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_rowOwner": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_bumpFenceCounters": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_reportFenceRejection": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_fenceVerdict": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "ingestFenceCounters": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "recordSessionList": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_reportFirstList": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_notifyChanged": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "lastMergeSignature": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "catalogFor": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "catalogSessionIds": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "findListedSessionsByIdPrefix": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "hasEnabledMachines": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "catalogPendingCount": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "fetchCatalog": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_nowMs": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_logSeed": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_logSeedSkipped": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_fetchCatalogInner": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "refreshAll": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "refreshIfStale": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "_watchDeps": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+    "onLinkReady": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "_readSyncMirrorRows": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "_syncMirrorIndex": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "_mirrorSessionRow": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "getMirrorSessionMachine": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "remoteRows": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "mirrorRowsForMachine": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "mergeSessionRows": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+    "_resetForTests": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js",
+      "name": "configure",
+      "originalLine": 143
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js",
+      "name": "configureProduction",
+      "originalLine": 160
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_peer",
+      "originalLine": 173
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_string",
+      "originalLine": 190
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_productionDeps",
+      "originalLine": 194
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_localSessionLookup",
+      "originalLine": 210
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_localInstanceIdFn",
+      "originalLine": 226
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_ownerLineageFn",
+      "originalLine": 237
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_ledgerOwnerFn",
+      "originalLine": 248
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_localMirrorLookup",
+      "originalLine": 261
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_d",
+      "originalLine": 271
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_dropHealthSubscription",
+      "originalLine": 284
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_ensureHealthSubscription",
+      "originalLine": 291
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_report",
+      "originalLine": 304
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_lastGoodEnabled",
+      "originalLine": 311
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_lastGoodPath",
+      "originalLine": 327
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_lastGoodLog",
+      "originalLine": 340
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_cappedRows",
+      "originalLine": 348
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_noteLastGood",
+      "originalLine": 353
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_scheduleLastGoodWrite",
+      "originalLine": 369
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_writeLastGoodFile",
+      "originalLine": 386
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "loadLastGood",
+      "originalLine": 412
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "lastGoodFor",
+      "originalLine": 462
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_cancelLastGoodWrite",
+      "originalLine": 470
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "machineRows",
+      "originalLine": 478
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_enabledMachines",
+      "originalLine": 511
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_findMachine",
+      "originalLine": 515
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "isLocalOwnerId",
+      "originalLine": 521
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "machineTagInputs",
+      "originalLine": 545
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_fenceEnabled",
+      "originalLine": 631
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_rowOwner",
+      "originalLine": 637
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_bumpFenceCounters",
+      "originalLine": 646
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_reportFenceRejection",
+      "originalLine": 660
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_fenceVerdict",
+      "originalLine": 666
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "ingestFenceCounters",
+      "originalLine": 735
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "recordSessionList",
+      "originalLine": 742
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_reportFirstList",
+      "originalLine": 827
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_notifyChanged",
+      "originalLine": 842
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "lastMergeSignature",
+      "originalLine": 853
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "catalogFor",
+      "originalLine": 858
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "catalogSessionIds",
+      "originalLine": 862
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "findListedSessionsByIdPrefix",
+      "originalLine": 868
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "hasEnabledMachines",
+      "originalLine": 933
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "catalogPendingCount",
+      "originalLine": 939
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "fetchCatalog",
+      "originalLine": 964
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_nowMs",
+      "originalLine": 999
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_logSeed",
+      "originalLine": 1004
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_logSeedSkipped",
+      "originalLine": 1019
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_fetchCatalogInner",
+      "originalLine": 1032
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "refreshAll",
+      "originalLine": 1062
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "refreshIfStale",
+      "originalLine": 1082
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js",
+      "name": "_watchDeps",
+      "originalLine": 1093
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "onLinkReady",
+      "originalLine": 1119
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "_readSyncMirrorRows",
+      "originalLine": 1135
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "_syncMirrorIndex",
+      "originalLine": 1160
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "_mirrorSessionRow",
+      "originalLine": 1170
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "getMirrorSessionMachine",
+      "originalLine": 1212
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "remoteRows",
+      "originalLine": 1287
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "mirrorRowsForMachine",
+      "originalLine": 1358
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "mergeSessionRows",
+      "originalLine": 1370
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js",
+      "name": "_resetForTests",
+      "originalLine": 1414
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/workers/read-pool-worker.js",
+  "kind": "cjs",
+  "planSha256": "8a97017457720a3a567c0579b43197c77a3b88278ed81ee14e99d894c9c281b4",
+  "state": "packages/ctm/workers/read-pool-worker/state.js",
+  "files": [
+    "packages/ctm/workers/read-pool-worker.js",
+    "packages/ctm/workers/read-pool-worker/state.js",
+    "packages/ctm/workers/read-pool-worker/parts/01-parser.js",
+    "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "packages/ctm/workers/read-pool-worker/parts/04-run-op.js",
+    "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "packages/ctm/workers/read-pool-worker/init/01.js"
+  ],
+  "names": {
+    "_parser": "packages/ctm/workers/read-pool-worker/parts/01-parser.js",
+    "_scrollbackArchive": "packages/ctm/workers/read-pool-worker/parts/01-parser.js",
+    "_closeReadonlyDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_recycleReadonlyDbIfNeeded": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_requestReadonlyRecycle": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_completeReadonlyOp": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyDomainDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyOwnerCoreDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyUsageLedgerDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyBaseFileDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_usesConversationV2": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_domainFlipped": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyTelemetryDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_schemaHandles": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readonlyRoutedDb": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_parseJsonObject": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_parseJsonArray": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_sqliteTimestampMs": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_runtimeReadAdapter": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_runtimeInputEnvelopeProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_findRuntimeInputEnvelopeProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_promptSubmissionDiagnosticsProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_agentRowEpoch": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_compareAgentRowsNewestFirst": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_exactRequestedIdentity": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_exactKeyPresent": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_sessionExistenceHandle": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_sessionExistenceProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_launchMetadataProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_sessionOwnershipProjection": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_serializeError": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_serializedResultBytes": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_readSessionImageRefs": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_toTransferBuffer": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_framedJsonBuffer": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_transferJson": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_transferBuffer": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_rowCursorSeedResult": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+    "_scopedRowCursorSeedResult": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_boundedUtf8": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_status": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_telemetry": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_perfSample": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_perfStart": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_perfDelta": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_postStatus": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_taskError": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_isTaskCancelled": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_assertTaskLive": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+    "_runOp": "packages/ctm/workers/read-pool-worker/parts/04-run-op.js",
+    "_pump": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_enqueue": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_postCancelledResponse": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_cancel": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_reportWorkerFault": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_close": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_setReadonlyRecycleLimitsForTests": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+    "_resetReadonlyDbForTests": "packages/ctm/workers/read-pool-worker/parts/05-pump.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/01-parser.js",
+      "name": "_parser",
+      "originalLine": 84
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/01-parser.js",
+      "name": "_scrollbackArchive",
+      "originalLine": 96
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_closeReadonlyDb",
+      "originalLine": 120
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_recycleReadonlyDbIfNeeded",
+      "originalLine": 152
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_requestReadonlyRecycle",
+      "originalLine": 169
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_completeReadonlyOp",
+      "originalLine": 181
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyDomainDb",
+      "originalLine": 200
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyOwnerCoreDb",
+      "originalLine": 227
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyUsageLedgerDb",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyBaseFileDb",
+      "originalLine": 275
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyDb",
+      "originalLine": 296
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_usesConversationV2",
+      "originalLine": 312
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_domainFlipped",
+      "originalLine": 343
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyTelemetryDb",
+      "originalLine": 361
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_schemaHandles",
+      "originalLine": 381
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readonlyRoutedDb",
+      "originalLine": 393
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_parseJsonObject",
+      "originalLine": 436
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_parseJsonArray",
+      "originalLine": 445
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_sqliteTimestampMs",
+      "originalLine": 454
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_runtimeReadAdapter",
+      "originalLine": 462
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_runtimeInputEnvelopeProjection",
+      "originalLine": 585
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_findRuntimeInputEnvelopeProjection",
+      "originalLine": 619
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_promptSubmissionDiagnosticsProjection",
+      "originalLine": 635
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_agentRowEpoch",
+      "originalLine": 696
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_compareAgentRowsNewestFirst",
+      "originalLine": 705
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_exactRequestedIdentity",
+      "originalLine": 727
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_exactKeyPresent",
+      "originalLine": 735
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_sessionExistenceHandle",
+      "originalLine": 744
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_sessionExistenceProjection",
+      "originalLine": 782
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_launchMetadataProjection",
+      "originalLine": 838
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_sessionOwnershipProjection",
+      "originalLine": 903
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_serializeError",
+      "originalLine": 930
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_serializedResultBytes",
+      "originalLine": 939
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_readSessionImageRefs",
+      "originalLine": 948
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_toTransferBuffer",
+      "originalLine": 952
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_framedJsonBuffer",
+      "originalLine": 961
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_transferJson",
+      "originalLine": 1046
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_transferBuffer",
+      "originalLine": 1056
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/02-parse-json.js",
+      "name": "_rowCursorSeedResult",
+      "originalLine": 1065
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_scopedRowCursorSeedResult",
+      "originalLine": 1087
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_boundedUtf8",
+      "originalLine": 1091
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_status",
+      "originalLine": 1098
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_telemetry",
+      "originalLine": 1113
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_perfSample",
+      "originalLine": 1150
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_perfStart",
+      "originalLine": 1154
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_perfDelta",
+      "originalLine": 1160
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_postStatus",
+      "originalLine": 1176
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_taskError",
+      "originalLine": 1180
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_isTaskCancelled",
+      "originalLine": 1186
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/03-scoped-row.js",
+      "name": "_assertTaskLive",
+      "originalLine": 1193
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/04-run-op.js",
+      "name": "_runOp",
+      "originalLine": 1208
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_pump",
+      "originalLine": 2522
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_enqueue",
+      "originalLine": 2616
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_postCancelledResponse",
+      "originalLine": 2645
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_cancel",
+      "originalLine": 2656
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_reportWorkerFault",
+      "originalLine": 2687
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_close",
+      "originalLine": 2709
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_setReadonlyRecycleLimitsForTests",
+      "originalLine": 2748
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/05-pump.js",
+      "name": "_resetReadonlyDbForTests",
+      "originalLine": 2754
+    }
+  ],
+  "oversize": []
+}

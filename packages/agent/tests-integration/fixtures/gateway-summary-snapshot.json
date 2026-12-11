@@ -1,0 +1,375 @@
+[
+  {
+    "id": "gw-connected",
+    "name": "Portkey Gateway (gw-connected)",
+    "label": "gw-connected",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "connected",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-disabled",
+    "key_scope": {
+      "can_list_providers": true,
+      "can_list_catalog": true,
+      "code": "",
+      "checked_at": "<timestamp>"
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 1,
+    "connected": true,
+    "resolution": null,
+    "providers": [
+      {
+        "row_id": "portkey-int-gw-connected-fresh",
+        "slug": "fresh",
+        "name": "anthropic via Portkey Gateway (gw-connected)",
+        "type": "anthropic",
+        "enabled": true,
+        "model_count": 1,
+        "models_preview": [
+          "m1"
+        ],
+        "truncated": false,
+        "last_success_at": "<timestamp>",
+        "last_error": ""
+      }
+    ],
+    "integrations": [
+      {
+        "row_id": "portkey-int-gw-connected-fresh",
+        "slug": "fresh",
+        "type": "anthropic",
+        "enabled": true,
+        "gateway_model_count": 1,
+        "last_success_at": "<timestamp>",
+        "last_error": "",
+        "route_policy": "auto"
+      }
+    ],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "workspace"
+  },
+  {
+    "id": "gw-disabled",
+    "name": "Portkey Gateway (gw-disabled)",
+    "label": "gw-disabled",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": false,
+    "state": "disabled",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": false,
+      "can_list_catalog": false,
+      "code": "",
+      "checked_at": "<timestamp>"
+    },
+    "needs_data_plane_url": true,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "unknown"
+  },
+  {
+    "id": "gw-needs-dp",
+    "name": "Portkey Gateway (gw-needs-dp)",
+    "label": "gw-needs-dp",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "needs_data_plane_url",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": true,
+      "can_list_catalog": false,
+      "code": "033",
+      "checked_at": "<timestamp>"
+    },
+    "needs_data_plane_url": true,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "workspace"
+  },
+  {
+    "id": "gw-no-models",
+    "name": "Portkey Gateway (gw-no-models)",
+    "label": "gw-no-models",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "no_models",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": true,
+      "can_list_catalog": true,
+      "code": "",
+      "checked_at": "<timestamp>"
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [
+      {
+        "row_id": "portkey-int-gw-no-models-stale",
+        "slug": "stale",
+        "name": "anthropic via Portkey Gateway (gw-no-models)",
+        "type": "anthropic",
+        "enabled": true,
+        "model_count": 0,
+        "models_preview": [],
+        "truncated": false,
+        "last_success_at": "<timestamp>",
+        "last_error": ""
+      }
+    ],
+    "integrations": [
+      {
+        "row_id": "portkey-int-gw-no-models-stale",
+        "slug": "stale",
+        "type": "anthropic",
+        "enabled": true,
+        "gateway_model_count": 0,
+        "last_success_at": "<timestamp>",
+        "last_error": "",
+        "route_policy": "auto"
+      }
+    ],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "workspace"
+  },
+  {
+    "id": "gw-rejected",
+    "name": "Portkey Gateway (gw-rejected)",
+    "label": "gw-rejected",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "credential_rejected",
+    "last_checked_at": "<timestamp>",
+    "last_error": {
+      "plane": "control",
+      "status": 401,
+      "code": "",
+      "message": "unauthorized",
+      "at": "<timestamp>"
+    },
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": false,
+      "can_list_catalog": false,
+      "code": "",
+      "checked_at": "<timestamp>",
+      "last_error": {
+        "plane": "control",
+        "status": 401,
+        "code": "",
+        "message": "unauthorized",
+        "at": "<timestamp>"
+      }
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "unknown"
+  },
+  {
+    "id": "gw-resolving",
+    "name": "Portkey Gateway (gw-resolving)",
+    "label": "gw-resolving",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "resolving",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": false,
+      "can_list_catalog": false,
+      "code": "",
+      "checked_at": "<timestamp>",
+      "resolution": {
+        "status": "running",
+        "reason": "patch",
+        "started_at": "<timestamp>"
+      }
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": {
+      "status": "running",
+      "reason": "patch",
+      "started_at": "<timestamp>"
+    },
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "unknown"
+  },
+  {
+    "id": "gw-scope-limited",
+    "name": "Portkey Gateway (gw-scope-limited)",
+    "label": "gw-scope-limited",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "scope_limited",
+    "last_checked_at": "<timestamp>",
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": false,
+      "can_list_catalog": true,
+      "code": "",
+      "checked_at": "<timestamp>"
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "unknown"
+  },
+  {
+    "id": "gw-unchecked",
+    "name": "Portkey Gateway (gw-unchecked)",
+    "label": "gw-unchecked",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "unchecked",
+    "last_checked_at": null,
+    "last_error": null,
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": false,
+      "can_list_catalog": false,
+      "code": "",
+      "checked_at": ""
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "unknown"
+  },
+  {
+    "id": "gw-unreachable",
+    "name": "Portkey Gateway (gw-unreachable)",
+    "label": "gw-unreachable",
+    "base_url": "https://api.portkey.ai/v1",
+    "host": "api.portkey.ai",
+    "control_plane_url": "https://api.portkey.ai/v1",
+    "enabled": true,
+    "state": "unreachable",
+    "last_checked_at": "<timestamp>",
+    "last_error": {
+      "plane": "data",
+      "status": null,
+      "code": "transport",
+      "message": "ECONNREFUSED",
+      "at": "<timestamp>"
+    },
+    "key_masked": "••••-key",
+    "duplicate_of": "gw-connected",
+    "key_scope": {
+      "can_list_providers": true,
+      "can_list_catalog": false,
+      "code": "",
+      "checked_at": "<timestamp>",
+      "last_error": {
+        "plane": "data",
+        "status": null,
+        "code": "transport",
+        "message": "ECONNREFUSED",
+        "at": "<timestamp>"
+      }
+    },
+    "needs_data_plane_url": false,
+    "gateway_model_count": 0,
+    "connected": false,
+    "resolution": null,
+    "providers": [],
+    "integrations": [],
+    "serving": {
+      "primary": false,
+      "types": [],
+      "fallback_for": []
+    },
+    "key_kind": "workspace"
+  }
+]

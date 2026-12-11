@@ -1,0 +1,772 @@
+{
+  "cap": 1500,
+  "entry": "git-utils.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          74,
+          77
+        ],
+        [
+          435,
+          436
+        ],
+        [
+          593,
+          605
+        ],
+        [
+          622,
+          623
+        ],
+        [
+          623,
+          624
+        ],
+        [
+          624,
+          625
+        ],
+        [
+          625,
+          626
+        ],
+        [
+          626,
+          627
+        ],
+        [
+          627,
+          628
+        ],
+        [
+          638,
+          649
+        ],
+        [
+          649,
+          650
+        ],
+        [
+          1358,
+          1375
+        ],
+        [
+          1395,
+          1399
+        ],
+        [
+          1399,
+          1417
+        ],
+        [
+          1767,
+          1778
+        ],
+        [
+          2339,
+          2344
+        ],
+        [
+          2344,
+          2363
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "git-utils",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "isExec",
+      "id": "01-is-exec",
+      "names": [
+        "_gitProbeEnv",
+        "_withGitProbe",
+        "_resetGitProbeMetrics",
+        "_getGitProbeMetrics",
+        "_mapWorktreesBounded",
+        "_positiveInt",
+        "_zeroOrPositiveInt",
+        "_normalizeGitOptions",
+        "_isExecTimeout",
+        "_isExecCancelled",
+        "_gitCommandForMessage",
+        "_wrapGitError",
+        "_emitGitProgress",
+        "_runGitSpawn",
+        "_runGit"
+      ],
+      "ranges": [
+        [
+          33,
+          39
+        ],
+        [
+          39,
+          55
+        ],
+        [
+          55,
+          62
+        ],
+        [
+          62,
+          74
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          80,
+          85
+        ],
+        [
+          85,
+          90
+        ],
+        [
+          90,
+          121
+        ],
+        [
+          121,
+          129
+        ],
+        [
+          129,
+          134
+        ],
+        [
+          134,
+          138
+        ],
+        [
+          138,
+          163
+        ],
+        [
+          163,
+          170
+        ],
+        [
+          170,
+          335
+        ],
+        [
+          335,
+          352
+        ]
+      ]
+    },
+    {
+      "alias": "getDefault",
+      "id": "02-get-default",
+      "names": [
+        "_worktreeNamespace",
+        "_worktreeParentDir",
+        "git",
+        "gitStrict",
+        "gitExitCode",
+        "getCommits",
+        "getCommitLog",
+        "getBranch",
+        "parseNumstat",
+        "getDiffStat",
+        "getFullDiff",
+        "getStagedDiff",
+        "_gitWithInput",
+        "verifyCommits",
+        "_ttlPromiseCache",
+        "_invalidateGitFactCache",
+        "resolveMainBranch",
+        "gitRemoteKey",
+        "attachGitRemoteKeys",
+        "_resolveMainBranchUncached",
+        "getDefaultReviewBase",
+        "_getDefaultReviewBaseUncached",
+        "getDiffVsRef",
+        "getDiffStatVsRef",
+        "getDefaultDiffStat",
+        "_getDefaultDiffStatUncached",
+        "getFileAtRef",
+        "parseDiff",
+        "detectLanguage",
+        "listWorktrees",
+        "_branchExists",
+        "_branchNamespaceOccupied",
+        "_formatDuration",
+        "_cleanupPartialWorktree",
+        "_gitWorktreeAdd",
+        "_abortError",
+        "_throwIfAborted",
+        "createWorktree",
+        "mergeWorktreePreCheck",
+        "mergeWorktree",
+        "_oneLineCommitMessage",
+        "commitWorktreeChanges"
+      ],
+      "ranges": [
+        [
+          352,
+          360
+        ],
+        [
+          360,
+          365
+        ],
+        [
+          365,
+          370
+        ],
+        [
+          370,
+          374
+        ],
+        [
+          374,
+          384
+        ],
+        [
+          384,
+          393
+        ],
+        [
+          393,
+          429
+        ],
+        [
+          429,
+          435
+        ],
+        [
+          436,
+          450
+        ],
+        [
+          450,
+          477
+        ],
+        [
+          477,
+          506
+        ],
+        [
+          506,
+          512
+        ],
+        [
+          512,
+          536
+        ],
+        [
+          536,
+          593
+        ],
+        [
+          605,
+          622
+        ],
+        [
+          628,
+          633
+        ],
+        [
+          633,
+          638
+        ],
+        [
+          650,
+          659
+        ],
+        [
+          659,
+          678
+        ],
+        [
+          678,
+          689
+        ],
+        [
+          689,
+          698
+        ],
+        [
+          698,
+          710
+        ],
+        [
+          710,
+          719
+        ],
+        [
+          719,
+          724
+        ],
+        [
+          724,
+          729
+        ],
+        [
+          729,
+          734
+        ],
+        [
+          734,
+          746
+        ],
+        [
+          746,
+          845
+        ],
+        [
+          845,
+          866
+        ],
+        [
+          866,
+          903
+        ],
+        [
+          903,
+          912
+        ],
+        [
+          912,
+          918
+        ],
+        [
+          918,
+          924
+        ],
+        [
+          924,
+          986
+        ],
+        [
+          986,
+          1044
+        ],
+        [
+          1044,
+          1052
+        ],
+        [
+          1052,
+          1056
+        ],
+        [
+          1056,
+          1165
+        ],
+        [
+          1165,
+          1189
+        ],
+        [
+          1189,
+          1216
+        ],
+        [
+          1216,
+          1225
+        ],
+        [
+          1225,
+          1253
+        ]
+      ]
+    },
+    {
+      "alias": "findWorktree",
+      "id": "03-find-worktree",
+      "names": [
+        "_findWorktreeForFinish",
+        "finishWorktree"
+      ],
+      "ranges": [
+        [
+          1253,
+          1271
+        ],
+        [
+          1271,
+          1318
+        ]
+      ]
+    },
+    {
+      "alias": "gitSafe",
+      "id": "04-git-safe",
+      "names": [
+        "removeWorktree",
+        "deleteBranch",
+        "_realpath",
+        "_gitSafe",
+        "_gitSafeRaw",
+        "_parsePorcelainStatusZ",
+        "_trackedDirtyCount",
+        "_hasOnlyUntrackedFiles",
+        "_splitNulPaths",
+        "_pathsOverlap",
+        "_untrackedSyncCollisions",
+        "_checkpointRefSlug",
+        "_checkpointRefName",
+        "_createWorktreeCheckpoint",
+        "_parseGitHubRemoteUrl",
+        "_githubRemoteSpec",
+        "_selectPrBaseRemote",
+        "_buildGhPrCreateArgs",
+        "_isGhostPath",
+        "_isCanonicalPath",
+        "_classifyState",
+        "_formatRelativeTime",
+        "_buildSummary",
+        "_classifyMainRemote",
+        "_mainRemoteStatus",
+        "_recommendedAction",
+        "recoverDetachedHead",
+        "_sameWorktreePath",
+        "recoverWorktree",
+        "syncWorktree",
+        "_syncAllEligibility",
+        "syncAllWorktrees",
+        "pruneGhosts",
+        "listRichWorktrees",
+        "richWorktreeStatusForPath",
+        "getUnmergedCommitList"
+      ],
+      "ranges": [
+        [
+          1318,
+          1343
+        ],
+        [
+          1343,
+          1352
+        ],
+        [
+          1352,
+          1358
+        ],
+        [
+          1375,
+          1385
+        ],
+        [
+          1385,
+          1395
+        ],
+        [
+          1417,
+          1459
+        ],
+        [
+          1459,
+          1467
+        ],
+        [
+          1467,
+          1473
+        ],
+        [
+          1473,
+          1477
+        ],
+        [
+          1477,
+          1484
+        ],
+        [
+          1484,
+          1500
+        ],
+        [
+          1500,
+          1511
+        ],
+        [
+          1511,
+          1517
+        ],
+        [
+          1517,
+          1527
+        ],
+        [
+          1527,
+          1566
+        ],
+        [
+          1566,
+          1579
+        ],
+        [
+          1579,
+          1601
+        ],
+        [
+          1601,
+          1627
+        ],
+        [
+          1627,
+          1633
+        ],
+        [
+          1633,
+          1641
+        ],
+        [
+          1641,
+          1655
+        ],
+        [
+          1655,
+          1669
+        ],
+        [
+          1669,
+          1696
+        ],
+        [
+          1696,
+          1706
+        ],
+        [
+          1706,
+          1748
+        ],
+        [
+          1748,
+          1767
+        ],
+        [
+          1778,
+          1795
+        ],
+        [
+          1795,
+          1800
+        ],
+        [
+          1800,
+          1843
+        ],
+        [
+          1843,
+          1941
+        ],
+        [
+          1941,
+          1951
+        ],
+        [
+          1951,
+          2066
+        ],
+        [
+          2066,
+          2090
+        ],
+        [
+          2090,
+          2204
+        ],
+        [
+          2204,
+          2263
+        ],
+        [
+          2263,
+          2282
+        ]
+      ]
+    },
+    {
+      "alias": "pushAnd",
+      "id": "05-push-and",
+      "names": [
+        "pushAndCreatePR"
+      ],
+      "ranges": [
+        [
+          2282,
+          2339
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "652755fe34de927cda50210153e1821f778722b443dd09dc54931993c94cf5e6",
+  "state": {
+    "bound": [
+      "spawn",
+      "killTree",
+      "attachedGroupOptions",
+      "execFile",
+      "createSemaphore",
+      "normalizeGitRemote",
+      "_requireGitCwd",
+      "missingGitCwdError",
+      "resolveWorktreeRemovalTarget",
+      "DEFAULT_GIT_TIMEOUT_MS",
+      "DEFAULT_WORKTREE_CREATE_TIMEOUT_MS",
+      "WORKTREE_CLEANUP_TIMEOUT_MS",
+      "WORKTREE_COMMIT_TIMEOUT_MS",
+      "WORKTREE_GIT_CONCURRENCY",
+      "_gitProbeSemaphore",
+      "_gitProbeMetrics",
+      "GIT_PROBE_ENV_KEYS",
+      "mapWorktreesBounded",
+      "statusPorcelainV2",
+      "parseStatusPorcelainV2",
+      "_GIT_CACHE_ENABLED",
+      "_MAIN_BRANCH_TTL_MS",
+      "_REVIEW_BASE_TTL_MS",
+      "_DIFF_STAT_TTL_MS",
+      "_mainBranchCache",
+      "_reviewBaseCache",
+      "_diffStatCache",
+      "_remoteKeyCache",
+      "_NETDIFF_MAX_AHEAD",
+      "_computeWorktreeDivergence",
+      "STATE_SORT_RANK",
+      "prepareWorktreeRemoval"
+    ],
+    "kinds": {
+      "DEFAULT_GIT_TIMEOUT_MS": "const",
+      "DEFAULT_WORKTREE_CREATE_TIMEOUT_MS": "const",
+      "GIT_FORCE_KILL_DELAY_MS": "const",
+      "GIT_PROBE_ENV_KEYS": "const",
+      "STATE_SORT_RANK": "const",
+      "WORKTREE_CLEANUP_TIMEOUT_MS": "const",
+      "WORKTREE_COMMIT_TIMEOUT_MS": "const",
+      "WORKTREE_GIT_CONCURRENCY": "const",
+      "_DIFF_STAT_TTL_MS": "const",
+      "_GIT_CACHE_ENABLED": "const",
+      "_GIT_REMOTE_KEY_TTL_MS": "const",
+      "_MAIN_BRANCH_TTL_MS": "const",
+      "_NETDIFF_MAX_AHEAD": "const",
+      "_REVIEW_BASE_TTL_MS": "const",
+      "_computeWorktreeDivergence": "const",
+      "_diffStatCache": "const",
+      "_gitProbeMetrics": "const",
+      "_gitProbeSemaphore": "const",
+      "_mainBranchCache": "const",
+      "_remoteKeyCache": "const",
+      "_requireGitCwd": "const",
+      "_reviewBaseCache": "const",
+      "attachedGroupOptions": "const",
+      "createSemaphore": "const",
+      "execFile": "const",
+      "fs": "const",
+      "killTree": "const",
+      "mapWorktreesBounded": "const",
+      "missingGitCwdError": "const",
+      "normalizeGitRemote": "const",
+      "parseStatusPorcelainV2": "const",
+      "path": "const",
+      "prepareWorktreeRemoval": "const",
+      "resolveWorktreeRemovalTarget": "const",
+      "spawn": "const",
+      "statusPorcelainV2": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "path",
+      "GIT_FORCE_KILL_DELAY_MS",
+      "_GIT_REMOTE_KEY_TTL_MS",
+      "fs"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

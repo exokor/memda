@@ -1,0 +1,385 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/mcp-server.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          27,
+          72
+        ],
+        [
+          72,
+          76
+        ],
+        [
+          76,
+          78
+        ],
+        [
+          135,
+          155
+        ],
+        [
+          155,
+          299
+        ],
+        [
+          299,
+          333
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          333,
+          1109
+        ],
+        [
+          1109,
+          1144
+        ],
+        [
+          1144,
+          1294
+        ],
+        [
+          1294,
+          1315
+        ],
+        [
+          1315,
+          1326
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1326,
+          1337
+        ],
+        [
+          1357,
+          1360
+        ],
+        [
+          1360,
+          1361
+        ],
+        [
+          1361,
+          1362
+        ],
+        [
+          1362,
+          1363
+        ],
+        [
+          1363,
+          1364
+        ],
+        [
+          1370,
+          1375
+        ],
+        [
+          1412,
+          1423
+        ],
+        [
+          1423,
+          1430
+        ],
+        [
+          3710,
+          3715
+        ],
+        [
+          3715,
+          3720
+        ],
+        [
+          3720,
+          3725
+        ],
+        [
+          3725,
+          3730
+        ],
+        [
+          3730,
+          3735
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/mcp-server.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "psetup",
+      "id": "01-setup",
+      "names": [
+        "setup",
+        "teardown",
+        "runToolAfterBrainClose",
+        "pagedWorkerBody",
+        "respond",
+        "storeDelegatePref",
+        "useBuiltInRoutedDefault",
+        "nativeAnswer",
+        "baseRoutesPlan",
+        "twoRoutesSharedModelPlan",
+        "installDelegatedWorkerFixture",
+        "delegatedWorkerRouteListingTests"
+      ],
+      "ranges": [
+        [
+          16,
+          22
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          78,
+          135
+        ],
+        [
+          1337,
+          1357
+        ],
+        [
+          1364,
+          1370
+        ],
+        [
+          1375,
+          1378
+        ],
+        [
+          1378,
+          1381
+        ],
+        [
+          1381,
+          1400
+        ],
+        [
+          1400,
+          1412
+        ],
+        [
+          1430,
+          1448
+        ],
+        [
+          1448,
+          1500
+        ],
+        [
+          1500,
+          1811
+        ]
+      ]
+    },
+    {
+      "alias": "delegatedWorker",
+      "id": "02-delegated-worker",
+      "names": [
+        "delegatedWorkerDelegateCoreTests"
+      ],
+      "ranges": [
+        [
+          1811,
+          2389
+        ]
+      ]
+    },
+    {
+      "alias": "delegatedWorker2",
+      "id": "03-delegated-worker-2",
+      "names": [
+        "delegatedWorkerLeadLadderTests",
+        "delegatedWorkerCircuitAndPhraseTests"
+      ],
+      "ranges": [
+        [
+          2389,
+          2685
+        ],
+        [
+          2685,
+          3017
+        ]
+      ]
+    },
+    {
+      "alias": "delegatedWorker3",
+      "id": "04-delegated-worker-3",
+      "names": [
+        "delegatedWorkerExactIdAndLifecycleTests"
+      ],
+      "ranges": [
+        [
+          3017,
+          3710
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "0dbe76697afb25ce082df78d4a06a3cb5638634f191daeff98ade1571ce5f97b",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "beforeEach",
+      "afterEach",
+      "pickPortNumber",
+      "spawnSync",
+      "brain",
+      "ctmSessionContext",
+      "ctmContextClient",
+      "withStalledEmbedder",
+      "conversationStoreV2",
+      "seedCtmContextDb",
+      "MCP_TOOLS",
+      "executeTool",
+      "callMcp",
+      "delegatePrefStore",
+      "wp0CircuitEntry"
+    ],
+    "kinds": {
+      "MCP_TOOLS": "const",
+      "WP0_CIRCUIT_KEY": "const",
+      "after": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "baseUrl": "let",
+      "before": "const",
+      "beforeEach": "const",
+      "brain": "const",
+      "callMcp": "const",
+      "conversationStoreV2": "const",
+      "ctmContextClient": "const",
+      "ctmSessionContext": "const",
+      "delegatePrefStore": "const",
+      "describe": "const",
+      "executeTool": "const",
+      "fs": "const",
+      "http": "const",
+      "it": "const",
+      "os": "const",
+      "path": "const",
+      "pickPortNumber": "const",
+      "requestLog": "let",
+      "responsePlan": "let",
+      "savedEnv": "let",
+      "seedCtmContextDb": "const",
+      "server": "let",
+      "spawnSync": "const",
+      "testDir": "let",
+      "withStalledEmbedder": "const",
+      "wp0CircuitEntry": "const"
+    },
+    "mutable": [
+      "testDir",
+      "server",
+      "baseUrl",
+      "savedEnv",
+      "requestLog",
+      "responsePlan"
+    ],
+    "pure": [
+      "http",
+      "assert",
+      "path",
+      "fs",
+      "os",
+      "WP0_CIRCUIT_KEY"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

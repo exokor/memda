@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/machine-pool.js",
+  "kind": "cjs",
+  "planSha256": "fb5d8c7d358a9c07c78cd59068f5beef0d19345de22ceffd233730efbe87d36b",
+  "state": "packages/ctm/lib/api/machine-pool/state.js",
+  "files": [
+    "packages/ctm/lib/api/machine-pool.js",
+    "packages/ctm/lib/api/machine-pool/state.js",
+    "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "packages/ctm/lib/api/machine-pool/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "ready": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_send": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_pool": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_isPeerPrincipal": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_authenticatedSourceId": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_rosterCoordinatorId": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_refuseNonPeer": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_refuseNonOwner": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_refuseStaleSecret": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_bearer": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_instanceId": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "isDialableIPv4": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "isLoopbackHost": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "isWildcardHost": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "hostForUrl": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_interfaceRegistry": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_interfaceIps": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "boundListenerUrls": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "loopbackOnlyListener": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_lanListeners": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_lanTlsFromListeners": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "selfUrls": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_warnOriginNotAdvertised": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_advertisableOrigin": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "reachCandidates": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_memberDisplayName": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_selfDisplayName": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "selfRecordNow": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "rosterMembers": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "selfPeerBlock": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_readJson": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_validateRosterVersion": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleRosterGet": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleRosterPost": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleRotate": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleRotationGet": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleRotateStart": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_statusDeps": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handlePoolStatus": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleLeave": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_flagOff": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_autoMainMachine": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_fetchJson": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_envPeerHeaders": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_peerHeadersFor": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_postToTarget": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_adoptFailureCode": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_adoptCandidates": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_leavePool": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_dropPoolMemberRows": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handlePoolCreate": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleAdoptLegacy": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleAdoptInvite": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleResetLocal": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleMachineSelfGet": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "handleMachineSelfPost": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "_machineRouted": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+    "register": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "configure",
+      "originalLine": 104
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "ready",
+      "originalLine": 168
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_send",
+      "originalLine": 178
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_pool",
+      "originalLine": 185
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_isPeerPrincipal",
+      "originalLine": 189
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_authenticatedSourceId",
+      "originalLine": 195
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_rosterCoordinatorId",
+      "originalLine": 207
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_refuseNonPeer",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_refuseNonOwner",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_refuseStaleSecret",
+      "originalLine": 245
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_bearer",
+      "originalLine": 258
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_instanceId",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "isDialableIPv4",
+      "originalLine": 275
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "isLoopbackHost",
+      "originalLine": 292
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "isWildcardHost",
+      "originalLine": 301
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "hostForUrl",
+      "originalLine": 310
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_interfaceRegistry",
+      "originalLine": 316
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_interfaceIps",
+      "originalLine": 330
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "boundListenerUrls",
+      "originalLine": 376
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "loopbackOnlyListener",
+      "originalLine": 421
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_lanListeners",
+      "originalLine": 441
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_lanTlsFromListeners",
+      "originalLine": 455
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "selfUrls",
+      "originalLine": 486
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_warnOriginNotAdvertised",
+      "originalLine": 511
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_advertisableOrigin",
+      "originalLine": 523
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "reachCandidates",
+      "originalLine": 562
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_memberDisplayName",
+      "originalLine": 578
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_selfDisplayName",
+      "originalLine": 587
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "selfRecordNow",
+      "originalLine": 602
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "rosterMembers",
+      "originalLine": 641
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "selfPeerBlock",
+      "originalLine": 677
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_readJson",
+      "originalLine": 692
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_validateRosterVersion",
+      "originalLine": 706
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleRosterGet",
+      "originalLine": 744
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleRosterPost",
+      "originalLine": 760
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleRotate",
+      "originalLine": 849
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleRotationGet",
+      "originalLine": 866
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleRotateStart",
+      "originalLine": 889
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_statusDeps",
+      "originalLine": 930
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handlePoolStatus",
+      "originalLine": 946
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleLeave",
+      "originalLine": 963
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_flagOff",
+      "originalLine": 988
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_autoMainMachine",
+      "originalLine": 993
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_fetchJson",
+      "originalLine": 1014
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_envPeerHeaders",
+      "originalLine": 1044
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_peerHeadersFor",
+      "originalLine": 1064
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_postToTarget",
+      "originalLine": 1073
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_adoptFailureCode",
+      "originalLine": 1092
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_adoptCandidates",
+      "originalLine": 1101
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_leavePool",
+      "originalLine": 1140
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_dropPoolMemberRows",
+      "originalLine": 1152
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handlePoolCreate",
+      "originalLine": 1171
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleAdoptLegacy",
+      "originalLine": 1190
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleAdoptInvite",
+      "originalLine": 1291
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleResetLocal",
+      "originalLine": 1354
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleMachineSelfGet",
+      "originalLine": 1375
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "handleMachineSelfPost",
+      "originalLine": 1379
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "_machineRouted",
+      "originalLine": 1401
+    },
+    {
+      "file": "packages/ctm/lib/api/machine-pool/parts/01-refuse-non.js",
+      "name": "register",
+      "originalLine": 1411
+    }
+  ],
+  "oversize": []
+}

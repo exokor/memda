@@ -1,0 +1,254 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/slack-web.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          134,
+          136
+        ],
+        [
+          291,
+          298
+        ],
+        [
+          391,
+          414
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/slack-web",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ],
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "teamIdCacheNow",
+        "teamIdFingerprint",
+        "getCachedTeamId",
+        "cacheTeamId",
+        "resolveTeamId",
+        "resetTeamIdCacheForTests",
+        "getTeamIdCacheStatsForTests",
+        "redactSlackCredentials",
+        "escapeRegExp",
+        "sanitizedSlackError",
+        "resolveToken",
+        "slackWebApi",
+        "storedTeamIdForToken",
+        "slackReadError",
+        "readSlackPermalink",
+        "stripMessageContext",
+        "refreshDmAliasMap",
+        "resolveDmChannelForUser",
+        "makeDmResolver",
+        "fetchMessageByRef",
+        "fetchMessageByPermalink",
+        "fetchThreadByPermalink",
+        "getPermalink"
+      ],
+      "ranges": [
+        [
+          40,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          61
+        ],
+        [
+          61,
+          72
+        ],
+        [
+          72,
+          93
+        ],
+        [
+          93,
+          98
+        ],
+        [
+          98,
+          106
+        ],
+        [
+          106,
+          117
+        ],
+        [
+          117,
+          121
+        ],
+        [
+          121,
+          127
+        ],
+        [
+          127,
+          134
+        ],
+        [
+          136,
+          234
+        ],
+        [
+          234,
+          244
+        ],
+        [
+          244,
+          264
+        ],
+        [
+          264,
+          285
+        ],
+        [
+          285,
+          291
+        ],
+        [
+          298,
+          319
+        ],
+        [
+          319,
+          343
+        ],
+        [
+          343,
+          348
+        ],
+        [
+          348,
+          367
+        ],
+        [
+          367,
+          375
+        ],
+        [
+          375,
+          384
+        ],
+        [
+          384,
+          391
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b3864dfa17ffe0992b38b5cedc95a0fcae0706cc9bd970b004bb39b9583e4a05",
+  "state": {
+    "bound": [
+      "brain",
+      "parseSlackPermalink",
+      "GET_METHODS",
+      "DEFAULT_TEAM_ID_CACHE_TTL_MS",
+      "_teamIdByFingerprint",
+      "_teamIdAuthInFlight"
+    ],
+    "kinds": {
+      "DEFAULT_TEAM_ID_CACHE_MAX_ENTRIES": "const",
+      "DEFAULT_TEAM_ID_CACHE_TTL_MS": "const",
+      "GET_METHODS": "const",
+      "MAX_RETRY_AFTER_MS": "const",
+      "_refreshInFlight": "let",
+      "_teamIdAuthInFlight": "const",
+      "_teamIdByFingerprint": "const",
+      "brain": "const",
+      "crypto": "const",
+      "getIngestToken": "let",
+      "parseSlackPermalink": "const",
+      "slackMcp": "let"
+    },
+    "mutable": [
+      "getIngestToken",
+      "slackMcp",
+      "_refreshInFlight"
+    ],
+    "pure": [
+      "crypto",
+      "DEFAULT_TEAM_ID_CACHE_MAX_ENTRIES",
+      "MAX_RETRY_AFTER_MS"
+    ]
+  },
+  "target": 353,
+  "version": 1
+}

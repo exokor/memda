@@ -1,0 +1,32 @@
+Memda self-hosted MDM kit — rendered by tools/mdm/mdm-kit.js
+============================================================
+This directory was RENDERED. Nothing here was placed, started, downloaded or enabled by the kit;
+the owner performs O-1..O-5 below.
+
+Values in this kit
+  public host/port : {{publicHost}}:{{publicPort}}
+  MDM endpoint     : https://{{publicHost}}:{{publicPort}}/mdm
+  SCEP endpoint    : https://{{publicHost}}:{{publicPort}}/scep
+  NanoMDM listen   : {{nanomdmListen}}
+  SCEP listen      : {{scepListen}}
+  data directory   : {{dataDir}}
+  NanoMDM binary   : {{nanomdmBin}}
+  SCEP binary      : {{scepBin}}
+  API key file     : {{apiKeyEnvFile}}
+                     (0600; must contain the line NANOMDM_API=<key>)
+  SCEP challenge   : {{scepChallengeFile}}
+                     (0600; must contain the line SCEP_CHALLENGE_PASSWORD=<challenge>)
+  APNs push topic  : {{pushTopic}}
+  TLS front        : {{tlsDescription}}
+
+Owner steps
+  O-1  Choose the MDM's HTTPS name. This kit is rendered for {{publicHost}}:{{publicPort}}.
+  O-2  Get an MDM-vendor-signed push CSR (mdmcert.download, with the owner's email).
+  O-3  Upload the signed CSR at the Apple Push Certificates Portal and download the APNs MDM push
+       certificate. Renew it yearly with the SAME Apple Account: a new certificate means a new topic,
+       and every Mac would enroll again. Then set pushTopic (currently: {{pushTopic}}).
+  O-4  Approve placing the NanoMDM and SCEP binaries and their systemd user units on this host.
+       Nothing in this kit places or enables them. Create the two 0600 files named above; the units
+       in systemd/ and the TLS front in {{tlsDir}} are ready to use once the binaries exist.
+  O-5  On the Mac: open the generated enrollment .mobileconfig, then System Settings -> General ->
+       Device Management -> Install, approving with the Mac's admin password. No erase.

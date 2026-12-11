@@ -1,0 +1,52 @@
+{
+  "provider": "claude",
+  "records": [
+    {
+      "type": "assistant",
+      "uuid": "subagent-spawn-roots",
+      "timestamp": "2026-07-16T13:00:00.000Z",
+      "message": {
+        "role": "assistant",
+        "content": [
+          { "type": "tool_use", "id": "task-root-a", "name": "Task", "input": { "subagent_type": "Explore", "description": "Map the event pipeline", "prompt": "Trace ingress to rendering." } },
+          { "type": "tool_use", "id": "task-root-b", "name": "Agent", "input": { "subagent_type": "test-runner", "description": "Run focused browser checks", "prompt": "Exercise the Agent Web fixtures." } }
+        ]
+      }
+    },
+    {
+      "type": "assistant",
+      "uuid": "subagent-spawn-child",
+      "timestamp": "2026-07-16T13:00:02.000Z",
+      "isSidechain": true,
+      "agentId": "worker-explore-a",
+      "parentToolUseId": "task-root-a",
+      "message": {
+        "role": "assistant",
+        "content": [
+          { "type": "tool_use", "id": "task-child-a", "name": "Task", "input": { "subagent_type": "general-purpose", "description": "Inspect approval lineage", "prompt": "Find the parent approval route." } }
+        ]
+      }
+    },
+    {
+      "type": "user",
+      "uuid": "subagent-result-root-b",
+      "timestamp": "2026-07-16T13:00:05.000Z",
+      "message": {
+        "role": "user",
+        "content": [
+          { "type": "tool_result", "tool_use_id": "task-root-b", "content": "All focused browser checks passed." }
+        ]
+      }
+    },
+    {
+      "type": "system",
+      "subtype": "hook_started",
+      "hook_name": "PermissionRequest",
+      "hook_id": "approval-child-a",
+      "tool_use_id": "shell-child-a",
+      "agentId": "task-child-a",
+      "timestamp": "2026-07-16T13:00:06.000Z",
+      "input": { "command": "npm test", "reason": "Verify the nested worker" }
+    }
+  ]
+}

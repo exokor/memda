@@ -1,0 +1,331 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/health.js",
+  "kind": "cjs",
+  "planSha256": "1b63360e75e1cbbcd57db25e2dd76286ba9211a5d50fc92185d4511ba3c59688",
+  "state": "packages/agent/lib/health/state.js",
+  "files": [
+    "packages/agent/lib/health.js",
+    "packages/agent/lib/health/state.js",
+    "packages/agent/lib/health/parts/01-provider-status.js",
+    "packages/agent/lib/health/parts/02-brain-query.js",
+    "packages/agent/lib/health/init/01.js"
+  ],
+  "names": {
+    "asTime": "packages/agent/lib/health/parts/01-provider-status.js",
+    "normalizedProviderIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "providerMatches": "packages/agent/lib/health/parts/01-provider-status.js",
+    "isStickyProviderIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "providerStatusMatchesIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "isCurrentProviderIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "skillNameFromAlert": "packages/agent/lib/health/parts/01-provider-status.js",
+    "isDisabledSkillAlert": "packages/agent/lib/health/parts/01-provider-status.js",
+    "isIntegrationAlert": "packages/agent/lib/health/parts/01-provider-status.js",
+    "publicAlert": "packages/agent/lib/health/parts/01-provider-status.js",
+    "summarizeProviderIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "summarizeProviderStatus": "packages/agent/lib/health/parts/01-provider-status.js",
+    "providerStatusIssue": "packages/agent/lib/health/parts/01-provider-status.js",
+    "buildServiceHealth": "packages/agent/lib/health/parts/01-provider-status.js",
+    "_number": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_iso": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_ageMs": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_safeText": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_addReason": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_eventLoopReasons": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_runtimeThresholds": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_runtimeReasons": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_brainWriterReasons": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_brainQueryReasons": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_serviceHealthReasons": "packages/agent/lib/health/parts/02-brain-query.js",
+    "buildServiceReadiness": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_signature": "packages/agent/lib/health/parts/02-brain-query.js",
+    "getServiceReadiness": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_now": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_durationMs": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_safeName": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_safeMeta": "packages/agent/lib/health/parts/02-brain-query.js",
+    "beginOperation": "packages/agent/lib/health/parts/02-brain-query.js",
+    "endOperation": "packages/agent/lib/health/parts/02-brain-query.js",
+    "recordOperation": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_percentile": "packages/agent/lib/health/parts/02-brain-query.js",
+    "runtimeSnapshot": "packages/agent/lib/health/parts/02-brain-query.js",
+    "resetRuntimeForTests": "packages/agent/lib/health/parts/02-brain-query.js",
+    "resolveLiveDataDir": "packages/agent/lib/health/parts/02-brain-query.js",
+    "namesOf": "packages/agent/lib/health/parts/02-brain-query.js",
+    "readDepsReadiness": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_resetDepsCacheForTests": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_projectActiveLeases": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_projectGovernorHost": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_findGitDir": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_readGitSha": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_readShaFromDir": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_refreshHeadShaCache": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_resetCodeVersionCacheForTests": "packages/agent/lib/health/parts/02-brain-query.js",
+    "getCodeVersionStatus": "packages/agent/lib/health/parts/02-brain-query.js",
+    "_brainQueryHealthz": "packages/agent/lib/health/parts/02-brain-query.js",
+    "composeHealthz": "packages/agent/lib/health/parts/02-brain-query.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "asTime",
+      "originalLine": 32
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "normalizedProviderIssue",
+      "originalLine": 37
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "providerMatches",
+      "originalLine": 60
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "isStickyProviderIssue",
+      "originalLine": 71
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "providerStatusMatchesIssue",
+      "originalLine": 76
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "isCurrentProviderIssue",
+      "originalLine": 87
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "skillNameFromAlert",
+      "originalLine": 96
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "isDisabledSkillAlert",
+      "originalLine": 108
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "isIntegrationAlert",
+      "originalLine": 112
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "publicAlert",
+      "originalLine": 123
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "summarizeProviderIssue",
+      "originalLine": 138
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "summarizeProviderStatus",
+      "originalLine": 156
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "providerStatusIssue",
+      "originalLine": 174
+    },
+    {
+      "file": "packages/agent/lib/health/parts/01-provider-status.js",
+      "name": "buildServiceHealth",
+      "originalLine": 192
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_number",
+      "originalLine": 287
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_iso",
+      "originalLine": 292
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_ageMs",
+      "originalLine": 296
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_safeText",
+      "originalLine": 301
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_addReason",
+      "originalLine": 311
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_eventLoopReasons",
+      "originalLine": 321
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_runtimeThresholds",
+      "originalLine": 373
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_runtimeReasons",
+      "originalLine": 394
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_brainWriterReasons",
+      "originalLine": 431
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_brainQueryReasons",
+      "originalLine": 455
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_serviceHealthReasons",
+      "originalLine": 502
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "buildServiceReadiness",
+      "originalLine": 519
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_signature",
+      "originalLine": 548
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "getServiceReadiness",
+      "originalLine": 590
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_now",
+      "originalLine": 609
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_durationMs",
+      "originalLine": 613
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_safeName",
+      "originalLine": 618
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_safeMeta",
+      "originalLine": 628
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "beginOperation",
+      "originalLine": 643
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "endOperation",
+      "originalLine": 664
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "recordOperation",
+      "originalLine": 683
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_percentile",
+      "originalLine": 731
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "runtimeSnapshot",
+      "originalLine": 738
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "resetRuntimeForTests",
+      "originalLine": 785
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "resolveLiveDataDir",
+      "originalLine": 818
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "namesOf",
+      "originalLine": 824
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "readDepsReadiness",
+      "originalLine": 828
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_resetDepsCacheForTests",
+      "originalLine": 878
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_projectActiveLeases",
+      "originalLine": 895
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_projectGovernorHost",
+      "originalLine": 910
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_findGitDir",
+      "originalLine": 942
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_readGitSha",
+      "originalLine": 965
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_readShaFromDir",
+      "originalLine": 990
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_refreshHeadShaCache",
+      "originalLine": 1012
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_resetCodeVersionCacheForTests",
+      "originalLine": 1041
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "getCodeVersionStatus",
+      "originalLine": 1047
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "_brainQueryHealthz",
+      "originalLine": 1097
+    },
+    {
+      "file": "packages/agent/lib/health/parts/02-brain-query.js",
+      "name": "composeHealthz",
+      "originalLine": 1122
+    }
+  ],
+  "oversize": []
+}

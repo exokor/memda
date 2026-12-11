@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/machines.js",
+  "planSha256": "c7902a23b46c0d14e0eb8fd5cc4b5a3a38712380c4efe84ef5cd04728d70883a",
+  "files": {
+    "packages/ctm/lib/api/machines/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:registerApiRoutes",
+          "lines": 32
+        },
+        {
+          "key": "const:machinePairing",
+          "lines": 1
+        },
+        {
+          "key": "const:skillTransfer",
+          "lines": 4
+        },
+        {
+          "key": "const:modelAvailability",
+          "lines": 4
+        },
+        {
+          "key": "const:machineDirectoryPairing",
+          "lines": 5
+        },
+        {
+          "key": "const:populationDirectoryApi",
+          "lines": 3
+        },
+        {
+          "key": "let:_deps",
+          "lines": 6
+        },
+        {
+          "key": "const:SELF_HUB_RESPONSIBILITIES",
+          "lines": 18
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 35
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 31
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 2,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 3,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 4,
+          "surplus": 4
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        }
+      ]
+    },
+    "packages/ctm/lib/api/machines/parts/01-self-hub.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 64
+        },
+        {
+          "key": "fn:_dataDir",
+          "lines": 6
+        },
+        {
+          "key": "fn:_hubHomeDir",
+          "lines": 5
+        },
+        {
+          "key": "fn:_hubEnv",
+          "lines": 4
+        },
+        {
+          "key": "fn:_now",
+          "lines": 5
+        },
+        {
+          "key": "fn:ready",
+          "lines": 11
+        },
+        {
+          "key": "fn:_send",
+          "lines": 7
+        },
+        {
+          "key": "fn:_instanceId",
+          "lines": 10
+        },
+        {
+          "key": "fn:_pool",
+          "lines": 7
+        },
+        {
+          "key": "fn:_peerHeadersFor",
+          "lines": 16
+        },
+        {
+          "key": "fn:_fetchJson",
+          "lines": 31
+        },
+        {
+          "key": "fn:_accessOrigin",
+          "lines": 14
+        },
+        {
+          "key": "fn:_accessRevision",
+          "lines": 10
+        },
+        {
+          "key": "fn:_accessSchema",
+          "lines": 5
+        },
+        {
+          "key": "fn:_accessStamp",
+          "lines": 6
+        },
+        {
+          "key": "fn:_probeUrl",
+          "lines": 17
+        },
+        {
+          "key": "fn:_accessBlockFor",
+          "lines": 49
+        },
+        {
+          "key": "fn:_probePathFor",
+          "lines": 12
+        },
+        {
+          "key": "fn:_hubRoleFacade",
+          "lines": 7
+        },
+        {
+          "key": "fn:_populationConfigurationFacade",
+          "lines": 11
+        },
+        {
+          "key": "fn:_hubObservedForSelf",
+          "lines": 13
+        },
+        {
+          "key": "fn:_bulkBudgetSnapshot",
+          "lines": 12
+        },
+        {
+          "key": "fn:_peerWireTrafficSnapshot",
+          "lines": 19
+        },
+        {
+          "key": "fn:_trafficBlock",
+          "lines": 55
+        },
+        {
+          "key": "fn:_populationDataSnapshot",
+          "lines": 16
+        },
+        {
+          "key": "fn:_responsibilitiesForSelf",
+          "lines": 24
+        },
+        {
+          "key": "fn:_selfHubBlock",
+          "lines": 20
+        },
+        {
+          "key": "fn:_populationForSelf",
+          "lines": 32
+        },
+        {
+          "key": "fn:_selfHub",
+          "lines": 41
+        },
+        {
+          "key": "fn:handleMachinesList",
+          "lines": 125
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        }
+      ]
+    },
+    "packages/ctm/lib/api/machines/parts/02-handle-machine.js": {
+      "blocks": [
+        {
+          "key": "fn:handleMachinesCreate",
+          "lines": 27
+        },
+        {
+          "key": "fn:handleMachinesPair",
+          "lines": 11
+        },
+        {
+          "key": "fn:handleMachineRemove",
+          "lines": 5
+        },
+        {
+          "key": "fn:_machineRow",
+          "lines": 11
+        },
+        {
+          "key": "fn:_dialUrlsFor",
+          "lines": 10
+        },
+        {
+          "key": "fn:_callBox",
+          "lines": 18
+        },
+        {
+          "key": "fn:_credentialMissing",
+          "lines": 12
+        },
+        {
+          "key": "fn:_skillFail",
+          "lines": 13
+        },
+        {
+          "key": "fn:_invalidateSkillsCaches",
+          "lines": 8
+        },
+        {
+          "key": "fn:_boxTransports",
+          "lines": 15
+        },
+        {
+          "key": "fn:handleMachineSkillsImport",
+          "lines": 36
+        },
+        {
+          "key": "fn:handleMachineSkillsRetire",
+          "lines": 29
+        },
+        {
+          "key": "fn:handleMachineSkillsPreview",
+          "lines": 38
+        },
+        {
+          "key": "fn:handleMachineSkillsExcludePlugins",
+          "lines": 24
+        },
+        {
+          "key": "fn:_nativeLoginState",
+          "lines": 25
+        },
+        {
+          "key": "fn:_delegateDefaults",
+          "lines": 13
+        },
+        {
+          "key": "fn:handleModelsAvailability",
+          "lines": 24
+        },
+        {
+          "key": "fn:_readObjectBody",
+          "lines": 21
+        },
+        {
+          "key": "fn:_invalidRouteIds",
+          "lines": 8
+        },
+        {
+          "key": "fn:handleModelsRemove",
+          "lines": 21
+        },
+        {
+          "key": "fn:_machineUnreachable",
+          "lines": 14
+        },
+        {
+          "key": "fn:handleMachineModelsRemove",
+          "lines": 35
+        },
+        {
+          "key": "fn:_memda",
+          "lines": 20
+        },
+        {
+          "key": "fn:_modelsBlockFor",
+          "lines": 7
+        },
+        {
+          "key": "fn:_boxRouteRows",
+          "lines": 6
+        },
+        {
+          "key": "fn:_originUnreachableOn",
+          "lines": 8
+        },
+        {
+          "key": "fn:_routeModelOf",
+          "lines": 8
+        },
+        {
+          "key": "fn:handleMachineModelsCopyable",
+          "lines": 50
+        },
+        {
+          "key": "fn:_copyableAuthMethod",
+          "lines": 7
+        },
+        {
+          "key": "fn:_dialBoxImport",
+          "lines": 10
+        },
+        {
+          "key": "fn:handleMachineModelsCopy",
+          "lines": 48
+        },
+        {
+          "key": "fn:handleModelsImport",
+          "lines": 18
+        },
+        {
+          "key": "fn:_healthTransitions",
+          "lines": 12
+        },
+        {
+          "key": "fn:handleMachineHealthHistory",
+          "lines": 14
+        },
+        {
+          "key": "fn:register",
+          "lines": 39
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        }
+      ]
+    }
+  }
+}

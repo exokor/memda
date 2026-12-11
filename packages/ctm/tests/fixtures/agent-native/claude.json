@@ -1,0 +1,28 @@
+{
+  "provenance": {
+    "recorded": true,
+    "sanitized": true,
+    "recordedAt": "2026-07-14",
+    "cliVersion": "claude-code 2.1.209",
+    "sourceFormat": "claude stream-json/hooks + CTM runtime controls",
+    "note": "Field values and identifiers are synthetic; native record shapes come from a local Claude Code stream-json run and JSONL transcript."
+  },
+  "provider": "claude",
+  "records": [
+    { "id": "a-restore", "type": "session.restoring", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reload" } },
+    { "type": "system", "subtype": "init", "session_id": "recorded-claude-session", "model": "recorded-model", "tools": ["Read", "Bash", "Edit"] },
+    { "id": "a-prompt", "type": "message.completed", "source": "ctm-control", "fidelity": "runtime", "role": "user", "text": "Inspect the fixture and implement the requested change.", "data": { "attachments": [{ "kind": "file", "name": "spec.md", "ref": "attachment:spec" }] } },
+    { "type": "assistant", "message": { "id": "a-read-start", "role": "assistant", "content": [{ "type": "tool_use", "id": "a-read-call", "name": "Read", "input": { "file_path": "package.json" } }] } },
+    { "type": "user", "message": { "id": "a-read-result", "role": "user", "content": [{ "type": "tool_result", "tool_use_id": "a-read-call", "content": "package metadata read", "is_error": false }] } },
+    { "type": "assistant", "message": { "id": "a-shell-start", "role": "assistant", "content": [{ "type": "tool_use", "id": "a-shell-call", "name": "Bash", "input": { "command": "npm test" } }] } },
+    { "type": "system", "subtype": "hook_started", "hook_name": "PermissionRequest", "hook_id": "a-approval-1", "tool_use_id": "a-shell-call", "input": { "reason": "Command needs confirmation", "scope": "once" } },
+    { "type": "user", "message": { "id": "a-shell-result", "role": "user", "content": [{ "type": "tool_result", "tool_use_id": "a-shell-call", "content": "tests passed", "is_error": false }] } },
+    { "type": "assistant", "message": { "id": "a-patch-start", "role": "assistant", "content": [{ "type": "tool_use", "id": "a-patch-call", "name": "Edit", "input": { "file_path": "fixture.js", "old_string": "old", "new_string": "new" } }] } },
+    { "type": "user", "message": { "id": "a-patch-result", "role": "user", "content": [{ "type": "tool_result", "tool_use_id": "a-patch-call", "content": "fixture updated", "is_error": false }] } },
+    { "id": "a-artifact", "type": "artifact.updated", "source": "ctm-control", "fidelity": "runtime", "artifactId": "a-diff", "data": { "id": "a-diff", "kind": "diff", "title": "fixture.js" } },
+    { "id": "a-queue", "type": "queue.updated", "source": "ctm-control", "fidelity": "runtime", "data": { "mode": "manual", "status": "running", "items": [{ "id": "a-q1", "text": "Run the focused tests", "status": "pending" }] } },
+    { "id": "a-cancel", "type": "turn.cancelled", "source": "ctm-control", "fidelity": "runtime", "turnId": "a-cancelled-turn", "data": { "reason": "user" } },
+    { "type": "result", "subtype": "success", "is_error": false, "result": "Implemented and verified the change.", "usage": { "input_tokens": 100, "output_tokens": 30 }, "total_cost_usd": 0.01 },
+    { "id": "a-ready", "type": "session.ready", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reconnected" } }
+  ]
+}

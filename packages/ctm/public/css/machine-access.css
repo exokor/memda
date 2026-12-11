@@ -1,0 +1,221 @@
+/* public/css/machine-access.css — machine-access surface polish (desktop + phone).
+ *
+ * The guided pairing dialog and the Internet-access fact shipped with their structure but no styles of
+ * their own: the modal's class names were new, so the phone fell back to native form-control chrome and
+ * the desktop's numbered steps drew their markers outside the dialog. Everything here is SCOPED — the
+ * pairing dialog (`.machine-modal` desktop / `.mp-modal` phone) and the fact row (`[data-net-scope]`) —
+ * so no button, theme variable or unrelated surface changes. Phone values follow the mobile floor
+ * (44 px targets, >= 12 px text) and reuse the mobile stylesheet's own variables.
+ *
+ * Loaded once per page, after the page stylesheets (public/index.html, public/m/index.html).
+ */
+
+/* this shared Machines stylesheet owns the Hub role/readiness styles
+   (public/css/machine-hub.css) for BOTH surfaces — every page already loads machine-access.css
+   after its page styles, so the desktop and the phone get them from this one import, and the
+   phone service worker precaches the same exact URL. */
+@import url('/css/machine-hub.css');
+
+/* ── the Add-a-machine progress list ───────────────────────────────────────────────────────
+   The step list the shared flow paints:
+   a glyph per row, one animated ring on the active row, and a role="status" announcer that must be
+   reachable by screen readers but invisible. Scoped to `.machine-pair-progress` inside the two dialog
+   shells, so nothing here can reach a card, a button or another surface. No new colours: `--green` /
+   `--red` are the theme's own tokens, with the dark-theme values as the fallback. */
+.machine-modal .machine-pair-progress,
+.mp-modal .machine-pair-progress {
+  margin: 10px 0 0;
+  line-height: 1.5;
+  color: var(--fg-dim);
+}
+.machine-modal .machine-pair-progress ol,
+.mp-modal .machine-pair-progress ol { margin: 0; padding: 0; list-style: none; }
+.machine-modal .machine-pair-progress li,
+.mp-modal .machine-pair-progress li { display: flex; align-items: baseline; gap: 8px; }
+.machine-modal .machine-pair-progress { font-size: 12px; }
+.mp-modal .machine-pair-progress { font-size: 13px; }
+.machine-modal .machine-pair-progress li[data-step-status='pending']::before,
+.mp-modal .machine-pair-progress li[data-step-status='pending']::before { content: '○'; }
+.machine-modal .machine-pair-progress li[data-step-status='done']::before,
+.mp-modal .machine-pair-progress li[data-step-status='done']::before { content: '✓'; color: var(--green, #9ece6a); }
+.machine-modal .machine-pair-progress li[data-step-status='failed']::before,
+.mp-modal .machine-pair-progress li[data-step-status='failed']::before { content: '✕'; color: var(--red, #f7768e); }
+.machine-modal .machine-pair-progress li::before,
+.mp-modal .machine-pair-progress li::before { flex: 0 0 auto; width: 1em; text-align: center; }
+/* The ONE animated element: a determinate step list, never a bare looping spinner. */
+.machine-modal .machine-pair-progress li[data-step-status='active']::before,
+.mp-modal .machine-pair-progress li[data-step-status='active']::before {
+  content: '';
+  width: 0.62em;
+  height: 0.62em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: machine-pair-ring 0.8s linear infinite;
+}
+.machine-modal .machine-pair-progress li[data-step-status='active'],
+.mp-modal .machine-pair-progress li[data-step-status='active'] { color: var(--fg); }
+@keyframes machine-pair-ring { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .machine-modal .machine-pair-progress li[data-step-status='active']::before,
+  .mp-modal .machine-pair-progress li[data-step-status='active']::before { animation: none; }
+}
+.machine-modal .machine-pair-progress [data-pair-elapsed],
+.mp-modal .machine-pair-progress [data-pair-elapsed] { margin: 6px 0 0; }
+/* The screen-reader-only announcer (the shared markup's `visually-hidden`), scoped to this list. */
+.machine-modal .machine-pair-progress .visually-hidden,
+.mp-modal .machine-pair-progress .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── the guided steps ──────────────────────────────────────────────────────────────────────
+   An <ol> draws its markers in the padding box, so without padding-left the numbers sit outside the
+   dialog's content area and are clipped by its edge. 1.3rem is one comfortable gutter for a two-digit
+   count. */
+.machine-modal .machine-pair-steps,
+.mp-modal .mp-pair-steps {
+  margin: 10px 0;
+  padding-left: 1.3rem;
+  line-height: 1.45;
+  color: var(--fg-dim);
+}
+.machine-modal .machine-pair-steps { font-size: 12px; }
+.mp-modal .mp-pair-steps { font-size: 13px; }
+.machine-modal .machine-pair-steps li,
+.mp-modal .mp-pair-steps li { margin: 2px 0; }
+.machine-modal .machine-pair-steps li::marker { color: var(--fg-dim); }
+.mp-modal .mp-pair-steps li::marker { color: var(--fg-dim, #a9b1d6); }
+
+/* ── Advanced and Details disclosures ─────────────────────────────────────────────────
+   Both are <details>, so the only work is the separator, the summary affordance and the body rhythm —
+   the fields inside them keep the modal's own input styles. */
+.machine-modal .machine-modal-advanced,
+.machine-modal .machine-modal-details,
+.mp-modal .mp-modal-advanced,
+.mp-modal .mp-modal-details {
+  margin-top: 12px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  padding-top: 10px;
+}
+.machine-modal .machine-modal-advanced > summary,
+.machine-modal .machine-modal-details > summary,
+.mp-modal .mp-modal-advanced > summary,
+.mp-modal .mp-modal-details > summary {
+  cursor: pointer;
+  color: var(--fg-dim);
+}
+.machine-modal .machine-modal-advanced > summary,
+.machine-modal .machine-modal-details > summary { font-size: 11px; }
+.mp-modal .mp-modal-advanced > summary,
+.mp-modal .mp-modal-details > summary { font-size: 12px; }
+.machine-modal .machine-modal-advanced[open] > summary,
+.machine-modal .machine-modal-details[open] > summary { color: var(--fg); }
+.mp-modal .mp-modal-advanced[open] > summary,
+.mp-modal .mp-modal-details[open] > summary { color: var(--fg); }
+.machine-modal .machine-modal-advanced > .machine-modal-sub:first-of-type,
+.mp-modal .mp-modal-advanced > .mp-modal-sub:first-of-type { margin-top: 8px; }
+.machine-modal .machine-modal-details code,
+.mp-modal .mp-modal-details code {
+  display: block;
+  margin-top: 6px;
+  color: var(--fg-dim);
+  overflow-wrap: anywhere;
+}
+.machine-modal .machine-modal-details code { font-size: 11px; }
+.mp-modal .mp-modal-details code { font-size: 12px; }
+
+/* ── (phone): the sheet's own buttons ──────────────────────────────────────────────────
+   `.mp-btn` is styled under `#phone-machines-card` and `.mp-access` only, and the dialogs mount on
+   document.body — outside both — so they rendered as native gray/black squares. Same visual language as
+   the card buttons, at the mobile floor (44 px target, >= 14 px label). */
+.mp-modal .mp-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.mp-modal .mp-modal-actions .mp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  background: var(--bg-light, #24283b);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+}
+.mp-modal .mp-modal-actions .mp-btn:active { opacity: 0.82; }
+.mp-modal .mp-modal-actions .mp-btn:disabled { opacity: 0.5; }
+.mp-modal .mp-modal-actions .mp-btn.mp-primary {
+  border-color: var(--accent, #7aa2f7);
+  color: var(--accent, #7aa2f7);
+}
+
+/* ── the Internet-access fact ──────────────────────────────────────────────────────────────
+   The fact is a label plus a run of short facts (state · address · age · path) and, when there is one,
+   a full explanatory sentence. Without wrapping the whole run collapsed onto one line and the sentence
+   was squeezed into it. Attribute-scoped: the cards' own `.mpc-fact` / `.mp-fact` boxes are unchanged,
+   and dt/dd inherit the surrounding font on both surfaces. */
+[data-net-scope] dt { flex: 0 0 auto; }
+[data-net-scope] dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+  min-width: 0;
+  font: inherit;
+}
+[data-net-scope] dd > span { overflow-wrap: normal; word-break: normal; }
+/* An explanatory sentence (why there is no transport, why this is a last-known reading) takes its own
+   row instead of competing for space with the short facts. */
+[data-net-scope] dd > [data-net-note] { flex: 1 1 100%; }
+
+/* Shared access facts keep desktop sizing; phone links need a full touch target. */
+#phone-machines-card [data-net-scope] dd > a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ── the Access section's Connection and Permissions groups ───────────────────
+   The group title reads at the section title's own scale (11px / 600 / --fg-dim), so "Connection"
+   and the permission heading are visibly the same rank. The group body is a label/value GRID: each
+   `<div class="…-fact">` is `display: contents`, so its own `<dt>`/`<dd>` land in the grid's two
+   columns (label max-content, value 1fr) and every row lines up, however long a value runs. The
+   phone's own fact rules are ID-scoped (`#phone-machines-card .mp-facts` / `.mp-fact`), so the grid
+   needs that same scope to win there; the desktop overrides app.css on source order alone. */
+.mpc-access-group-title, .mp-access-group-title, .hub-bridge-local-grants {
+  font-size: 11px; font-weight: 600; color: var(--fg-dim); text-transform: uppercase; letter-spacing: .04em; margin: 10px 0 4px;
+}
+.mpc-access-facts, .mp-access-facts, #phone-machines-card .mp-access-facts {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0;
+}
+.mpc-access-facts .mpc-fact, .mp-access-facts .mp-fact, #phone-machines-card .mp-access-facts .mp-fact {
+  display: contents;
+}
+/* The pending setup steps sit inside the section rather than under the browser's default indent.
+   Both shapes are covered — the flat `<ul data-relay-steps>` (today) and a `<ul>` nested inside it. */
+[data-relay-steps] ul, ul[data-relay-steps] { margin: 4px 0 0; padding-left: 16px; }
+/* the folded step list reads as a quiet disclosure line until the reader opens it. */
+[data-relay-steps] > summary { cursor: pointer; color: var(--fg-dim); }
+/* browser check: a `<dd>` keeps the user-agent `margin-left: 40px` unless a rule clears it (the
+   phone's Reached row computed x+40 px off its grid track), and the setup control starts its own line (the row's dd is a wrapping flexbox, so it takes the full basis)
+   under the Internet access value instead of sitting beside the row's link. */
+.mpc-access-facts dt, .mpc-access-facts dd, .mp-access-facts dt, .mp-access-facts dd,
+#phone-machines-card .mp-access-facts dt, #phone-machines-card .mp-access-facts dd { margin: 0; }
+.mpc-access-facts [data-relay-setup], .mp-access-facts [data-relay-setup] { display: block; flex: 1 1 100%; margin-top: 4px; }

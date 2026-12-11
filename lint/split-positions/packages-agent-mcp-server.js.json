@@ -1,0 +1,1342 @@
+{
+  "version": 1,
+  "entry": "packages/agent/mcp-server.js",
+  "planSha256": "e5b3c91f5f5fa0297ebda138e97fe766a9740566203257ed5b80a83d47716a5b",
+  "files": {
+    "packages/agent/mcp-server/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:uuidv4",
+          "lines": 3
+        },
+        {
+          "key": "const:brain",
+          "lines": 1
+        },
+        {
+          "key": "const:leadGuidanceForMessage",
+          "lines": 1
+        },
+        {
+          "key": "const:recordLeadToolCall",
+          "lines": 1
+        },
+        {
+          "key": "const:brainWrite",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeKnowledgeCategory",
+          "lines": 1
+        },
+        {
+          "key": "const:renderPromptContext,projectKnowledgeRow,buildLookupSearchInput",
+          "lines": 1
+        },
+        {
+          "key": "const:currentStateMemory",
+          "lines": 1
+        },
+        {
+          "key": "const:ctmSessionContext",
+          "lines": 1
+        },
+        {
+          "key": "const:ctmContextClient",
+          "lines": 1
+        },
+        {
+          "key": "const:populationReadthrough",
+          "lines": 1
+        },
+        {
+          "key": "const:projectWorkerResumeResult",
+          "lines": 1
+        },
+        {
+          "key": "const:ctmOperationalContext",
+          "lines": 1
+        },
+        {
+          "key": "const:SourceIngestContext",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_SESSION_PAGE_BYTES,HARD_SESSION_PAGE_BYTES,decodeSessionPageCursor,defaultCursorSecret,encodeSessionPageCursor,getSessionPageMetrics,normalizeByteLimit",
+          "lines": 1
+        },
+        {
+          "key": "const:ensureBuiltinSourceAdapters",
+          "lines": 1
+        },
+        {
+          "key": "const:sourceRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:RECORD_TYPES",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaAgentMemoryInstructions",
+          "lines": 1
+        },
+        {
+          "key": "const:getLiveCapabilities",
+          "lines": 1
+        },
+        {
+          "key": "const:scheduleMemoryRecall",
+          "lines": 1
+        },
+        {
+          "key": "const:getApiSnapshot",
+          "lines": 1
+        },
+        {
+          "key": "const:defaultArtifactAuthority",
+          "lines": 1
+        },
+        {
+          "key": "const:getPermissionReplyStats",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveDelegateParentAgentSessionId,callerDoorResponse,callerDoorBearerOk,applyAdmissionHealth,normalizeWorkerExecutionOptions,resolveWorkerWaitResult,resolveWorkerStopResult",
+          "lines": 1
+        },
+        {
+          "key": "const:callerLandingSessionId,executeLandingStatus,executeLandingSubmit,executeLandingWait,executeLandingConflicts,executeLandingOwnerMerge,landingHintForCaller",
+          "lines": 1
+        },
+        {
+          "key": "const:hubBridgeClient",
+          "lines": 1
+        },
+        {
+          "key": "const:agentMemoryTools",
+          "lines": 4
+        },
+        {
+          "key": "const:agentMemoryRecall",
+          "lines": 1
+        },
+        {
+          "key": "const:agentMemoryBriefing",
+          "lines": 1
+        },
+        {
+          "key": "const:githubTools",
+          "lines": 1
+        },
+        {
+          "key": "const:githubMcpTools",
+          "lines": 0
+        },
+        {
+          "key": "const:GITHUB_MCP_DEPS",
+          "lines": 1
+        },
+        {
+          "key": "const:sessionPool",
+          "lines": 1
+        },
+        {
+          "key": "const:sessionTitleSearch",
+          "lines": 1
+        },
+        {
+          "key": "const:queryEmbedCacheEnabled,getCachedQueryEmbedding,setCachedQueryEmbedding,queryEmbedModel",
+          "lines": 1
+        },
+        {
+          "key": "const:recordToolCall",
+          "lines": 1
+        },
+        {
+          "key": "const:createToolCallCompletion,requestContext",
+          "lines": 1
+        },
+        {
+          "key": "const:executeSessionPage",
+          "lines": 4
+        },
+        {
+          "key": "const:normalizeAuthoredBy,memoryAuthorshipOf,fetchLimitFor,filterByAuthor",
+          "lines": 1
+        },
+        {
+          "key": "const:writingTools",
+          "lines": 1
+        },
+        {
+          "key": "const:DIRECT_SESSION_SOURCE_SCAN_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:DIRECT_SOURCE_DIAGNOSTIC_CODES",
+          "lines": 1
+        },
+        {
+          "key": "let:_embeddings",
+          "lines": 1
+        },
+        {
+          "key": "stmt:try { _embeddings = require('./embeddings'); } catch { _embeddings = null; }",
+          "lines": 1
+        },
+        {
+          "key": "const:CONTROL_METHODS,MCP_PROMPTS,MCP_RESOURCES,MCP_RESOURCE_TEMPLATES,MCP_TOOLS,PROTOCOL_VERSION,handleControlMessage,mcpError,mcpResponse",
+          "lines": 16
+        },
+        {
+          "key": "const:getMcpRuntimeDiagnostics",
+          "lines": 1
+        },
+        {
+          "key": "const:buildNativeDelegateResult",
+          "lines": 2
+        },
+        {
+          "key": "const:MCP_TOOL_NAMES",
+          "lines": 1
+        },
+        {
+          "key": "const:AGENT_MEMORY_DEPS",
+          "lines": 3
+        },
+        {
+          "key": "const:mcpRuntimeDiagnostics",
+          "lines": 2
+        },
+        {
+          "key": "const:WORKER_STATUS_REPORT_TEXT_CAP_BYTES",
+          "lines": 12
+        },
+        {
+          "key": "const:servableAgents",
+          "lines": 13
+        },
+        {
+          "key": "const:resolveWorkerModel",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveDelegateArgs,delegateArgsError,routeThrottledError,proxyHoldError,briefRefusalError",
+          "lines": 1
+        },
+        {
+          "key": "const:emitRouteDecision",
+          "lines": 1
+        },
+        {
+          "key": "const:readLeadDelegatePrefs",
+          "lines": 1
+        },
+        {
+          "key": "const:foldDelegateLadder",
+          "lines": 1
+        },
+        {
+          "key": "const:checkNativeDelegateSelection,nativeSelectionRefusalError",
+          "lines": 1
+        },
+        {
+          "key": "const:buildIdentityRankInputs",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeTaskCard",
+          "lines": 1
+        },
+        {
+          "key": "const:delegatePrefStore",
+          "lines": 1
+        },
+        {
+          "key": "const:buildWorkerRoutesResult",
+          "lines": 3
+        },
+        {
+          "key": "let:_delegateVerifyLlmCallerOverride",
+          "lines": 12
+        },
+        {
+          "key": "const:PROFILE_ASPECT_QUERIES",
+          "lines": 8
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 20
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 47
+        },
+        {
+          "kind": "drop",
+          "ri": 48,
+          "di": 3,
+          "surplus": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 49,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 50,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 51,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 52,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 53,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 54,
+          "di": 9,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 55,
+          "di": 10,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 58
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 59
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 60
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 61
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 62
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 63
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 64
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 65
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 66
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 67
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 68
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 69
+        },
+        {
+          "kind": "pair",
+          "si": 59,
+          "ri": 70
+        },
+        {
+          "kind": "pair",
+          "si": 60,
+          "ri": 71
+        },
+        {
+          "kind": "pair",
+          "si": 61,
+          "ri": 72
+        },
+        {
+          "kind": "pair",
+          "si": 62,
+          "ri": 73
+        },
+        {
+          "kind": "pair",
+          "si": 63,
+          "ri": 74
+        },
+        {
+          "kind": "pair",
+          "si": 64,
+          "ri": 75
+        },
+        {
+          "kind": "pair",
+          "si": 65,
+          "ri": 76
+        }
+      ]
+    },
+    "packages/agent/mcp-server/parts/01-env-flag.js": {
+      "blocks": [
+        {
+          "key": "fn:_envFlag",
+          "lines": 8
+        },
+        {
+          "key": "fn:canOffloadMcpLookupToWorker",
+          "lines": 11
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    },
+    "packages/agent/mcp-server/parts/02-build-degraded.js": {
+      "blocks": [
+        {
+          "key": "fn:mcpPerfLogsEnabled",
+          "lines": 8
+        },
+        {
+          "key": "fn:ensureMcpBrainReadDb",
+          "lines": 11
+        },
+        {
+          "key": "fn:maybeRunMcpToolInWorker",
+          "lines": 21
+        },
+        {
+          "key": "fn:normalizeMcpWorkerFailure",
+          "lines": 11
+        },
+        {
+          "key": "fn:buildDegradedLookupContext",
+          "lines": 36
+        },
+        {
+          "key": "fn:buildDegradedContextHint",
+          "lines": 31
+        },
+        {
+          "key": "fn:buildIdentityResolutionCtx",
+          "lines": 39
+        },
+        {
+          "key": "fn:annotateWorkerRoutesWithIdentity",
+          "lines": 29
+        },
+        {
+          "key": "fn:_setDelegateVerifyLlmCallerForTests",
+          "lines": 1
+        },
+        {
+          "key": "fn:_maybeVerifyChosenIdentity",
+          "lines": 31
+        },
+        {
+          "key": "fn:executeTool",
+          "lines": 718
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/agent/mcp-server/parts/03-route-wall.js": {
+      "blocks": [
+        {
+          "key": "fn:routeMemdaQuery",
+          "lines": 142
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/agent/mcp-server/parts/04-evidence-from.js": {
+      "blocks": [
+        {
+          "key": "fn:lookupMemdaContext",
+          "lines": 255
+        },
+        {
+          "key": "fn:normalizeAspects",
+          "lines": 9
+        },
+        {
+          "key": "fn:compactSnippet",
+          "lines": 5
+        },
+        {
+          "key": "fn:classifySourceError",
+          "lines": 22
+        },
+        {
+          "key": "fn:sourceStatus",
+          "lines": 12
+        },
+        {
+          "key": "fn:safeBrainSearchMemories",
+          "lines": 23
+        },
+        {
+          "key": "fn:searchMemdaMemories",
+          "lines": 86
+        },
+        {
+          "key": "fn:evidenceFromMemory",
+          "lines": 15
+        },
+        {
+          "key": "fn:evidenceFromKnowledge",
+          "lines": 14
+        },
+        {
+          "key": "fn:profileAspectEvidence",
+          "lines": 41
+        },
+        {
+          "key": "fn:buildUserProfile",
+          "lines": 35
+        },
+        {
+          "key": "fn:routeConfidence",
+          "lines": 8
+        },
+        {
+          "key": "fn:shouldIncludeProfile",
+          "lines": 11
+        },
+        {
+          "key": "fn:buildContextHint",
+          "lines": 82
+        },
+        {
+          "key": "fn:toolListUsedMemda",
+          "lines": 5
+        },
+        {
+          "key": "fn:answerShowsMemoryMiss",
+          "lines": 7
+        },
+        {
+          "key": "fn:buildPostflightCheck",
+          "lines": 35
+        },
+        {
+          "key": "fn:inferEntityName",
+          "lines": 30
+        },
+        {
+          "key": "fn:searchEntitiesForContext",
+          "lines": 22
+        },
+        {
+          "key": "fn:safeSearchEntitiesForContext",
+          "lines": 21
+        },
+        {
+          "key": "fn:clampLimit",
+          "lines": 6
+        },
+        {
+          "key": "fn:clampMilliseconds",
+          "lines": 6
+        },
+        {
+          "key": "fn:lookupSourceTimeouts",
+          "lines": 18
+        },
+        {
+          "key": "fn:withMcpDeadline",
+          "lines": 27
+        },
+        {
+          "key": "fn:formatMemoryResult",
+          "lines": 13
+        },
+        {
+          "key": "fn:stripRank",
+          "lines": 6
+        },
+        {
+          "key": "fn:safeCtmSessionContext",
+          "lines": 8
+        },
+        {
+          "key": "fn:safeCtmContextPack",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        }
+      ]
+    },
+    "packages/agent/mcp-server/parts/05-format-source.js": {
+      "blocks": [
+        {
+          "key": "fn:assertJsonlPath",
+          "lines": 10
+        },
+        {
+          "key": "fn:formatSourceAdapter",
+          "lines": 12
+        },
+        {
+          "key": "fn:isSessionMemory",
+          "lines": 12
+        },
+        {
+          "key": "fn:parseMetadata",
+          "lines": 9
+        },
+        {
+          "key": "fn:sessionMemoryTriggerMatch",
+          "lines": 9
+        },
+        {
+          "key": "fn:formatSessionMemory",
+          "lines": 36
+        },
+        {
+          "key": "fn:contextMemorySummaries",
+          "lines": 7
+        },
+        {
+          "key": "fn:formatSourceRecord",
+          "lines": 36
+        },
+        {
+          "key": "fn:collectDirectSessionPage",
+          "lines": 140
+        },
+        {
+          "key": "fn:directSessionResult",
+          "lines": 32
+        },
+        {
+          "key": "fn:stabilizeMcpResultBytes",
+          "lines": 12
+        },
+        {
+          "key": "fn:compactSourceDiagnostic",
+          "lines": 12
+        },
+        {
+          "key": "fn:inferSourceId",
+          "lines": 6
+        },
+        {
+          "key": "fn:compactFilesEdited",
+          "lines": 7
+        },
+        {
+          "key": "fn:memorySessionPage",
+          "lines": 115
+        },
+        {
+          "key": "fn:writeDiaryEntry",
+          "lines": 48
+        },
+        {
+          "key": "fn:readDiaryEntries",
+          "lines": 28
+        },
+        {
+          "key": "fn:formatDiaryContent",
+          "lines": 18
+        },
+        {
+          "key": "fn:arrayOfStrings",
+          "lines": 6
+        },
+        {
+          "key": "fn:sanitizeToken",
+          "lines": 4
+        },
+        {
+          "key": "fn:reconnectBrain",
+          "lines": 10
+        },
+        {
+          "key": "fn:readBody",
+          "lines": 17
+        },
+        {
+          "key": "fn:jsonResponse",
+          "lines": 9
+        },
+        {
+          "key": "fn:readMcpResource",
+          "lines": 64
+        },
+        {
+          "key": "fn:memoryRoutingPromptText",
+          "lines": 7
+        },
+        {
+          "key": "fn:readMcpPrompt",
+          "lines": 38
+        },
+        {
+          "key": "fn:buildToolResourceLinks",
+          "lines": 35
+        },
+        {
+          "key": "fn:handleMcpMessage",
+          "lines": 70
+        },
+        {
+          "key": "fn:handleMcp",
+          "lines": 54
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        }
+      ]
+    }
+  }
+}

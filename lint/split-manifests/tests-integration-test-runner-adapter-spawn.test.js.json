@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "entry": "tests-integration/test-runner-adapter-spawn.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "034f6c477e61fa1391f6f6a87bb4ec143762bf54747127a9f65417141185156f",
+  "state": "tests-integration/test-runner-adapter-spawn.test/state.js",
+  "files": [
+    "tests-integration/test-runner-adapter-spawn.test.js",
+    "tests-integration/test-runner-adapter-spawn.test/state.js",
+    "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "tests-integration/test-runner-adapter-spawn.test/parts/02-with-private.js",
+    "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/01.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/02.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/03.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/04.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/05.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/06.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/07.js",
+    "tests-integration/test-runner-adapter-spawn.test/init/08.js"
+  ],
+  "names": {
+    "makeTmpDir": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "assertPrivateWrapperRoots": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "storeRows": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "writeBundleFixtureProject": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "d10BundleTap": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "observeTenantPlanCalls": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "d10RunOptions": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "explicitExternalProjectResult": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "killedBundleArtifactText": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "killedBundleWrapperRow": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "runBundleArtifactProbe": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "initializeGitRoot": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "makeFakeNodeOnPath": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "recoveryView": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "claimCountingFs": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "errnoError": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "guardCleanupError": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "proofGuard": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "proofState": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "wrapperWorld": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "wrapperEnv": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "startWrapper": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "mappedExit": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "captureDiagnostics": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "faultProperty": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "propertyFaultHarness": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "runPropertyFaultCase": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+    "withPrivateLintEnv": "tests-integration/test-runner-adapter-spawn.test/parts/02-with-private.js",
+    "lintScriptArgv": "tests-integration/test-runner-adapter-spawn.test/parts/02-with-private.js",
+    "observeChild": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "emitSpawnOrderingDiagnostic": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "waitForControlDrain": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "readReportedPid": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "observationForPid": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "assertGoneByEsrch": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "writeLintChain": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "lintGuard": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "instrumentedLintOwner": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "drainLintOwner": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "drainOwnersVerified": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "lintStubCommand": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "freshModuleWithObservedSpawn": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "freshLintParallelObservingSpawn": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "freshLintThenTestObservingSpawn": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "retainSettlement": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "waitForProgressOrTerminal": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "nativeDescendantSource": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "nativeOrderingArgv": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "runScriptOrderingCase": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "runScriptRegistryEdgeDriver": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "fixtureAcquireChannel": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "queuedSiblingCase": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+    "alwaysIdleBrokerOptions": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "wrapPhysicalHandleFault": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "releaseOriginHandles": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "assertPrivateWorldDrained": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "loadAdapterWithCapturedOwner": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "adapterWorld": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "adapterPaths": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "adapterBaseEnv": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "startAdapterRun": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "makeControlledChildFactory": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "adapterOwnerFixture": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "adapterEntryRecords": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "cleanupAdapterWorld": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "cleanupAdapterWorlds": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "privateGitEnv": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "cacheAuthorityDriverSource": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "gateProducerTestSource": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "makeGateProducerWorld": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "gateProducerAdapterOptions": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+    "gateProducerInvocation": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js"
+  },
+  "splices": [
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "makeTmpDir",
+      "originalLine": 31
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "assertPrivateWrapperRoots",
+      "originalLine": 35
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "storeRows",
+      "originalLine": 76
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "writeBundleFixtureProject",
+      "originalLine": 86
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "d10BundleTap",
+      "originalLine": 225
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "observeTenantPlanCalls",
+      "originalLine": 262
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "d10RunOptions",
+      "originalLine": 293
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "explicitExternalProjectResult",
+      "originalLine": 502
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "killedBundleArtifactText",
+      "originalLine": 1303
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "killedBundleWrapperRow",
+      "originalLine": 1345
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "runBundleArtifactProbe",
+      "originalLine": 1365
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "initializeGitRoot",
+      "originalLine": 1645
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "makeFakeNodeOnPath",
+      "originalLine": 1661
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "recoveryView",
+      "originalLine": 2258
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "claimCountingFs",
+      "originalLine": 2277
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "errnoError",
+      "originalLine": 2315
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "guardCleanupError",
+      "originalLine": 2322
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "proofGuard",
+      "originalLine": 2329
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "proofState",
+      "originalLine": 2385
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "wrapperWorld",
+      "originalLine": 2399
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "wrapperEnv",
+      "originalLine": 2435
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "startWrapper",
+      "originalLine": 2453
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "mappedExit",
+      "originalLine": 2571
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "captureDiagnostics",
+      "originalLine": 3231
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "faultProperty",
+      "originalLine": 3729
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "propertyFaultHarness",
+      "originalLine": 3756
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/01-killed-bundle.js",
+      "name": "runPropertyFaultCase",
+      "originalLine": 3837
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/02-with-private.js",
+      "name": "withPrivateLintEnv",
+      "originalLine": 4976
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/02-with-private.js",
+      "name": "lintScriptArgv",
+      "originalLine": 5021
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "observeChild",
+      "originalLine": 5050
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "emitSpawnOrderingDiagnostic",
+      "originalLine": 5086
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "waitForControlDrain",
+      "originalLine": 5173
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "readReportedPid",
+      "originalLine": 5183
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "observationForPid",
+      "originalLine": 5191
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "assertGoneByEsrch",
+      "originalLine": 5196
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "writeLintChain",
+      "originalLine": 5212
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "lintGuard",
+      "originalLine": 5219
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "instrumentedLintOwner",
+      "originalLine": 5267
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "drainLintOwner",
+      "originalLine": 5372
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "drainOwnersVerified",
+      "originalLine": 5385
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "lintStubCommand",
+      "originalLine": 5734
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "freshModuleWithObservedSpawn",
+      "originalLine": 6085
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "freshLintParallelObservingSpawn",
+      "originalLine": 6124
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "freshLintThenTestObservingSpawn",
+      "originalLine": 6130
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "retainSettlement",
+      "originalLine": 6135
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "waitForProgressOrTerminal",
+      "originalLine": 6147
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "nativeDescendantSource",
+      "originalLine": 6162
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "nativeOrderingArgv",
+      "originalLine": 6186
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "runScriptOrderingCase",
+      "originalLine": 6234
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "runScriptRegistryEdgeDriver",
+      "originalLine": 6771
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "fixtureAcquireChannel",
+      "originalLine": 7190
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/03-wait-for.js",
+      "name": "queuedSiblingCase",
+      "originalLine": 7221
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "alwaysIdleBrokerOptions",
+      "originalLine": 7645
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "wrapPhysicalHandleFault",
+      "originalLine": 7667
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "releaseOriginHandles",
+      "originalLine": 7686
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "assertPrivateWorldDrained",
+      "originalLine": 7692
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "loadAdapterWithCapturedOwner",
+      "originalLine": 8017
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "adapterWorld",
+      "originalLine": 8078
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "adapterPaths",
+      "originalLine": 8093
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "adapterBaseEnv",
+      "originalLine": 8108
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "startAdapterRun",
+      "originalLine": 8114
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "makeControlledChildFactory",
+      "originalLine": 8126
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "adapterOwnerFixture",
+      "originalLine": 8210
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "adapterEntryRecords",
+      "originalLine": 8242
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "cleanupAdapterWorld",
+      "originalLine": 8261
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "cleanupAdapterWorlds",
+      "originalLine": 8299
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "privateGitEnv",
+      "originalLine": 8953
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "cacheAuthorityDriverSource",
+      "originalLine": 8981
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "gateProducerTestSource",
+      "originalLine": 9469
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "makeGateProducerWorld",
+      "originalLine": 9483
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "gateProducerAdapterOptions",
+      "originalLine": 9515
+    },
+    {
+      "file": "tests-integration/test-runner-adapter-spawn.test/parts/04-gate-producer.js",
+      "name": "gateProducerInvocation",
+      "originalLine": 9540
+    }
+  ],
+  "oversize": []
+}

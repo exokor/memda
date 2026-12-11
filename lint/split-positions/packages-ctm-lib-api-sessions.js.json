@@ -1,0 +1,556 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/sessions.js",
+  "planSha256": "a7e205cd05314ab8ae42347a5bbd48ac19d5c6ea719a2a918fe2976ddc379d35",
+  "files": {
+    "packages/ctm/lib/api/sessions/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:registerApiRoutes",
+          "lines": 46
+        },
+        {
+          "key": "const:remoteMachineCatalog",
+          "lines": 4
+        },
+        {
+          "key": "const:remoteSessionForward",
+          "lines": 1
+        },
+        {
+          "key": "const:workerAdmission",
+          "lines": 1
+        },
+        {
+          "key": "const:workerObservability",
+          "lines": 1
+        },
+        {
+          "key": "const:createWaitWatcherReadTail,WATCH_MODES",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveRuntimeGoalToken,equalToken",
+          "lines": 6
+        },
+        {
+          "key": "const:NEXT_STEPS,waitNextStep",
+          "lines": 1
+        },
+        {
+          "key": "const:leadHarnessType,capWaitMsForLead,leadWakeMode,waitWakeMode,codexWaitCarryOver,leadNextStep,callerLeadWake",
+          "lines": 3
+        },
+        {
+          "key": "const:serveNativeSubagentReview,resolveWorkerTranscriptTarget",
+          "lines": 1
+        },
+        {
+          "key": "const:normalizeAgentType",
+          "lines": 1
+        },
+        {
+          "key": "const:programRouteReasonRefusal",
+          "lines": 1
+        },
+        {
+          "key": "let:_deps",
+          "lines": 2
+        },
+        {
+          "key": "const:ACTIVE_SUBAGENT_LAUNCH_KINDS",
+          "lines": 8
+        },
+        {
+          "key": "const:WORKER_REPORT_TEXT_CAP_BYTES,isTerminalWorkerRow",
+          "lines": 9
+        },
+        {
+          "key": "const:_WORKER_ACK_STATUSES",
+          "lines": 10
+        },
+        {
+          "key": "const:_WORKER_TERMINAL_STATUSES",
+          "lines": 2
+        },
+        {
+          "key": "const:capWaitMs",
+          "lines": 8
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 17
+        },
+        {
+          "kind": "drop",
+          "ri": 18,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 19,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 21
+        }
+      ]
+    },
+    "packages/ctm/lib/api/sessions/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 134
+        },
+        {
+          "key": "fn:handleSessionsIntegrity",
+          "lines": 19
+        },
+        {
+          "key": "fn:handleSessionsIntegrityFix",
+          "lines": 12
+        },
+        {
+          "key": "fn:handleSessionsRelinkAudit",
+          "lines": 13
+        },
+        {
+          "key": "fn:handleSessionsRepoint",
+          "lines": 68
+        },
+        {
+          "key": "fn:handleSessionInterrupt",
+          "lines": 6
+        },
+        {
+          "key": "fn:handleSessionWorkflow",
+          "lines": 63
+        },
+        {
+          "key": "fn:requireRuntimeBearer",
+          "lines": 18
+        },
+        {
+          "key": "fn:handleDelegateSession",
+          "lines": 51
+        },
+        {
+          "key": "fn:handleDelegateAdmission",
+          "lines": 9
+        },
+        {
+          "key": "fn:_boundedLaunchToken",
+          "lines": 25
+        },
+        {
+          "key": "fn:projectNativeSubagentLaunch",
+          "lines": 26
+        },
+        {
+          "key": "fn:liveNativeSubagentLaunch",
+          "lines": 11
+        },
+        {
+          "key": "fn:handleDelegateParent",
+          "lines": 19
+        },
+        {
+          "key": "fn:parseWatchMode",
+          "lines": 9
+        },
+        {
+          "key": "fn:waitWatchWiring",
+          "lines": 18
+        },
+        {
+          "key": "fn:handleWorkerStatus",
+          "lines": 90
+        },
+        {
+          "key": "fn:handleWorkerStatusRead",
+          "lines": 37
+        },
+        {
+          "key": "fn:handleWorkersWait",
+          "lines": 156
+        },
+        {
+          "key": "fn:waitLeadNextStep",
+          "lines": 15
+        },
+        {
+          "key": "fn:waitStatusLabel",
+          "lines": 8
+        },
+        {
+          "key": "fn:workerStatusReadPayload",
+          "lines": 77
+        },
+        {
+          "key": "fn:handleSubmitPrompt",
+          "lines": 63
+        },
+        {
+          "key": "fn:handleWorkerResume",
+          "lines": 32
+        },
+        {
+          "key": "fn:handleWorkerStop",
+          "lines": 17
+        },
+        {
+          "key": "fn:sendLeadModelResult",
+          "lines": 9
+        },
+        {
+          "key": "fn:handleLeadModelSwitch",
+          "lines": 10
+        },
+        {
+          "key": "fn:handleLeadModelOptions",
+          "lines": 10
+        },
+        {
+          "key": "fn:handleLeadModelRequestRead",
+          "lines": 4
+        },
+        {
+          "key": "fn:handleLeadModelRequestCancel",
+          "lines": 4
+        },
+        {
+          "key": "fn:leadModelRoute",
+          "lines": 15
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        }
+      ]
+    },
+    "packages/ctm/lib/api/sessions/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:handleDelegateProbe",
+          "lines": 12
+        },
+        {
+          "key": "fn:handleNativeSubagentsClear",
+          "lines": 14
+        },
+        {
+          "key": "fn:handleWorkersRetire",
+          "lines": 57
+        },
+        {
+          "key": "fn:_sessionTranscriptReplicas",
+          "lines": 16
+        },
+        {
+          "key": "fn:_agentTranscriptFiles",
+          "lines": 12
+        },
+        {
+          "key": "fn:handleSessionTranscripts",
+          "lines": 34
+        },
+        {
+          "key": "fn:register",
+          "lines": 222
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        }
+      ]
+    }
+  }
+}

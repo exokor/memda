@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "file": "packages/ctm/lib/jsonl-structured-omission.js",
+      "scope": "rewriteJsonlOmitting",
+      "call": "open",
+      "arg": "path.dirname(filePath)",
+      "class": "read",
+      "keep": "in-place prompt-purge rewrite of a PLAIN transcript (temp file, rename, dir sync); requirePlainForWrite refuses any other state with restore_first before the first byte is touched"
+    },
+    {
+      "file": "packages/ctm/lib/jsonl-structured-omission.js",
+      "scope": "rewriteJsonlOmitting",
+      "call": "open",
+      "arg": "temp",
+      "class": "read",
+      "keep": "in-place prompt-purge rewrite of a PLAIN transcript (temp file, rename, dir sync); requirePlainForWrite refuses any other state with restore_first before the first byte is touched"
+    },
+    {
+      "file": "packages/ctm/lib/jsonl-structured-omission.js",
+      "scope": "rewriteJsonlOmitting",
+      "call": "rename",
+      "arg": "temp",
+      "class": "write",
+      "keep": "in-place prompt-purge rewrite of a PLAIN transcript (temp file, rename, dir sync); requirePlainForWrite refuses any other state with restore_first before the first byte is touched"
+    },
+    {
+      "file": "packages/ctm/lib/jsonl-structured-omission.js",
+      "scope": "rewriteJsonlOmitting",
+      "call": "rm",
+      "arg": "temp",
+      "class": "write",
+      "keep": "in-place prompt-purge rewrite of a PLAIN transcript (temp file, rename, dir sync); requirePlainForWrite refuses any other state with restore_first before the first byte is touched"
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "scope": "appendMetric",
+      "call": "appendFileSync",
+      "arg": "file",
+      "class": "write",
+      "keep": "landing-queue metrics log ($GIT_COMMON_DIR/landing/metrics/<date>.jsonl), the queue's own transition record; not a provider transcript, so transcript-source routing does not apply"
+    },
+    {
+      "file": "packages/ctm/lib/landing/queue/parts/02-main-red.js",
+      "scope": "refusalsToday",
+      "call": "readFileSync",
+      "arg": "path.join(metricsDir(root), name)",
+      "class": "read",
+      "keep": "landing-queue metrics log ($GIT_COMMON_DIR/landing/metrics/<date>.jsonl), read to count the day's submit refusals for land status; the queue's own record, not a provider transcript, so transcript-source routing does not apply"
+    },
+    {
+      "file": "packages/ctm/lib/resume-rung-probes.js",
+      "scope": "_statPlain",
+      "call": "stat",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "the resume ladder asks the plain file itself whether it exists (rung 1); an archive answer would hide the rung being probed"
+    },
+    {
+      "file": "packages/ctm/lib/session-file-resolver.js",
+      "scope": "resolveSessionFiles",
+      "call": "readdir",
+      "arg": "claudeProjectsDir",
+      "class": "dir",
+      "keep": "lists the project DIRECTORIES of ~/.claude/projects only; each transcript is then found by name through statTranscript"
+    },
+    {
+      "file": "packages/ctm/lib/session-identity-guard.js",
+      "scope": "agentRowGhostVerdict",
+      "call": "existsSync",
+      "arg": "jsonlPath",
+      "class": "stat",
+      "keep": "unlessFileExists asks whether the live file is still plain so the caller may re-home it; an archive is not re-homed"
+    },
+    {
+      "file": "packages/ctm/lib/session-status-runtime.js",
+      "scope": "readTranscriptBoundary",
+      "call": "open",
+      "arg": "filePath",
+      "class": "read",
+      "keep": "hook boundary of a LIVE turn: reads the tail of the file a running session is writing; an archived file has no live writer"
+    },
+    {
+      "file": "packages/ctm/lib/session-stream.js",
+      "scope": "_primeInitialCursor",
+      "call": "stat",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live tail stream: tracks a running session file; an archived file has no live writer"
+    },
+    {
+      "file": "packages/ctm/lib/session-stream.js",
+      "scope": "_rememberFileStat",
+      "call": "stat",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live tail stream: tracks a running session file; an archived file has no live writer"
+    },
+    {
+      "file": "packages/ctm/lib/session-stream.js",
+      "scope": "reconcile",
+      "call": "stat",
+      "arg": "st.jsonlPath",
+      "class": "stat",
+      "keep": "live tail stream: tracks a running session file; an archived file has no live writer"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "_appendPlain",
+      "call": "appendFile",
+      "arg": "filePath",
+      "class": "write",
+      "keep": "live writer: appends to the Memda session log after ensureMemdaTranscriptPlain proved it plain (restoring it first when archived)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "_appendRecordSync",
+      "call": "appendFileSync",
+      "arg": "filePath",
+      "class": "write",
+      "keep": "live writer: the env-flag sync append (CTM_TRANSCRIPT_ASYNC_APPEND=0) after assertLogNotArchivedSync refused any non-plain state"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "_appendRecordSync",
+      "call": "existsSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: the env-flag sync append offset of a log assertLogNotArchivedSync just proved plain or absent"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "_appendRecordSync",
+      "call": "statSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: the env-flag sync append offset of a log assertLogNotArchivedSync just proved plain or absent"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "_getAppendState",
+      "call": "statSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: seeds the append offset of the plain Memda log this process writes; an archived log's logical size is taken from the resolver first, and the write itself restores first (ensureMemdaTranscriptPlain)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "createSession",
+      "call": "existsSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: creates or resets the Memda session log after assertLogNotArchivedSync refused any archived state; the opener restores first (ensureMemdaTranscriptPlain)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "createSession",
+      "call": "existsSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: creates or resets the Memda session log after assertLogNotArchivedSync refused any archived state; the opener restores first (ensureMemdaTranscriptPlain)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "createSession",
+      "call": "statSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: creates or resets the Memda session log after assertLogNotArchivedSync refused any archived state; the opener restores first (ensureMemdaTranscriptPlain)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "createSession",
+      "call": "writeFileSync",
+      "arg": "filePath",
+      "class": "write",
+      "keep": "live writer: creates or resets the Memda session log after assertLogNotArchivedSync refused any archived state; the opener restores first (ensureMemdaTranscriptPlain)"
+    },
+    {
+      "file": "packages/ctm/lib/memda-transcript.js",
+      "scope": "queue",
+      "call": "statSync",
+      "arg": "filePath",
+      "class": "stat",
+      "keep": "live writer: reseeds the cached append offset after a failed append of the plain Memda log"
+    },
+    {
+      "file": "packages/ctm/workers/db-owner-worker/parts/01-sample-ingest.js",
+      "scope": "_agentSessionFileInfoForRestore",
+      "call": "readdirSync",
+      "arg": "claudeProjectsDir",
+      "class": "dir",
+      "keep": "lists project directories only; per-file lookups use statTranscript (see _statJsonlCandidate)"
+    },
+    {
+      "file": "packages/agent/coding/session-journal.js",
+      "scope": "openRecoveryTranscript",
+      "call": "openSync",
+      "arg": "resolvedPath",
+      "class": "read",
+      "keep": "security-verified plain open (O_NOFOLLOW, same-fd check, allowed-root check) of a crash-recovery transcript; an archived log answers MEMDA_JOURNAL_TRANSCRIPT_ARCHIVED, it is never read through this fd"
+    },
+    {
+      "file": "packages/agent/coding/session-journal.js",
+      "scope": "openRecoveryTranscript",
+      "call": "statSync",
+      "arg": "canonicalPath",
+      "class": "stat",
+      "keep": "second half of the verified-open same-file check against the fd just opened; plain files only"
+    },
+    {
+      "file": "packages/agent/coding/trajectory-action-selector.js",
+      "scope": "defaultActionMemoryFilesForEval",
+      "call": "existsSync",
+      "arg": "canonical",
+      "class": "stat",
+      "keep": "not a provider transcript: action-memory eval data file"
+    },
+    {
+      "file": "packages/agent/coding/workspace-replay.js",
+      "scope": "_appendRecord",
+      "call": "appendFile",
+      "arg": "transcriptPath",
+      "class": "write",
+      "keep": "live writer: appends to the session log this process owns, after ensureAppendable proved the log plain; an archived log is restored first or the append is refused"
+    },
+    {
+      "file": "packages/agent/coding/workspace-replay.js",
+      "scope": "_appendRecord",
+      "call": "stat",
+      "arg": "transcriptPath",
+      "class": "stat",
+      "keep": "live writer: the post-append stat of the plain log it just wrote (cursor size and inode)"
+    },
+    {
+      "file": "packages/agent/coding/workspace-replay.js",
+      "scope": "commitCompactionCheckpoint",
+      "call": "openSync",
+      "arg": "target",
+      "class": "read",
+      "keep": "live writer: the synchronous append+fsync of the compaction checkpoint under the transcript lock, after ensureAppendable proved the log plain"
+    },
+    {
+      "file": "packages/agent/coding/workspace-replay.js",
+      "scope": "commitCompactionCheckpoint",
+      "call": "stat",
+      "arg": "target",
+      "class": "stat",
+      "keep": "live writer: the post-append stat of the plain log it just wrote (cursor size and inode)"
+    },
+    {
+      "file": "packages/agent/scripts/smoke-coding-agent-jsonl.js",
+      "scope": "extractReplayCase",
+      "call": "readFileSync",
+      "arg": "jsonlPath",
+      "class": "read",
+      "keep": "developer smoke script: replays the JSONL file the operator names on the command line; never part of a running service"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "_writeLocal",
+      "call": "appendFileSync",
+      "arg": "LOCAL_LOG_PATH",
+      "class": "write",
+      "keep": "not a provider transcript: Memda's own local telemetry log (.jsonl by name only)"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "_writeLocal",
+      "call": "renameSync",
+      "arg": "LOCAL_LOG_PATH",
+      "class": "write",
+      "keep": "not a provider transcript: Memda's own local telemetry log rotation"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "_writeLocal",
+      "call": "statSync",
+      "arg": "LOCAL_LOG_PATH",
+      "class": "stat",
+      "keep": "not a provider transcript: Memda's own local telemetry log size check"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "drainCliLifecycleEvents",
+      "call": "existsSync",
+      "arg": "CLI_LIFECYCLE_PATH",
+      "class": "stat",
+      "keep": "not a provider transcript: Memda's CLI lifecycle event spool"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "drainCliLifecycleEvents",
+      "call": "readFileSync",
+      "arg": "CLI_LIFECYCLE_PATH",
+      "class": "read",
+      "keep": "not a provider transcript: Memda's CLI lifecycle event spool"
+    },
+    {
+      "file": "packages/agent/telemetry.js",
+      "scope": "drainCliLifecycleEvents",
+      "call": "unlinkSync",
+      "arg": "CLI_LIFECYCLE_PATH",
+      "class": "write",
+      "keep": "not a provider transcript: Memda's CLI lifecycle event spool"
+    }
+  ]
+}

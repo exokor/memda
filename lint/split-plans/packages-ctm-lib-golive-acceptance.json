@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/golive-acceptance.js",
+  "kind": "cjs",
+  "sourceSha256": "a0532c225f93eda4d56d53ea3348156ad9336516ac74da2383ae89d29110c0fe",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/golive-acceptance",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "redactSecrets",
+        "withTimeout",
+        "makeCheck",
+        "pass",
+        "fail",
+        "skipped",
+        "errMessage",
+        "doFetch",
+        "toWsUrl",
+        "defaultWsProbe",
+        "defaultAdminProbe",
+        "checkPublicUnauthApiRejected",
+        "checkPublicStaticBootstrapOk",
+        "checkPublicWsTicketRequired",
+        "checkInstanceIdentityMatch",
+        "checkScopedTokenLimits",
+        "checkRevocationClosesAccess",
+        "checkPrivatePathAlive",
+        "checkWanExposureScan",
+        "runGoliveAcceptance"
+      ],
+      "ranges": [
+        [
+          33,
+          58
+        ],
+        [
+          58,
+          91
+        ],
+        [
+          91,
+          99
+        ],
+        [
+          99,
+          103
+        ],
+        [
+          103,
+          107
+        ],
+        [
+          107,
+          111
+        ],
+        [
+          111,
+          115
+        ],
+        [
+          115,
+          132
+        ],
+        [
+          132,
+          142
+        ],
+        [
+          142,
+          227
+        ],
+        [
+          227,
+          232
+        ],
+        [
+          232,
+          267
+        ],
+        [
+          267,
+          287
+        ],
+        [
+          287,
+          318
+        ],
+        [
+          318,
+          347
+        ],
+        [
+          347,
+          388
+        ],
+        [
+          388,
+          411
+        ],
+        [
+          411,
+          431
+        ],
+        [
+          431,
+          454
+        ],
+        [
+          465,
+          502
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          22,
+          33
+        ],
+        [
+          454,
+          465
+        ],
+        [
+          502,
+          509
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "requiredCheckIdsFor",
+      "wanAcceptanceOutcome",
+      "acceptanceStepResult",
+      "CHECK_IDS",
+      "CHECKS"
+    ],
+    "pure": [
+      "http",
+      "https",
+      "crypto",
+      "DEFAULT_TIMEOUT_MS"
+    ],
+    "kinds": {
+      "http": "const",
+      "https": "const",
+      "crypto": "const",
+      "requiredCheckIdsFor": "const",
+      "wanAcceptanceOutcome": "const",
+      "acceptanceStepResult": "const",
+      "DEFAULT_TIMEOUT_MS": "const",
+      "CHECK_IDS": "const",
+      "CHECKS": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

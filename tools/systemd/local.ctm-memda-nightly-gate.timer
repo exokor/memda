@@ -1,0 +1,13 @@
+# The launchd job's RunAtLoad + StartInterval 1800. A tick ~2 min after the user
+# manager starts, then every 30 min after the previous tick; a missed or interrupted night is
+# caught up by the tick's own "is a night due?" decision, not by the timer (no OnCalendar).
+[Unit]
+Description=CTM/Memda nightly gate tick every 30 minutes
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=30min
+Unit=local.ctm-memda-nightly-gate.service
+
+[Install]
+WantedBy=timers.target

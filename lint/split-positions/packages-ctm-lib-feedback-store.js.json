@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/feedback-store.js",
+  "planSha256": "dae0464643f08196009e09bd57c613f65529d185b6aea56eeba3822db1ce65c7",
+  "files": {
+    "packages/ctm/lib/feedback-store/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:loadV2FeedbackMessages",
+          "lines": 4
+        },
+        {
+          "key": "const:VALID_TYPES",
+          "lines": 1
+        },
+        {
+          "key": "const:VALID_SEVERITIES",
+          "lines": 1
+        },
+        {
+          "key": "const:VALID_CONSENT",
+          "lines": 1
+        },
+        {
+          "key": "const:VALID_STATUS",
+          "lines": 1
+        },
+        {
+          "key": "const:VALID_INCLUDE",
+          "lines": 1
+        },
+        {
+          "key": "const:feedbackSchemaReady",
+          "lines": 1
+        },
+        {
+          "key": "let:_dbModule",
+          "lines": 16
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 25
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        }
+      ]
+    },
+    "packages/ctm/lib/feedback-store/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:registerDbModule",
+          "lines": 3
+        },
+        {
+          "key": "fn:_coreDb",
+          "lines": 8
+        },
+        {
+          "key": "fn:nowIso",
+          "lines": 4
+        },
+        {
+          "key": "fn:id",
+          "lines": 4
+        },
+        {
+          "key": "fn:cleanText",
+          "lines": 4
+        },
+        {
+          "key": "fn:cleanHtml",
+          "lines": 4
+        },
+        {
+          "key": "fn:cleanEnum",
+          "lines": 5
+        },
+        {
+          "key": "fn:normalizeConsent",
+          "lines": 5
+        },
+        {
+          "key": "fn:json",
+          "lines": 9
+        },
+        {
+          "key": "fn:stringify",
+          "lines": 4
+        },
+        {
+          "key": "fn:hashText",
+          "lines": 4
+        },
+        {
+          "key": "fn:ensureFeedbackSchema",
+          "lines": 100
+        },
+        {
+          "key": "fn:addEvent",
+          "lines": 5
+        },
+        {
+          "key": "fn:tableExists",
+          "lines": 4
+        },
+        {
+          "key": "fn:resolveSessionIdentity",
+          "lines": 45
+        },
+        {
+          "key": "fn:sessionConversationSourceIds",
+          "lines": 14
+        },
+        {
+          "key": "fn:placeholders",
+          "lines": 4
+        },
+        {
+          "key": "fn:pickSessionFacts",
+          "lines": 37
+        },
+        {
+          "key": "fn:normalizeInput",
+          "lines": 17
+        },
+        {
+          "key": "fn:createFeedbackDraft",
+          "lines": 20
+        },
+        {
+          "key": "fn:updateFeedback",
+          "lines": 20
+        },
+        {
+          "key": "fn:getFeedbackRow",
+          "lines": 5
+        },
+        {
+          "key": "fn:parseItem",
+          "lines": 11
+        },
+        {
+          "key": "fn:getFeedback",
+          "lines": 12
+        },
+        {
+          "key": "fn:addAttachment",
+          "lines": 27
+        },
+        {
+          "key": "fn:removeAttachment",
+          "lines": 7
+        },
+        {
+          "key": "fn:summarizeMessages",
+          "lines": 8
+        },
+        {
+          "key": "fn:messageContext",
+          "lines": 33
+        },
+        {
+          "key": "fn:scrollbackContext",
+          "lines": 14
+        },
+        {
+          "key": "fn:createContextCandidate",
+          "lines": 18
+        },
+        {
+          "key": "fn:buildContextCandidates",
+          "lines": 45
+        },
+        {
+          "key": "fn:refreshContextItems",
+          "lines": 36
+        },
+        {
+          "key": "fn:updateContextItems",
+          "lines": 18
+        },
+        {
+          "key": "fn:hasExpectedActual",
+          "lines": 5
+        },
+        {
+          "key": "fn:hasReproWords",
+          "lines": 4
+        },
+        {
+          "key": "fn:triageFeedback",
+          "lines": 62
+        },
+        {
+          "key": "fn:appendClarification",
+          "lines": 12
+        },
+        {
+          "key": "fn:includedContextItems",
+          "lines": 4
+        },
+        {
+          "key": "fn:attachmentManifest",
+          "lines": 11
+        },
+        {
+          "key": "fn:evidenceManifest",
+          "lines": 19
+        },
+        {
+          "key": "fn:buildMemdaPayload",
+          "lines": 34
+        },
+        {
+          "key": "fn:buildRemotePayload",
+          "lines": 34
+        },
+        {
+          "key": "fn:submitFeedback",
+          "lines": 14
+        },
+        {
+          "key": "fn:markMemdaResult",
+          "lines": 8
+        },
+        {
+          "key": "fn:markRemoteResult",
+          "lines": 12
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        }
+      ]
+    }
+  }
+}

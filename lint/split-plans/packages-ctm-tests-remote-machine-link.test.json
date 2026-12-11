@@ -1,0 +1,534 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/remote-machine-link.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          31,
+          58
+        ],
+        [
+          58,
+          106
+        ],
+        [
+          106,
+          140
+        ],
+        [
+          140,
+          165
+        ],
+        [
+          165,
+          201
+        ],
+        [
+          201,
+          242
+        ],
+        [
+          242,
+          270
+        ],
+        [
+          270,
+          299
+        ],
+        [
+          299,
+          340
+        ],
+        [
+          366,
+          392
+        ],
+        [
+          392,
+          423
+        ],
+        [
+          423,
+          475
+        ],
+        [
+          475,
+          499
+        ],
+        [
+          499,
+          543
+        ],
+        [
+          543,
+          582
+        ],
+        [
+          582,
+          595
+        ],
+        [
+          595,
+          619
+        ],
+        [
+          619,
+          638
+        ],
+        [
+          638,
+          669
+        ],
+        [
+          669,
+          708
+        ],
+        [
+          708,
+          757
+        ],
+        [
+          757,
+          811
+        ],
+        [
+          811,
+          858
+        ],
+        [
+          858,
+          879
+        ],
+        [
+          879,
+          897
+        ],
+        [
+          897,
+          923
+        ],
+        [
+          923,
+          953
+        ],
+        [
+          953,
+          969
+        ],
+        [
+          969,
+          980
+        ],
+        [
+          980,
+          981
+        ],
+        [
+          981,
+          982
+        ],
+        [
+          982,
+          984
+        ],
+        [
+          984,
+          985
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1009,
+          1022
+        ],
+        [
+          1022,
+          1026
+        ],
+        [
+          1026,
+          1064
+        ],
+        [
+          1064,
+          1088
+        ],
+        [
+          1088,
+          1098
+        ],
+        [
+          1098,
+          1120
+        ],
+        [
+          1120,
+          1136
+        ],
+        [
+          1136,
+          1159
+        ],
+        [
+          1159,
+          1177
+        ],
+        [
+          1177,
+          1195
+        ],
+        [
+          1195,
+          1215
+        ],
+        [
+          1215,
+          1236
+        ],
+        [
+          1236,
+          1257
+        ],
+        [
+          1257,
+          1269
+        ],
+        [
+          1269,
+          1293
+        ],
+        [
+          1293,
+          1326
+        ],
+        [
+          1326,
+          1357
+        ],
+        [
+          1357,
+          1369
+        ],
+        [
+          1369,
+          1372
+        ],
+        [
+          1372,
+          1373
+        ],
+        [
+          1389,
+          1408
+        ],
+        [
+          1408,
+          1430
+        ],
+        [
+          1430,
+          1463
+        ],
+        [
+          1463,
+          1481
+        ],
+        [
+          1481,
+          1506
+        ],
+        [
+          1506,
+          1528
+        ],
+        [
+          1528,
+          1547
+        ],
+        [
+          1547,
+          1563
+        ],
+        [
+          1563,
+          1578
+        ],
+        [
+          1620,
+          1642
+        ],
+        [
+          1642,
+          1668
+        ],
+        [
+          1668,
+          1700
+        ],
+        [
+          1700,
+          1720
+        ],
+        [
+          1720,
+          1732
+        ],
+        [
+          1732,
+          1751
+        ],
+        [
+          1751,
+          1780
+        ],
+        [
+          1825,
+          1829
+        ],
+        [
+          1829,
+          1879
+        ],
+        [
+          1879,
+          1923
+        ],
+        [
+          1923,
+          1952
+        ],
+        [
+          1952,
+          1985
+        ],
+        [
+          1985,
+          2010
+        ],
+        [
+          2010,
+          2034
+        ],
+        [
+          2062,
+          2083
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          2083,
+          2104
+        ],
+        [
+          2104,
+          2132
+        ],
+        [
+          2132,
+          2155
+        ],
+        [
+          2155,
+          2174
+        ],
+        [
+          2174,
+          2190
+        ],
+        [
+          2190,
+          2210
+        ],
+        [
+          2210,
+          2228
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/remote-machine-link.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "validV2",
+      "id": "01-valid-v2",
+      "names": [
+        "validV2Frame",
+        "wp6Machine",
+        "makeCatalogHarness",
+        "fenceDeps",
+        "fenceCounters",
+        "helloWithGeneration",
+        "hubClaim",
+        "hubResizeV2",
+        "viewerLinkWithGeneration",
+        "clockHarness",
+        "reportingCtx",
+        "throwingCtx",
+        "undeliveredHarness",
+        "twoSessionViewers"
+      ],
+      "ranges": [
+        [
+          340,
+          366
+        ],
+        [
+          985,
+          989
+        ],
+        [
+          989,
+          1009
+        ],
+        [
+          1373,
+          1385
+        ],
+        [
+          1385,
+          1389
+        ],
+        [
+          1578,
+          1583
+        ],
+        [
+          1583,
+          1599
+        ],
+        [
+          1599,
+          1607
+        ],
+        [
+          1607,
+          1620
+        ],
+        [
+          1780,
+          1804
+        ],
+        [
+          1804,
+          1811
+        ],
+        [
+          1811,
+          1818
+        ],
+        [
+          1818,
+          1825
+        ],
+        [
+          2034,
+          2062
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "0d990fbe065ac6c76dca6b973ed742443e5c09aedcecc359bf6f38c9ec8a8741",
+  "state": {
+    "bound": [
+      "test",
+      "describe",
+      "before",
+      "after",
+      "link",
+      "BOX",
+      "BOX_URL",
+      "FakeBoxSocket",
+      "makeDeps",
+      "fakeCtx",
+      "readyLink",
+      "fakeRes",
+      "catalog",
+      "REPO_ROOT",
+      "BOX_REPLY_PINS",
+      "BOX_REPLY_SOURCES",
+      "NON_FRAME"
+    ],
+    "kinds": {
+      "BOX": "const",
+      "BOX6": "const",
+      "BOX_GEN": "const",
+      "BOX_OTHER": "const",
+      "BOX_REPLY_PINS": "const",
+      "BOX_REPLY_SOURCES": "const",
+      "BOX_URL": "const",
+      "FakeBoxSocket": "const",
+      "HUB": "const",
+      "HUB_PRIOR": "const",
+      "NON_FRAME": "const",
+      "REPO_ROOT": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "catalog": "const",
+      "describe": "const",
+      "fakeCtx": "const",
+      "fakeRes": "const",
+      "fs": "const",
+      "link": "const",
+      "makeDeps": "const",
+      "path": "const",
+      "readyLink": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "BOX6",
+      "HUB",
+      "HUB_PRIOR",
+      "BOX_OTHER",
+      "BOX_GEN"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

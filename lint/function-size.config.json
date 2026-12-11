@@ -1,0 +1,19 @@
+{
+  "roots": [
+    "packages",
+    "tools"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "test-fixtures",
+    "vendor",
+    "*.test.js",
+    "*.spec.js",
+    "*.min.js"
+  ],
+  "limit": 200,
+  "baselinePath": "function-size-baseline.json"
+}

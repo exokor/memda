@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "contracts": [
+    {
+      "id": "ctm-file-size-freeze-ledger",
+      "component": "ctm",
+      "inputs": [
+        "packages/ctm/lint/file-size-freeze.json"
+      ],
+      "tests": [],
+      "ownsPhase": {
+        "phase": "ctm-lint",
+        "kind": "lint"
+      },
+      "lane": "ctm-lint",
+      "command": "cd packages/ctm && npm run lint"
+    },
+    {
+      "id": "ctm-served-shell",
+      "repairCoverage": "full-release-obligation",
+      "component": "ctm-browser",
+      "inputs": [
+        "packages/ctm/public/index.html",
+        "packages/ctm/public/**/*.css",
+        "packages/ctm/public/**/*.js",
+        "packages/ctm/workers/**/*.js",
+        "packages/ctm/lib/history-*.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/rendering/**/*.spec.js"
+      ],
+      "lane": "browser",
+      "command": "cd packages/ctm && npm run test:render"
+    },
+    {
+      "id": "ctm-terminal-wheel-repair",
+      "component": "ctm-browser",
+      "inputs": [
+        "packages/ctm/public/js/state-sync-client.js",
+        "packages/ctm/public/js/terminal-wheel.js",
+        "packages/ctm/public/js/history-app-seam.js",
+        "packages/ctm/public/js/state-sync-client/**/*.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/rendering/scenarios/claude-composer-wheel-routing.spec.js",
+        "packages/ctm/tests/rendering/scenarios/tui-wheel-down-unstrand.spec.js",
+        "packages/ctm/tests/rendering/scenarios/terminal-scroll-native-first.spec.js"
+      ],
+      "lane": "browser",
+      "command": "cd packages/ctm && npm run test:render"
+    },
+    {
+      "id": "ctm-approval-attention-repair",
+      "component": "ctm-browser",
+      "inputs": [
+        "packages/ctm/public/js/app/approvals-ui.js",
+        "packages/ctm/public/js/core/session-selectors.js",
+        "packages/ctm/lib/approval-attention-state.js",
+        "packages/ctm/lib/approval-attention-runtime.js",
+        "packages/ctm/public/js/app/approvals-ui/**/*.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/rendering/scenarios/approval-delivery-blocked.spec.js",
+        "packages/ctm/tests/rendering/scenarios/approval-intervention-chip.spec.js",
+        "packages/ctm/tests/rendering/scenarios/approval-manual-review-hold.spec.js"
+      ],
+      "lane": "browser",
+      "command": "cd packages/ctm && npm run test:render"
+    },
+    {
+      "id": "ctm-server-entry",
+      "component": "ctm-server",
+      "inputs": [
+        "packages/ctm/server.js",
+        "packages/ctm/workers/**/*.js",
+        "packages/ctm/server/**/*.js"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/**/*.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js --tier integration"
+    },
+    {
+      "id": "ctm-main-thread-lint-exemptions",
+      "component": "ctm",
+      "inputs": [
+        "packages/ctm/lib/main-thread-lint-exemptions.json"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/main-thread-lint.test.js",
+        "packages/ctm/tests-integration/main-thread-db-burndown.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js --tier integration"
+    },
+    {
+      "id": "ctm-surviving-owner-recovery",
+      "component": "ctm",
+      "inputs": [
+        "packages/ctm/bin/process-birth-reader.py",
+        "packages/ctm/bin/recover-surviving-owner.js",
+        "packages/ctm/lib/process-birth.js",
+        "packages/ctm/lib/recovery-*.js",
+        "packages/ctm/lib/surviving-owner-*.js",
+        "packages/ctm/tests/helpers/recovery-authority-barrier-host.js",
+        "packages/ctm/tests/helpers/recovery-controller.js",
+        "packages/ctm/tests/helpers/recovery-legacy-host.js"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/host-adoption-gate.test.js",
+        "packages/ctm/tests-integration/host-socket-protocol.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests-integration/host-adoption-gate.test.js tests-integration/host-socket-protocol.test.js"
+    },
+    {
+      "id": "ctm-native-legacy-cell",
+      "component": "ctm",
+      "inputs": [
+        "packages/ctm/lib/native/legacy-cell-reader.c",
+        "packages/ctm/tests/helpers/legacy-cell-native-harness.c",
+        "packages/ctm/tests/helpers/legacy-cell-native.js",
+        "packages/ctm/tests-integration/read-pool-output-bound.test.js"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/read-pool-output-bound.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests-integration/read-pool-output-bound.test.js"
+    },
+    {
+      "id": "memda-runtime-entry",
+      "component": "memda-runtime",
+      "inputs": [
+        "packages/agent/loops/**/*.js",
+        "packages/agent/workers/**/*.js",
+        "packages/agent/bin/**/*.js"
+      ],
+      "tests": [
+        "packages/agent/tests-integration/**/*.test.js"
+      ],
+      "lane": "memda-integration",
+      "command": "cd packages/agent && node tests/run-hermetic.js --tier integration"
+    },
+    {
+      "id": "root-test-hygiene-fixtures",
+      "component": "root-test-hygiene",
+      "inputs": [
+        "tests/fixtures/hygiene/**"
+      ],
+      "tests": [
+        "tests/test-hygiene-lint.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/test-hygiene-lint.test.js"
+    },
+    {
+      "id": "no-routing-policy",
+      "component": "root-test-hygiene",
+      "inputs": [
+        "tests/no-routing-policy.test.js",
+        "packages/shared/code-owner.js",
+        "packages/ctm/bin/repo-scope-hook.js",
+        "packages/agent/lib/code-owner-mcp-tools.js",
+        "tools/code-owner.js"
+      ],
+      "tests": [
+        "tests/no-routing-policy.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/no-routing-policy.test.js"
+    },
+    {
+      "id": "ctm-terminal-runtime-node-contract",
+      "component": "ctm-terminal",
+      "inputs": [
+        "packages/ctm/public/index.html",
+        "packages/ctm/public/js/terminal/runtime-*.js",
+        "packages/ctm/public/js/core/session-commands.js",
+        "packages/ctm/public/js/core/session-selectors.js",
+        "packages/ctm/public/js/dashboard-client-function-order.json",
+        "packages/ctm/public/js/index/**/*.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/terminal-bootstrap-client-wiring.test.js",
+        "packages/ctm/tests/terminal-marker-buffer-probe.test.js"
+      ],
+      "lane": "ctm-unit",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/terminal-bootstrap-client-wiring.test.js tests/terminal-marker-buffer-probe.test.js"
+    },
+    {
+      "id": "ctm-worker-trial-shell",
+      "component": "ctm-worker",
+      "inputs": [
+        "packages/ctm/bin/worker-trial.sh"
+      ],
+      "tests": [
+        "packages/ctm/tests/worker-trial-runner.test.js",
+        "packages/ctm/tests-integration/worker-trial-runner.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/worker-trial-runner.test.js tests-integration/worker-trial-runner.test.js"
+    },
+    {
+      "id": "ctm-route-golden-contract",
+      "component": "ctm-routes",
+      "inputs": [
+        "packages/ctm/lint/route-golden.json"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/api-router-parity.test.js",
+        "packages/ctm/tests-integration/wp2-gate-meta.test.js",
+        "packages/ctm/tests-integration/round3-target-lint.test.js",
+        "packages/ctm/tests-integration/api-skills-install-cli.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests-integration/api-router-parity.test.js tests-integration/wp2-gate-meta.test.js tests-integration/round3-target-lint.test.js tests-integration/api-skills-install-cli.test.js"
+    },
+    {
+      "id": "worker-delegate-template-version",
+      "component": "worker-skills",
+      "inputs": [
+        "packages/agent/skills/_templates/delegate-worker/VERSION",
+        "packages/agent/skills/_templates/delegate-worker/templates/**",
+        "packages/agent/skills/_templates/delegate-worker/released-sha256.json",
+        "packages/agent/skills/_templates/fleet-sync/VERSION",
+        "packages/agent/skills/_templates/fleet-sync/templates/**",
+        "packages/agent/skills/_templates/fleet-sync/released-sha256.json",
+        "tools/delegate-skill-released-hashes.js"
+      ],
+      "tests": [
+        "packages/agent/tests-integration/delegate-skill-templates.test.js",
+        "packages/ctm/tests/coding-cli-skill-installer.test.js",
+        "packages/ctm/tests-integration/api-skills-install-cli.test.js"
+      ],
+      "lane": "worker-skills",
+      "command": "cd packages/agent && node tests/run-hermetic.js tests-integration/delegate-skill-templates.test.js"
+    },
+    {
+      "id": "memda-main-loop-exemption-contract",
+      "component": "memda-runtime",
+      "inputs": [
+        "packages/agent/config/main-loop-exemptions.json"
+      ],
+      "tests": [
+        "packages/agent/tests-integration/main-loop-static-contract.test.js",
+        "packages/agent/tests-integration/telemetry-process-client.test.js",
+        "packages/agent/tests-integration/chat-conversation-api.test.js"
+      ],
+      "lane": "memda-integration",
+      "command": "cd packages/agent && node tests/run-hermetic.js tests-integration/main-loop-static-contract.test.js tests-integration/telemetry-process-client.test.js tests-integration/chat-conversation-api.test.js"
+    },
+    {
+      "id": "ctm-test-group-metadata",
+      "component": "test-runner",
+      "inputs": [
+        "packages/ctm/tests/test-groups.json"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/group-membership-drift.test.js",
+        "tests/test-runner-adapter.test.js",
+        "tests-integration/test-gate-red-attribution.test.js",
+        "tests-integration/test-impact-graph.test.js",
+        "tests/classify-test-groups.test.js",
+        "tests/test-bundle-contamination-meta.test.js",
+        "tests-integration/test-process-launcher.01.test.js",
+        "tests-integration/test-process-launcher.02.test.js",
+        "tests-integration/test-process-launcher.03.test.js",
+        "tests-integration/test-process-launcher.04.test.js",
+        "tests-integration/test-process-launcher.05.test.js",
+        "tests-integration/test-process-launcher.06.test.js",
+        "tests-integration/test-process-launcher.07.test.js",
+        "tests-integration/test-process-launcher.08.test.js",
+        "tests-integration/test-process-launcher.09.test.js",
+        "tests-integration/test-process-launcher.10.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/classify-test-groups.test.js"
+    },
+    {
+      "id": "capability-census-metadata",
+      "component": "release-contracts",
+      "inputs": [
+        "tests/fixtures/capability-entrypoints.json"
+      ],
+      "tests": [
+        "tests/capability-census.test.js",
+        "tests/capability-manifest-lint.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/capability-census.test.js tests/capability-manifest-lint.test.js"
+    },
+    {
+      "id": "test-plan-ownership-metadata",
+      "component": "test-planner",
+      "inputs": [
+        "tests/test-contracts.json",
+        "tests/dynamic-requires.json"
+      ],
+      "tests": [
+        "tests-integration/test-impact-graph.test.js",
+        "tests-integration/test-gate-summary.test.js",
+        "tests-integration/test-gate-classes.test.js",
+        "tests-integration/deflake-source-integrity.test.js",
+        "tests-integration/deflake-lifecycle-evidence.test.js",
+        "tests-integration/test-gate-red-attribution.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests-integration/test-impact-graph.test.js"
+    },
+    {
+      "id": "test-file-count-baselines",
+      "component": "test-file-count-lint",
+      "inputs": [
+        "packages/ctm/lint/test-file-count-baseline.json",
+        "packages/agent/lint/test-file-count-baseline.json"
+      ],
+      "tests": [
+        "tests-integration/test-file-count-lint.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js --phase test-file-count-contract -- node --test tests-integration/test-file-count-lint.test.js"
+    },
+    {
+      "id": "platform-skip-manifests",
+      "component": "platform-skips",
+      "inputs": [
+        "tests/platform-skips.json",
+        "packages/ctm/tests/platform-skips.json",
+        "packages/agent/tests/platform-skips.json"
+      ],
+      "tests": [
+        "tests-integration/platform-skips.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js --phase platform-skip-contract -- node --test tests-integration/platform-skips.test.js"
+    },
+    {
+      "id": "ctm-file-size-baseline",
+      "component": "ctm-file-size-lint",
+      "inputs": [
+        "packages/ctm/lint/file-size-baseline.json"
+      ],
+      "tests": [
+        "packages/ctm/tests/composer-row-divergence.test.js"
+      ],
+      "lane": "ctm-unit",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/composer-row-divergence.test.js"
+    },
+    {
+      "id": "ctm-worker-display-fixtures",
+      "component": "ctm-worker",
+      "inputs": [
+        "packages/ctm/tests/fixtures/worker-stream/**"
+      ],
+      "tests": [
+        "packages/ctm/tests/worker-display.test.js"
+      ],
+      "lane": "ctm-unit",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/worker-display.test.js"
+    },
+    {
+      "id": "doc-commit-provenance-ctm",
+      "component": "doc-status",
+      "inputs": [
+        "tools/doc-commit-provenance.js",
+        "tools/doc-status-lint.js"
+      ],
+      "tests": [
+        "packages/ctm/tests-integration/doc-status-lint.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests-integration/doc-status-lint.test.js"
+    },
+    {
+      "id": "doc-commit-provenance-root",
+      "component": "doc-status",
+      "inputs": [
+        "tools/doc-commit-provenance.js",
+        "tools/doc-status-lint.js"
+      ],
+      "tests": [
+        "tests-integration/test-gate-classes.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js --phase doc-provenance -- node --test tests-integration/test-gate-classes.test.js"
+    },
+    {
+      "id": "ctm-release-schema-ladder-pin",
+      "component": "ctm",
+      "inputs": [
+        "packages/shared/release-schema.json"
+      ],
+      "tests": [
+        "packages/ctm/tests/migration-schema-ahead.test.js"
+      ],
+      "lane": "ctm-unit",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/migration-schema-ahead.test.js"
+    },
+    {
+      "id": "memda-release-schema-ladder-pin",
+      "component": "memda-runtime",
+      "inputs": [
+        "packages/shared/release-schema.json"
+      ],
+      "tests": [
+        "packages/agent/tests/brain-migrations-module.test.js",
+        "packages/agent/tests/db-migration-runner-mirror.test.js"
+      ],
+      "lane": "memda-unit",
+      "command": "cd packages/agent && node tests/run-hermetic.js tests/brain-migrations-module.test.js tests/db-migration-runner-mirror.test.js"
+    },
+    {
+      "id": "mcp-tool-registry-census",
+      "component": "mcp-tool-registry",
+      "inputs": [
+        "packages/shared/plugin-host/hook-contributions.js",
+        "packages/ctm/bin/plugin-hook.js",
+        "packages/agent/lib/program-tools.js",
+        "packages/agent/lib/program-grant-tools.js",
+        "packages/agent/lib/session-ask-tools.js",
+        "packages/agent/lib/owner-question-tools.js",
+        "packages/agent/lib/agent-memory-tools.js",
+        "packages/agent/lib/landing-mcp-tools.js",
+        "packages/agent/lib/github-mcp-tools.js",
+        "packages/agent/lib/owner-presence-mcp-tools.js",
+        "packages/agent/mcp-tool-annotations.js",
+        "packages/agent/mcp-tool-registry.js",
+        "packages/agent/mcp-contract.js",
+        "packages/agent/mcp-contract/**",
+        "packages/ctm/lib/mcp-risk.js",
+        "packages/installer/lib/brand.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/mcp-risk.test.js",
+        "tests/migrate-mcp-token-registry.test.js",
+        "packages/agent/tests/mcp-contract-annotations.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/migrate-mcp-token-registry.test.js packages/ctm/tests/mcp-risk.test.js packages/agent/tests/mcp-contract-annotations.test.js"
+    },
+    {
+      "id": "feature-manifest-regeneration",
+      "component": "feature-manifest",
+      "inputs": [
+        "packages/ctm/lib/feature-manifest.js",
+        "packages/agent/lib/feature-manifest.js",
+        "tools/generate-feature-manifest.js",
+        "tools/lib-feature-manifest-overrides.js"
+      ],
+      "tests": [
+        "tests/generate-feature-manifest.test.js"
+      ],
+      "lane": "root",
+      "command": "node tools/with-test-slots.js -- node --test tests/generate-feature-manifest.test.js"
+    },
+    {
+      "id": "phone-offline-shell-precache",
+      "component": "ctm-browser",
+      "inputs": [
+        "packages/ctm/public/m/index.html",
+        "packages/ctm/public/m/sw.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/mobile-machines-reach-badge.test.js"
+      ],
+      "lane": "ctm-unit",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/mobile-machines-reach-badge.test.js"
+    },
+    {
+      "id": "ctm-before-edit-guard-missing-loud",
+      "component": "ctm-agent-hooks",
+      "inputs": [
+        "packages/ctm/lib/agent-presets.js",
+        "packages/ctm/lib/agent-hooks-installer/parts/01-functions.js",
+        "packages/ctm/lib/agent-hooks-installer/init/01.js",
+        "packages/ctm/lib/agent-hooks-codex-toml.js",
+        "packages/ctm/lib/agent-hooks-codex-workspace.js"
+      ],
+      "tests": [
+        "packages/ctm/tests/before-edit-guard-missing.test.js",
+        "packages/ctm/tests-integration/agent-hooks-installer.test.js"
+      ],
+      "lane": "ctm-integration",
+      "command": "cd packages/ctm && node bin/run-test-suite.js tests/before-edit-guard-missing.test.js tests-integration/agent-hooks-installer.test.js"
+    }
+  ]
+}

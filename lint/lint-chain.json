@@ -1,0 +1,37 @@
+{
+  "scripts": [
+    [
+      "node",
+      "tools/file-size-lint.js",
+      "--config",
+      "lint/file-size.config.json"
+    ],
+    [
+      "node",
+      "tools/function-size-lint.js",
+      "--config",
+      "lint/function-size.config.json"
+    ],
+    [
+      "node",
+      "tools/machine-label-lint.js",
+      "--config",
+      "lint/machine-label.config.json"
+    ],
+    [
+      "node",
+      "tools/chrome-keychain-lint.js"
+    ],
+    [
+      "node",
+      "tools/real-life-lint.js",
+      "--tree"
+    ],
+    [
+      "node",
+      "tools/design-tag-lint.js",
+      "--config",
+      "lint/design-tag.config.json"
+    ]
+  ]
+}

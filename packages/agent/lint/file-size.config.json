@@ -1,0 +1,50 @@
+{
+  "roots": [
+    ".",
+    "lib",
+    "coding",
+    "llm",
+    "tools",
+    "http",
+    "loops",
+    "memory",
+    "workers",
+    "routing",
+    "chat",
+    "conversation",
+    "context",
+    "runtime"
+  ],
+  "include": [
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.html"
+  ],
+  "exclude": [
+    "node_modules",
+    "docs",
+    "skills/_bundled",
+    "*.min.js"
+  ],
+  "maxFileLines": 1500,
+  "baselinePath": "file-size-baseline.json",
+  "freezePath": "file-size-freeze.json",
+  "frozenFunctions": [
+    {
+      "file": "api-memda/1-brain.js",
+      "name": "handleMemdaApi",
+      "startPattern": "^function handleMemdaApi\\("
+    },
+    {
+      "file": "coding-orchestrator/3-try-harvest-gws-sheets-invento.js",
+      "name": "runAgentLoopInternal",
+      "startPattern": "^async function runAgentLoopInternal\\("
+    },
+    {
+      "file": "brain/schema.js",
+      "name": "createTables",
+      "startPattern": "^function createTables\\("
+    }
+  ]
+}

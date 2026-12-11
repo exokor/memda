@@ -1,0 +1,22 @@
+{
+  "id": "zai",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Z.AI GLM OpenAI-compatible API",
+  "entry": "./zai.js",
+  "factoryExport": "createZaiProvider",
+  "label": "Z.AI",
+  "defaultModel": "glm-5.2",
+  "modelPrefixes": ["glm-"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": true,
+    "thinking": true,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["ZAI_API_KEY"]
+  }
+}

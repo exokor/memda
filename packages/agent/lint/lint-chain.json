@@ -1,0 +1,440 @@
+{
+  "scripts": [
+    [
+      "node",
+      "../../tools/silent-catch-lint.js",
+      "--config",
+      "lint/silent-catch.config.json"
+    ],
+    [
+      "node",
+      "../../tools/test-timing-lint.js",
+      "--project-root",
+      ".",
+      "--baseline",
+      "lint/test-timing-baseline.json"
+    ],
+    [
+      "node",
+      "bin/sse-sender-lint.js"
+    ],
+    [
+      "node",
+      "bin/outbound-send-lint.js"
+    ],
+    [
+      "node",
+      "bin/shell-deny-lint.js"
+    ],
+    [
+      "node",
+      "bin/zero-work-verdict-lint.js"
+    ],
+    [
+      "node",
+      "bin/verification-polarity-lint.js"
+    ],
+    [
+      "node",
+      "bin/agent-run-truth-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/file-size-lint.js",
+      "--config",
+      "lint/file-size.config.json"
+    ],
+    [
+      "node",
+      "../../tools/flag-lint.js",
+      "--config",
+      "lint/flag-read.config.json"
+    ],
+    [
+      "node",
+      "../../tools/ddl-outside-runner-lint.js",
+      "--config",
+      "lint/ddl-outside-runner.config.json"
+    ],
+    [
+      "node",
+      "bin/browser-open-lint.js",
+      "--config",
+      "lint/browser-open.config.json"
+    ],
+    [
+      "node",
+      "../../tools/tier-placement-lint.js",
+      "--config",
+      "lint/test-tier.config.json"
+    ],
+    [
+      "node",
+      "../../tools/env-mutation-lint.js",
+      "--config",
+      "lint/test-env-mutation.config.json"
+    ],
+    [
+      "node",
+      "../../tools/flag-registry-lint.js",
+      "--config",
+      "lint/feature-registry.config.json"
+    ],
+    [
+      "node",
+      "bin/bare-initdb-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/dependency-lint.js",
+      "--config",
+      "lint/dependency-rules.json"
+    ],
+    [
+      "node",
+      "../../tools/capability-manifest-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/test-hygiene-lint.js",
+      "--config",
+      "lint/test-hygiene.config.json"
+    ],
+    [
+      "node",
+      "../../tools/source-pin-lint.js",
+      "--config",
+      "lint/source-pins.json"
+    ],
+    [
+      "node",
+      "../../tools/test-file-count-lint.js",
+      "--config",
+      "lint/test-file-count-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/style-literals-lint.js",
+      "--config",
+      "lint/style-literals.config.json"
+    ],
+    [
+      "node",
+      "../../tools/dynamic-require-lint.js"
+    ],
+    [
+      "node",
+      "scripts/check-single-transcript-ingestor.js"
+    ],
+    [
+      "node",
+      "../../tools/routing-authority-lint.js",
+      "--config",
+      "lint/routing-authority.config.json"
+    ],
+    [
+      "node",
+      "../../tools/layout-literal-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/exemption-expiry-lint.js",
+      "--project",
+      "packages/agent",
+      "--warn-only"
+    ],
+    [
+      "node",
+      "../../tools/egress-proxy-lint.js",
+      "--root",
+      "../..",
+      "--baseline",
+      "../../lint/egress-proxy-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/design-tag-lint.js",
+      "--config",
+      "../../lint/design-tag.config.json"
+    ]
+  ],
+  "entries": {
+    "node ../../tools/silent-catch-lint.js --config lint/silent-catch.config.json": {
+      "remedy": "Give the catch/rejection tail a disposition -- RETHROW, HANDLE, REPORT, or a narrowly justified `/* expected: <reason> */`. The per-file count only shrinks: removal is written with `--ratchet` in its own isolated commit, never by adding to the baseline by hand.",
+      "inputs": [
+        "packages/shared/storage/**",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/test-timing-lint.js --project-root . --baseline lint/test-timing-baseline.json": {
+      "remedy": "Wait on a condition (bin/wait-for.js `waitFor`, default hang guard) or fake/inject the clock (mock.timers or an injected clock option) instead of sleeping, busy-waiting or asserting on a measured duration. Each site prints its own `fix:` line; the ceiling only lowers (`--write-baseline`, its own isolated commit).",
+      "inputs": [
+        "packages/agent/lint/*",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "packages/agent/tests/**"
+      ]
+    },
+    "node bin/sse-sender-lint.js": {
+      "remedy": "Write SSE events through lib/sse-sender.js instead of a hand-rolled `res.write('data: ...')` writer in memda source.",
+      "inputs": [
+        "packages/agent/**"
+      ]
+    },
+    "node bin/outbound-send-lint.js": {
+      "remedy": "Route the outward action through the one door (actions/senders/*): no direct callSlackMcp('slack_send_message'), 'chat.postMessage', sendMail/sendMailReply/createCalendarEvent/createReminder/sendNotification/sendSms call, or require(...'actions/senders') outside the documented exemptions.",
+      "inputs": [
+        "packages/agent/**"
+      ]
+    },
+    "node bin/shell-deny-lint.js": {
+      "remedy": "Handle the structured denial instead of a bare one: no bare `!analysis.allowed` denial or bare `analysis.denied` throw/return -- raise the MEMDA_SHELL_DESTRUCTIVE_ASK / MEMDA_SHELL_FORBIDDEN envelope.",
+      "inputs": [
+        "packages/agent/coding/*",
+        "packages/agent/tools/*"
+      ]
+    },
+    "node bin/zero-work-verdict-lint.js": {
+      "remedy": "Make the verdict path read the tool-call ledger (`collectToolCalls(...)`/`toolCallCount`) inside the function that returns the `status:` object, or add a reasoned allow-list entry in lint/zero-work-verdict.config.json -- whose ceiling may only decrease.",
+      "inputs": [
+        "packages/agent/coding/*",
+        "packages/agent/lint/*"
+      ]
+    },
+    "node bin/verification-polarity-lint.js": {
+      "remedy": "Keep absence from becoming a verdict: no `|| 'verified'`-style fallback into a positive outcome, no 'unknown' inside POSITIVE_OUTCOMES, and keep the watched files and symbols present -- a moved target must fail loudly, never pass vacuously.",
+      "inputs": [
+        "packages/agent/coding/**"
+      ]
+    },
+    "node bin/agent-run-truth-lint.js": {
+      "remedy": "Keep packages/agent/lint/agent-run-truth.json honest: every required integrity key and the runtime policy's scenario classes must be present (and no unknown ones), and no time-only cutover field (daysElapsed/readyAfterDays/timeOnlyCutover/readyAfterMs) may appear -- the runtime owns the contract, this manifest mirrors it.",
+      "inputs": [
+        "packages/agent/lint/*"
+      ]
+    },
+    "node ../../tools/file-size-lint.js --config lint/file-size.config.json": {
+      "remedy": "Shrink the file or function below its frozen size -- split it with tools/split-file.js or extract a helper. `--update-baseline`/`--write-freeze` only lower a value and belong in their own isolated commit; a file over config.maxFileLines needs a freeze-ledger entry, never a hand-edited baseline.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/flag-lint.js --config lint/flag-read.config.json": {
+      "remedy": "Read the flag through lib/env-flags.js (`boolFlag`/`strFlag`) instead of a raw `process.env.CTM_*`/`MEMDA_*` read. The baseline only shrinks (`--update-baseline`, its own isolated commit).",
+      "inputs": [
+        "packages/shared/storage/**",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/ddl-outside-runner-lint.js --config lint/ddl-outside-runner.config.json": {
+      "remedy": "Move the DDL into the sanctioned runner (lib/migrations/) or the config's allowed locations. A new raw DDL site is not covered by `--write-baseline`, which only lowers a ceiling in its own isolated commit.",
+      "inputs": [
+        "packages/agent/**"
+      ]
+    },
+    "node bin/browser-open-lint.js --config lint/browser-open.config.json": {
+      "remedy": "Route the browser open behind the permission gate instead of a bare `open`/`xdg-open`/osascript 'open location' spawn; the per-file ceilings are frozen and only lower (`--ratchet`, in its own isolated commit).",
+      "inputs": [
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/tier-placement-lint.js --config lint/test-tier.config.json": {
+      "remedy": "Move the test file into the tier tools/classify-test-tier.js names (tests-integration/ or tests-e2e/), and sanitize every git spawn with sanitizedGitEnv() (bin/git-test-env.js) -- the git-spawn rule has no baseline.",
+      "inputs": [
+        "packages/agent/lint/*",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "packages/agent/tests/**"
+      ]
+    },
+    "node ../../tools/env-mutation-lint.js --config lint/test-env-mutation.config.json": {
+      "remedy": "Set process.env inside before()/beforeEach()/test() (restoring it in after()) instead of at module top level, so the mutation cannot leak into sibling files. A genuinely pre-existing violator stays frozen in the downward-only baseline.",
+      "inputs": [
+        "packages/agent/lint/*",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "packages/agent/tests/**"
+      ]
+    },
+    "node ../../tools/flag-registry-lint.js --config lint/feature-registry.config.json": {
+      "remedy": "Register the flag in the feature manifest and keep the non-'removed' count and health percentage at or under their baselines. An expired `stage: 'experimental'` entry is a hard failure, not a ratchet -- triage it to stable/ops/removed.",
+      "inputs": [
+        "tools/*",
+        "packages/shared/*",
+        "packages/shared/storage/**",
+        "packages/agent/**"
+      ]
+    },
+    "node bin/bare-initdb-lint.js": {
+      "remedy": "Call `.ensureDb()` instead of a bare `.initDb()` -- only the brain's owner set (memda/agent.js, packages/agent/brain.js, the brain-owner worker, the journal writer child) may establish the first connection.",
+      "inputs": [
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/dependency-lint.js --config lint/dependency-rules.json": {
+      "remedy": "Remove the boundary violation, cycle or orphan the report names -- move the module, break the require, or route it through the configured layer seam. `--update-baseline` only lowers a count and belongs in its own isolated commit.",
+      "inputs": [
+        "*",
+        "tools/**",
+        "packages/ctm/**",
+        "packages/installer/bin/*",
+        "packages/installer/lib/*",
+        "packages/installer/lib/migrate/*",
+        "tools/lib/*",
+        "tools/*",
+        "packages/shared/**",
+        "tests/helpers/*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/capability-manifest-lint.js": {
+      "remedy": "Refresh the checked-in census with `node tools/capability-census.js --write` and classify every added or removed entry point (lane and disposition must be in the allowed enums), in its own commit.",
+      "inputs": [
+        "*",
+        "tools/*",
+        "packages/ctm/**",
+        "packages/installer/**",
+        "tools/lib/*",
+        "lint/*",
+        "lint/split-manifests/**",
+        "lint/split-plans/*",
+        "lint/split-positions/*",
+        "packages/shared/**",
+        "tests-integration/*",
+        "tests/*",
+        "tests/fixtures/*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/test-hygiene-lint.js --config lint/test-hygiene.config.json": {
+      "remedy": "Each violation prints its own fix line (H-3..H-8) -- apply it. A baselined pre-existing row is only lowered by `--update-baseline` in its own isolated commit.",
+      "doc": "AGENTS.md",
+      "inputs": [
+        "packages/agent/lint/*",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "packages/agent/tests/**"
+      ]
+    },
+    "node ../../tools/source-pin-lint.js --config lint/source-pins.json": {
+      "remedy": "Make the pinned text match (or stop matching) as the failing pin declares -- a pin is a contract, not a ratchet: fix the code, or change packages/ctm/lint/source-pins.json deliberately. A `<logical:...>` target must have its split manifest.",
+      "inputs": [
+        "lint/split-manifests/**",
+        "lint/split-plans/*",
+        "lint/split-positions/*",
+        "packages/agent/*",
+        "packages/agent/jobs/*",
+        "packages/agent/lint/*",
+        "packages/agent/server/*",
+        "packages/agent/server/init/*",
+        "packages/agent/server/parts/*",
+        "packages/agent/skills/*",
+        "packages/agent/tests-integration/*",
+        "packages/agent/tests-slow/*",
+        "packages/agent/tests/helpers/*"
+      ]
+    },
+    "node ../../tools/test-file-count-lint.js --config lint/test-file-count-baseline.json": {
+      "remedy": "Add a test() to an existing file instead of a new *.test.js. Lowering a ceiling is `--update-baseline` (own isolated commit); raising one is a deliberate isolated one-line edit to the count + headroom value this tool prints.",
+      "inputs": [
+        "packages/agent/lint/*",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "packages/agent/tests/**"
+      ]
+    },
+    "node ../../tools/style-literals-lint.js --config lint/style-literals.config.json": {
+      "remedy": "Remove the style-list entry instead of adding one (a hand-written list may not decide a verdict without a measurement). The count only falls -- `--update-baseline` lowers it in its own isolated commit; a new hand-written list in a configured file is either counted as a site or exempted with a reason in lint/style-literals.config.json.",
+      "inputs": [
+        "packages/agent/lib/writing-check.js",
+        "packages/agent/lib/writing-metrics.js",
+        "packages/agent/memory/writing-pack.js",
+        "packages/agent/lint/*",
+        "tools/style-literals-lint.js"
+      ]
+    },
+    "node ../../tools/dynamic-require-lint.js": {
+      "remedy": "Remove the computed require/import() (or make it statically analyzable). A declared one must be covered by tests/dynamic-requires.json (resolves / argument / literalized-away) and the baseline only shrinks.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node scripts/check-single-transcript-ingestor.js": {
+      "remedy": "CTM is the only code that reads coding-agent transcript roots: move the transcript-root literal out of memda production code, or declare the file in the allowlist (the built-in list, plugins/<name>/lint-allowlists.json, or `--allowlist-file`).",
+      "inputs": [
+        "*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/routing-authority-lint.js --config lint/routing-authority.config.json": {
+      "remedy": "Read the stored fallback list instead of enumerating and ranking provider rows: a forbidden enumerator call (or a `chatFallbackRegistry` read-op/case) must sit inside a config anchor, and a missing or stale anchor must be fixed -- never widened. The baseline is zero.",
+      "inputs": [
+        "packages/ctm/lib/*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/layout-literal-lint.js": {
+      "remedy": "Take the layout name from the tree's own resolvers (bin/lib-repo-layout.js `projectDirs()`, packages/shared/repo-root.js) instead of a 'packages/ctm'/'memda'/'bin' string literal in a test, and never add the literal to the baseline by hand -- lint/layout-literal-baseline.json only shrinks, in its own isolated commit.",
+      "inputs": [
+        "**/*.spec.js",
+        "**/*.test.js",
+        "packages/ctm/tests/**",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "lint/layout-literal-baseline.json",
+        "tests/**",
+        "tests-integration/**",
+        "packages/agent/tests/**",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "*/*",
+        "package.json",
+        "packages/*/package.json"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/exemption-expiry-lint.js --project packages/agent --warn-only": {
+      "remedy": "Renew or retire the dated exemption the line names (memda quarantines and telemetry exemptions) before it lapses; the nightly fails on expiry while this chain entry only warns.",
+      "inputs": [
+        "*",
+        "tools/*",
+        "packages/ctm/**",
+        "packages/installer/**",
+        "packages/installer/*",
+        "tools/lib/*",
+        "lint/*",
+        "packages/shared/**",
+        "tests-integration/*",
+        "tests/*",
+        "packages/agent/**",
+        "bin/bounded.js",
+        "bin/node-bin.sh"
+      ]
+    },
+    "node ../../tools/egress-proxy-lint.js --root ../.. --baseline ../../lint/egress-proxy-baseline.json": {
+      "remedy": "Pin the dial direct instead of leaking it through the env proxy: `agent: directAgent(...)` for an http(s)/ws dial, `fetchImpl = meshFetch` for a fetch-shaped one (shared/network/egress-proxy.js), or record the site in lint/egress-proxy-baseline.json with a keep reason (a no-change row). The baseline only shrinks (`--update-baseline`, its own isolated commit).",
+      "inputs": [
+        "packages/ctm/lib/**",
+        "packages/agent/**",
+        "packages/shared/**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/design-tag-lint.js --config ../../lint/design-tag.config.json": {
+      "remedy": "Describe what the code does instead of naming the design-doc label (write `the retry gate`, not a work-package code like the ones this rule refuses). If the label is a genuine functional id, add its pattern to lint/design-tag.config.json `functionalIds`; if the whole file is byte-pinned, add it to `keptFiles` with a reason. The per-file counts in lint/design-tag-baseline.json only shrink (`--write-baseline`, its own commit) -- never raise one to fit.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    }
+  }
+}

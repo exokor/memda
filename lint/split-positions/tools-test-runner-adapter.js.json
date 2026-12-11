@@ -1,0 +1,655 @@
+{
+  "version": 1,
+  "entry": "tools/test-runner-adapter.js",
+  "planSha256": "26b17cc15f9c8f0d1a7bcdc121e9a5c80e66b1b52b61d7f72797f1151764e776",
+  "files": {
+    "tools/test-runner-adapter/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:execFileSync,spawnSync",
+          "lines": 6
+        },
+        {
+          "key": "const:flakyLedgerLib",
+          "lines": 2
+        },
+        {
+          "key": "const:testGroupsLib",
+          "lines": 1
+        },
+        {
+          "key": "const:quarantineLib",
+          "lines": 1
+        },
+        {
+          "key": "const:platformSkipsLib",
+          "lines": 1
+        },
+        {
+          "key": "const:fileTimeoutMsFor,tierForFile,createRunTmpRoot,childLauncherEnv",
+          "lines": 1
+        },
+        {
+          "key": "const:ChildProcessRegistry,PARENT_PROCESS_REGISTRY_ENV,TestProcessLauncher,classifyHarnessAttribution,digestFiles,hasCompleteTapSummary,attemptCause",
+          "lines": 1
+        },
+        {
+          "key": "const:TestResourceScheduler",
+          "lines": 1
+        },
+        {
+          "key": "const:HostSlotBroker,hostPortBlockDir,isAdmissionError,ADMISSION_EXIT_CODE,formatAdmissionFailure",
+          "lines": 1
+        },
+        {
+          "key": "const:DESCRIPTOR_ENV,decodeDescriptor,validateDescriptor,DelegatedSlotBroker",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveBrokerContext,contextEnv,gitLayout",
+          "lines": 1
+        },
+        {
+          "key": "const:writeTestResultAtomic",
+          "lines": 1
+        },
+        {
+          "key": "const:gateCoverage",
+          "lines": 1
+        },
+        {
+          "key": "const:graphLib",
+          "lines": 1
+        },
+        {
+          "key": "const:digestLib",
+          "lines": 1
+        },
+        {
+          "key": "const:resultCacheLib",
+          "lines": 1
+        },
+        {
+          "key": "const:tmpLeakGuard",
+          "lines": 3
+        },
+        {
+          "key": "const:splitRerunForSpecs,markChangedTests,splitRerunOf",
+          "lines": 1
+        },
+        {
+          "key": "const:extractFailureMessage",
+          "lines": 1
+        },
+        {
+          "key": "const:PROJECTS",
+          "lines": 2
+        },
+        {
+          "key": "const:ACTUAL_TOOLCHAIN_IDENTITY,unknownCacheInputs,cacheSourceKnown,closureSourceKnown,undeclaredClosureReads,slash,projectFile,cacheDescriptorFor",
+          "lines": 4
+        },
+        {
+          "key": "stmt:if (require.main === module) {",
+          "lines": 13
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 32
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 3,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 27
+        }
+      ]
+    },
+    "tools/test-runner-adapter/parts/01-load-cache.js": {
+      "blocks": [
+        {
+          "key": "fn:loadCacheGraph",
+          "lines": 26
+        },
+        {
+          "key": "fn:classificationLookupFile",
+          "lines": 5
+        },
+        {
+          "key": "fn:inferLane",
+          "lines": 12
+        },
+        {
+          "key": "fn:resourceRequestFor",
+          "lines": 11
+        },
+        {
+          "key": "fn:deriveFileSpec",
+          "lines": 48
+        },
+        {
+          "key": "fn:backgroundBrokerOwner",
+          "lines": 8
+        },
+        {
+          "key": "fn:annotateCacheEligibility",
+          "lines": 17
+        },
+        {
+          "key": "fn:bundleResourcesFor",
+          "lines": 17
+        },
+        {
+          "key": "fn:medianOfDurations",
+          "lines": 7
+        },
+        {
+          "key": "fn:planBundles",
+          "lines": 72
+        },
+        {
+          "key": "fn:buildUnitBundleEntries",
+          "lines": 9
+        },
+        {
+          "key": "fn:legacyAttemptVerdict",
+          "lines": 25
+        },
+        {
+          "key": "fn:shadowCompareAttemptVerdict",
+          "lines": 13
+        },
+        {
+          "key": "fn:readJsonIfPresent",
+          "lines": 4
+        },
+        {
+          "key": "fn:writeJsonAtomic",
+          "lines": 7
+        },
+        {
+          "key": "fn:resolveTree",
+          "lines": 12
+        },
+        {
+          "key": "fn:gatePreflightError",
+          "lines": 7
+        },
+        {
+          "key": "fn:realCheckoutName",
+          "lines": 18
+        },
+        {
+          "key": "fn:changedPathsFromPlan",
+          "lines": 20
+        },
+        {
+          "key": "fn:changedTestFilesForProject",
+          "lines": 7
+        },
+        {
+          "key": "fn:planDispositionsByRepoFile",
+          "lines": 9
+        },
+        {
+          "key": "fn:normalizeFailureText",
+          "lines": 14
+        },
+        {
+          "key": "fn:failureTextFor",
+          "lines": 7
+        },
+        {
+          "key": "fn:classifyHarnessFailure",
+          "lines": 28
+        },
+        {
+          "key": "fn:groupHasMembers",
+          "lines": 9
+        },
+        {
+          "key": "fn:groupLimit",
+          "lines": 8
+        },
+        {
+          "key": "fn:defaultPath",
+          "lines": 5
+        },
+        {
+          "key": "fn:canonicalizeImmediateResultParent",
+          "lines": 19
+        },
+        {
+          "key": "fn:normalizeConcurrency",
+          "lines": 8
+        },
+        {
+          "key": "fn:attemptsFor",
+          "lines": 12
+        },
+        {
+          "key": "fn:exitHangDetail",
+          "lines": 26
+        },
+        {
+          "key": "fn:stuckChildLine",
+          "lines": 19
+        },
+        {
+          "key": "fn:gitOne",
+          "lines": 14
+        },
+        {
+          "key": "fn:attributeRedFailures",
+          "lines": 127
+        },
+        {
+          "key": "fn:printResult",
+          "lines": 93
+        },
+        {
+          "key": "fn:observeRejectedBoundaryPromise",
+          "lines": 21
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        }
+      ]
+    },
+    "tools/test-runner-adapter/parts/02-read-delegated.js": {
+      "blocks": [
+        {
+          "key": "fn:readDelegatedSummaryProof",
+          "lines": 26
+        },
+        {
+          "key": "fn:delegatedSummaryProofClean",
+          "lines": 7
+        },
+        {
+          "key": "fn:readDelegatedCloseProof",
+          "lines": 39
+        },
+        {
+          "key": "fn:markChangedFromPlan",
+          "lines": 30
+        },
+        {
+          "key": "fn:runProjectTestFiles",
+          "lines": 837
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        }
+      ]
+    },
+    "tools/test-runner-adapter/parts/03-parse-config.js": {
+      "blocks": [
+        {
+          "key": "fn:parseConfigArg",
+          "lines": 9
+        },
+        {
+          "key": "fn:runAdapterCli",
+          "lines": 26
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    }
+  }
+}

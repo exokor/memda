@@ -1,0 +1,139 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-slow/migration-v1.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          74,
+          426
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          426,
+          1445
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-slow/migration-v1.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 13 alone holds 1020 lines, more than target 1000"
+  ],
+  "parts": [
+    {
+      "alias": "tmpDb",
+      "id": "01-tmp-db",
+      "names": [
+        "tmpDbPath",
+        "cleanup",
+        "createV0Db"
+      ],
+      "ranges": [
+        [
+          17,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          74
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "0443ea13d4c84b8b9060ba65b8ac061dd1fae172df9f459fc76e8c48fa09e0f8",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "importConversationFixture",
+      "replaceConversationFixture"
+    ],
+    "kinds": {
+      "Database": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "describe": "const",
+      "fs": "const",
+      "importConversationFixture": "const",
+      "it": "const",
+      "os": "const",
+      "path": "const",
+      "replaceConversationFixture": "const",
+      "testDbCounter": "let"
+    },
+    "mutable": [
+      "testDbCounter"
+    ],
+    "pure": [
+      "assert",
+      "Database",
+      "fs",
+      "os",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

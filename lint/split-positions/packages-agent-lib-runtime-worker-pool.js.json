@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/runtime-worker-pool.js",
+  "planSha256": "5e7cad997ff1919bfcd71298983a59f3dcb69bdc53dd0f758bd7ba5696fd27fa",
+  "files": {
+    "packages/agent/lib/runtime-worker-pool/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:WorkerThreadPool",
+          "lines": 3
+        },
+        {
+          "key": "const:RuntimeProcessPool",
+          "lines": 1
+        },
+        {
+          "key": "const:getResourceGovernor",
+          "lines": 1
+        },
+        {
+          "key": "const:runtimeWorkerEnv",
+          "lines": 1
+        },
+        {
+          "key": "const:memoryInventory",
+          "lines": 1
+        },
+        {
+          "key": "const:sqliteConnectionBudget",
+          "lines": 1
+        },
+        {
+          "key": "const:defaultArtifactAuthority",
+          "lines": 1
+        },
+        {
+          "key": "const:compactProcessStatus,_dbProcessKey,_processCapacity,_truthy,_falsey,DB_PROCESS_DEFAULT_KEY",
+          "lines": 1
+        },
+        {
+          "key": "let:_manager",
+          "lines": 2
+        },
+        {
+          "key": "let:_standaloneLeaseCount",
+          "lines": 1
+        },
+        {
+          "key": "let:_managerOwnership",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_LANE_SIZES",
+          "lines": 11
+        },
+        {
+          "key": "const:SCHEDULER_JOB_LANES",
+          "lines": 20
+        },
+        {
+          "key": "const:DB_HEAVY_JOBS",
+          "lines": 6
+        },
+        {
+          "key": "assign:RuntimeWorkerPoolManager",
+          "lines": 324
+        },
+        {
+          "key": "stmt:sqliteConnectionBudget.configureRuntimeStatusProvider(getRuntimeWorkerPoolStatus);",
+          "lines": 2
+        },
+        {
+          "key": "stmt:memoryInventory.configureRuntimeWorkerPoolBridge({",
+          "lines": 4
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 18
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 19
+        }
+      ]
+    },
+    "packages/agent/lib/runtime-worker-pool/parts/01-runtime-worker.js": {
+      "blocks": [
+        {
+          "key": "fn:_limitError",
+          "lines": 7
+        },
+        {
+          "key": "fn:_requiresDbProcess",
+          "lines": 6
+        },
+        {
+          "key": "fn:_requiresToolProcess",
+          "lines": 3
+        },
+        {
+          "key": "fn:runtimeWorkerPoolEnabled",
+          "lines": 8
+        },
+        {
+          "key": "fn:runtimeWorkerPoolSize",
+          "lines": 6
+        },
+        {
+          "key": "fn:runtimeWorkerLaneSize",
+          "lines": 7
+        },
+        {
+          "key": "fn:runtimeWorkerRequestTimeoutMs",
+          "lines": 6
+        },
+        {
+          "key": "fn:_normalizeLane",
+          "lines": 7
+        },
+        {
+          "key": "fn:_poolNameForRequest",
+          "lines": 11
+        },
+        {
+          "key": "fn:_poolHasStarted",
+          "lines": 11
+        },
+        {
+          "key": "fn:getRuntimeWorkerPool",
+          "lines": 13
+        },
+        {
+          "key": "fn:acquireRuntimeWorkerPoolLease",
+          "lines": 18
+        },
+        {
+          "key": "fn:closeRuntimeWorkerPool",
+          "lines": 8
+        },
+        {
+          "key": "fn:getRuntimeWorkerPoolStatus",
+          "lines": 5
+        },
+        {
+          "key": "fn:applyRuntimeMemoryPressure",
+          "lines": 5
+        },
+        {
+          "key": "fn:requestRuntimeWorker",
+          "lines": 6
+        },
+        {
+          "key": "fn:startRuntimeWorker",
+          "lines": 6
+        },
+        {
+          "key": "fn:broadcastRuntimeWorker",
+          "lines": 6
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/lib/auth-rules.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          12,
+          154
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          154,
+          1275
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1275,
+          1312
+        ],
+        [
+          1458,
+          1473
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/auth-rules",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 4 alone holds 1122 lines, more than target 950"
+  ],
+  "parts": [
+    {
+      "alias": "prule",
+      "id": "01-rule",
+      "names": [
+        "rule",
+        "peerControl",
+        "exact",
+        "regex",
+        "pluginRouteAuthRule",
+        "getHttpAuthRule",
+        "getWsAuthRule",
+        "hasScope",
+        "hasPeerControlScope",
+        "authorize",
+        "publicRule",
+        "listHttpAuthRules",
+        "listWsAuthRules"
+      ],
+      "ranges": [
+        [
+          1312,
+          1316
+        ],
+        [
+          1316,
+          1326
+        ],
+        [
+          1326,
+          1330
+        ],
+        [
+          1330,
+          1334
+        ],
+        [
+          1334,
+          1351
+        ],
+        [
+          1351,
+          1363
+        ],
+        [
+          1363,
+          1367
+        ],
+        [
+          1367,
+          1377
+        ],
+        [
+          1377,
+          1382
+        ],
+        [
+          1382,
+          1432
+        ],
+        [
+          1432,
+          1450
+        ],
+        [
+          1450,
+          1454
+        ],
+        [
+          1454,
+          1458
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "7addd15ef18bed67f63ccf761dc691ed626732d19633384d62962fc151161413",
+  "state": {
+    "bound": [
+      "ALL_SCOPES",
+      "WS_AUTH_RULES",
+      "HTTP_AUTH_RULES",
+      "REACH_NEVER"
+    ],
+    "kinds": {
+      "ALL_SCOPES": "const",
+      "HTTP_AUTH_RULES": "const",
+      "PEER_CONTROL_SCOPE": "const",
+      "REACH_NEVER": "const",
+      "WS_AUTH_RULES": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "PEER_CONTROL_SCOPE"
+    ]
+  },
+  "target": 950,
+  "version": 1
+}

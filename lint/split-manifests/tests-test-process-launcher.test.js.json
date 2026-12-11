@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "entry": "tests/test-process-launcher.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "71d6dc51fe47ac7e934d51c4989280ac812eb0023c48767a3333b5de6b4d171c",
+  "state": "tests/test-process-launcher.test/state.js",
+  "files": [
+    "tests/test-process-launcher.test.js",
+    "tests/test-process-launcher.test/state.js",
+    "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "tests/test-process-launcher.test/init/01.js",
+    "tests/test-process-launcher.test/init/02.js",
+    "tests/test-process-launcher.test/init/03.js",
+    "tests/test-process-launcher.test/init/04.js",
+    "tests/test-process-launcher.test/init/05.js",
+    "tests/test-process-launcher.test/init/06.js",
+    "tests/test-process-launcher.test/init/07.js",
+    "tests/test-process-launcher.test/init/08.js",
+    "tests/test-process-launcher.test/init/09.js",
+    "tests/test-process-launcher.test/init/10.js"
+  ],
+  "names": {
+    "fakeTimers": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "controlledCleanupProof": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "completionTap": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "injectedKill": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "registryFixture": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "sTapFixture": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "memberTapFixture": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "makeStubScheduler": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "runProgressReporter": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "startupOwnershipHarness": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "preparedOwnerHarness": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "makeFaultedSchedulerBroker": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "observeSchedulerFinalizer": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "releaseFaultedScheduler": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "assertSchedulerFixtureDrained": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "interceptTestResultReference": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "captureProcessOutput": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "throwOnTestResultReference": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "admissionTimeoutError": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "logicalFinalizationEvidence": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "logicalPublicationWorld": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "readSuiteReceipt": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "completionFence": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "assertNativePhases": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "controlledNativePass": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "controlledPublicationLauncher": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "orderedRejectionFence": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+    "l2PrimarySetupRig": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2RunPrimarySetupCase": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2RunPrimaryRig": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteLabelOf": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteAdmissionAbortError": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteTap": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteWorld": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteRegistryDouble": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteRig": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteTeardown": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2SuiteFixture": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2RunSuite": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2CountOp": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2AssertBoundaryOrder": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2AssertCleanupOnlyReturn": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2FanInFixture": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2AssertIndependentCacheAuthority": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "l2RunDeadlineOrderCase": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+    "r1Modules": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1TrackTimers": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1StubProcessKill": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1FakeChild": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1RegistryDouble": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1LauncherCase": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "r1DriveToClose": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "m6ReportPollRig": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "cacheESha256": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "writeSyntheticCacheSource": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "ownedCacheLookup": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "cachedGateFixture": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "w8ProcessTreeSample": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "w8OutcomeFields": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "w8FakeAttempt": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "diagQueryKind": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "diagOwnerRig": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+    "assertDiagnosticCustody": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "assertGroupTeardown": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "diagSuiteRequest": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "nestedSkipObservationTap": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "nestedSkipObservationInventory": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+    "sortSkipObservations": "tests/test-process-launcher.test/parts/04-nested-skip.js"
+  },
+  "splices": [
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "fakeTimers",
+      "originalLine": 27
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "controlledCleanupProof",
+      "originalLine": 170
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "completionTap",
+      "originalLine": 395
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "injectedKill",
+      "originalLine": 457
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "registryFixture",
+      "originalLine": 471
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "sTapFixture",
+      "originalLine": 784
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "memberTapFixture",
+      "originalLine": 865
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "makeStubScheduler",
+      "originalLine": 997
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "runProgressReporter",
+      "originalLine": 1092
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "startupOwnershipHarness",
+      "originalLine": 1155
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "preparedOwnerHarness",
+      "originalLine": 1308
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "makeFaultedSchedulerBroker",
+      "originalLine": 1382
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "observeSchedulerFinalizer",
+      "originalLine": 1453
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "releaseFaultedScheduler",
+      "originalLine": 1496
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "assertSchedulerFixtureDrained",
+      "originalLine": 2014
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "interceptTestResultReference",
+      "originalLine": 3226
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "captureProcessOutput",
+      "originalLine": 3275
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "throwOnTestResultReference",
+      "originalLine": 3283
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "admissionTimeoutError",
+      "originalLine": 3297
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "logicalFinalizationEvidence",
+      "originalLine": 3652
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "logicalPublicationWorld",
+      "originalLine": 3656
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "readSuiteReceipt",
+      "originalLine": 3675
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "completionFence",
+      "originalLine": 3679
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "assertNativePhases",
+      "originalLine": 3697
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "controlledNativePass",
+      "originalLine": 3719
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "controlledPublicationLauncher",
+      "originalLine": 3747
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/01-fake-timers.js",
+      "name": "orderedRejectionFence",
+      "originalLine": 3769
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2PrimarySetupRig",
+      "originalLine": 5059
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2RunPrimarySetupCase",
+      "originalLine": 5161
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2RunPrimaryRig",
+      "originalLine": 5165
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteLabelOf",
+      "originalLine": 5431
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteAdmissionAbortError",
+      "originalLine": 5451
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteTap",
+      "originalLine": 5460
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteWorld",
+      "originalLine": 5479
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteRegistryDouble",
+      "originalLine": 5491
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteRig",
+      "originalLine": 5517
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteTeardown",
+      "originalLine": 5737
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2SuiteFixture",
+      "originalLine": 5781
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2RunSuite",
+      "originalLine": 5788
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2CountOp",
+      "originalLine": 5810
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2AssertBoundaryOrder",
+      "originalLine": 5814
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2AssertCleanupOnlyReturn",
+      "originalLine": 5957
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2FanInFixture",
+      "originalLine": 6334
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2AssertIndependentCacheAuthority",
+      "originalLine": 6747
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/02-l2-suite.js",
+      "name": "l2RunDeadlineOrderCase",
+      "originalLine": 7049
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1Modules",
+      "originalLine": 7212
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1TrackTimers",
+      "originalLine": 7232
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1StubProcessKill",
+      "originalLine": 7283
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1FakeChild",
+      "originalLine": 7311
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1RegistryDouble",
+      "originalLine": 7325
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1LauncherCase",
+      "originalLine": 7341
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "r1DriveToClose",
+      "originalLine": 7472
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "m6ReportPollRig",
+      "originalLine": 9266
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "cacheESha256",
+      "originalLine": 9431
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "writeSyntheticCacheSource",
+      "originalLine": 9435
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "ownedCacheLookup",
+      "originalLine": 9546
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "cachedGateFixture",
+      "originalLine": 9630
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "w8ProcessTreeSample",
+      "originalLine": 9958
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "w8OutcomeFields",
+      "originalLine": 9977
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "w8FakeAttempt",
+      "originalLine": 10008
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "diagQueryKind",
+      "originalLine": 10364
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/03-r1-modules.js",
+      "name": "diagOwnerRig",
+      "originalLine": 10412
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "assertDiagnosticCustody",
+      "originalLine": 10621
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "assertGroupTeardown",
+      "originalLine": 10654
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "diagSuiteRequest",
+      "originalLine": 10672
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "nestedSkipObservationTap",
+      "originalLine": 11236
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "nestedSkipObservationInventory",
+      "originalLine": 11254
+    },
+    {
+      "file": "tests/test-process-launcher.test/parts/04-nested-skip.js",
+      "name": "sortSkipObservations",
+      "originalLine": 11263
+    }
+  ],
+  "oversize": []
+}

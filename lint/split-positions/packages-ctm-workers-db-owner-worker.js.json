@@ -1,0 +1,1159 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/workers/db-owner-worker.js",
+  "planSha256": "17320ce6918d1ee3924a6825f1404d50778980db7254fb15c578b3dc0e77732f",
+  "files": {
+    "packages/ctm/workers/db-owner-worker/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:parentPort,workerData",
+          "lines": 2
+        },
+        {
+          "key": "const:retireStartupTask",
+          "lines": 2
+        },
+        {
+          "key": "const:readMediaStoreRegistryOperation",
+          "lines": 1
+        },
+        {
+          "key": "const:serializeCleanupError",
+          "lines": 1
+        },
+        {
+          "key": "const:retryOnWriteLockBusy",
+          "lines": 1
+        },
+        {
+          "key": "const:isRetryableDbOwnerWriteError",
+          "lines": 1
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:DbOwnerTaskQueue",
+          "lines": 1
+        },
+        {
+          "key": "const:DB_OWNER_OPS,getDbOwnerOpDeclaration,getDbOwnerDispatchDeclaration,getDbOwnerBudgetMs,assertDbOwnerOpDispatch,getAdmissionDispatchDecision",
+          "lines": 1
+        },
+        {
+          "key": "const:rowCursorRegistry",
+          "lines": 1
+        },
+        {
+          "key": "const:reapStubAgentRows",
+          "lines": 1
+        },
+        {
+          "key": "const:decodeTransferPayload",
+          "lines": 1
+        },
+        {
+          "key": "const:liveDecoderCount",
+          "lines": 4
+        },
+        {
+          "key": "const:runWithAsyncDeadline",
+          "lines": 1
+        },
+        {
+          "key": "const:createDbOwnerHeartbeat,opIdForName",
+          "lines": 1
+        },
+        {
+          "key": "const:createFailureRollup",
+          "lines": 1
+        },
+        {
+          "key": "const:createDbOwnerOpQuarantine,sourceKeyForDbOwnerPayload",
+          "lines": 1
+        },
+        {
+          "key": "const:createWorkSignal,shouldYieldToPending",
+          "lines": 1
+        },
+        {
+          "key": "const:createIngestAdmissionController,createIngestAdmissionSignal,createHardTierWalRepairController",
+          "lines": 1
+        },
+        {
+          "key": "const:PROJECTION_AUTHORITY,commitProviderAppend",
+          "lines": 1
+        },
+        {
+          "key": "const:memdaLineageGroup",
+          "lines": 1
+        },
+        {
+          "key": "const:DB_OWNER_PAYLOAD_LIMITS,boundedPayloadArray",
+          "lines": 1
+        },
+        {
+          "key": "const:db",
+          "lines": 2
+        },
+        {
+          "key": "const:memdaTranscript",
+          "lines": 1
+        },
+        {
+          "key": "const:deriveClaudeTranscriptPath",
+          "lines": 4
+        },
+        {
+          "key": "const:verifyClaudeTranscriptAt",
+          "lines": 1
+        },
+        {
+          "key": "const:persistModelSelectionBatch",
+          "lines": 3
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:workSignal",
+          "lines": 3
+        },
+        {
+          "key": "const:ingestAdmissionSignal",
+          "lines": 3
+        },
+        {
+          "key": "const:dbOwnerHeartbeat",
+          "lines": 7
+        },
+        {
+          "key": "const:ingestAdmission",
+          "lines": 3
+        },
+        {
+          "key": "const:ADMISSION_BOOT_EXEMPT_ENABLED",
+          "lines": 3
+        },
+        {
+          "key": "const:hardTierWalRepair",
+          "lines": 39
+        },
+        {
+          "key": "let:lastWalSampleAt",
+          "lines": 1
+        },
+        {
+          "key": "let:lastWalBytes",
+          "lines": 1
+        },
+        {
+          "key": "let:admissionRetryTimer",
+          "lines": 1
+        },
+        {
+          "key": "let:lastAdmissionLogKey",
+          "lines": 1
+        },
+        {
+          "key": "const:INGEST_ADMISSION_OPS",
+          "lines": 10
+        },
+        {
+          "key": "const:observeLowDispatch",
+          "lines": 3
+        },
+        {
+          "key": "const:WRITE_LOCK_RETRIES",
+          "lines": 6
+        },
+        {
+          "key": "const:_writeLockRetryRollup",
+          "lines": 5
+        },
+        {
+          "key": "let:ready",
+          "lines": 2
+        },
+        {
+          "key": "let:closing",
+          "lines": 1
+        },
+        {
+          "key": "let:active",
+          "lines": 1
+        },
+        {
+          "key": "let:activeTask",
+          "lines": 1
+        },
+        {
+          "key": "let:activeSince",
+          "lines": 1
+        },
+        {
+          "key": "let:activeHint",
+          "lines": 1
+        },
+        {
+          "key": "let:activeDecl",
+          "lines": 1
+        },
+        {
+          "key": "let:activeWedgeDumped",
+          "lines": 1
+        },
+        {
+          "key": "let:activeBudgetLogged",
+          "lines": 1
+        },
+        {
+          "key": "let:enqueued",
+          "lines": 1
+        },
+        {
+          "key": "let:completed",
+          "lines": 1
+        },
+        {
+          "key": "let:failed",
+          "lines": 1
+        },
+        {
+          "key": "let:queueFull",
+          "lines": 1
+        },
+        {
+          "key": "let:queueFullUrgent",
+          "lines": 1
+        },
+        {
+          "key": "let:queueFullHigh",
+          "lines": 1
+        },
+        {
+          "key": "let:queueFullLow",
+          "lines": 1
+        },
+        {
+          "key": "let:deadlineCount",
+          "lines": 1
+        },
+        {
+          "key": "let:consecutiveHeadDeadlines",
+          "lines": 1
+        },
+        {
+          "key": "let:isolationRecycleCount",
+          "lines": 1
+        },
+        {
+          "key": "let:ftsDebtStatus",
+          "lines": 1
+        },
+        {
+          "key": "const:QUARANTINE_COOLDOWN_MS",
+          "lines": 4
+        },
+        {
+          "key": "const:opQuarantine",
+          "lines": 1
+        },
+        {
+          "key": "const:AUTO_RECYCLE",
+          "lines": 1
+        },
+        {
+          "key": "const:AUTO_RECYCLE_AFTER",
+          "lines": 1
+        },
+        {
+          "key": "const:queue",
+          "lines": 11
+        },
+        {
+          "key": "const:admissionSampler",
+          "lines": 6
+        },
+        {
+          "key": "stmt:admissionSampler.unref?.();",
+          "lines": 1
+        },
+        {
+          "key": "const:SLOW_OP_WARN_MS",
+          "lines": 7
+        },
+        {
+          "key": "const:WEDGE_WARN_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:WEDGE_PROFILE_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:WATCHDOG_FLOOR_MS",
+          "lines": 1
+        },
+        {
+          "key": "stmt:if (SLOW_OP_WARN_MS > 0 || WEDGE_WARN_MS > 0) {",
+          "lines": 28
+        },
+        {
+          "key": "let:apiPrompts",
+          "lines": 2
+        },
+        {
+          "key": "let:promptHarvest",
+          "lines": 2
+        },
+        {
+          "key": "let:sessionIntegrity",
+          "lines": 2
+        },
+        {
+          "key": "let:transcriptStore",
+          "lines": 2
+        },
+        {
+          "key": "let:sessionUtils",
+          "lines": 2
+        },
+        {
+          "key": "let:sessionHistory",
+          "lines": 2
+        },
+        {
+          "key": "let:stripTerminalReplies",
+          "lines": 2
+        },
+        {
+          "key": "const:CATCH_UP_TRANSCRIPT_SLICE_MS",
+          "lines": 8
+        },
+        {
+          "key": "const:ROW_CURSOR_PUBLISHING_OPS",
+          "lines": 13
+        },
+        {
+          "key": "let:_pumpScheduled",
+          "lines": 5
+        },
+        {
+          "key": "stmt:parentPort.on('message', (msg) => {",
+          "lines": 29
+        },
+        {
+          "key": "stmt:_boot();",
+          "lines": 2
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 1,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 53
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 54
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 55
+        },
+        {
+          "kind": "pair",
+          "si": 54,
+          "ri": 56
+        },
+        {
+          "kind": "pair",
+          "si": 55,
+          "ri": 57
+        },
+        {
+          "kind": "pair",
+          "si": 56,
+          "ri": 58
+        },
+        {
+          "kind": "pair",
+          "si": 57,
+          "ri": 59
+        },
+        {
+          "kind": "pair",
+          "si": 58,
+          "ri": 60
+        },
+        {
+          "kind": "pair",
+          "si": 59,
+          "ri": 61
+        },
+        {
+          "kind": "pair",
+          "si": 60,
+          "ri": 62
+        },
+        {
+          "kind": "pair",
+          "si": 61,
+          "ri": 63
+        },
+        {
+          "kind": "pair",
+          "si": 62,
+          "ri": 64
+        },
+        {
+          "kind": "pair",
+          "si": 63,
+          "ri": 65
+        },
+        {
+          "kind": "pair",
+          "si": 64,
+          "ri": 66
+        },
+        {
+          "kind": "pair",
+          "si": 65,
+          "ri": 67
+        },
+        {
+          "kind": "pair",
+          "si": 66,
+          "ri": 68
+        },
+        {
+          "kind": "pair",
+          "si": 67,
+          "ri": 69
+        },
+        {
+          "kind": "pair",
+          "si": 68,
+          "ri": 70
+        },
+        {
+          "kind": "pair",
+          "si": 69,
+          "ri": 71
+        },
+        {
+          "kind": "pair",
+          "si": 70,
+          "ri": 72
+        },
+        {
+          "kind": "pair",
+          "si": 71,
+          "ri": 73
+        },
+        {
+          "kind": "pair",
+          "si": 72,
+          "ri": 74
+        },
+        {
+          "kind": "pair",
+          "si": 73,
+          "ri": 75
+        },
+        {
+          "kind": "pair",
+          "si": 74,
+          "ri": 76
+        },
+        {
+          "kind": "pair",
+          "si": 75,
+          "ri": 77
+        },
+        {
+          "kind": "pair",
+          "si": 76,
+          "ri": 78
+        },
+        {
+          "kind": "pair",
+          "si": 77,
+          "ri": 79
+        },
+        {
+          "kind": "pair",
+          "si": 78,
+          "ri": 80
+        },
+        {
+          "kind": "pair",
+          "si": 79,
+          "ri": 81
+        },
+        {
+          "kind": "pair",
+          "si": 80,
+          "ri": 82
+        },
+        {
+          "kind": "pair",
+          "si": 81,
+          "ri": 83
+        },
+        {
+          "kind": "pair",
+          "si": 82,
+          "ri": 84
+        },
+        {
+          "kind": "pair",
+          "si": 83,
+          "ri": 85
+        },
+        {
+          "kind": "pair",
+          "si": 84,
+          "ri": 86
+        },
+        {
+          "kind": "pair",
+          "si": 85,
+          "ri": 87
+        }
+      ]
+    },
+    "packages/ctm/workers/db-owner-worker/parts/01-sample-ingest.js": {
+      "blocks": [
+        {
+          "key": "fn:_sampleIngestAdmission",
+          "lines": 24
+        },
+        {
+          "key": "fn:_urgentRequestPending",
+          "lines": 4
+        },
+        {
+          "key": "fn:_interactiveRequestPending",
+          "lines": 5
+        },
+        {
+          "key": "fn:_capStackFrames",
+          "lines": 10
+        },
+        {
+          "key": "fn:_wedgeDir",
+          "lines": 6
+        },
+        {
+          "key": "fn:_writeWedgeDump",
+          "lines": 32
+        },
+        {
+          "key": "fn:_startWedgeProfile",
+          "lines": 31
+        },
+        {
+          "key": "fn:_payloadHint",
+          "lines": 9
+        },
+        {
+          "key": "fn:_serializeError",
+          "lines": 10
+        },
+        {
+          "key": "fn:_argsSummary",
+          "lines": 12
+        },
+        {
+          "key": "fn:_withAsyncDeadline",
+          "lines": 17
+        },
+        {
+          "key": "fn:_status",
+          "lines": 46
+        },
+        {
+          "key": "fn:_postStatus",
+          "lines": 4
+        },
+        {
+          "key": "fn:_ensureReady",
+          "lines": 4
+        },
+        {
+          "key": "fn:_apiPrompts",
+          "lines": 4
+        },
+        {
+          "key": "fn:_promptHarvest",
+          "lines": 4
+        },
+        {
+          "key": "fn:_sessionIntegrity",
+          "lines": 4
+        },
+        {
+          "key": "fn:_transcriptStore",
+          "lines": 4
+        },
+        {
+          "key": "fn:_sessionUtils",
+          "lines": 4
+        },
+        {
+          "key": "fn:_sessionHistory",
+          "lines": 4
+        },
+        {
+          "key": "fn:_persistMemdaProjectionManifest",
+          "lines": 5
+        },
+        {
+          "key": "fn:_stripTerminalReplies",
+          "lines": 4
+        },
+        {
+          "key": "fn:_numberOption",
+          "lines": 6
+        },
+        {
+          "key": "fn:_backgroundTranscriptOptions",
+          "lines": 13
+        },
+        {
+          "key": "fn:_statJsonlCandidate",
+          "lines": 19
+        },
+        {
+          "key": "fn:_agentSessionFileInfoForRestore",
+          "lines": 34
+        },
+        {
+          "key": "fn:_taskCancelled",
+          "lines": 7
+        },
+        {
+          "key": "fn:_assertTaskLive",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        }
+      ]
+    },
+    "packages/ctm/workers/db-owner-worker/parts/02-run-op.js": {
+      "blocks": [
+        {
+          "key": "fn:_runOp",
+          "lines": 1132
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        }
+      ]
+    },
+    "packages/ctm/workers/db-owner-worker/parts/03-row-cursor.js": {
+      "blocks": [
+        {
+          "key": "fn:_rowCursorSourceIds",
+          "lines": 29
+        },
+        {
+          "key": "fn:_runOpWithCursorPublication",
+          "lines": 24
+        },
+        {
+          "key": "fn:_schedulePump",
+          "lines": 1
+        },
+        {
+          "key": "fn:_pump",
+          "lines": 164
+        },
+        {
+          "key": "fn:_enqueue",
+          "lines": 48
+        },
+        {
+          "key": "fn:_postCancelledResponse",
+          "lines": 12
+        },
+        {
+          "key": "fn:_cancel",
+          "lines": 8
+        },
+        {
+          "key": "fn:_close",
+          "lines": 11
+        },
+        {
+          "key": "fn:_boot",
+          "lines": 24
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        }
+      ]
+    }
+  }
+}

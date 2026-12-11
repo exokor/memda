@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "entry": "tests/with-test-slots.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "6be55de1e36c11ded76f25e0d02071641db7a45b776731244900857170d1b500",
+  "state": "tests/with-test-slots.test/state.js",
+  "files": [
+    "tests/with-test-slots.test.js",
+    "tests/with-test-slots.test/state.js",
+    "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "tests/with-test-slots.test/parts/02-owner-read.js",
+    "tests/with-test-slots.test/init/01.js",
+    "tests/with-test-slots.test/init/02.js",
+    "tests/with-test-slots.test/init/03.js",
+    "tests/with-test-slots.test/init/04.js",
+    "tests/with-test-slots.test/init/05.js",
+    "tests/with-test-slots.test/init/06.js",
+    "tests/with-test-slots.test/init/07.js"
+  ],
+  "names": {
+    "makeTmpDir": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "assertProducerStamp": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "nestedDescriptor": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "ownerOptions": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "trackedOwner": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "rawBorrow": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "rawAcquireExact": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "closeTrackedOwners": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "fakeAncestorMap": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "errnoError": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "markerFaultFs": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "readMarkerBytes": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "thrownBy": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "runGuardSeamProbe": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "recoveryView": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "claimCountingFs": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "createLostConfirmationGuard": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "guardCleanupError": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "createLostConfirmationOnThrowGuard": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "frozenPrimaryAfterPublication": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "proofGuard": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "proofState": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "deepCoverageChain": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "coverageNodeAt": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "reorderKeysDeep": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "unreadableProofGuard": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "unreadableProofState": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "throwingTryRunGuard": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "makeLogicalReleaseDiagnosticWorld": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "cleanupLogicalReleaseDiagnosticWorld": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "logicalReleaseDiagnosticCounts": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "installLogicalReleaseNoteProbe": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "logicalReleaseGrantSnapshot": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "assertLogicalReleaseGrantUnchanged": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "assertLogicalReleaseNote": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "runLogicalReleaseNoteCell": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "assertLogicalAdmissionDiagnostic": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "ownerReadProbeFs": "tests/with-test-slots.test/parts/01-assert-logical.js",
+    "ownerReadTrace": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "assertBoundedOwnerRead": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "teardownAdmissionWorld": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "assertCleanWorldTeardown": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "pumpAdmissionTicks": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "busyMutationGuardFactory": "tests/with-test-slots.test/parts/02-owner-read.js",
+    "runAdmissionTimeoutWorld": "tests/with-test-slots.test/parts/02-owner-read.js"
+  },
+  "splices": [
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "makeTmpDir",
+      "originalLine": 43
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "assertProducerStamp",
+      "originalLine": 47
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "nestedDescriptor",
+      "originalLine": 342
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "ownerOptions",
+      "originalLine": 368
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "trackedOwner",
+      "originalLine": 374
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "rawBorrow",
+      "originalLine": 384
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "rawAcquireExact",
+      "originalLine": 394
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "closeTrackedOwners",
+      "originalLine": 401
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "fakeAncestorMap",
+      "originalLine": 411
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "errnoError",
+      "originalLine": 696
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "markerFaultFs",
+      "originalLine": 702
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "readMarkerBytes",
+      "originalLine": 718
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "thrownBy",
+      "originalLine": 1046
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "runGuardSeamProbe",
+      "originalLine": 1108
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "recoveryView",
+      "originalLine": 1203
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "claimCountingFs",
+      "originalLine": 1213
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "createLostConfirmationGuard",
+      "originalLine": 1453
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "guardCleanupError",
+      "originalLine": 1497
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "createLostConfirmationOnThrowGuard",
+      "originalLine": 1712
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "frozenPrimaryAfterPublication",
+      "originalLine": 1771
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "proofGuard",
+      "originalLine": 3950
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "proofState",
+      "originalLine": 4011
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "deepCoverageChain",
+      "originalLine": 4670
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "coverageNodeAt",
+      "originalLine": 4680
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "reorderKeysDeep",
+      "originalLine": 4689
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "unreadableProofGuard",
+      "originalLine": 4864
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "unreadableProofState",
+      "originalLine": 4915
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "throwingTryRunGuard",
+      "originalLine": 5093
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "makeLogicalReleaseDiagnosticWorld",
+      "originalLine": 5384
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "cleanupLogicalReleaseDiagnosticWorld",
+      "originalLine": 5506
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "logicalReleaseDiagnosticCounts",
+      "originalLine": 5533
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "installLogicalReleaseNoteProbe",
+      "originalLine": 5537
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "logicalReleaseGrantSnapshot",
+      "originalLine": 5580
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "assertLogicalReleaseGrantUnchanged",
+      "originalLine": 5592
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "assertLogicalReleaseNote",
+      "originalLine": 5602
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "runLogicalReleaseNoteCell",
+      "originalLine": 5650
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "assertLogicalAdmissionDiagnostic",
+      "originalLine": 6264
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/01-assert-logical.js",
+      "name": "ownerReadProbeFs",
+      "originalLine": 6314
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "ownerReadTrace",
+      "originalLine": 6400
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "assertBoundedOwnerRead",
+      "originalLine": 6413
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "teardownAdmissionWorld",
+      "originalLine": 6430
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "assertCleanWorldTeardown",
+      "originalLine": 6458
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "pumpAdmissionTicks",
+      "originalLine": 6471
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "busyMutationGuardFactory",
+      "originalLine": 6483
+    },
+    {
+      "file": "tests/with-test-slots.test/parts/02-owner-read.js",
+      "name": "runAdmissionTimeoutWorld",
+      "originalLine": 6490
+    }
+  ],
+  "oversize": []
+}

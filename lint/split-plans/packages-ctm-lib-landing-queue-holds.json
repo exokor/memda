@@ -1,0 +1,346 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/landing/queue-holds.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          55,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          69
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          289,
+          293
+        ],
+        [
+          432,
+          449
+        ],
+        [
+          596,
+          638
+        ],
+        [
+          638,
+          639
+        ],
+        [
+          821,
+          829
+        ],
+        [
+          1481,
+          1530
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/landing/queue-holds",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "queueOwned",
+      "id": "01-queue-owned",
+      "names": [
+        "isHeld",
+        "isRunnableJob",
+        "isQueueOwned",
+        "conflictFirstSince",
+        "conflictFirstAttempt",
+        "escalationReasonOf",
+        "holdEscalatedFor",
+        "heldConflictOf",
+        "formatAge",
+        "holdText",
+        "previewSignature",
+        "holdTextOf",
+        "remoteHoldCarry",
+        "sessionOf",
+        "noticeTargetIsLocal",
+        "queueOwnedRetryOf",
+        "queueOwnedTargetTip",
+        "queueOwnedFixUnits",
+        "setQueueOwnedSeams",
+        "queueOwnedSeam",
+        "queueOwnedRetryFor"
+      ],
+      "ranges": [
+        [
+          48,
+          55
+        ],
+        [
+          77,
+          88
+        ],
+        [
+          88,
+          112
+        ],
+        [
+          112,
+          128
+        ],
+        [
+          128,
+          143
+        ],
+        [
+          143,
+          154
+        ],
+        [
+          154,
+          163
+        ],
+        [
+          163,
+          197
+        ],
+        [
+          197,
+          207
+        ],
+        [
+          207,
+          289
+        ],
+        [
+          293,
+          302
+        ],
+        [
+          302,
+          314
+        ],
+        [
+          314,
+          337
+        ],
+        [
+          337,
+          341
+        ],
+        [
+          341,
+          363
+        ],
+        [
+          363,
+          391
+        ],
+        [
+          391,
+          411
+        ],
+        [
+          411,
+          432
+        ],
+        [
+          449,
+          463
+        ],
+        [
+          463,
+          470
+        ],
+        [
+          470,
+          509
+        ]
+      ]
+    },
+    {
+      "alias": "queueOwned2",
+      "id": "02-queue-owned-2",
+      "names": [
+        "queueOwnedQuarantineEntries",
+        "appendQueueOwnedMetric",
+        "releaseQueueOwned",
+        "runGitOrNull",
+        "gitLines",
+        "isLedgerPath",
+        "fenceTipDelta",
+        "fenceLedgersMatch",
+        "fenceSupersedePatch",
+        "releaseFenceHolds",
+        "releaseRevertPendingHolds",
+        "jobWorktree",
+        "positionInOrder",
+        "buildHoldAttention",
+        "createQueueHolds"
+      ],
+      "ranges": [
+        [
+          509,
+          543
+        ],
+        [
+          543,
+          551
+        ],
+        [
+          551,
+          596
+        ],
+        [
+          639,
+          650
+        ],
+        [
+          650,
+          654
+        ],
+        [
+          654,
+          658
+        ],
+        [
+          658,
+          673
+        ],
+        [
+          673,
+          691
+        ],
+        [
+          691,
+          708
+        ],
+        [
+          708,
+          821
+        ],
+        [
+          829,
+          878
+        ],
+        [
+          878,
+          894
+        ],
+        [
+          894,
+          899
+        ],
+        [
+          899,
+          927
+        ],
+        [
+          927,
+          1481
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "78c7805ed66b6b83ceea8ddba578afb2e974f7ed635d5d9d0e0e5a0d20f1fde8",
+  "state": {
+    "bound": [
+      "attentionLib",
+      "trustedRepos",
+      "conflictRemedy",
+      "runGitRaw",
+      "mutexHoldWriters",
+      "refundedStarts",
+      "HOUR_MS",
+      "queueOwnedSeams"
+    ],
+    "kinds": {
+      "CONTINUES_WHEN": "const",
+      "FENCE_RELEASED_HOW": "const",
+      "FENCE_SUPERSEDED_ACTOR": "const",
+      "HOLD_REASON_QUARANTINE_RELEASE": "const",
+      "HOLD_REASON_REVERT_PENDING": "const",
+      "HOUR_MS": "const",
+      "PARKED_STATE": "const",
+      "REVERT_RELEASED_HOW": "const",
+      "VALIDATED_REF": "const",
+      "attentionLib": "const",
+      "conflictRemedy": "const",
+      "mutexHoldWriters": "const",
+      "path": "const",
+      "queueOwnedSeams": "const",
+      "refundedStarts": "const",
+      "runGitRaw": "const",
+      "trustedRepos": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "path",
+      "PARKED_STATE",
+      "HOLD_REASON_QUARANTINE_RELEASE",
+      "HOLD_REASON_REVERT_PENDING",
+      "VALIDATED_REF",
+      "CONTINUES_WHEN",
+      "FENCE_RELEASED_HOW",
+      "FENCE_SUPERSEDED_ACTOR",
+      "REVERT_RELEASED_HOW"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

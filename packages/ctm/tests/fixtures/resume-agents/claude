@@ -1,0 +1,1324 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+// A second,
+// unrelated mode on this SAME fixture -- production's detectAgentType/_transcriptHistoryProvider
+// (server.js) classify a session's provider from `session.cmd` (a substring match on 'claude'),
+// which a `node -e <script>` session can never satisfy; this file is the one thing on PATH named
+// `claude` in the render harness (published by tests/rendering/helpers/dev-server.js), so a
+// claude-provider-filtered route (e.g. GET .../history-window?version=2, whose `provider` comes
+// from `_transcriptHistoryProvider`) can only be exercised end to end through IT. Gated by its
+// own env var so it never interferes with the resume fixture below. Enters the alternate screen
+// with SGR mouse tracking, holds a numbered transcript, and moves its visible window on each SGR
+// wheel report -- see tests/rendering/scenarios/unified-history-scroll.spec.js for the full
+// contract (ROWS/TOTAL_LINES, the top-of-transcript no-op, KEY_<hex> echo for non-report input).
+if (process.env.CTM_FAKE_CLAUDE_ALT_TRANSCRIPT === '1') {
+  const ROWS = Math.max(1, Number(process.env.CTM_FAKE_CLAUDE_ALT_ROWS) || 24);
+  const TOTAL = Math.max(ROWS, Number(process.env.CTM_FAKE_CLAUDE_ALT_TOTAL) || 300);
+  // The organic "drain to genuine line 0"
+  // prerequisite could not complete inside any reasonable test budget when the fixture always
+  // starts TOTAL-ROWS lines from the top (276 lines / 92 wheel-up reports at the forwarder's
+  // own pacing). This is a FIXTURE problem, not a product one -- an optional override lets a
+  // caller start the window already near line 0 instead of always at the bottom.
+  const rawInitialTop = process.env.CTM_FAKE_CLAUDE_ALT_INITIAL_TOP;
+  let top = rawInitialTop !== undefined
+    ? Math.max(0, Math.min(TOTAL - ROWS, Number(rawInitialTop) || 0))
+    : TOTAL - ROWS;
+  // The "prompt-on-screen" fixture: an OPTIONAL, minimal extension --
+  // when set, row `CTM_FAKE_CLAUDE_ALT_PROMPT_ROW` (default 0) is overridden, on EVERY paint,
+  // with the exact (base64-encoded, to survive the env transparently) bytes in
+  // `CTM_FAKE_CLAUDE_ALT_PROMPT_TEXT_B64` instead of its own LINE_NNNN content -- static
+  // regardless of scroll position, standing in for "the current turn's prompt row is on
+  // screen". The caller (the spec) supplies the server's OWN rendered transcript-row bytes
+  // here so the two sides are byte-identical by construction, rather than reverse-engineering
+  // the transcript renderer's SGR/padding here too.
+  const promptRow = Math.max(0, Math.min(ROWS - 1, Number(process.env.CTM_FAKE_CLAUDE_ALT_PROMPT_ROW) || 0));
+  const promptTextB64 = process.env.CTM_FAKE_CLAUDE_ALT_PROMPT_TEXT_B64;
+  const promptText = promptTextB64 ? Buffer.from(promptTextB64, 'base64').toString('utf8') : null;
+  // A "live repaint while the reader is open" mode: an OPTIONAL, minimal extension -- when set,
+  // the fixture repaints on its own
+  // every `CTM_FAKE_CLAUDE_ALT_AUTOPAINT_MS`, with an incrementing `AUTOPAINT_<n>` marker on
+  // row 1, WITHOUT any wheel input at all (real output while the user is scrolled up into the
+  // reader). The marker starts at 1 so the spec can poll for a specific tick number.
+  const autopaintMs = Number(process.env.CTM_FAKE_CLAUDE_ALT_AUTOPAINT_MS) || 0;
+  let autopaintTick = 0;
+  // Row-exact seam fixture: an OPTIONAL screen file
+  // `CTM_FAKE_CLAUDE_ALT_SCREEN_FILE` = JSON `{ "rows": [string...], "top": <int> }`. When set, every
+  // paint shows `rows[top + i]` for screen row `i` (blank past the end) INSTEAD of the LINE_NNNN
+  // filler, so a spec can put a chosen slice of the server-rendered transcript on the live screen.
+  // The file is polled every 100 ms and the screen repaints when its raw text changed; a missing or
+  // unparsable file keeps the last good screen. Wheel reports never move `top` in this mode.
+  const screenFile = process.env.CTM_FAKE_CLAUDE_ALT_SCREEN_FILE || '';
+  // OPTIONAL ack file `CTM_FAKE_CLAUDE_ALT_SCREEN_ACK_FILE`: after each screen-file read that is painted (an empty paint
+  // counts), one line `<sha1-hex of the raw file text read> <bytes-written-count>` is appended, so a test can wait for
+  // the fake to have processed one exact screen instead of guessing at its 100 ms poll. Unset: nothing changes.
+  const screenAckFile = process.env.CTM_FAKE_CLAUDE_ALT_SCREEN_ACK_FILE || '';
+  const ackScreen = (raw, written) => {
+    if (!screenAckFile) return;
+    const sha = require('node:crypto').createHash('sha1').update(raw, 'utf8').digest('hex');
+    fs.appendFileSync(screenAckFile, sha + ' ' + written + '\n');
+  };
+  //
+  // Paint modes: real Claude Code and Codex never clear the screen and never
+  // scroll it, they repaint changed rows in place by cursor addressing. Each is OFF unless its env var is set, and
+  // with all of them unset the bytes written are exactly what this fixture always wrote.
+  //   CTM_FAKE_CLAUDE_ALT_PAINT=rows       the first paint is the full one above; every later paint writes only the rows
+  //                                        whose text changed, each as ESC[<row>;1H + text + ESC[K, never ESC[2J; a paint
+  //                                        with no changed row writes nothing.
+  //   CTM_FAKE_CLAUDE_ALT_PINNED_B64=<b64> once top > 0 (screen file: its `top`; wheel mode: this fake's own top) screen
+  //                                        row 0 shows the decoded text (first line) and screen row i >= 1 shows document
+  //                                        row top + i - 1 (Codex pins its latest prompt: no document row hides under it).
+  //                                        While top === 0 nothing is pinned.
+  //   CTM_FAKE_CLAUDE_ALT_SYNC=1           each paint is wrapped in ESC[?2026h ... ESC[?2026l (synchronized output), in
+  //                                        one write.
+  //   screen file "jitter": true           after each change of `top` the fake paints once as if top were top - 1 (not below
+  //                                        0), then, in a SEPARATE write about 15 ms later, at top (Codex moves its content
+  //                                        down one row and back about a hundred times per answer).
+  const paintRows = process.env.CTM_FAKE_CLAUDE_ALT_PAINT === 'rows';
+  const pinnedB64 = process.env.CTM_FAKE_CLAUDE_ALT_PINNED_B64;
+  const pinnedText = pinnedB64 ? Buffer.from(pinnedB64, 'base64').toString('utf8').split('\n')[0] : null;
+  const syncPaint = process.env.CTM_FAKE_CLAUDE_ALT_SYNC === '1';
+  const JITTER_GAP_MS = 15;
+  let lastPaintedLines = null; // rows mode: the rows written by the previous paint
+  let screen = null; // last good { rows, top, jitter }
+  let screenRaw = null;
+  const readScreenFile = () => {
+    let raw;
+    try { raw = fs.readFileSync(screenFile, 'utf8'); } catch { return false; /* expected: file not written yet -- keep the last good screen */ }
+    if (raw === screenRaw) return false;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.rows)) return false;
+      screen = { rows: parsed.rows.map((r) => String(r)), top: Math.max(0, Number(parsed.top) || 0), jitter: parsed.jitter === true };
+      screenRaw = raw;
+      return true;
+    } catch { return false; /* expected: a half-written file -- keep the last good screen and retry on the next poll */ }
+  };
+  const initialScreenRead = screenFile ? readScreenFile() : false;
+  const currentTop = () => (screenFile ? (screen ? screen.top : 0) : top);
+  // `shownTop`: the top this paint shows (a jitter paint shows one row less than the real top).
+  const paint = (shownTop = currentTop()) => {
+    const lines = [];
+    // Pinned: screen row 0 is the pinned text and the content moves down one row, so no document row is hidden under it.
+    const pinned = pinnedText != null && shownTop > 0;
+    for (let i = 0; i < ROWS; i += 1) {
+      if (pinned && i === 0) { lines.push(pinnedText); continue; }
+      const d = shownTop + i - (pinned ? 1 : 0); // document row shown on screen row i
+      if (screenFile) lines.push(screen && screen.rows[d] !== undefined ? screen.rows[d] : '');
+      else lines.push(d < TOTAL ? ('LINE_' + String(d).padStart(4, '0')) : '');
+    }
+    // The decoded text may span several rows (split on \n; a transcript row never contains one).
+    if (promptText != null) promptText.split('\n').forEach((row, k) => { if (promptRow + k < ROWS) lines[promptRow + k] = row; });
+    if (autopaintMs > 0 && ROWS > 1) lines[1] = 'AUTOPAINT_' + autopaintTick; // a CONTENT row ticks
+    let bytes;
+    if (paintRows && lastPaintedLines) {
+      bytes = '';
+      for (let i = 0; i < ROWS; i += 1) if (lines[i] !== lastPaintedLines[i]) bytes += '\x1b[' + (i + 1) + ';1H' + lines[i] + '\x1b[K';
+      if (bytes === '') return 0; // nothing changed: write nothing
+    } else {
+      bytes = '\x1b[2J\x1b[H' + lines.join('\r\n');
+    }
+    lastPaintedLines = lines;
+    const out = syncPaint ? '\x1b[?2026h' + bytes + '\x1b[?2026l' : bytes;
+    process.stdout.write(out);
+    return Buffer.byteLength(out, 'utf8');
+  };
+  process.stdout.write('\x1b[?1049h\x1b[?1000h\x1b[?1002h\x1b[?1003h\x1b[?1006h');
+  const initialWritten = paint();
+  if (initialScreenRead) ackScreen(screenRaw, initialWritten);
+  if (autopaintMs > 0) setInterval(() => { autopaintTick += 1; paint(); }, autopaintMs);
+  if (screenFile) {
+    let paintedFileTop = screen ? screen.top : 0;
+    setInterval(() => {
+      if (!readScreenFile()) return;
+      const raw = screenRaw;
+      if (screen.jitter && screen.top !== paintedFileTop) {
+        const first = paint(Math.max(0, screen.top - 1));
+        // a SEPARATE write, at the real top (paints the newest screen)
+        setTimeout(() => { const second = paint(); ackScreen(raw, first + second); }, JITTER_GAP_MS);
+      } else {
+        ackScreen(raw, paint());
+      }
+      paintedFileTop = screen.top;
+    }, 100);
+  }
+  if (process.stdin.isTTY) process.stdin.setRawMode(true);
+  process.stdin.resume();
+  // An OPTIONAL, minimal extension -- when set,
+  // a real SGR mouse PRESS report (button 0, terminator 'M' -- distinct from the wheel reports
+  // 64/65 above) is echoed back as `CLICK_<col>_<row>` (both still 1-based, exactly as the SGR
+  // sequence itself encodes them: `\x1b[<0;Cx;CyM`) instead of falling through to the generic
+  // `KEY_<hex>` echo. Gated by its own env var so no other spec/fixture behaviour changes.
+  const echoClicks = process.env.CTM_FAKE_CLAUDE_ALT_ECHO_CLICKS === '1';
+  process.stdin.on('data', (chunk) => {
+    const text = chunk.toString('binary');
+    const re = /\x1b\[<(\d+);(\d+);(\d+)([Mm])/g;
+    let match; let sawReport = false;
+    while ((match = re.exec(text))) {
+      sawReport = true;
+      const button = Number(match[1]);
+      if (screenFile && (button === 64 || button === 65)) {
+        // screen-file mode: a wheel report is counted (sawReport) but moves nothing
+      } else if (button === 64) {
+        if (top > 0) { top = Math.max(0, top - 3); paint(); }
+        else process.stdout.write('\x1b[H'); // at the top: no row changes, cursor-home no-op
+      } else if (button === 65) {
+        top = Math.min(TOTAL - ROWS, top + 3);
+        paint();
+      } else if (button === 0 && match[4] === 'M' && echoClicks) {
+        process.stdout.write('CLICK_' + match[2] + '_' + match[3]);
+      }
+    }
+    if (!sawReport) process.stdout.write('KEY_' + Buffer.from(chunk).toString('hex'));
+  });
+  setInterval(() => {}, 1e9);
+  return; // module scope -- stop here, never fall through to the resume fixture below.
+}
+
+// ─── Codex resume-directory fixture ────────────────────────────────────────────────────────
+// Two hermetic modes on this SAME fixture, gated by their OWN env var so nothing above or below
+// changes. The fixture is published under both `claude` and `codex` in the render harness; these
+// modes model CODEX only.
+//   CTM_FAKE_CODEX_RESUME_DIR_MODE=explicit-cd  the fixture records its synthetic argv and becomes a
+//       ready codex composer ONLY when that argv carries an explicit working directory (-C / --cd /
+//       --cd=). Without one it prints a refusal and exits 1, so the spec's "ready" wait IS the
+//       assertion that CTM supplied the directory and codex never needed to ask.
+//   CTM_FAKE_CODEX_RESUME_DIR_MODE=chooser      the fixture emits the MODERN four-option resume
+//       chooser (codex-rs tui/src/cwd_prompt.rs) even though --cd is present, modelling an already
+//       running / older codex that still asks. Real arrow/Enter behavior is modelled: the highlight
+//       starts on option 1 (the TRANSIENT "Use session directory" row), arrows move it, Enter commits
+//       the highlighted row, and a digit commits that row directly. A ready composer is painted ONLY
+//       when the committed row is option 1; committing an "Always …" row prints
+//       CODEX_RESUME_DIR_ALWAYS and exits 1.
+// Both modes write their argv to CTM_FAKE_CODEX_RESUME_DIR_ARGV_FILE and append every stdin chunk to
+// CTM_FAKE_CODEX_RESUME_DIR_INPUT_FILE, so the spec asserts argv/keys instead of elapsed time.
+if (process.env.CTM_FAKE_CODEX_RESUME_DIR_MODE) {
+  const dirMode = String(process.env.CTM_FAKE_CODEX_RESUME_DIR_MODE);
+  const dirArgvFile = String(process.env.CTM_FAKE_CODEX_RESUME_DIR_ARGV_FILE || '');
+  const dirInputFile = String(process.env.CTM_FAKE_CODEX_RESUME_DIR_INPUT_FILE || '');
+  const dirArgv = process.argv.slice(2);
+  const dirCdAt = dirArgv.findIndex((a) => a === '-C' || a === '--cd' || String(a).startsWith('--cd='));
+  const dirExplicitCd = dirCdAt < 0 ? null
+    : (String(dirArgv[dirCdAt]).startsWith('--cd=')
+      ? String(dirArgv[dirCdAt]).slice('--cd='.length)
+      : String(dirArgv[dirCdAt + 1] || ''));
+  if (dirArgvFile) fs.writeFileSync(dirArgvFile, JSON.stringify({ argv: dirArgv, explicitCd: dirExplicitCd }));
+  if (dirInputFile) fs.writeFileSync(dirInputFile, '');
+  const dirOut = (text) => process.stdout.write(text);
+  // A genuine codex idle composer: the prompt row + the model/cwd footer, cursor-addressed inside a
+  // synchronized-output frame -- exactly the evidence workers/state-detectors/codex.js
+  // detectReadyComposer/`isRenderedFrameChunk` look for.
+  const dirPaintReady = () => dirOut('\x1b[?2026h\x1b[1;1H\x1b[2JCODEX_RESUME_DIR_READY\x1b[3;1H'
+    + '› \x1b[5;1H\x1b[K' + `gpt-5.6-sol xhigh · ${dirExplicitCd || '~'}`
+    + '\x1b[?2026l');
+  if (dirMode === 'explicit-cd') {
+    if (dirExplicitCd) dirPaintReady();
+    else {
+      dirOut('CODEX_RESUME_DIR_NO_CD: launch argv carried no -C/--cd\r\n');
+      process.exit(1);
+    }
+  } else if (dirMode === 'chooser') {
+    const DIR_ROWS = [
+      'Working directory · resume',
+      '',
+      `Session: latest CWD (${dirExplicitCd || '~'})`,
+      `Current: ${dirExplicitCd || '~'}`,
+      '',
+      '  1. Use session directory (' + (dirExplicitCd || '~') + ')',
+      '  2. Use current directory (' + (dirExplicitCd || '~') + ')',
+      '  3. Always use session directory',
+      '  4. Always use current directory',
+      '',
+      'enter continue · esc use session directory · ^C quit',
+    ];
+    const dirRowsWithCursor = (highlighted) => DIR_ROWS
+      .map((row, index) => (index === 5 + highlighted ? '❯ ' + row.trim() : row)).join('\r\n');
+    let dirHighlighted = 0;
+    let dirCommitted = false;
+    const dirPaintChooser = () => dirOut(`\x1b[?2026h\x1b[1;1H\x1b[2J${dirRowsWithCursor(dirHighlighted)}\x1b[?2026l`);
+    const dirCommit = () => {
+      if (dirCommitted) return;
+      dirCommitted = true;
+      if (dirHighlighted === 0) { dirPaintReady(); return; }
+      dirOut('CODEX_RESUME_DIR_ALWAYS: a durable row was committed\r\n');
+      process.exit(1);
+    };
+    dirPaintChooser();
+    // Recorded evidence that the chooser really was painted (the terminal itself is cleared again by
+    // the ready frame, so the page buffer is not a reliable witness for this).
+    if (dirInputFile) fs.appendFileSync(dirInputFile, JSON.stringify({ painted: 'chooser' }) + '\n');
+    process.stdin.setEncoding('utf8');
+    if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') process.stdin.setRawMode(true);
+    process.stdin.resume();
+    process.stdin.on('data', (data) => {
+      const raw = String(data || '');
+      if (dirInputFile) fs.appendFileSync(dirInputFile, JSON.stringify(raw) + '\n');
+      if (dirCommitted) return;
+      for (let i = 0; i < raw.length; i += 1) {
+        const ch = raw[i];
+        if (ch === '\x1b') {
+          const seq = raw.slice(i, i + 3);
+          if (seq === '\x1b[B') { dirHighlighted = Math.min(3, dirHighlighted + 1); dirPaintChooser(); i += 2; continue; }
+          if (seq === '\x1b[A') { dirHighlighted = Math.max(0, dirHighlighted - 1); dirPaintChooser(); i += 2; continue; }
+          continue;
+        }
+        if (ch === '\r' || ch === '\n') { dirCommit(); continue; }
+        if (ch >= '1' && ch <= '4') { dirHighlighted = Number(ch) - 1; dirCommit(); }
+      }
+    });
+  } else {
+    dirOut(`CODEX_RESUME_DIR_UNKNOWN_MODE: ${dirMode}\r\n`);
+    process.exit(2);
+  }
+  setInterval(() => {}, 1e9); // hold the terminal open like the real TUI
+  return; // module scope -- never fall through to the resume fixture below.
+}
+
+// --- Codex hook-consent menu fixture ---------------------------------------------------
+// One hermetic mode on this SAME fixture, gated by its OWN env var so every existing mode above and
+// below is untouched. The fixture is published under both `claude` and `codex` in the render
+// harness; this mode models CODEX only.
+//   CTM_FAKE_CODEX_HOOK_REVIEW_MODE=menu   the fixture paints the owner-supplied consent screen
+//   CTM_FAKE_CODEX_HOOK_REVIEW_MODE=menu-after-cwd   the SAME live consent menu, painted UNDER a
+//       completed CWD chooser that Codex left on screen above it (scrolled up, not cleared).
+//       ("Hooks need review" / "1 hook is new or changed." / the sandbox warning / three numbered
+//       options / "enter confirm · esc skip"), with real arrow/Enter/digit behaviour: arrows move
+//       the highlight, Enter commits the highlighted row, a digit commits that row.
+//         * committing ROW 1 (Review hooks)           -> CODEX_HOOK_REVIEW_REVIEW_OPENED
+//         * committing ROW 2 (Trust all and continue) -> CODEX_HOOK_REVIEW_HOOKS_TRUSTED
+//         * committing ROW 3 (Continue without ...)   -> CODEX_HOOK_REVIEW_SKIPPED_NO_TRUST
+//                                                         and paints a genuine ready composer
+//       The fixture never writes hook trust itself and never runs a hook: it only reports what a
+//       human committed. Every stdin chunk and every committed row is appended to
+//       CTM_FAKE_CODEX_HOOK_REVIEW_INPUT_FILE, so a spec asserts the exact keystrokes instead of
+//       elapsed time. Any keystroke the fixture receives that no human sent is CTM acting on its
+//       own behalf -- which is exactly what the spec forbids.
+if (process.env.CTM_FAKE_CODEX_HOOK_REVIEW_MODE) {
+  const hookMode = String(process.env.CTM_FAKE_CODEX_HOOK_REVIEW_MODE);
+  const hookInputFile = String(process.env.CTM_FAKE_CODEX_HOOK_REVIEW_INPUT_FILE || '');
+  const hookOut = (text) => process.stdout.write(text);
+  const hookRecord = (row) => { if (hookInputFile) fs.appendFileSync(hookInputFile, JSON.stringify(row) + '\n'); };
+  const HOOK_ROWS = [
+    'Hooks need review',
+    '1 hook is new or changed.',
+    'Hooks can run outside the sandbox after you trust them.',
+    '',
+    '  1. Review hooks',
+    '  2. Trust all and continue',
+    "  3. Continue without trusting (hooks won't run)",
+    '',
+    'enter confirm \u00b7 esc skip',
+  ];
+  const HOOK_FIRST_OPTION_ROW = 4;
+  const hookRowsWithCursor = (highlighted) => HOOK_ROWS
+    .map((row, index) => (index === HOOK_FIRST_OPTION_ROW + highlighted ? '\u276f ' + row.trim() : row))
+    .join('\r\n');
+  // Codex paints its own model/cwd footer underneath the dialog; the menu is still the live screen.
+  const HOOK_MODEL_CHROME = `gpt-5.6-sol xhigh \u00b7 ${process.cwd()}`;
+  // A COMPLETED chooser Codex scrolled up rather than cleared, for the precedence case: the
+  // tail-based cwd predicate sees it while the consent menu is still the live widget.
+  const HOOK_CWD_CHOOSER_ROWS = [
+    'Choose working directory to resume this session',
+    '\u203a 1. Use session directory (~/ws/project/.claude/worktrees/providers)',
+    '  2. Use current directory (~/ws/project)',
+    'Press enter to continue',
+  ];
+  // Every row of the prefixed screen keeps its OWN cursor address, and the model chrome moves down by
+  // the prefix length (+1 blank separator row) so it can never clobber the menu's own footer row.
+  const hookRowsAddressed = (highlighted, offset) => HOOK_ROWS
+    .map((row, index) => `\x1b[${offset + index + 1};1H\x1b[K`
+      + (index === HOOK_FIRST_OPTION_ROW + highlighted ? '\u276f ' + row.trim() : row))
+    .join('');
+  const hookPaintMenu = () => {
+    if (hookMode !== 'menu-after-cwd') {
+      hookOut(`\x1b[?2026h\x1b[1;1H\x1b[2J${hookRowsWithCursor(hookHighlighted)}`
+        + `\x1b[13;1H${HOOK_MODEL_CHROME}\x1b[?2026l`);
+      return;
+    }
+    const offset = HOOK_CWD_CHOOSER_ROWS.length + 1;
+    hookOut(`\x1b[?2026h\x1b[1;1H\x1b[2J`
+      + HOOK_CWD_CHOOSER_ROWS.map((row, index) => `\x1b[${index + 1};1H\x1b[K${row}`).join('')
+      + hookRowsAddressed(hookHighlighted, offset)
+      + `\x1b[${13 + offset};1H${HOOK_MODEL_CHROME}\x1b[?2026l`);
+  };
+  const hookPaintReady = () => hookOut('\x1b[?2026h\x1b[1;1H\x1b[2JCODEX_HOOK_REVIEW_READY\x1b[3;1H'
+    + `\u203a \x1b[5;1H\x1b[K${HOOK_MODEL_CHROME}\x1b[?2026l`);
+  let hookHighlighted = 0;
+  let hookCommitted = false;
+  const hookCommit = () => {
+    if (hookCommitted) return;
+    hookCommitted = true;
+    hookRecord({ committed: hookHighlighted + 1 });
+    if (hookHighlighted === 2) {
+      hookOut('CODEX_HOOK_REVIEW_SKIPPED_NO_TRUST: hooks were not trusted and did not run\r\n');
+      hookPaintReady();
+      return;
+    }
+    if (hookHighlighted === 1) {
+      hookOut('CODEX_HOOK_REVIEW_HOOKS_TRUSTED: every pending hook was trusted\r\n');
+      return;
+    }
+    hookOut('CODEX_HOOK_REVIEW_REVIEW_OPENED: the review screen is the next human step\r\n');
+  };
+  if (hookMode !== 'menu' && hookMode !== 'menu-after-cwd') {
+    hookOut(`CODEX_HOOK_REVIEW_UNKNOWN_MODE: ${hookMode}\r\n`);
+    process.exit(2);
+  }
+  hookRecord({ painted: 'hook-review' });
+  hookPaintMenu();
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') process.stdin.setRawMode(true);
+  process.stdin.resume();
+  process.stdin.on('data', (data) => {
+    const raw = String(data || '');
+    hookRecord(raw);
+    if (hookCommitted) return;
+    for (let i = 0; i < raw.length; i += 1) {
+      const ch = raw[i];
+      if (ch === '\x1b') {
+        const seq = raw.slice(i, i + 3);
+        if (seq === '\x1b[B') { hookHighlighted = Math.min(2, hookHighlighted + 1); hookPaintMenu(); i += 2; continue; }
+        if (seq === '\x1b[A') { hookHighlighted = Math.max(0, hookHighlighted - 1); hookPaintMenu(); i += 2; continue; }
+        continue;
+      }
+      if (ch === '\r' || ch === '\n') { hookCommit(); continue; }
+      if (ch >= '1' && ch <= '3') { hookHighlighted = Number(ch) - 1; hookCommit(); }
+    }
+  });
+  setInterval(() => {}, 1e9); // hold the terminal open like the real TUI
+  return; // module scope -- never fall through to the resume fixture below.
+}
+
+// Deterministic PTY fixture for the cross-provider resume lifecycle. It deliberately uses the
+// Claude executable name so production capability/detector routing is exercised in dev E2E tests.
+const recoverFile = path.join(process.cwd(), '.ctm-fake-resume-recover');
+const recoveryRequested = fs.existsSync(recoverFile);
+// The recover file's content is normally just 'ready' (any non-numeric string), which keeps the
+// default 25ms ready delay. A test that needs a real observable "still resuming" window across a
+// server restart (env vars set at session-create time are not guaranteed to survive a durable
+// startup-task respawn, so an env var cannot carry this the way it does for CTM_FAKE_RESUME_MODE)
+// can instead write a positive integer (milliseconds) into the file.
+// `clear-first:<ms>` additionally writes a bare screen clear at spawn, so the provider's first
+// output (CTM's wake-ready signal) lands <ms> before its ready frame -- the ordering a loaded host
+// produces when a resumed TUI clears the screen before painting.
+const recoverFileText = recoveryRequested ? fs.readFileSync(recoverFile, 'utf8').trim() : '';
+const clearFirst = /^clear-first:\d+$/.test(recoverFileText);
+const recoverFileDelayMs = recoveryRequested
+  ? Number(clearFirst ? recoverFileText.slice('clear-first:'.length) : recoverFileText)
+  : NaN;
+const mode = recoveryRequested ? 'slow' : String(process.env.CTM_FAKE_RESUME_MODE || 'fail');
+const readyAfterMs = recoveryRequested
+  ? (Number.isFinite(recoverFileDelayMs) && recoverFileDelayMs > 0 ? recoverFileDelayMs : 25)
+  : Number(process.env.CTM_FAKE_RESUME_READY_AFTER_MS || 0);
+const readyFile = String(process.env.CTM_FAKE_RESUME_READY_FILE || '');
+// Only a session (spawned on a PTY) owns the input trace; CTM's own piped `claude ... --json` probes must not truncate it.
+const inputFile = process.stdin.isTTY === true ? String(process.env.CTM_FAKE_RESUME_INPUT_FILE || '') : '';
+const choiceDelayMs = Math.max(0, Number(process.env.CTM_FAKE_RESUME_CHOICE_DELAY_MS || 0));
+const choiceFrame = process.env.CTM_FAKE_RESUME_CHOICE_FRAME === '1';
+if (inputFile) fs.writeFileSync(inputFile, '');
+// A sidecar records WHO this
+// fixture process was at spawn -- pid, resume mode, argv -- so a spec that saw an unexpected
+// handshake can decide which launch produced it instead of re-deriving it from the terminal
+// buffer. Written only when CTM_FAKE_RESUME_INPUT_FILE is set, and its failure is never allowed to
+// change the fixture's behavior. Flag NAMES only: argv values include the approval hook's bearer
+// token (--settings), which must never land in a tmp file.
+if (inputFile) {
+  try {
+    fs.writeFileSync(`${inputFile}.env`, JSON.stringify({
+      pid: process.pid,
+      mode: process.env.CTM_FAKE_RESUME_MODE || null,
+      argvFlags: process.argv.slice(2).filter((arg) => arg.startsWith('--')).map((arg) => arg.split('=')[0]),
+    }));
+  } catch { /* expected: diagnostic sidecar only; the fixture must run without it */ }
+}
+
+// The id this launch was told to resume/create, read from the CLI's OWN `--resume`/`-r`/`--session-id`
+// argv. Unlike argvFlags above, this is a VALUE — so it is written to its OWN file, only when
+// CTM_FAKE_RESUME_ARGV_FILE is set, and only for those three flags whose value is a session id, never
+// for `--settings` (whose value is the approval hook's bearer token). A resume proof reads this file to
+// show CTM launched `claude --resume <the lane's own id>` without capturing any secret. Never throws.
+function argvResumeId() {
+  const argv = process.argv.slice(2);
+  const flagsWithValue = new Set(['--resume', '-r', '--session-id']);
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = String(argv[i] || '');
+    const eq = arg.indexOf('=');
+    if (eq > 0 && flagsWithValue.has(arg.slice(0, eq))) {
+      const value = arg.slice(eq + 1).trim();
+      if (value) return value;
+      continue;
+    }
+    if (flagsWithValue.has(arg)) {
+      const value = String(argv[i + 1] || '').trim();
+      if (value && !value.startsWith('-')) return value;
+    }
+  }
+  return '';
+}
+const argvFile = String(process.env.CTM_FAKE_RESUME_ARGV_FILE || '');
+if (argvFile) {
+  try {
+    fs.writeFileSync(argvFile, JSON.stringify({
+      pid: process.pid,
+      mode: process.env.CTM_FAKE_RESUME_MODE || null,
+      resumeId: argvResumeId(),
+      argvFlags: process.argv.slice(2).filter((arg) => arg.startsWith('--')).map((arg) => arg.split('=')[0]),
+    }));
+  } catch { /* expected: diagnostic sidecar only; the fixture must run without it */ }
+}
+
+if (process.argv.includes('--version')) {
+  process.stdout.write('2.1.207 (Claude Code)\n');
+  process.exit(0);
+}
+
+// ─── Provider-transcript write on a submitted prompt line ────────────────────────────────────
+// The REAL Claude CLI
+// appends a `type:'user'` record to its provider transcript when the user submits a prompt line, and
+// CTM's durable-outbox delivery proof is a match against exactly that record
+// (lib/remote-submission-durability.js `match` -> remoteSubmissionObserver.durablePromptEvidence over
+// the session's transcript tail; the parsed shape is lib/jsonl-conversation-parser
+// `entry.type === 'user' && entry.message.role === 'user'`, text from `message.content`, timestamp
+// from `entry.timestamp`). Without it a queued prompt can never retire on this fake.
+//
+// GATED so every existing mode/behaviour of this fixture is untouched: nothing below runs unless
+// CTM_FAKE_RESUME_TRANSCRIPT_WRITE=1. The transcript path is CTM_FAKE_RESUME_TRANSCRIPT_FILE when
+// set, otherwise derived the SAME way CTM derives a claude session's path --
+// `<CLAUDE_CONFIG_DIR|$HOME/.claude>/projects/<encodeClaudeProjectSegment(realpath(cwd))>/<sessionId>.jsonl`
+// (lib/resume-cwd.js), with the session id taken from the launch's own --resume/--session-id argv.
+// The encoder is a byte-identical inline port (Claude Code's `BS`): every non-alphanumeric char
+// becomes '-', and a >200-char segment is truncated with a djb2-suffix hash.
+const WRITE_USER_TRANSCRIPT = process.env.CTM_FAKE_RESUME_TRANSCRIPT_WRITE === '1';
+const CLAUDE_PROJECT_ENTRY_MAX = 200;
+function encodeClaudeProjectSegment(absPath) {
+  const dashed = String(absPath).replace(/[^a-zA-Z0-9]/g, '-');
+  if (dashed.length <= CLAUDE_PROJECT_ENTRY_MAX) return dashed;
+  let hash = 0;
+  for (let i = 0; i < absPath.length; i += 1) {
+    hash = (hash << 5) - hash + absPath.charCodeAt(i) | 0; // eslint-disable-line no-bitwise
+  }
+  return `${dashed.slice(0, CLAUDE_PROJECT_ENTRY_MAX)}-${Math.abs(hash).toString(36)}`;
+}
+// The provider session id this launch is resuming/creating, from the CLI's own flags. Never guessed
+// from the CTM tab id: a real transcript is named by the provider's session id.
+function transcriptSessionIdFromArgv(argv) {
+  const flagsWithValue = new Set(['--resume', '-r', '--session-id']);
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = String(argv[i] || '');
+    const eq = arg.indexOf('=');
+    if (eq > 0 && flagsWithValue.has(arg.slice(0, eq))) {
+      const value = arg.slice(eq + 1).trim();
+      if (value) return value;
+      continue;
+    }
+    if (flagsWithValue.has(arg)) {
+      const value = String(argv[i + 1] || '').trim();
+      if (value && !value.startsWith('-')) return value;
+    }
+  }
+  return '';
+}
+function claudeConfigDirForTranscript() {
+  const configured = String(process.env.CLAUDE_CONFIG_DIR || '').trim();
+  if (configured) return configured;
+  const home = String(process.env.HOME || '').trim();
+  return home ? path.join(home, '.claude') : '';
+}
+function resolveUserTranscriptPath() {
+  const explicit = String(process.env.CTM_FAKE_RESUME_TRANSCRIPT_FILE || '').trim();
+  if (explicit) return explicit;
+  const sessionId = transcriptSessionIdFromArgv(process.argv.slice(2));
+  const configDir = claudeConfigDirForTranscript();
+  if (!sessionId || !configDir) return '';
+  let cwd = process.cwd();
+  try { cwd = fs.realpathSync(cwd); } catch { /* expected: cwd always exists; keep the resolved path otherwise */ }
+  return path.join(configDir, 'projects', encodeClaudeProjectSegment(cwd), `${sessionId}.jsonl`);
+}
+// The submitted text, exactly as the user sent it: the terminal echo path strips control bytes and
+// leaves bracketed-paste wrappers behind, so remove those wrappers here (the real CLI stores the
+// pasted text, not the escape framing).
+function submittedTextForTranscript(rawLine) {
+  return String(rawLine || '')
+    .replace(/\x1b\[200~/g, '')
+    .replace(/\x1b\[201~/g, '')
+    .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '')
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n+$/g, '');
+}
+// One `type:'user'` record, byte-shaped like the CLI's own (the shape
+// tests/rendering/scenarios/resume-lifecycle-agent-agnostic.spec.js createClaudeTranscript writes,
+// plus the `timestamp` the durability matcher REQUIRES when a freshness floor is given).
+function appendUserTurnToTranscript(transcriptFile, text, cwd) {
+  const content = String(text || '');
+  if (!content || !transcriptFile) return false;
+  const record = {
+    type: 'user',
+    uuid: require('node:crypto').randomUUID(),
+    timestamp: new Date().toISOString(),
+    cwd,
+    sessionId: path.basename(transcriptFile).replace(/\.jsonl$/, ''),
+    message: { role: 'user', content },
+  };
+  try {
+    fs.mkdirSync(path.dirname(transcriptFile), { recursive: true });
+    fs.appendFileSync(transcriptFile, `${JSON.stringify(record)}\n`);
+    return true;
+  } catch { /* expected: a transcript path that cannot be written must not break the TUI */ return false; }
+}
+const userTranscriptFile = WRITE_USER_TRANSCRIPT ? resolveUserTranscriptPath() : '';
+
+// ─── Synthetic model-evidence mode ──────────────────────────────────────────────────────────
+// ONE mode on this SAME fixture, gated by its own env var so
+// every existing mode/version/alt-screen/resume behavior above and below is untouched.
+//
+// What it is: a *provider observation fixture*. It writes the provider-side files CTM's existing
+// readers already parse (Claude project JSONL, Codex rollout JSONL, Codex state DB) and, for a
+// Claude switch, invokes the REAL `bin/claude-hook.js` bridge. It therefore qualifies CTM's
+// complete observation -> durable state -> display path against a synthetic provider. It is NOT a
+// native provider qualification: no real CLI, auth, account or model is involved.
+//
+// Closed control vocabulary (all required unless noted):
+//   CTM_FAKE_MODEL_EVIDENCE=1     enable (nothing else in this file changes)
+//   CTM_FAKE_MODEL_THREAD        the synthetic provider UUID this launch must be resuming; the
+//                                ACTUAL --resume/--session-id (or `codex resume`) argv must agree
+//                                with it. Never derived from the CTM tab UUID.
+//   CTM_FAKE_MODEL_INITIAL       the synthetic initially-observed model
+//   CTM_FAKE_MODEL_MARKER        bounded unique per-session marker (terminal + JSONL nonce)
+//   CTM_FAKE_MODEL_RECEIPT_DIR   receipt directory (under the isolated dataDir)
+//   CTM_FAKE_MODEL_SOURCE_ROOT   the SELECTED checkout root. The executable is a COPY under the
+//                                isolated home, so `__dirname` here is NOT the repository: every
+//                                real helper (encoder, bridge, sqlite driver) is reached from this
+//                                explicit root instead of a relative require that would miss.
+//   CTM_FAKE_MODEL_CODEX_DECOY   optional foreign thread id for the Codex decoy rollout
+//   CTM_FAKE_MODEL_CONTROL_DIR   optional directory of per-session control FILES, one
+//                                `<ctm-session-uuid>.json` per session with the bounded keys
+//                                {thread, initial, marker, codexDecoy}. A per-session value that
+//                                must survive a startup-task respawn (a server restart re-spawns
+//                                from the stored task, where a create-time env override is not
+//                                guaranteed to still be present) is written here by the spec; the
+//                                env form above always wins when both are supplied.
+//                                A PROVIDER-THREAD keyed file `provider-<argv-uuid>.json` is also
+//                                accepted and is consulted only when no `<ctm-session-uuid>.json`
+//                                exists. That is the race-free form for a launch whose CTM id is not
+//                                known in advance (a real attach allocates its tab UUID and spawns
+//                                the child before it can answer), so the spec can preinstall the
+//                                controls BEFORE the request while the thread itself still comes
+//                                from the ACTUAL argv. The CTM id is never guessed from the thread:
+//                                it always comes from this process's own env.
+//   CTM_FAKE_MODEL_INITIAL_EVIDENCE  optional '0'/'false' to WITHHOLD the provider model records
+//                                (leaving the caller's resume seed file, footer, nonce and receipt
+//                                in place) so a caller can qualify a readable UNKNOWN observation
+//                                instead of a stale compatibility headline.
+//
+// Protocol (stdout, line-oriented):
+//   MODEL_EVIDENCE_READY <agent> <marker>   ready frame; also paints MODEL:<initial> and TURN-1..3
+//   MODEL_ACK:<marker>:<seq>                one bounded event was applied AND its evidence written;
+//                                           it is painted INTO the retained frame, never written and
+//                                           then cleared, so the parsed terminal buffer keeps it
+//   MODEL_REFUSED:<marker>:<reason>         an unsupported payload; nothing was written or run
+//   INPUT:<text>                            ordinary nonce input (the existing echoed convention)
+//
+// Input: `CTM_MODEL_EVENT <json>` with a CLOSED key set
+// {seq,kind,model,effort,source,requestedModel,outcome,replayGeneration}. `seq` is fixture
+// acknowledgement identity ONLY -- it is never treated as, or persisted as, cross-intent
+// chronology. `replayGeneration` is an OPTIONAL, positive safe integer that ONLY a 'switch' event
+// may carry: it overrides CTM_MODEL_PROCESS_GENERATION for that one real bridge subprocess (so a
+// caller can replay a retired historical generation through the genuine ingress) and is recorded as
+// a bounded number on the event row.
+if (process.env.CTM_FAKE_MODEL_EVIDENCE === '1') {
+  const { spawn } = require('node:child_process');
+  const crypto = require('node:crypto');
+  const OUT = process.stdout;
+  const MAX_EVENT_BYTES = 4096;
+  const MAX_RECEIPT_EVENTS = 64;
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const writeln = (text) => { try { fs.writeSync(1, text + '\n'); } catch { /* expected: stdout gone */ } };
+  // A refusal is bounded, names a closed reason, and happens BEFORE any evidence write or child
+  // spawn: a misconfigured fixture must fail loudly rather than silently write a plausible file.
+  const refuse = (reason) => { writeln(`MODEL_EVIDENCE_REFUSED:${reason}`); process.exit(2); };
+  const bounded = (value, max = 128) => (typeof value === 'string' && value.length > 0
+    && Buffer.byteLength(value, 'utf8') <= max && !/[\u0000-\u001f\u007f]/.test(value) ? value : null);
+  const under = (parent, child) => {
+    if (!parent || !child) return false;
+    const rel = path.relative(path.resolve(parent), path.resolve(child));
+    return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+  };
+  const argValue = (argv, names) => {
+    for (let i = 0; i < argv.length; i += 1) {
+      for (const name of names) {
+        if (argv[i] === name && argv[i + 1] !== undefined) return String(argv[i + 1]);
+        if (argv[i].startsWith(`${name}=`)) return String(argv[i].slice(name.length + 1));
+      }
+    }
+    return null;
+  };
+
+  const agent = path.basename(String(process.argv[1] || ''));
+  if (agent !== 'claude' && agent !== 'codex') refuse('unknown_executable');
+
+  const ctmSessionId = bounded(process.env.CTM_SESSION_ID, 128);
+  const generation = String(process.env.CTM_MODEL_PROCESS_GENERATION ?? '');
+  const ctmPort = String(process.env.CTM_PORT ?? '');
+  if (!ctmSessionId || !UUID_RE.test(ctmSessionId)) refuse('ctm_session_id_invalid');
+  // Canonical POSITIVE raw safe integer, exact decimal, no leading zero and NO digit-count ceiling:
+  // a real historical floor is a 13-digit Date.now()-scale value and the required next allocation is
+  // strictly greater than it. Validated, never coerced, truncated or zero-padded.
+  if (!/^[1-9][0-9]{0,15}$/.test(generation) || !Number.isSafeInteger(Number(generation))) refuse('process_generation_invalid');
+  if (!/^[0-9]{1,5}$/.test(ctmPort)) refuse('ctm_port_invalid');
+
+  // The provider thread comes from the ACTUAL launch argv, never from the CTM tab UUID: guessing it
+  // from CTM's own id would make the fixture agree with itself instead of with the launch. It is
+  // parsed BEFORE the controls are resolved because the provider-keyed control file is named after it.
+  const argv = process.argv.slice(2);
+  const resumed = agent === 'claude'
+    ? argValue(argv, ['--resume', '--session-id', '-r'])
+    : (() => {
+      const at = argv.indexOf('resume');
+      const positional = at >= 0 ? argv.slice(at + 1).find((value) => !value.startsWith('-')) : null;
+      return positional || argValue(argv, ['--session-id']);
+    })();
+
+  // Closed per-session controls. Precedence: env (closed key set) > the explicit `<ctm-session-uuid>`
+  // file > the `provider-<argv-uuid>` file. All are bounded values from a closed key set -- never an
+  // arbitrary env passthrough.
+  const controlDir = bounded(process.env.CTM_FAKE_MODEL_CONTROL_DIR, 512);
+  const readControlFile = (file) => {
+    try {
+      const body = JSON.parse(fs.readFileSync(file, 'utf8'));
+      return body && typeof body === 'object' && !Array.isArray(body) ? body : null;
+    } catch { return null; }
+  };
+  let controlFromFile = null;
+  if (controlDir && path.isAbsolute(controlDir)) {
+    const byCtmId = readControlFile(path.join(controlDir, `${ctmSessionId}.json`));
+    if (byCtmId) controlFromFile = byCtmId;
+    else if (resumed && UUID_RE.test(resumed)) controlFromFile = readControlFile(path.join(controlDir, `provider-${resumed}.json`));
+  }
+  const control = (name, fileKey, max) => {
+    const fromEnv = bounded(process.env[name], max);
+    if (fromEnv) return fromEnv;
+    return controlFromFile ? bounded(controlFromFile[fileKey], max) : null;
+  };
+  // Raw (un-truncated) form for the boolean-ish control: a JSON `false` or the strings '0'/'false'
+  // all mean OFF, an absent value means ON.
+  const rawControl = (name, fileKey) => {
+    if (process.env[name] !== undefined) return process.env[name];
+    return controlFromFile ? controlFromFile[fileKey] : undefined;
+  };
+  const flagOff = (value) => value === false || value === 0 || value === '0' || String(value).toLowerCase() === 'false';
+  const initialEvidence = !flagOff(rawControl('CTM_FAKE_MODEL_INITIAL_EVIDENCE', 'initialEvidence'));
+  const expectedThread = control('CTM_FAKE_MODEL_THREAD', 'thread', 128);
+  if (!UUID_RE.test(String(expectedThread || ''))) refuse('expected_thread_invalid');
+  if (!resumed) refuse('provider_thread_absent_from_argv');
+  if (!UUID_RE.test(resumed) || resumed.toLowerCase() !== String(expectedThread).toLowerCase()) refuse('provider_thread_mismatch');
+
+  const marker = control('CTM_FAKE_MODEL_MARKER', 'marker', 96);
+  const initial = control('CTM_FAKE_MODEL_INITIAL', 'initial', 64);
+  const receiptDir = bounded(process.env.CTM_FAKE_MODEL_RECEIPT_DIR, 512);
+  const sourceRoot = bounded(process.env.CTM_FAKE_MODEL_SOURCE_ROOT, 512);
+  if (!marker) refuse('marker_invalid');
+  if (!initial) refuse('initial_model_invalid');
+  if (!receiptDir || !path.isAbsolute(receiptDir)) refuse('receipt_dir_invalid');
+  if (!sourceRoot || !path.isAbsolute(sourceRoot)) refuse('source_root_invalid');
+
+  // The SELECTED checkout can be EITHER the repository root (`<repo>`, what
+  // the spec falls back to) OR the project root (`<repo>/packages/ctm`, what
+  // bin/test-browser-release.js pins via CTM_RENDER_SERVER_ROOT -> the harness's serverRoot). Each
+  // real module below exists under exactly one of the two, so resolve by existence instead of
+  // hard-coding one layout -- the same two-layout rule the better-sqlite3 search already uses.
+  const fromSource = (...segments) => {
+    const candidates = [path.join(sourceRoot, ...segments),
+      path.join(sourceRoot, 'packages/ctm', ...segments)];
+    return candidates.find((candidate) => fs.existsSync(candidate)) || candidates[0];
+  };
+
+  // Both provider config roots are pinned EXPLICITLY under the isolated HOME and re-checked here, so
+  // an ambient CLAUDE_CONFIG_DIR/CODEX_HOME can never make this fixture read or write real provider
+  // history. The server side is pinned the same way by the render harness's _renderEnv.
+  const home = process.env.HOME || '';
+  const claudeConfigDir = process.env.CLAUDE_CONFIG_DIR || '';
+  const codexHome = process.env.CODEX_HOME || '';
+  if (!home) refuse('home_absent');
+  if (!claudeConfigDir || !under(home, claudeConfigDir)) refuse('claude_config_dir_not_isolated');
+  if (!codexHome || !under(home, codexHome)) refuse('codex_home_not_isolated');
+
+  const cwd = process.cwd();
+  fs.mkdirSync(receiptDir, { recursive: true });
+  // One receipt per PHYSICAL lifetime (marker + allocated generation + real PID): a respawn can
+  // never overwrite the pre-restart evidence.
+  const receiptPath = path.join(receiptDir, `${marker}.gen${generation}.pid${process.pid}.json`);
+  const recipe = (() => {
+    // The ONE validated recipe reader from the SELECTED checkout -- never a local re-implementation
+    // and never a copy of the raw env value.
+    try {
+      const mod = require(fromSource('lib', 'model-execution-recipe-metadata.js'));
+      const value = mod.modelExecutionRecipeFromEnv(process.env);
+      return value === undefined ? null : value;
+    } catch { return null; }
+  })();
+
+  const providerFiles = [];
+  const evidenceLines = [];
+  const iso = (ms) => new Date(ms).toISOString();
+  // Evidence ordering: the initial records are PAST/current, never future-dated, and every
+  // later record in the SAME stream is strictly increasing from there. This is a fixture-internal
+  // monotonicity counter for provider records only -- it is NOT persisted as, and must never be read
+  // as, a CTM approval revision or an after-intent watermark.
+  const bootAt = Date.now();
+  let lastStamp = bootAt - 3_000;
+  let nextOrdinal = 1;
+  // Strictly increasing and NEVER ahead of the wall clock. `Math.max(lastStamp + 1, Date.now())`
+  // jumped to `Date.now()` and then kept adding a millisecond per record, so a burst of
+  // initial records written inside one millisecond drifted into the future (test: "no initial record
+  // is future-dated"). Clamping to `Date.now()` instead keeps the whole burst a deterministic,
+  // compact, strictly increasing run that sits at or before now.
+  //
+  // This counter describes the BOOTSTRAP/HISTORICAL stream ONLY -- the identity/turn records written
+  // here at launch, deliberately backdated so the whole run stays at or before boot. An INTERACTIVE
+  // event (applyEvent) is the opposite case and is stamped with the actual emission instant instead;
+  // see its own comment for why the backdated counter is the wrong clock for it.
+  const nextObservedAt = () => { lastStamp = Math.min(lastStamp + 1, Date.now()); return lastStamp; };
+
+  // Bounded, redacted argv projection: the SEMANTIC projection a reviewer needs
+  // (executable name, resume/provider thread, model/effort flags and their bounded values, flag
+  // names) is retained; every other operand -- MCP/settings payloads, opaque paths, tokens -- is
+  // replaced by a bounded marker instead of being dumped into an artifact.
+  const KEEP_VALUE_FLAGS = new Set(['--resume', '--session-id', '-r', '--model', '--model-id', '-m', '--effort', '--cd', '--cwd']);
+  function sanitizeArgv(values) {
+    const out = [];
+    for (let i = 0; i < values.length && out.length < 64; i += 1) {
+      const token = String(values[i]);
+      if (i === 0 || /^claude$|^codex$|\.js$/.test(token)) { out.push(path.basename(token).slice(0, 64)); continue; }
+      const eq = token.indexOf('=');
+      if (token.startsWith('-') && eq > 0) {
+        const name = token.slice(0, eq);
+        out.push(KEEP_VALUE_FLAGS.has(name) ? `${name}=${token.slice(eq + 1).slice(0, 128)}` : `${name}=<redacted>`);
+        continue;
+      }
+      if (token.startsWith('-')) {
+        out.push(token.slice(0, 64));
+        if (KEEP_VALUE_FLAGS.has(token) && values[i + 1] !== undefined) {
+          out.push(String(values[i + 1]).slice(0, 128));
+          i += 1;
+        }
+        continue;
+      }
+      out.push(UUID_RE.test(token) ? token : '<redacted>');
+    }
+    return out;
+  }
+
+  function writeFileLine(file, text) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, text + '\n');
+    if (!providerFiles.includes(file)) providerFiles.push(file);
+  }
+
+  function claudeProjectDir() {
+    try {
+      const resumeCwd = require(fromSource('lib', 'resume-cwd.js'));
+      return resumeCwd.claudeProjectDirForCwd(cwd, { claudeConfigDir, homeDir: home });
+    } catch { return null; }
+  }
+
+  let transcriptPath = null;
+  if (agent === 'claude') {
+    const projectDir = claudeProjectDir();
+    // "use the actual project encoder ... not guessed hyphen substitution": if the selected
+    // checkout's encoder cannot be loaded, refuse instead of writing to a guessed directory that
+    // CTM would never read (which would look like "no evidence" rather than a broken fixture).
+    if (!projectDir) refuse('claude_project_encoder_unavailable');
+    transcriptPath = path.join(projectDir, `${expectedThread}.jsonl`);
+    fs.mkdirSync(projectDir, { recursive: true });
+    // Identity record: the provider's own model attachment for this thread.
+    if (initialEvidence) {
+      writeFileLine(transcriptPath, JSON.stringify({
+        type: 'attachment', sessionId: expectedThread, uuid: crypto.randomUUID(), timestamp: iso(nextObservedAt()),
+        cwd, attachment: { type: 'model', identity: { modelId: initial } },
+      }));
+    }
+    for (let turn = 1; turn <= 3; turn += 1) {
+      evidenceLines.push(`${marker}:TURN-${turn}`);
+      if (!initialEvidence) continue;
+      writeFileLine(transcriptPath, JSON.stringify({
+        type: 'assistant', sessionId: expectedThread, uuid: crypto.randomUUID(),
+        timestamp: iso(nextObservedAt()), cwd, effort: 'high',
+        message: { id: `msg_${marker}_${turn}`, type: 'message', role: 'assistant', model: initial,
+          content: [{ type: 'text', text: `${marker}:TURN-${turn}` }] },
+      }));
+    }
+  } else {
+    const sessionsDir = path.join(codexHome, 'sessions', iso(Date.now()).slice(0, 10));
+    transcriptPath = path.join(sessionsDir, `rollout-${Date.now()}-${expectedThread}.jsonl`);
+    // session_meta header first: CTM refuses a rollout whose payload.id is a foreign thread.
+    writeFileLine(transcriptPath, JSON.stringify({ type: 'session_meta', timestamp: iso(nextObservedAt()), payload: { id: expectedThread, cwd } }));
+    for (let turn = 1; turn <= 3; turn += 1) {
+      evidenceLines.push(`${marker}:TURN-${turn}`);
+      if (!initialEvidence) continue;
+      const turnId = `${marker}-turn-${turn}`;
+      writeFileLine(transcriptPath, JSON.stringify({ type: 'turn_context', timestamp: iso(nextObservedAt()),
+        payload: { model: initial, effort: 'high', turn_id: turnId, cwd } }));
+      // The painted marker strings must exist in the REAL rollout text, in a record shape the
+      // provider grammar actually uses, not only as a differently spelled turn id.
+      writeFileLine(transcriptPath, JSON.stringify({ type: 'event_msg', timestamp: iso(nextObservedAt()), ordinal: nextOrdinal++,
+        payload: { type: 'agent_message', turn_id: turnId, message: `${marker}:TURN-${turn}` } }));
+      writeFileLine(transcriptPath, JSON.stringify({ type: 'response_item', timestamp: iso(nextObservedAt()),
+        payload: { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: `${marker}:TURN-${turn}` }] } }));
+      writeFileLine(transcriptPath, JSON.stringify({ type: 'event_msg', timestamp: iso(nextObservedAt()),
+        ordinal: nextOrdinal++, payload: { type: 'task_complete', turn_id: turnId } }));
+    }
+    if (initialEvidence) {
+      // The settings record carries the LAST initial ordinal; every later fixture event must continue
+      // AFTER it rather than restarting at 1.
+      writeFileLine(transcriptPath, JSON.stringify({ type: 'event_msg', timestamp: iso(nextObservedAt()), ordinal: nextOrdinal++,
+        payload: { type: 'thread_settings_applied', thread_id: expectedThread,
+          thread_settings: { model: initial, reasoning_effort: 'high' } } }));
+    }
+    // Foreign-thread decoy: a real provider writes one rollout per thread, and a reader that
+    // matched the wrong thread would project this model instead. It must never win.
+    const decoy = control('CTM_FAKE_MODEL_CODEX_DECOY', 'codexDecoy', 128);
+    if (decoy && UUID_RE.test(decoy)) {
+      const decoyFile = path.join(sessionsDir, `rollout-${Date.now()}-${decoy}.jsonl`);
+      writeFileLine(decoyFile, JSON.stringify({ type: 'session_meta', timestamp: iso(bootAt - 1_000), payload: { id: decoy, cwd } }));
+      writeFileLine(decoyFile, JSON.stringify({ type: 'event_msg', timestamp: iso(bootAt - 500), ordinal: 9,
+        payload: { type: 'thread_settings_applied', thread_id: decoy,
+          thread_settings: { model: `${marker}-DECOY-MODEL`, reasoning_effort: 'low' } } }));
+    }
+  }
+
+  // Codex state DB: a minimal `threads` table matching the census precedent. A missing driver in the
+  // selected checkout is recorded as exactly that, never narrated as a written database.
+  let codexStateDb = null;
+  if (agent === 'codex') {
+    const stateDbPath = path.join(codexHome, 'state_5.sqlite');
+    try {
+      let Database;
+      for (const candidate of [path.join(sourceRoot, 'packages/ctm', 'node_modules', 'better-sqlite3'),
+        path.join(sourceRoot, 'node_modules', 'better-sqlite3')]) {
+        try { Database = require(candidate); break; } catch { /* try the next installed root */ }
+      }
+      if (!Database) { codexStateDb = 'driver_unavailable'; } else {
+        const db = new Database(stateDbPath);
+        try {
+          db.exec('CREATE TABLE IF NOT EXISTS threads (id TEXT PRIMARY KEY, model TEXT, model_provider TEXT, '
+            + 'reasoning_effort TEXT, updated_at_ms INTEGER, name TEXT, title TEXT, rollout_path TEXT)');
+          db.prepare('INSERT OR REPLACE INTO threads (id, model, model_provider, reasoning_effort, updated_at_ms, name, title, rollout_path) '
+            + 'VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(expectedThread, initial, 'openai', 'high', Date.now(), marker, marker, transcriptPath);
+        } finally { db.close(); }
+        codexStateDb = 'written';
+        providerFiles.push(stateDbPath);
+      }
+    } catch (error) { codexStateDb = `write_failed:${String(error?.code || error?.name || 'error').slice(0, 40)}`; }
+  }
+
+  // The receipt whitelists ONLY the process's own argv/session/generation/thread/marker, the
+  // validated recipe, and the bounded model env this mode actually consumes. Never a whole-env
+  // dump, never credentials, never private settings contents.
+  const receipt = {
+    schemaVersion: 1,
+    agent,
+    pid: process.pid,
+    marker,
+    ctmSessionId,
+    processGeneration: Number(generation),
+    providerThreadId: expectedThread,
+    resumedArgvThread: resumed,
+    cwd,
+    initialModel: initial,
+    initialEvidence: initialEvidence ? 'written' : 'withheld',
+    // Redacted semantic projection (see sanitizeArgv): flag names, the provider/resume thread and
+    // bounded model/effort values are retained; opaque operands (MCP/settings payloads, paths,
+    // tokens) are not dumped into this artifact.
+    argv: sanitizeArgv(process.argv),
+    modelEnv: {
+      CTM_MODEL_PROCESS_GENERATION: generation,
+      CTM_FAKE_MODEL_INITIAL: initial,
+      CTM_FAKE_MODEL_THREAD: expectedThread,
+    },
+    controlSources: {
+      thread: process.env.CTM_FAKE_MODEL_THREAD ? 'env' : (controlFromFile ? 'file' : 'absent'),
+      marker: process.env.CTM_FAKE_MODEL_MARKER ? 'env' : (controlFromFile ? 'file' : 'absent'),
+      initial: process.env.CTM_FAKE_MODEL_INITIAL ? 'env' : (controlFromFile ? 'file' : 'absent'),
+    },
+    modelExecutionRecipe: recipe,
+    configRoots: { home, claudeConfigDir, codexHome },
+    transcriptPath,
+    codexStateDb,
+    providerFiles,
+    events: [],
+  };
+  const writeReceipt = () => fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2));
+  writeReceipt();
+
+  // Retained status lines: an acknowledgement is painted INTO the frame (never written and then
+  // cleared), so the parsed terminal buffer that `waitForTerminalOutput` inspects keeps it.
+  const retained = [];
+  // A REAL provider TUI paints an idle footer under its composer, and CTM's resume-readiness
+  // detector keys on that footer (workers/state-detectors/claude-code.js
+  // CLAUDE_V2_IDLE_FOOTER_RE / codex.js CODEX_FOOTER_LINE_RE via detectReadyComposer). A
+  // synthetic surface that paints a composer line but no footer classifies as
+  // `unknown/unclassified` (lib/resume-viewport-classifier.js), so the resume quiet deadline
+  // blocks the attempt ~120s in even though the fixture is sitting at a live composer -- which
+  // then latches the client's input lock and every later send is refused. Paint the same footer
+  // `paintReadyFrame` below paints, so the evidence surface is a genuinely ready composer.
+  const idleFooter = agent === 'codex'
+    ? `${initial} high · ~/${path.basename(cwd) || 'session'}`
+    : '? for shortcuts';
+  const paint = () => {
+    const lines = [
+      `MODEL_EVIDENCE ${agent}`,
+      `MODEL:<${initial}>`,
+      ...evidenceLines,
+      ...retained,
+      '> ',
+      idleFooter,
+    ];
+    OUT.write(`\x1b[?2026h\x1b[1;1H\x1b[2J${lines.join('\r\n')}\x1b[?2026l`);
+  };
+  const recordStatus = (...lines) => {
+    retained.push(...lines);
+    if (retained.length > 8) retained.splice(0, retained.length - 8);
+    paint();
+  };
+  paint();
+  OUT.write(`MODEL_EVIDENCE_READY ${agent} ${marker}\r\n`);
+
+  // The REAL bridge, invoked exactly as the installed Claude Code hook does: pinned node, the
+  // selected checkout's bin/claude-hook.js, the isolated CTM port, route `model`, hook JSON on
+  // stdin. It reads CTM_SESSION_ID / CTM_MODEL_PROCESS_GENERATION from the inherited fixture env --
+  // this process IS the genuine fixture process that owns them. The bridge prints nothing on
+  // success, so the acknowledgment below waits on the CHILD EXIT and the backend canonical receipt
+  // (asserted by the spec), never on bridge stdout.
+  //
+  // `replayGeneration` (optional, 'switch' only) overrides CTM_MODEL_PROCESS_GENERATION for THIS
+  // subprocess alone, which is how a caller replays a retired historical generation through the
+  // genuine ingress without touching the live fixture's own owner, receipt or recipe.
+  function runClaudeSwitchBridge(event) {
+    return new Promise((resolve) => {
+      const childEnv = event.replayGeneration === undefined || event.replayGeneration === null
+        ? process.env
+        : { ...process.env, CTM_MODEL_PROCESS_GENERATION: String(event.replayGeneration) };
+      const bridge = spawn(process.execPath, [
+        fromSource('bin', 'claude-hook.js'), ctmPort, 'model',
+      ], { env: childEnv, stdio: ['pipe', 'pipe', 'pipe'] });
+      let stderr = '';
+      bridge.stderr.on('data', (chunk) => { stderr = (stderr + chunk.toString()).slice(-1024); });
+      bridge.on('error', (error) => resolve({ ok: false, detail: `spawn:${String(error?.code || 'error')}` }));
+      // A NONZERO exit is not a success: the bridge is a real subprocess and its exit status is the
+      // only signal it exposes (the HTTP response is always 200 {}), so report it truthfully and let
+      // the caller poll the real backend facts.
+      bridge.on('close', (code, signal) => resolve(code === 0
+        ? { ok: true, detail: stderr ? 'bridge_exit_0_stderr_bounded' : 'bridge_exit_0' }
+        : { ok: false, detail: `bridge_exit_${code === null ? `signal_${signal}` : code}` }));
+      bridge.stdin.end(JSON.stringify({
+        hook_event_name: 'PostModelSwitch',
+        session_id: expectedThread,
+        transcript_path: transcriptPath,
+        cwd,
+        source: event.source,
+        from_model: initial,
+        to_model: event.model,
+        requested_model: event.requestedModel === undefined ? null : event.requestedModel,
+      }));
+    });
+  }
+
+  async function applyEvent(event) {
+    // The records written above at launch are a HISTORICAL stream: they are backdated on purpose so
+    // the whole bootstrap run sits at or before `bootAt`. An interactive event is the exact opposite
+    // case -- it is applied NOW, in response to a real command, in a process that has been running (and
+    // was relaunched) in real time since then -- so it carries the actual wall clock at EMISSION.
+    // Stamping it from the backdated bootstrap counter dated a genuinely later turn BEFORE the
+    // controller's own `relaunched_at` (the relaunch always happens after this process booted), and the
+    // freshness guard then refused a correct continuation as stale (`not_after_relaunch`).
+    const at = Date.now();
+    if (event.kind === 'switch' && agent === 'claude') {
+      const result = await runClaudeSwitchBridge(event);
+      return result;
+    }
+    if (agent === 'claude') {
+      // A plain turn/selection: a real assistant record, exactly the shape the transcript decoder
+      // reads, with a genuine per-turn uuid.
+      writeFileLine(transcriptPath, JSON.stringify({
+        type: 'assistant', sessionId: expectedThread, uuid: crypto.randomUUID(), timestamp: iso(at),
+        cwd, effort: event.effort, message: { id: `msg_${marker}_${event.seq}`, type: 'message',
+          role: 'assistant', model: event.model, content: [{ type: 'text', text: `${marker}:SEQ-${event.seq}` }] },
+      }));
+      return { ok: true, detail: 'transcript_turn' };
+    }
+    // Continue AFTER every initial ordinal; never restart the ordinal sequence.
+    writeFileLine(transcriptPath, JSON.stringify({ type: 'event_msg', timestamp: iso(at), ordinal: nextOrdinal++,
+      payload: { type: 'thread_settings_applied', thread_id: expectedThread,
+        thread_settings: { model: event.model, reasoning_effort: event.effort } } }));
+    return { ok: true, detail: 'thread_settings_applied' };
+  }
+
+  const EVENT_KEYS = new Set(['seq', 'kind', 'model', 'effort', 'source', 'requestedModel', 'outcome', 'replayGeneration']);
+  const KINDS = new Set(['selection', 'turn', 'switch']);
+  function validateEvent(raw) {
+    let parsed;
+    try { parsed = JSON.parse(raw); } catch { return { error: 'json' }; }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { error: 'shape' };
+    if (Object.keys(parsed).some((key) => !EVENT_KEYS.has(key))) return { error: 'unknown_key' };
+    if (!Number.isSafeInteger(parsed.seq) || parsed.seq < 0) return { error: 'seq' };
+    if (!KINDS.has(parsed.kind)) return { error: 'kind' };
+    const model = bounded(parsed.model, 64);
+    if (!model) return { error: 'model' };
+    const nullable = (value) => (value == null ? null : bounded(value, 64));
+    const effort = nullable(parsed.effort);
+    const source = nullable(parsed.source);
+    const requestedModel = nullable(parsed.requestedModel);
+    const outcome = nullable(parsed.outcome);
+    if (parsed.effort != null && effort == null) return { error: 'effort' };
+    if (parsed.source != null && source == null) return { error: 'source' };
+    if (parsed.requestedModel != null && requestedModel == null) return { error: 'requested_model' };
+    if (parsed.outcome != null && outcome == null) return { error: 'outcome' };
+    // `replayGeneration` is a bounded positive safe integer, allowed ONLY on a 'switch' event (the
+    // one case that runs the real bridge subprocess).
+    let replayGeneration = null;
+    if (parsed.replayGeneration !== undefined && parsed.replayGeneration !== null) {
+      if (parsed.kind !== 'switch') return { error: 'replay_generation_kind' };
+      if (!Number.isSafeInteger(parsed.replayGeneration) || parsed.replayGeneration < 1) return { error: 'replay_generation' };
+      replayGeneration = parsed.replayGeneration;
+    }
+    return { event: { seq: parsed.seq, kind: parsed.kind, model, effort, source, requestedModel, outcome, replayGeneration } };
+  }
+
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') process.stdin.setRawMode(true);
+  process.stdin.resume();
+  let pending = '';
+  let busy = Promise.resolve();
+  // A PTY chunk is not a command boundary: any PREFIX of the command literal is retained
+  // until more bytes arrive, so 'CTM_' + 'MODEL_EVENT {...}' is still one command. Ordinary input is
+  // echoed (and only cleared) once the accumulated text can no longer be a command prefix, so a nonce
+  // is never split across writes. Pending input is bounded.
+  const COMMAND = 'CTM_MODEL_EVENT ';
+  const MAX_PENDING_BYTES = 8192;
+  const isCommandPrefix = (text) => text.length > 0 && text.length < COMMAND.length && COMMAND.startsWith(text);
+  const flushOrdinary = () => {
+    const printable = pending.replace(/[\x00-\x1f\x7f]/g, '');
+    pending = '';
+    if (printable) OUT.write(`INPUT:${printable}`);
+  };
+  process.stdin.on('data', (chunk) => {
+    const raw = String(chunk || '');
+    pending += raw;
+    if (Buffer.byteLength(pending, 'utf8') > MAX_PENDING_BYTES) {
+      writeln(`MODEL_REFUSED:${marker}:input_too_large`);
+      pending = '';
+      return;
+    }
+    if (!/[\r\n]/.test(pending)) {
+      if (pending.startsWith(COMMAND) || isCommandPrefix(pending)) return;
+      flushOrdinary();
+      return;
+    }
+    const lines = pending.split(/[\r\n]+/);
+    pending = lines.pop();
+    for (const line of lines) {
+      if (!line) continue;
+      if (!line.startsWith('CTM_MODEL_EVENT ')) {
+        const printable = line.replace(/[\x00-\x1f\x7f]/g, '');
+        if (printable) OUT.write(`INPUT:${printable}`);
+        continue;
+      }
+      const payload = line.slice('CTM_MODEL_EVENT '.length);
+      if (Buffer.byteLength(payload, 'utf8') > MAX_EVENT_BYTES) {
+        writeln(`MODEL_REFUSED:${marker}:event_too_large`);
+        continue;
+      }
+      const verdict = validateEvent(payload);
+      if (verdict.error) {
+        writeln(`MODEL_REFUSED:${marker}:${verdict.error}`);
+        continue;
+      }
+      const event = verdict.event;
+      // Serialized: a switch's bridge round-trip must complete (and its receipt be written) before
+      // the next event is applied, so an acknowledgement can never outrun its evidence.
+      busy = busy.then(async () => {
+        const result = await applyEvent(event);
+        receipt.events.push({ seq: event.seq, kind: event.kind, model: event.model, effort: event.effort,
+          source: event.source, requestedModel: event.requestedModel, outcome: event.outcome,
+          replayGeneration: event.replayGeneration ?? null,
+          appliedDetail: result?.detail || null, atMs: Date.now() });
+        if (receipt.events.length > MAX_RECEIPT_EVENTS) receipt.events = receipt.events.slice(-MAX_RECEIPT_EVENTS);
+        writeReceipt();
+        // The status lines are painted into the RETAINED frame after the evidence write, so the parsed
+        // terminal buffer keeps them. A refused/failed application is reported as such.
+        // ONE paint per applied event: the acknowledgement is a line-oriented protocol line
+        // and must be written exactly once -- painting it in its own frame and then repainting for the
+        // "applied" line emitted the same acknowledgement twice on the wire.
+        recordStatus(
+          result?.ok !== true
+            ? `MODEL_REFUSED:${marker}:${result?.detail || 'apply_failed'}`
+            : `MODEL_ACK:${marker}:${event.seq}`,
+          `MODEL_APPLIED ${event.kind} <${event.model}>`,
+        );
+      });
+    }
+  });
+  setInterval(() => {}, 1e9); // the fixture holds the terminal open like the real TUI
+  return; // module scope -- never fall through to the resume fixture below.
+}
+
+function paintReadyFrame() {
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+    process.stdin.setRawMode(true);
+  }
+  process.stdin.resume();
+  let pendingInput = '';
+  process.stdin.on('data', (data) => {
+    const raw = String(data || '');
+    if (inputFile) fs.appendFileSync(inputFile, raw);
+    const printable = raw.replace(/[\x00-\x1f\x7f]/g, '');
+    if (printable) pendingInput += printable;
+    const submitted = /[\r\n]/ .test(raw);
+    if (!pendingInput) return;
+    const visible = pendingInput; if (submitted) pendingInput = '';
+    // A submitted prompt line is appended to the provider transcript, exactly as the real CLI
+    // does. Gated (WRITE_USER_TRANSCRIPT); a no-op otherwise, so no existing spec changes.
+    if (submitted && userTranscriptFile && visible !== '/exit') {
+      appendUserTurnToTranscript(userTranscriptFile, submittedTextForTranscript(visible), process.cwd());
+    }
+    // A submitted `/exit` is the only post-ready exit path --
+    // write nothing further and exit 0, so an adopted/handed-off PTY observes a clean provider end.
+    if (submitted && visible === '/exit') { process.exit(0); }
+    process.stdout.write(
+      '\x1b[?2026h\x1b[1;1H\x1b[2JClaude Code\x1b[3;1HINPUT:' + visible
+      + '\x1b[23;1H\x1b[K> ' + (submitted ? '' : visible)
+      + '\x1b[24;1H\x1b[K? for shortcuts\x1b[?2026l',
+    );
+  });
+  process.stdout.write(
+    '\x1b[?2026h\x1b[1;1H\x1b[2JClaude Code\x1b[3;1HResumed test session'
+    + '\x1b[23;1H\x1b[K> '
+    + '\x1b[24;1H\x1b[K? for shortcuts\x1b[?2026l',
+  );
+}
+
+// The slow fixture models a process that has not painted at all. Emitting even
+// a warning would be current live PTY output and, correctly, complete the
+// terminal-owned handoff before the ready-file release.
+if (mode !== 'choice' && mode !== 'two-choice' && mode !== 'unstructured' && mode !== 'slow' && mode !== 'silent-hang') {
+  process.stdout.write(
+    'Permission allow rule (managed policy settings): Write(/tmp/**) does not match file checks.\r\n',
+  );
+}
+
+if (mode === 'silent-hang') {
+  // Exact stopped-provider fixture: the process stays alive but produces no bytes until CTM's
+  // first-byte watchdog terminates it. Unlike `hang`, this must remain truly silent so retained
+  // history cannot be mistaken for current provider evidence.
+  setInterval(() => {}, 60_000);
+} else if (mode === 'hang') {
+  setInterval(() => {}, 60_000);
+} else if (mode === 'probe') {
+  process.stdin.resume();
+  process.stdout.write(
+    '\x1b[?2026h\x1b[1;1H\x1b[2JClaude Code\x1b[3;1HRestoring test session...\x1b[?2026l',
+  );
+  process.on('SIGWINCH', paintReadyFrame);
+} else if (mode === 'choice') {
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+    process.stdin.setRawMode(true);
+  }
+  process.stdin.resume();
+  const choose = (data) => {
+    const input = String(data || '');
+    if (inputFile) fs.appendFileSync(inputFile, input);
+    if (input.includes('\x1b')) process.exit(42);
+    if (!input.includes('\r') && !input.includes('\n')) return;
+    process.stdin.removeListener('data', choose);
+    paintReadyFrame();
+  };
+  const showChoice = () => {
+    const choice = [
+      'This session is 6d old and 113.2k tokens.',
+      '',
+      '❯ 1. Resume from summary (recommended)',
+      '  2. Resume full session as-is',
+      "  3. Don't ask me again",
+      '',
+      'Enter to confirm · Esc to cancel',
+      '',
+    ].join('\r\n');
+    process.stdout.write(choiceFrame
+      ? `\x1b[?2026h\x1b[1;1H\x1b[2J${choice}\x1b[?2026l`
+      : choice);
+    process.stdin.on('data', choose);
+  };
+  if (choiceDelayMs > 0) setTimeout(showChoice, choiceDelayMs);
+  else showChoice();
+} else if (mode === 'two-choice') {
+  // A synthetic TWO-option numbered menu that is deliberately NOT Claude Code's
+  // resume-summary prompt -- neither label matches RESUME_SUMMARY_OPTION_RE / RESUME_FULL_OPTION_RE,
+  // so matchResumeSummaryChoice returns null and CTM must NOT auto-answer it. It exists so a proof run
+  // can show a lane parked on an unrecognized menu still reaches `lane.resume_blocked`. Same key
+  // capture and commit->ready shape as the `choice` mode above; visible labels only.
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+    process.stdin.setRawMode(true);
+  }
+  process.stdin.resume();
+  const chooseTwo = (data) => {
+    const input = String(data || '');
+    if (inputFile) fs.appendFileSync(inputFile, input);
+    if (input.includes('\x1b')) process.exit(44);
+    if (!input.includes('\r') && !input.includes('\n')) return;
+    process.stdin.removeListener('data', chooseTwo);
+    paintReadyFrame();
+  };
+  const showTwoChoice = () => {
+    const menu = [
+      'Example menu title',
+      '',
+      '❯ 1. Example alpha option',
+      '  2. Example beta option',
+      '',
+      'Enter to confirm · Esc to cancel',
+      '',
+    ].join('\r\n');
+    process.stdout.write(choiceFrame
+      ? `\x1b[?2026h\x1b[1;1H\x1b[2J${menu}\x1b[?2026l`
+      : menu);
+    process.stdin.on('data', chooseTwo);
+  };
+  if (choiceDelayMs > 0) setTimeout(showTwoChoice, choiceDelayMs);
+  else showTwoChoice();
+} else if (mode === 'unstructured') {
+  process.stdin.setEncoding('utf8');
+  if (process.stdin.isTTY && typeof process.stdin.setRawMode === 'function') {
+    process.stdin.setRawMode(true);
+  }
+  process.stdin.resume();
+  process.stdout.write('Do you want to proceed\r\nEnter to confirm\r\n');
+  const navigate = (data) => {
+    const input = String(data || '');
+    if (inputFile) fs.appendFileSync(inputFile, input);
+    if (input === '\x1b') process.exit(43);
+    if (!input.includes('\r') && !input.includes('\n')) return;
+    process.stdin.removeListener('data', navigate);
+    paintReadyFrame();
+  };
+  process.stdin.on('data', navigate);
+} else if (mode !== 'slow' || (!(readyAfterMs > 0) && !readyFile)) {
+  process.stdout.write('fake resume failed before the TUI became ready\r\n');
+  setTimeout(() => process.exit(1), 40);
+} else {
+  if (readyFile) {
+    const poll = setInterval(() => {
+      if (!fs.existsSync(readyFile)) return;
+      clearInterval(poll);
+      paintReadyFrame();
+    }, 25);
+  } else {
+    if (clearFirst) process.stdout.write('\x1b[1;1H\x1b[2J');
+    setTimeout(paintReadyFrame, readyAfterMs);
+  }
+}

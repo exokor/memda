@@ -1,0 +1,261 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/lib/runtime-worker-pool.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          24,
+          35
+        ],
+        [
+          35,
+          55
+        ],
+        [
+          55,
+          61
+        ],
+        [
+          115,
+          439
+        ],
+        [
+          517,
+          519
+        ],
+        [
+          519,
+          523
+        ],
+        [
+          523,
+          541
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/lib/runtime-worker-pool",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "runtimeWorker",
+      "id": "01-runtime-worker",
+      "names": [
+        "_limitError",
+        "_requiresDbProcess",
+        "_requiresToolProcess",
+        "runtimeWorkerPoolEnabled",
+        "runtimeWorkerPoolSize",
+        "runtimeWorkerLaneSize",
+        "runtimeWorkerRequestTimeoutMs",
+        "_normalizeLane",
+        "_poolNameForRequest",
+        "_poolHasStarted",
+        "getRuntimeWorkerPool",
+        "acquireRuntimeWorkerPoolLease",
+        "closeRuntimeWorkerPool",
+        "getRuntimeWorkerPoolStatus",
+        "applyRuntimeMemoryPressure",
+        "requestRuntimeWorker",
+        "startRuntimeWorker",
+        "broadcastRuntimeWorker"
+      ],
+      "ranges": [
+        [
+          17,
+          24
+        ],
+        [
+          61,
+          67
+        ],
+        [
+          67,
+          70
+        ],
+        [
+          70,
+          78
+        ],
+        [
+          78,
+          84
+        ],
+        [
+          84,
+          91
+        ],
+        [
+          91,
+          97
+        ],
+        [
+          97,
+          104
+        ],
+        [
+          104,
+          115
+        ],
+        [
+          439,
+          450
+        ],
+        [
+          450,
+          463
+        ],
+        [
+          463,
+          481
+        ],
+        [
+          481,
+          489
+        ],
+        [
+          489,
+          494
+        ],
+        [
+          494,
+          499
+        ],
+        [
+          499,
+          505
+        ],
+        [
+          505,
+          511
+        ],
+        [
+          511,
+          517
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "30db8ab51a9d67c9ea945758d1460824ef9e74b5d3bfaff0571c820d295d5def",
+  "state": {
+    "bound": [
+      "WorkerThreadPool",
+      "RuntimeProcessPool",
+      "getResourceGovernor",
+      "runtimeWorkerEnv",
+      "memoryInventory",
+      "sqliteConnectionBudget",
+      "defaultArtifactAuthority",
+      "compactProcessStatus",
+      "_dbProcessKey",
+      "_processCapacity",
+      "_truthy",
+      "_falsey",
+      "DB_PROCESS_DEFAULT_KEY",
+      "DEFAULT_LANE_SIZES",
+      "SCHEDULER_JOB_LANES",
+      "DB_HEAVY_JOBS",
+      "RuntimeWorkerPoolManager"
+    ],
+    "kinds": {
+      "DB_HEAVY_JOBS": "const",
+      "DB_PROCESS_DEFAULT_KEY": "const",
+      "DEFAULT_LANE_SIZES": "const",
+      "RuntimeProcessPool": "const",
+      "RuntimeWorkerPoolManager": "class",
+      "SCHEDULER_JOB_LANES": "const",
+      "WorkerThreadPool": "const",
+      "_dbProcessKey": "const",
+      "_falsey": "const",
+      "_manager": "let",
+      "_managerOwnership": "let",
+      "_processCapacity": "const",
+      "_standaloneLeaseCount": "let",
+      "_truthy": "const",
+      "compactProcessStatus": "const",
+      "defaultArtifactAuthority": "const",
+      "getResourceGovernor": "const",
+      "memoryInventory": "const",
+      "path": "const",
+      "runtimeWorkerEnv": "const",
+      "sqliteConnectionBudget": "const"
+    },
+    "mutable": [
+      "_manager",
+      "_standaloneLeaseCount",
+      "_managerOwnership"
+    ],
+    "pure": [
+      "path"
+    ]
+  },
+  "target": 432,
+  "version": 1
+}

@@ -1,0 +1,394 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/brain-sync-v2-feed.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          186,
+          523
+        ],
+        [
+          523,
+          551
+        ],
+        [
+          551,
+          552
+        ],
+        [
+          552,
+          553
+        ],
+        [
+          553,
+          554
+        ],
+        [
+          656,
+          658
+        ],
+        [
+          658,
+          659
+        ],
+        [
+          726,
+          922
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          922,
+          1429
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/brain-sync-v2-feed.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "psettle",
+      "id": "01-settle",
+      "names": [
+        "settle",
+        "openBrain",
+        "withBrains",
+        "insertEntity",
+        "insertPerson",
+        "insertKnowledge",
+        "insertMemory",
+        "clockOf",
+        "counts",
+        "writeAll",
+        "pumpFeed",
+        "fakeReq",
+        "fakeRes",
+        "callRoute",
+        "wp2aEnsureTemplate",
+        "setLocalIdentity",
+        "clearReplicatedRows",
+        "seedClocks",
+        "wp2aBrain",
+        "wp2aJoinPair",
+        "startJoinImport",
+        "setMembershipRaw",
+        "writeMembershipRecord",
+        "remoteEntityEntry",
+        "scopedFixture",
+        "assertInvalidSelectorRefusal",
+        "assertHomeConflictRefusal",
+        "preparedSql",
+        "mutationFingerprint",
+        "membershipHome"
+      ],
+      "ranges": [
+        [
+          42,
+          48
+        ],
+        [
+          48,
+          73
+        ],
+        [
+          73,
+          81
+        ],
+        [
+          81,
+          85
+        ],
+        [
+          85,
+          88
+        ],
+        [
+          88,
+          92
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          97,
+          101
+        ],
+        [
+          101,
+          106
+        ],
+        [
+          106,
+          115
+        ],
+        [
+          115,
+          139
+        ],
+        [
+          139,
+          155
+        ],
+        [
+          155,
+          175
+        ],
+        [
+          175,
+          186
+        ],
+        [
+          554,
+          563
+        ],
+        [
+          563,
+          573
+        ],
+        [
+          573,
+          581
+        ],
+        [
+          581,
+          590
+        ],
+        [
+          590,
+          601
+        ],
+        [
+          601,
+          636
+        ],
+        [
+          636,
+          642
+        ],
+        [
+          642,
+          648
+        ],
+        [
+          648,
+          656
+        ],
+        [
+          659,
+          666
+        ],
+        [
+          666,
+          680
+        ],
+        [
+          680,
+          690
+        ],
+        [
+          690,
+          699
+        ],
+        [
+          699,
+          711
+        ],
+        [
+          711,
+          721
+        ],
+        [
+          721,
+          726
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "74f9346a4f4e964d0fd028538221b7e72c172b61ca2c4b1550421431d66badab",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "before",
+      "after",
+      "EventEmitter",
+      "brain",
+      "cloneDb",
+      "waitFor",
+      "sync",
+      "store",
+      "v2",
+      "brainJoin",
+      "open",
+      "wp2aOpen",
+      "WP2A_REMOTES"
+    ],
+    "kinds": {
+      "Database": "const",
+      "EventEmitter": "const",
+      "INST_A": "const",
+      "INST_B": "const",
+      "INST_H": "const",
+      "TEMPLATE": "const",
+      "WP2A_LOCAL": "const",
+      "WP2A_REMOTES": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "brain": "const",
+      "brainJoin": "const",
+      "cloneDb": "const",
+      "describe": "const",
+      "fs": "const",
+      "it": "const",
+      "open": "const",
+      "os": "const",
+      "path": "const",
+      "seq": "let",
+      "store": "const",
+      "sync": "const",
+      "templatePath": "let",
+      "testDir": "let",
+      "v2": "const",
+      "waitFor": "const",
+      "wp2aOpen": "const",
+      "wp2aRoot": "let",
+      "wp2aSeq": "let",
+      "wp2aTemplate": "let"
+    },
+    "mutable": [
+      "testDir",
+      "templatePath",
+      "seq",
+      "wp2aRoot",
+      "wp2aTemplate",
+      "wp2aSeq"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "Database",
+      "INST_A",
+      "INST_H",
+      "INST_B",
+      "TEMPLATE",
+      "WP2A_LOCAL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

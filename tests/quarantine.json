@@ -1,0 +1,409 @@
+{
+  "entries": [
+    {
+      "file": "tests/test-plan-unowned-ratchet.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001",
+      "owner": "land-verifier",
+      "created": "2026-12-06",
+      "expires": "2026-12-13",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "phase:ctm-lint",
+      "test": "node ../../tools/tier-placement-lint.js --config lint/test-tier.config.json",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001",
+      "owner": "land-verifier",
+      "created": "2026-12-06",
+      "expires": "2026-12-13",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/landing-fence-debt.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-06",
+      "expires": "2026-12-13",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "phase:oss-lint",
+      "test": "node tools/function-size-lint.js --config lint/function-size.config.json",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/install-service-no-inline-env.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/kv-key-literal-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/session-id.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/file-size-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "phase:test-substrate",
+      "test": "test-reach-lint",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "phase:ctm-lint",
+      "test": "node ../../tools/test-reach-lint.js --config lint/test-reach-baseline.json",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/sqlite-file-set-parity.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/focused-select-drift-contracts.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/migrate-mcp-token-registry.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/check-isolated-commit.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/test-impact-graph.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/test-result-cache.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/platform-skips.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/bounded-group-drain.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/test-hygiene-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/split-file-node-test.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/run-first-gate-wiring.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/platform-seam-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/test-gate-summary.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/test-gate-deferred-joins.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; terminal attempt failed (tier timeout: the file was still running and its passing records showed no hang; split the file or move it to a slower tier)",
+      "owner": "land-verifier",
+      "created": "2026-12-07",
+      "expires": "2026-12-14",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/box-gate-prune.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/box-gate-relay.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/box-gate.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/nightly-receipt-storage.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/test-gate-plan-base.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/landing-rule-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/lockfiles.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/test-gate-early-verdict.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000001.log: failed on 000000000001; changed test failed on its first attempt; touched by 01m0000000000000 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests-integration/final-review-test-receipt.test.js",
+      "test": "(file)",
+      "evidence": "landing log verify-main-000000000002.log: failed on 000000000002; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-08",
+      "expires": "2026-12-15",
+      "note": "fix-request 0000000000000002"
+    },
+    {
+      "file": "tests/check-isolated-split-record.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt timed out",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/split-file-emit.test.js",
+      "test": "(file)",
+      "evidence": "reproduced on main; intermittent failure; reruns flaky",
+      "owner": "land-verifier",
+      "created": "2026-12-02",
+      "expires": "2026-12-16",
+      "note": "fix-request 0000000000000001"
+    },
+    {
+      "file": "tests/lint-changed.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/remote-shard-core.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt hung after its cases passed",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/gate-hooks-inconclusive.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/fast-precommit.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-09",
+      "expires": "2026-12-16",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/deflake-source-integrity.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt timed out",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/generate-feature-manifest.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/real-cli-spawn-lint.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/gate-dedupe.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; terminal attempt failed",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests-integration/pre-commit-index-state.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; changed test failed on its first attempt; touched by 01example00000001 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    },
+    {
+      "file": "tests/logical-source.test.js",
+      "test": "(file)",
+      "evidence": "landing verifier: failed on the merged tip; changed test failed on its first attempt; touched by 01example00000002 in V..tip",
+      "owner": "land-verifier",
+      "created": "2026-12-10",
+      "expires": "2026-12-17",
+      "note": "auto-quarantined by the landing queue"
+    }
+  ]
+}

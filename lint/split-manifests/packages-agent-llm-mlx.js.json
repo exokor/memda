@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/mlx.js",
+  "kind": "cjs",
+  "planSha256": "e67dcd663652f704275fb0ba0f92420f12df1316dd77e41d64ecbe8d1e7f0ed8",
+  "state": "packages/agent/llm/mlx/state.js",
+  "files": [
+    "packages/agent/llm/mlx.js",
+    "packages/agent/llm/mlx/state.js",
+    "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "packages/agent/llm/mlx/init/01.js"
+  ],
+  "names": {
+    "shutdownMlxWorkers": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "execAsync": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "parsePositiveInt": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "cacheFresh": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "checkMlxAvailable": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "resolveInferenceTimeoutMs": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "resolveUsePersistentWorker": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "buildInferenceExecOptions": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "normalizeRegistryEntry": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+    "resolveModelSpec": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "resolveModel": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "resolveMlxPython": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "normalizeToolSpec": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "normalizeToolCallFormat": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "buildToolContext": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "toolCallInput": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "renderToolCallJsonBlock": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "messageTextContent": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "renderToolResultMessage": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "renderMlxProviderMessages": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "prepareMessagesForMlxProvider": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "duplicateToolResultSignature": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "compactDuplicateToolResults": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "extractJsonObject": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "normalizeToolInput": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "relativizeBenchPath": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "normalizeGeneratedToolCall": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "parseLooseKeyValues": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "recoverGemmaToolCallSegment": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "recoverMalformedBareJsonToolCall": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "parseToolCallText": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+    "createMLXProvider": "packages/agent/llm/mlx/parts/02-normalize-tool.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "shutdownMlxWorkers",
+      "originalLine": 8
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "execAsync",
+      "originalLine": 100
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "parsePositiveInt",
+      "originalLine": 112
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "cacheFresh",
+      "originalLine": 117
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "checkMlxAvailable",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "resolveInferenceTimeoutMs",
+      "originalLine": 150
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "resolveUsePersistentWorker",
+      "originalLine": 157
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "buildInferenceExecOptions",
+      "originalLine": 166
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/01-shutdown-mlx.js",
+      "name": "normalizeRegistryEntry",
+      "originalLine": 175
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "resolveModelSpec",
+      "originalLine": 188
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "resolveModel",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "resolveMlxPython",
+      "originalLine": 227
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "normalizeToolSpec",
+      "originalLine": 231
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "normalizeToolCallFormat",
+      "originalLine": 241
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "buildToolContext",
+      "originalLine": 245
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "toolCallInput",
+      "originalLine": 260
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "renderToolCallJsonBlock",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "messageTextContent",
+      "originalLine": 274
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "renderToolResultMessage",
+      "originalLine": 284
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "renderMlxProviderMessages",
+      "originalLine": 297
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "prepareMessagesForMlxProvider",
+      "originalLine": 335
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "duplicateToolResultSignature",
+      "originalLine": 363
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "compactDuplicateToolResults",
+      "originalLine": 372
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "extractJsonObject",
+      "originalLine": 394
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "normalizeToolInput",
+      "originalLine": 425
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "relativizeBenchPath",
+      "originalLine": 438
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "normalizeGeneratedToolCall",
+      "originalLine": 444
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "parseLooseKeyValues",
+      "originalLine": 464
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "recoverGemmaToolCallSegment",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "recoverMalformedBareJsonToolCall",
+      "originalLine": 523
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "parseToolCallText",
+      "originalLine": 537
+    },
+    {
+      "file": "packages/agent/llm/mlx/parts/02-normalize-tool.js",
+      "name": "createMLXProvider",
+      "originalLine": 563
+    }
+  ],
+  "oversize": []
+}

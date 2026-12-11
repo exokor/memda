@@ -1,0 +1,605 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/seam-selection-wire.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          59
+        ],
+        [
+          229,
+          231
+        ],
+        [
+          294,
+          296
+        ],
+        [
+          296,
+          297
+        ],
+        [
+          297,
+          302
+        ],
+        [
+          302,
+          307
+        ],
+        [
+          307,
+          333
+        ],
+        [
+          333,
+          352
+        ],
+        [
+          352,
+          357
+        ],
+        [
+          357,
+          382
+        ],
+        [
+          382,
+          422
+        ],
+        [
+          422,
+          442
+        ],
+        [
+          442,
+          477
+        ],
+        [
+          477,
+          499
+        ],
+        [
+          499,
+          528
+        ],
+        [
+          528,
+          562
+        ],
+        [
+          562,
+          603
+        ],
+        [
+          603,
+          646
+        ],
+        [
+          646,
+          664
+        ],
+        [
+          664,
+          696
+        ],
+        [
+          696,
+          703
+        ],
+        [
+          703,
+          704
+        ],
+        [
+          704,
+          705
+        ],
+        [
+          713,
+          825
+        ],
+        [
+          834,
+          845
+        ],
+        [
+          845,
+          847
+        ],
+        [
+          847,
+          848
+        ],
+        [
+          848,
+          849
+        ],
+        [
+          849,
+          850
+        ],
+        [
+          850,
+          853
+        ],
+        [
+          853,
+          860
+        ],
+        [
+          860,
+          864
+        ],
+        [
+          934,
+          939
+        ],
+        [
+          939,
+          940
+        ],
+        [
+          985,
+          990
+        ],
+        [
+          990,
+          997
+        ],
+        [
+          997,
+          1001
+        ],
+        [
+          1001,
+          1025
+        ],
+        [
+          1025,
+          1073
+        ],
+        [
+          1073,
+          1114
+        ],
+        [
+          1114,
+          1140
+        ],
+        [
+          1140,
+          1175
+        ],
+        [
+          1224,
+          1265
+        ],
+        [
+          1265,
+          1300
+        ],
+        [
+          1300,
+          1328
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1328,
+          1366
+        ],
+        [
+          1366,
+          1391
+        ],
+        [
+          1391,
+          1422
+        ],
+        [
+          1422,
+          1454
+        ],
+        [
+          1467,
+          1499
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/seam-selection-wire.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "ppageRows",
+      "id": "01-page-rows",
+      "names": [
+        "pageRows",
+        "makeModel",
+        "makeNode",
+        "makeDocument",
+        "fireOn",
+        "dispatch",
+        "installScheduler",
+        "makeTerm",
+        "makeController",
+        "fixture",
+        "overlayOf",
+        "rectsOf",
+        "rectTops",
+        "cellAt",
+        "sourceLines",
+        "enclosingFunction",
+        "topOffsetReassignedAfter",
+        "liveBufferOf",
+        "installPaintedStore",
+        "copyFixture",
+        "dragSelection",
+        "countOccurrences",
+        "copyEvent",
+        "settle",
+        "buildCopyHarness",
+        "installPageFetch",
+        "joinedWith"
+      ],
+      "ranges": [
+        [
+          59,
+          66
+        ],
+        [
+          66,
+          80
+        ],
+        [
+          80,
+          121
+        ],
+        [
+          121,
+          128
+        ],
+        [
+          128,
+          136
+        ],
+        [
+          136,
+          161
+        ],
+        [
+          161,
+          208
+        ],
+        [
+          208,
+          229
+        ],
+        [
+          231,
+          266
+        ],
+        [
+          266,
+          274
+        ],
+        [
+          274,
+          276
+        ],
+        [
+          276,
+          280
+        ],
+        [
+          280,
+          281
+        ],
+        [
+          281,
+          294
+        ],
+        [
+          705,
+          707
+        ],
+        [
+          707,
+          713
+        ],
+        [
+          825,
+          834
+        ],
+        [
+          864,
+          882
+        ],
+        [
+          882,
+          890
+        ],
+        [
+          890,
+          902
+        ],
+        [
+          902,
+          913
+        ],
+        [
+          913,
+          915
+        ],
+        [
+          915,
+          931
+        ],
+        [
+          931,
+          934
+        ],
+        [
+          940,
+          985
+        ],
+        [
+          1175,
+          1224
+        ],
+        [
+          1454,
+          1467
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d4beac8cef982d8845f4722069669054f3651a7679de214bd0188f464e924d0a",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "Pages",
+      "Seam",
+      "Scroller",
+      "Painted",
+      "Wire",
+      "WIRE_PATH",
+      "INDEX_PATH",
+      "FREEZE_PATH",
+      "LAST_PANE_ROW",
+      "SPACER_PX",
+      "REST_PX",
+      "DRAG_CAP_PX",
+      "STARTS",
+      "BAND_RECT",
+      "PAGE0_ROWS",
+      "SCROLLER_PATH",
+      "APP_SEAM_PATH",
+      "CSS_PATH",
+      "Segments",
+      "HistorySeamRejoin",
+      "CleanCopyPure",
+      "CLEAN_COPY_WIRE_PATH",
+      "LIVE_LINES",
+      "PAINTED_LINES"
+    ],
+    "kinds": {
+      "APP_SEAM_PATH": "const",
+      "BAND_RECT": "const",
+      "CELL_WIDTH": "const",
+      "CLEAN_COPY_WIRE_PATH": "const",
+      "COLS": "const",
+      "CSS_PATH": "const",
+      "CleanCopyPure": "const",
+      "DIVIDER": "const",
+      "DRAG_CAP_PX": "const",
+      "EST": "const",
+      "FREEZE_PATH": "const",
+      "HistorySeamRejoin": "const",
+      "INDEX_PATH": "const",
+      "LAST_PANE_ROW": "const",
+      "LIVE_LINES": "const",
+      "LIVE_ROWS": "const",
+      "PAGE0_ROWS": "const",
+      "PAINTED_LINES": "const",
+      "PAINT_FROM": "const",
+      "PINNED": "const",
+      "Pages": "const",
+      "Painted": "const",
+      "REST_PX": "const",
+      "ROW_HEIGHT": "const",
+      "RULE_RUN_RE": "const",
+      "SCROLLER_PATH": "const",
+      "SPACER": "const",
+      "SPACER_PX": "const",
+      "STARS_PAGE_OFFSET": "const",
+      "STARTS": "const",
+      "Scroller": "const",
+      "Seam": "const",
+      "Segments": "const",
+      "WIRE_PATH": "const",
+      "WORD_SEPARATORS": "const",
+      "Wire": "const",
+      "after": "const",
+      "assert": "const",
+      "before": "const",
+      "copyHarness": "let",
+      "fs": "const",
+      "path": "const",
+      "savedCopyGlobals": "let",
+      "savedGlobals": "let",
+      "scheduler": "let",
+      "sessionSeq": "let",
+      "test": "const",
+      "vm": "const"
+    },
+    "mutable": [
+      "sessionSeq",
+      "scheduler",
+      "savedGlobals",
+      "copyHarness",
+      "savedCopyGlobals"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "LIVE_ROWS",
+      "PINNED",
+      "COLS",
+      "ROW_HEIGHT",
+      "CELL_WIDTH",
+      "EST",
+      "STARS_PAGE_OFFSET",
+      "DIVIDER",
+      "PAINT_FROM",
+      "SPACER",
+      "WORD_SEPARATORS",
+      "vm",
+      "RULE_RUN_RE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

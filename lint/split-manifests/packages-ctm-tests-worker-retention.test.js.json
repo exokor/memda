@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/tests/worker-retention.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "1063607fbf286b62787c9faa99d47e1cb5cbdc602ef63233c967205d61282cc5",
+  "state": "packages/ctm/tests/worker-retention.test/state.js",
+  "files": [
+    "packages/ctm/tests/worker-retention.test.js",
+    "packages/ctm/tests/worker-retention.test/state.js",
+    "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "packages/ctm/tests/worker-retention.test/init/01.js",
+    "packages/ctm/tests/worker-retention.test/init/02.js",
+    "packages/ctm/tests/worker-retention.test/init/03.js",
+    "packages/ctm/tests/worker-retention.test/init/04.js",
+    "packages/ctm/tests/worker-retention.test/init/05.js"
+  ],
+  "names": {
+    "bindColdMarkers": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "withTempDataDir": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "writeReport": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "makeFakeDb": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "withBudgetDataDir": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "assertGen1ExitLeavesSuccessorUntouched": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "flushMicrotasks": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "makeWorkerSession": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "makeDeps": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "assertHideBroadcastOnce": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "makeContinuationFixture": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "captureTerminalStampLogs": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "busyStampWriter": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "trackSetTimeoutDelays": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "driveThreeBusyAttempts": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "makeBootDeps": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "readSentinel": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "createWithSession": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "setupToldFixture": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "captureLogs": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+    "setupTerminalWorker": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "bindColdMarkers",
+      "originalLine": 27
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "withTempDataDir",
+      "originalLine": 30
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "writeReport",
+      "originalLine": 40
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "makeFakeDb",
+      "originalLine": 48
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "withBudgetDataDir",
+      "originalLine": 211
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "assertGen1ExitLeavesSuccessorUntouched",
+      "originalLine": 250
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "flushMicrotasks",
+      "originalLine": 568
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "makeWorkerSession",
+      "originalLine": 577
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "makeDeps",
+      "originalLine": 586
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "assertHideBroadcastOnce",
+      "originalLine": 606
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "makeContinuationFixture",
+      "originalLine": 611
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "captureTerminalStampLogs",
+      "originalLine": 1280
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "busyStampWriter",
+      "originalLine": 1293
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "trackSetTimeoutDelays",
+      "originalLine": 1345
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "driveThreeBusyAttempts",
+      "originalLine": 1359
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "makeBootDeps",
+      "originalLine": 1662
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "readSentinel",
+      "originalLine": 1675
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "createWithSession",
+      "originalLine": 1897
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "setupToldFixture",
+      "originalLine": 3362
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "captureLogs",
+      "originalLine": 3751
+    },
+    {
+      "file": "packages/ctm/tests/worker-retention.test/parts/01-bind-cold.js",
+      "name": "setupTerminalWorker",
+      "originalLine": 3761
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/sessions.js",
+  "kind": "cjs",
+  "planSha256": "a7e205cd05314ab8ae42347a5bbd48ac19d5c6ea719a2a918fe2976ddc379d35",
+  "state": "packages/ctm/lib/api/sessions/state.js",
+  "files": [
+    "packages/ctm/lib/api/sessions.js",
+    "packages/ctm/lib/api/sessions/state.js",
+    "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "packages/ctm/lib/api/sessions/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionsIntegrity": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionsIntegrityFix": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionsRelinkAudit": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionsRepoint": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionInterrupt": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSessionWorkflow": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "requireRuntimeBearer": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleDelegateSession": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleDelegateAdmission": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "_boundedLaunchToken": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "projectNativeSubagentLaunch": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "liveNativeSubagentLaunch": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleDelegateParent": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "parseWatchMode": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "waitWatchWiring": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleWorkerStatus": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleWorkerStatusRead": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleWorkersWait": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "waitLeadNextStep": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "waitStatusLabel": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "workerStatusReadPayload": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleSubmitPrompt": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleWorkerResume": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleWorkerStop": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "sendLeadModelResult": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleLeadModelSwitch": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleLeadModelOptions": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleLeadModelRequestRead": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleLeadModelRequestCancel": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "leadModelRoute": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+    "handleDelegateProbe": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "handleNativeSubagentsClear": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "handleWorkersRetire": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "_sessionTranscriptReplicas": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "_agentTranscriptFiles": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "handleSessionTranscripts": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+    "register": "packages/ctm/lib/api/sessions/parts/02-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "configure",
+      "originalLine": 70
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionsIntegrity",
+      "originalLine": 204
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionsIntegrityFix",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionsRelinkAudit",
+      "originalLine": 235
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionsRepoint",
+      "originalLine": 248
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionInterrupt",
+      "originalLine": 316
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSessionWorkflow",
+      "originalLine": 322
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "requireRuntimeBearer",
+      "originalLine": 385
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleDelegateSession",
+      "originalLine": 403
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleDelegateAdmission",
+      "originalLine": 454
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "_boundedLaunchToken",
+      "originalLine": 471
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "projectNativeSubagentLaunch",
+      "originalLine": 496
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "liveNativeSubagentLaunch",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleDelegateParent",
+      "originalLine": 533
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "parseWatchMode",
+      "originalLine": 581
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "waitWatchWiring",
+      "originalLine": 590
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleWorkerStatus",
+      "originalLine": 608
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleWorkerStatusRead",
+      "originalLine": 698
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleWorkersWait",
+      "originalLine": 735
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "waitLeadNextStep",
+      "originalLine": 891
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "waitStatusLabel",
+      "originalLine": 906
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "workerStatusReadPayload",
+      "originalLine": 914
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleSubmitPrompt",
+      "originalLine": 991
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleWorkerResume",
+      "originalLine": 1054
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleWorkerStop",
+      "originalLine": 1086
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "sendLeadModelResult",
+      "originalLine": 1103
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleLeadModelSwitch",
+      "originalLine": 1112
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleLeadModelOptions",
+      "originalLine": 1122
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleLeadModelRequestRead",
+      "originalLine": 1132
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "handleLeadModelRequestCancel",
+      "originalLine": 1136
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/01-functions.js",
+      "name": "leadModelRoute",
+      "originalLine": 1140
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "handleDelegateProbe",
+      "originalLine": 1155
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "handleNativeSubagentsClear",
+      "originalLine": 1167
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "handleWorkersRetire",
+      "originalLine": 1181
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "_sessionTranscriptReplicas",
+      "originalLine": 1238
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "_agentTranscriptFiles",
+      "originalLine": 1254
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "handleSessionTranscripts",
+      "originalLine": 1266
+    },
+    {
+      "file": "packages/ctm/lib/api/sessions/parts/02-functions.js",
+      "name": "register",
+      "originalLine": 1300
+    }
+  ],
+  "oversize": []
+}

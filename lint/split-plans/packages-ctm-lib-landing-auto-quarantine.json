@@ -1,0 +1,490 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/landing/auto-quarantine.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          90,
+          107
+        ],
+        [
+          107,
+          108
+        ],
+        [
+          108,
+          110
+        ],
+        [
+          145,
+          149
+        ],
+        [
+          149,
+          152
+        ],
+        [
+          152,
+          156
+        ],
+        [
+          156,
+          157
+        ],
+        [
+          157,
+          160
+        ],
+        [
+          160,
+          164
+        ],
+        [
+          164,
+          165
+        ],
+        [
+          165,
+          171
+        ],
+        [
+          171,
+          172
+        ],
+        [
+          172,
+          175
+        ],
+        [
+          175,
+          191
+        ],
+        [
+          495,
+          500
+        ],
+        [
+          911,
+          923
+        ],
+        [
+          923,
+          924
+        ],
+        [
+          1479,
+          1513
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/landing/auto-quarantine",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "buildQuarantine",
+      "id": "01-build-quarantine",
+      "names": [
+        "repoLayout",
+        "quarantineLib",
+        "releaseGuard",
+        "receiptProducer",
+        "destLedgerRel",
+        "destinationLedgerFor",
+        "projectDirTable",
+        "repoRelative",
+        "ledgerFor",
+        "isoDay",
+        "addDays",
+        "sanitizeHint",
+        "evidenceFor",
+        "entriesFor",
+        "ledgerAt",
+        "entryKey",
+        "entryKeysAt",
+        "inFlightQuarantineKeys",
+        "targetRefOf",
+        "ledgerRefusalReason",
+        "ledgerRefused",
+        "phasesByFile",
+        "writeLedgerTree",
+        "changesOnlyLedger",
+        "projectOfLedger",
+        "refSuffix",
+        "requarantineSuffix",
+        "firstFreeRequarantineRef",
+        "buildQuarantineCommit",
+        "releaseRefSuffix",
+        "buildQuarantineReleaseCommit",
+        "buildQuarantineRecord",
+        "requestPreempt",
+        "enqueueQuarantine",
+        "buildReleaseRecord",
+        "enqueueRelease",
+        "reintroduceRefSuffix",
+        "buildReintroduceCommit"
+      ],
+      "ranges": [
+        [
+          42,
+          54
+        ],
+        [
+          54,
+          63
+        ],
+        [
+          63,
+          77
+        ],
+        [
+          77,
+          90
+        ],
+        [
+          110,
+          124
+        ],
+        [
+          124,
+          145
+        ],
+        [
+          191,
+          201
+        ],
+        [
+          201,
+          206
+        ],
+        [
+          206,
+          247
+        ],
+        [
+          247,
+          252
+        ],
+        [
+          252,
+          259
+        ],
+        [
+          259,
+          275
+        ],
+        [
+          275,
+          282
+        ],
+        [
+          282,
+          308
+        ],
+        [
+          308,
+          326
+        ],
+        [
+          326,
+          331
+        ],
+        [
+          331,
+          341
+        ],
+        [
+          341,
+          361
+        ],
+        [
+          361,
+          370
+        ],
+        [
+          370,
+          398
+        ],
+        [
+          398,
+          402
+        ],
+        [
+          402,
+          426
+        ],
+        [
+          426,
+          462
+        ],
+        [
+          462,
+          472
+        ],
+        [
+          472,
+          489
+        ],
+        [
+          489,
+          495
+        ],
+        [
+          500,
+          503
+        ],
+        [
+          503,
+          512
+        ],
+        [
+          512,
+          710
+        ],
+        [
+          710,
+          718
+        ],
+        [
+          718,
+          799
+        ],
+        [
+          799,
+          838
+        ],
+        [
+          838,
+          859
+        ],
+        [
+          859,
+          866
+        ],
+        [
+          866,
+          903
+        ],
+        [
+          903,
+          911
+        ],
+        [
+          924,
+          932
+        ],
+        [
+          932,
+          983
+        ]
+      ]
+    },
+    {
+      "alias": "buildReintroduce",
+      "id": "02-build-reintroduce",
+      "names": [
+        "buildReintroduceRecord",
+        "enqueueReintroduce",
+        "reintroduceReleased",
+        "streaksPathFor",
+        "destLedgerStreaks",
+        "resetReleaseStreaks",
+        "startReleaseClock",
+        "execute",
+        "guardRunner",
+        "gateRefusedRows",
+        "releaseExecute",
+        "produceReceipts"
+      ],
+      "ranges": [
+        [
+          983,
+          1019
+        ],
+        [
+          1019,
+          1026
+        ],
+        [
+          1026,
+          1065
+        ],
+        [
+          1065,
+          1084
+        ],
+        [
+          1084,
+          1110
+        ],
+        [
+          1110,
+          1139
+        ],
+        [
+          1139,
+          1152
+        ],
+        [
+          1152,
+          1294
+        ],
+        [
+          1294,
+          1305
+        ],
+        [
+          1305,
+          1330
+        ],
+        [
+          1330,
+          1458
+        ],
+        [
+          1458,
+          1479
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "1518fd6d56d30344d1ee36e917328be423330c3cdb1c488ecf675110f264b7c7",
+  "state": {
+    "bound": [
+      "queue",
+      "git",
+      "fixRequest",
+      "releaseRefusals",
+      "quarantineOutcome",
+      "HOME_PATH_RE",
+      "ABSOLUTE_PATH_RE",
+      "destQuarantine",
+      "exportMods",
+      "runGitRaw",
+      "gitOrThrow",
+      "gitFailed",
+      "revParseOrNull",
+      "commitTree",
+      "casUpdateRef",
+      "_projectDirTables"
+    ],
+    "kinds": {
+      "ABSOLUTE_PATH_RE": "const",
+      "BRANCH_PREFIX": "const",
+      "CONTRACT": "const",
+      "EXPORT_LAYOUT_DEST": "const",
+      "EXPORT_LAYOUT_PHASE": "const",
+      "HINT_MAX": "const",
+      "HOME_PATH_RE": "const",
+      "LEDGER_REL": "const",
+      "OWNER": "const",
+      "REF_PREFIX": "const",
+      "REINTRODUCE_BRANCH_PREFIX": "const",
+      "REINTRODUCE_REF_PREFIX": "const",
+      "RELEASE_BRANCH_PREFIX": "const",
+      "RELEASE_REF_PREFIX": "const",
+      "REQUARANTINE_MAX": "const",
+      "TERM_DAYS": "const",
+      "_projectDirTables": "const",
+      "casUpdateRef": "const",
+      "commitTree": "const",
+      "crypto": "const",
+      "destQuarantine": "const",
+      "exportMods": "const",
+      "fixRequest": "const",
+      "fs": "const",
+      "git": "const",
+      "gitFailed": "const",
+      "gitOrThrow": "const",
+      "os": "const",
+      "path": "const",
+      "quarantineOutcome": "const",
+      "queue": "const",
+      "releaseRefusals": "const",
+      "revParseOrNull": "const",
+      "runGitRaw": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "os",
+      "path",
+      "crypto",
+      "EXPORT_LAYOUT_PHASE",
+      "EXPORT_LAYOUT_DEST",
+      "CONTRACT",
+      "OWNER",
+      "TERM_DAYS",
+      "HINT_MAX",
+      "BRANCH_PREFIX",
+      "REF_PREFIX",
+      "RELEASE_BRANCH_PREFIX",
+      "RELEASE_REF_PREFIX",
+      "LEDGER_REL",
+      "REQUARANTINE_MAX",
+      "REINTRODUCE_BRANCH_PREFIX",
+      "REINTRODUCE_REF_PREFIX"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

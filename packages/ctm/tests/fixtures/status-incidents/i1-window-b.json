@@ -1,0 +1,324 @@
+{
+ "name": "I-1-window-B",
+ "description": "Fully idle session: only viewer repaint/wheel/geometry events and user typing/Esc. Legacy fired turn-stalled partway through; ledger must be idle throughout (no running, no stalled).",
+ "sessionId": "00000000-0000-4000-8000-000000000000",
+ "provider": "claude-code",
+ "windowStartUtc": "2026-01-01 00:55:30",
+ "windowEndUtc": "2026-01-01 01:07:00",
+ "events": [
+  {
+   "t": -300000,
+   "kind": "agent:turn-end",
+   "source": "prior-stop",
+   "raw": "synthetic: prior Stop that left the session idle"
+  },
+  {
+   "t": -20508,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": -15054,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": -9599,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": -4145,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 1310,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "client-device-reply-dropped",
+   "raw": "client-device-reply-dropped"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "terminal-paint-authority-rejected",
+   "raw": "terminal-paint-authority-rejected"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "view",
+   "raw": "view"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "geometry-forced-convergence",
+   "raw": "geometry-forced-convergence"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "terminal-geometry-claim",
+   "raw": "terminal-geometry-claim"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "client-geometry-reclaim-switch-in",
+   "raw": "client-geometry-reclaim-switch-in"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "client-switch-episode-summary",
+   "raw": "client-switch-episode-summary"
+  },
+  {
+   "t": 5000,
+   "kind": "viewer:output",
+   "source": "client-terminal-tail-readiness",
+   "raw": "client-terminal-tail-readiness"
+  },
+  {
+   "t": 6000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 6000,
+   "kind": "viewer:output",
+   "source": "client-rows-flap",
+   "raw": "client-rows-flap"
+  },
+  {
+   "t": 6000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 6765,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 12219,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 13000,
+   "kind": "viewer:output",
+   "source": "pty-resize-applied",
+   "raw": "pty-resize-applied"
+  },
+  {
+   "t": 13000,
+   "kind": "viewer:output",
+   "source": "terminal-geometry-claim",
+   "raw": "terminal-geometry-claim"
+  },
+  {
+   "t": 13000,
+   "kind": "viewer:output",
+   "source": "keyframe-route-status",
+   "raw": "keyframe-route-status"
+  },
+  {
+   "t": 13000,
+   "kind": "viewer:output",
+   "source": "geometry-provenance",
+   "raw": "geometry-provenance"
+  },
+  {
+   "t": 13000,
+   "kind": "viewer:output",
+   "source": "keyframe-request-status",
+   "raw": "keyframe-request-status"
+  },
+  {
+   "t": 15000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 15000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 17674,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 20000,
+   "kind": "viewer:output",
+   "source": "resize",
+   "raw": "ui-refresh-suppressed-replay"
+  },
+  {
+   "t": 21000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 22000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 23128,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 26000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 26000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 27000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 27000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 28583,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 32000,
+   "kind": "viewer:output",
+   "source": "client-device-reply-dropped",
+   "raw": "client-device-reply-dropped"
+  },
+  {
+   "t": 32000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 34000,
+   "kind": "viewer:output",
+   "source": "client-device-reply-dropped",
+   "raw": "client-device-reply-dropped"
+  },
+  {
+   "t": 34000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 34037,
+   "kind": "user:input",
+   "source": "typing",
+   "raw": "typing-latency-rollup"
+  },
+  {
+   "t": 35000,
+   "kind": "viewer:output",
+   "source": "client-wheel-gesture-summary",
+   "raw": "client-wheel-gesture-summary"
+  },
+  {
+   "t": 35000,
+   "kind": "viewer:output",
+   "source": "client-device-reply-dropped",
+   "raw": "client-device-reply-dropped"
+  },
+  {
+   "t": 36000,
+   "kind": "user:interrupt",
+   "source": "escape",
+   "raw": "input-abort-key"
+  },
+  {
+   "t": 36000,
+   "kind": "viewer:output",
+   "source": "wheel-rtt-split",
+   "raw": "wheel-rtt-split"
+  },
+  {
+   "t": 40000,
+   "kind": "viewer:output",
+   "source": "client-device-reply-dropped",
+   "raw": "client-device-reply-dropped"
+  }
+ ],
+ "legacyVerdicts": [
+  {
+   "t": 23000,
+   "event": "terminal-lifecycle-changed",
+   "reason": "status-bus:idle"
+  },
+  {
+   "t": 51000,
+   "event": "turn-settle-output-quiet-fired",
+   "reason": "output-quiet"
+  },
+  {
+   "t": 51000,
+   "event": "terminal-lifecycle-changed",
+   "reason": "status-bus:idle"
+  },
+  {
+   "t": 636000,
+   "quietMs": 600001,
+   "evidenceAges": {
+    "pty": 600001,
+    "busy": 3942714,
+    "hook": 3944441,
+    "transcript": 3940290
+   }
+  }
+ ],
+ "expect": {
+  "idleThroughout": true,
+  "probeAfterMs": [
+   0,
+   60000,
+   300000,
+   600000,
+   635000,
+   690000
+  ]
+ }
+}

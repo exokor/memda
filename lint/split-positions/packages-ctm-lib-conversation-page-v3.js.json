@@ -1,0 +1,295 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-page-v3.js",
+  "planSha256": "c05d41c1980f7ae327a5208cc9f350d7d080ed4adb3d38296200d64526e4b61e",
+  "files": {
+    "packages/ctm/lib/conversation-page-v3/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:Cursor",
+          "lines": 2
+        },
+        {
+          "key": "const:PROJECTOR_VERSION,_projectRows,_turnWindow",
+          "lines": 1
+        },
+        {
+          "key": "const:captureHistoryReaderContext",
+          "lines": 1
+        },
+        {
+          "key": "const:readHistoryViewProof",
+          "lines": 1
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MAX_BYTES",
+          "lines": 5
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 7
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 14
+        }
+      ]
+    },
+    "packages/ctm/lib/conversation-page-v3/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_hasTable",
+          "lines": 4
+        },
+        {
+          "key": "fn:_hasColumn",
+          "lines": 5
+        },
+        {
+          "key": "fn:_v2State",
+          "lines": 38
+        },
+        {
+          "key": "fn:_state",
+          "lines": 10
+        },
+        {
+          "key": "fn:_edge",
+          "lines": 5
+        },
+        {
+          "key": "fn:_whereForDirection",
+          "lines": 15
+        },
+        {
+          "key": "fn:_countPlacementsBefore",
+          "lines": 37
+        },
+        {
+          "key": "fn:_countPlacementsAfter",
+          "lines": 10
+        },
+        {
+          "key": "fn:_pageBaseOrdinal",
+          "lines": 13
+        },
+        {
+          "key": "fn:_sourceRows",
+          "lines": 32
+        },
+        {
+          "key": "fn:_exists",
+          "lines": 11
+        },
+        {
+          "key": "fn:_boundaryRow",
+          "lines": 17
+        },
+        {
+          "key": "fn:_cursor",
+          "lines": 6
+        },
+        {
+          "key": "fn:_coverageCount",
+          "lines": 5
+        },
+        {
+          "key": "fn:_emptyEnvelope",
+          "lines": 35
+        },
+        {
+          "key": "fn:_timelineId",
+          "lines": 4
+        },
+        {
+          "key": "fn:buildConversationPageV3",
+          "lines": 218
+        },
+        {
+          "key": "fn:readConversationV3Diagnostics",
+          "lines": 53
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        }
+      ]
+    }
+  }
+}

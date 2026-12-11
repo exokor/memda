@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "entry": "packages/agent/bin/memda-mcp-stdio.js",
+  "kind": "cjs",
+  "planSha256": "afa246667a11a41635bfa7a44718aa39f165c8df809b1f781e951a3f9a7ae7fb",
+  "state": "packages/agent/bin/memda-mcp-stdio/state.js",
+  "files": [
+    "packages/agent/bin/memda-mcp-stdio.js",
+    "packages/agent/bin/memda-mcp-stdio/state.js",
+    "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "packages/agent/bin/memda-mcp-stdio/init/01.js"
+  ],
+  "names": {
+    "_breakerCooldownMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_daemonBreaker": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_daemonBreakerEnabled": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_daemonBreakerSnapshot": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_executeDaemonRequest": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_http": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "log": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "writeMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_memdaPort": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_ctmPort": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_embeddedDbFallbackEnabled": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_boundedPositiveIntEnv": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_embeddedDbMaxAgeMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_embeddedDbMaxOps": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_embeddedDaemonProbeIntervalMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_localControlPlaneEnabled": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_localControlResponseOne": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_localControlResponse": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_clampTimeoutMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_explicitProxyTimeoutMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_toolNameForMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_toolArgsForMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_proxyTimeoutForOne": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_proxyTimeoutForMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_breakerProbeTimeoutMs": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "daemonHostname": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_daemonRequestParts": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_sendDaemonMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_daemonProbe": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_messageLabel": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_proxyDebugEnabled": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "proxyMcpMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_resumableWaitFor": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "proxyMcpMessageWithResume": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_stopEmbeddedDaemonProbe": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_closeEmbeddedBrain": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_embeddedRecycleReason": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_flushEmbeddedLifecycle": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_probeEmbeddedDaemon": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "_ensureEmbeddedDaemonProbe": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "initializeLocalBrain": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "handleLocal": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "handleOne": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "handleLine": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "shutdown": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "main": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+    "handleControlMessage": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_breakerCooldownMs",
+      "originalLine": 90
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_daemonBreaker",
+      "originalLine": 96
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_daemonBreakerEnabled",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_daemonBreakerSnapshot",
+      "originalLine": 105
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_executeDaemonRequest",
+      "originalLine": 119
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_http",
+      "originalLine": 124
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "log",
+      "originalLine": 129
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "writeMessage",
+      "originalLine": 133
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_memdaPort",
+      "originalLine": 137
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_ctmPort",
+      "originalLine": 145
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_embeddedDbFallbackEnabled",
+      "originalLine": 152
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_boundedPositiveIntEnv",
+      "originalLine": 160
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_embeddedDbMaxAgeMs",
+      "originalLine": 166
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_embeddedDbMaxOps",
+      "originalLine": 170
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_embeddedDaemonProbeIntervalMs",
+      "originalLine": 174
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_localControlPlaneEnabled",
+      "originalLine": 182
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_localControlResponseOne",
+      "originalLine": 188
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_localControlResponse",
+      "originalLine": 205
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_clampTimeoutMs",
+      "originalLine": 214
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_explicitProxyTimeoutMs",
+      "originalLine": 220
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_toolNameForMessage",
+      "originalLine": 226
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_toolArgsForMessage",
+      "originalLine": 231
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_proxyTimeoutForOne",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_proxyTimeoutForMessage",
+      "originalLine": 254
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_breakerProbeTimeoutMs",
+      "originalLine": 258
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "daemonHostname",
+      "originalLine": 262
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_daemonRequestParts",
+      "originalLine": 269
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_sendDaemonMessage",
+      "originalLine": 289
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_daemonProbe",
+      "originalLine": 379
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_messageLabel",
+      "originalLine": 392
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_proxyDebugEnabled",
+      "originalLine": 401
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "proxyMcpMessage",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_resumableWaitFor",
+      "originalLine": 484
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "proxyMcpMessageWithResume",
+      "originalLine": 495
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_stopEmbeddedDaemonProbe",
+      "originalLine": 516
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_closeEmbeddedBrain",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_embeddedRecycleReason",
+      "originalLine": 539
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_flushEmbeddedLifecycle",
+      "originalLine": 547
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_probeEmbeddedDaemon",
+      "originalLine": 560
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "_ensureEmbeddedDaemonProbe",
+      "originalLine": 579
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "initializeLocalBrain",
+      "originalLine": 588
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "handleLocal",
+      "originalLine": 614
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "handleOne",
+      "originalLine": 635
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "handleLine",
+      "originalLine": 711
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "shutdown",
+      "originalLine": 734
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "main",
+      "originalLine": 741
+    },
+    {
+      "file": "packages/agent/bin/memda-mcp-stdio/parts/01-daemon-breaker.js",
+      "name": "handleControlMessage",
+      "originalLine": 802
+    }
+  ],
+  "oversize": []
+}

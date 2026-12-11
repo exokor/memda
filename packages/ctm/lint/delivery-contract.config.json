@@ -1,0 +1,163 @@
+{
+  "forbiddenIdentifiers": [
+    "bootstrapOwnsProjection",
+    "deferSubscriptionUntilL0",
+    "_stateSyncBackgroundSessions",
+    "STATE_SYNC_BG_MS",
+    "STATE_SYNC_HOT_BG_MS",
+    "pendingKeyframeRequests",
+    "DROPPED_HIDDEN",
+    "_trySwitchKeyframeInPlace",
+    "_switchCatchupLadderEnabled",
+    "_stateSyncForceNextKeyframe",
+    "_requestProtocolResync",
+    "createCapacityRetryController",
+    "watchdogEscalationDecision",
+    "_deferredInputQueue",
+    "_resendSupersedesHeld",
+    "_heldInputStillQueued",
+    "_recordDeferredRuntimeInput",
+    "_coalesceHidden",
+    "visibility-authority"
+  ],
+  "forbiddenTypeLiterals": [
+    "set-visible",
+    "client-visibility",
+    "subscribe",
+    "unsubscribe"
+  ],
+  "viewFile": "public/index.html",
+  "declareViewAnchor": "function _declareView(reason) {",
+  "lastDeclaredViewWriteRe": "\\b_lastDeclaredView\\s*=(?!=)",
+  "keyframeCallers": [
+    {
+      "file": "public/js/terminal/runtime-06.js",
+      "fn": "_requestStateSyncAuthoritativeRecovery",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-13.js",
+      "fn": "_ensureTerminalRestoreForVisibleView",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-15.js",
+      "fn": "_terminalRawWriteTracked",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-16.js",
+      "fn": "_maybeReassertStateSyncDims",
+      "count": 2
+    },
+    {
+      "file": "public/index.html",
+      "fn": "_releaseTerminalBootstrapReservation",
+      "count": 1
+    },
+    {
+      "file": "public/index.html",
+      "fn": "_requestVisibleSessionAttach",
+      "count": 1
+    },
+    {
+      "file": "public/index.html",
+      "fn": "_stateSyncFrameDeps",
+      "count": 1
+    },
+    {
+      "file": "public/index.html",
+      "fn": "onSnapshot",
+      "count": 2
+    }
+  ],
+  "requiredChainLints": [
+    "bin/keyframe-req-sender-lint.js"
+  ],
+  "recoveryCallers": [
+    {
+      "file": "public/js/terminal/runtime-05.js",
+      "fn": "_sendTerminalRestoreRequest",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-06.js",
+      "fn": "_completeStateSyncAuthoritativeRecovery",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-06.js",
+      "fn": "_settleOrResumeTransferredStateSyncRecovery",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-06.js",
+      "fn": "_unwindTransferredStateSyncRecovery",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-16.js",
+      "fn": "_resumeStateSyncAuthoritativeRecovery",
+      "count": 1
+    },
+    {
+      "file": "public/js/terminal/runtime-19.js",
+      "fn": "onTerminalDirty",
+      "count": 1
+    }
+  ],
+  "restoreRequestCallers": {
+    "state": [
+      {
+        "file": "public/index.html",
+        "fn": "_applyPendingStreamResize",
+        "count": 1
+      },
+      {
+        "file": "public/index.html",
+        "fn": "onViewerRole",
+        "count": 1
+      },
+      {
+        "file": "public/index.html",
+        "fn": "onSnapshot",
+        "count": 2
+      },
+      {
+        "file": "public/js/terminal/runtime-21.js",
+        "fn": "_fitTerminalPreservingViewport",
+        "count": 2
+      },
+      {
+        "file": "public/js/terminal/runtime-19.js",
+        "fn": "_maybeRedrawClaudeTuiAfterRestart",
+        "count": 1
+      },
+      {
+        "file": "public/js/terminal/runtime-20.js",
+        "fn": "_reloadCodexResumeRender",
+        "count": 1
+      }
+    ],
+    "heal": []
+  },
+  "healMustBeEmpty": true,
+  "dispositionFile": "lib/headless-term-service.js",
+  "dispositionAllowed": [
+    "emitted",
+    "declined",
+    "unknown-session"
+  ],
+  "frameFanoutFile": "server/init/09.js",
+  "frameFanoutAnchor": "if (msg.type === 'frame') {",
+  "s45Pairs": [
+    {
+      "file": "public/index.html",
+      "reserveFn": "function _commitSurfaceVisibility(id, isPanel, wasSubscribedBeforeActivation) {"
+    },
+    {
+      "file": "public/index.html",
+      "reserveFn": "function _selectWarmSession(id) {"
+    }
+  ]
+}

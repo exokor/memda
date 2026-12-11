@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "description": "Raw-terminal-write inventory ledger. bin/terminal-write-lint.js scans public/index.html and public/js/*.js for .term.write(/_terminalWriteTracked(/_terminalWriteTrackedAsync(/_terminalRawWriteTracked( call sites and classifies each as writer-machinery (exempt by role), short-literal (<64-char pure string/template literal, exempt by rule), or raw. Every active raw site must have a matching entry here (key = file<TAB>enclosingFunction<TAB>normalizedSignature). `ceiling` bounds both the live raw-site count and this array's length. Ledger may only shrink: after a site is migrated onto chunkedWrite (or its payload proven bounded), delete its entry AND lower ceiling in the same change — a stale entry (key names no active site) fails the lint, same as a new unledgered site.",
+  "ceiling": 17,
+  "entries": [
+    {
+      "key": "public/js/terminal/runtime-08.js\t_ctmCodexNativeClearDuplicatePromptRows\tterminal-write-tracked(s, data, 'codex-duplicate-prompt-…)",
+      "site": "public/js/terminal/runtime-08.js:669",
+      "justification": "Codex duplicate-prompt-row clear: `data` is a masked-row rewrite bounded by the composer's own prompt-row span (a handful of rows), not scrollback/seed bytes. Interactive typing-path cosmetic patch, not in the activation/hydration burn-down list."
+    },
+    {
+      "key": "public/js/terminal/runtime-09.js\t_codexNativeComposerMaybeWriteSemanticPreview\tterminal-write-tracked(s, data, 'codex-native-semantic-p…, () => {\n    _flushTermin…)",
+      "site": "public/js/terminal/runtime-09.js:134",
+      "justification": "Codex native composer semantic preview: `data` is the composer draft's own preview redraw, bounded by composer width/row count. Interactive typing-path cosmetic patch, not in the burn-down list."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\t_reconcileCodexStaleSubmittedPromptRows\tterminal-write-tracked(s, seq, 'codex-submitted-prompt-…, () => {\n    try { _align…)",
+      "site": "public/js/terminal/runtime-11.js:440",
+      "justification": "Stale submitted-prompt row reconcile escape sequence (`seq`) bounded by the affected prompt row range. Interactive typing-path cosmetic patch, not in the burn-down list."
+    },
+    {
+      "key": "public/js/terminal/runtime-11.js\t_reconcileCodexTransientStatusRows\tterminal-write-tracked(s, seq, 'codex-transient-status-…, () => {\n    const finish…)",
+      "site": "public/js/terminal/runtime-11.js:639",
+      "justification": "Transient status-row reconcile escape sequence (`seq`) bounded by the status line's own width. Interactive typing-path cosmetic patch, not in the burn-down list."
+    },
+    {
+      "key": "public/js/terminal/runtime-15-b.js\t_repairStaleTerminalSyncMode\tterminal-write-tracked(s, TERMINAL_SYNC_FRAME_END, 'stale-sync-frame-releas…, () => {\n    _repaintTerm…)",
+      "site": "public/js/terminal/runtime-15-b.js:227",
+      "justification": "Payload is the module-level TERMINAL_SYNC_FRAME_END constant (a fixed short synchronized-output-mode close marker), referenced by identifier so the literal-detector can't see through it, but it is not a variable-sized buffer."
+    },
+    {
+      "key": "public/js/terminal/runtime-16.js\tonOutput\tterminal-write-tracked(s, data, 'codex-inline-input-echo…, () => {\n      _scheduleC…)",
+      "site": "public/js/terminal/runtime-16.js:1216",
+      "justification": "Local-echo of the user's own just-typed input (`data`) when no queued writer output is pending -- bounded by one keystroke/paste burst, not by scrollback/seed size."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\t_repairCodexIdleFooterCursor\tterminal-write-tracked(s, '\\x1b[' + row + ';' + co…, 'codex-idle-footer-curso…, () => { if (onDone) onDo…)",
+      "site": "public/js/terminal/runtime-17.js:302",
+      "justification": "Cursor-position escape sequence built from row/col integers -- fixed-format `\\x1b[{row};{col}H`, a few chars regardless of terminal size."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\t_repairCodexNativeComposerCursor\tterminal-write-tracked(s, seq, 'codex-native-composer-c…, () => {\n      _flushTerm…)",
+      "site": "public/js/terminal/runtime-17.js:468",
+      "justification": "Composer cursor-repositioning escape sequence (`seq`), fixed-format cursor move, not scrollback/seed bytes."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\t_compactCodexInternalBlankGap\tterminal-write-tracked(s, seq, 'codex-blank-gap-compact…, finish)",
+      "site": "public/js/terminal/runtime-17.js:749",
+      "justification": "Blank-gap compaction escape sequence (`seq`) bounded by the small gap being compacted, not scrollback/seed bytes."
+    },
+    {
+      "key": "public/js/terminal/runtime-17.js\t_queueTerminalLifecycleWrite\tterminal-write-tracked(s, text, source || 'lifecycle-wri…, done)",
+      "site": "public/js/terminal/runtime-17.js:1077",
+      "justification": "Generic lifecycle-notice writer (`text`) used for short fixed status banners (see onSessionRestoreDeferred/onSessionRestoreFailed callers below); not on the seed/snapshot hydration path."
+    },
+    {
+      "key": "public/js/terminal/runtime-18-b.js\t_restoreSavedScrollbackText\tterminal-write-tracked(s, _localTextRestoreReplay(…, 'saved-scrollback', _onSavedScrollbackWriteD…)",
+      "site": "public/js/terminal/runtime-18-b.js:58",
+      "justification": "Flag-off legacy kill-switch: else-branch of `if (_chunkAllActivationWritesEnabled())`, only reachable when CTM_CHUNK_ALL_ACTIVATION_WRITES='0'. Default-ON path routes through chunkedWrite one line above."
+    },
+    {
+      "key": "public/js/terminal/runtime-18-b.js\t_restoreTerminalLastGoodRender\tterminal-write-tracked(s, replay, source, _onRollbackWriteDone)",
+      "site": "public/js/terminal/runtime-18-b.js:307",
+      "justification": "Flag-off legacy kill-switch: else-branch of `if (_chunkAllActivationWritesEnabled())`, only reachable when CTM_CHUNK_ALL_ACTIVATION_WRITES='0'. Default-ON path routes render-health rollback replay through chunkedWrite two lines above."
+    },
+    {
+      "key": "public/js/terminal/runtime-19.js\t_restoreSnapshotDataImpl\tterminal-write-tracked(s, rowsOnlyReplay, restoreOpts.source || re…, rowsOnlyDone)",
+      "site": "public/js/terminal/runtime-19.js:476",
+      "justification": "Size-gated fast path: `if (rowsOnlyReplay.length > _terminalChunkSizeForWrite(...)) chunkedWrite(...) else _terminalWriteTracked(...)` -- else branch taken only when the rows-only (viewport-clear + slice) replay is already below the chunk-size threshold."
+    },
+    {
+      "key": "public/js/terminal/runtime-19.js\t_restoreSnapshotDataImpl\tterminal-write-tracked(s, replay, replaySource, (status) => {\n      _set…)",
+      "site": "public/js/terminal/runtime-19.js:549",
+      "justification": "Size-gated fast path: `if (replay.length > _terminalChunkSizeForWrite(...)) chunkedWrite(...) else _terminalWriteTracked(...)` -- the destructive full-reset RIS replay's else branch, taken only when the composed replay (RIS + snapshot data) is already below the chunk-size threshold."
+    },
+    {
+      "key": "public/index.html\tonRestarting\tterminal-write-tracked(s, `\\r\\n\\x1b[33m[Session cr…, 'restart-banner')",
+      "site": "public/index.html:63326",
+      "justification": "Fixed 'Session crashed (exit N) — auto-restarting...' banner template literal -- only the numeric exitCode is interpolated, total length ~85 chars; constant-size regardless of session/scrollback content, over the 64-char auto-exempt threshold only due to the fixed English message length."
+    },
+    {
+      "key": "public/index.html\tonSessionRestoreDeferred\tterminal-write-tracked(s, TERMINAL_FULL_RESET +\n  …, starting ? 'restore-defe…, () => {\n        _forceTe…)",
+      "site": "public/index.html:63715",
+      "justification": "Fixed 2-line restore-deferred notice (TERMINAL_FULL_RESET + a short constant header/detail pair chosen from 2 literal strings); constant-size regardless of session/scrollback content, not scrollback/seed bytes."
+    },
+    {
+      "key": "public/index.html\tonSessionRestoreFailed\tterminal-write-tracked(s, TERMINAL_FULL_RESET +\n  …, 'restore-failed', () => {\n      _forceTerm…)",
+      "site": "public/index.html:63954",
+      "justification": "Fixed 'Terminal restore failed' notice (TERMINAL_FULL_RESET + a constant header + msg.message capped by upstream server validation to a short string); constant-size regardless of session/scrollback content."
+    }
+  ]
+}

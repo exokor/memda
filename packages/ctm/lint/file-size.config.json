@@ -1,0 +1,89 @@
+{
+  "roots": [
+    ".",
+    "lib",
+    "workers",
+    "bin",
+    "public/js",
+    "public/m",
+    "public"
+  ],
+  "include": [
+    "*.js",
+    "*.mjs",
+    "*.cjs",
+    "*.html"
+  ],
+  "exclude": [
+    "node_modules",
+    "docs",
+    "public/vendor",
+    "public/js/vendor/xterm-6.0.0-ctm.js",
+    "*.min.js"
+  ],
+  "maxFileLines": 1500,
+  "baselinePath": "file-size-baseline.json",
+  "freezePath": "file-size-freeze.json",
+  "frozenFunctions": [
+    {
+      "file": "server/parts/15-runtime-dev.js",
+      "name": "handleApi",
+      "startPattern": "^async function handleApi\\("
+    },
+    {
+      "file": "server/parts/34-api-resume.js",
+      "name": "handleCreate",
+      "startPattern": "^async function handleCreate\\("
+    },
+    {
+      "file": "server/parts/60-run-boot.js",
+      "name": "_runBootSequence",
+      "startPattern": "^function _runBootSequence\\("
+    },
+    {
+      "file": "server/parts/11-authorize-ws.js",
+      "name": "_handleHttpRequest",
+      "startPattern": "^async function _handleHttpRequest\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "createTerminal",
+      "startPattern": "^\\s*function createTerminal\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "activateTab",
+      "startPattern": "^\\s*function activateTab\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "onSnapshot",
+      "startPattern": "^\\s*function onSnapshot\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "onStateSyncFrame",
+      "startPattern": "^\\s*function onStateSyncFrame\\("
+    },
+    {
+      "file": "db/parts/12-run-migrations.js",
+      "name": "_runMigrationsInner",
+      "startPattern": "^function _runMigrationsInner\\("
+    },
+    {
+      "file": "lib/memda/turn/parts/02-handle-memda.js",
+      "name": "handleMemdaMessageWithTranscriptLease",
+      "startPattern": "^async function handleMemdaMessageWithTranscriptLease\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "renderSessionList",
+      "startPattern": "^\\s*function renderSessionList\\("
+    },
+    {
+      "file": "public/index.html",
+      "name": "connect",
+      "startPattern": "^\\s*function connect\\("
+    }
+  ]
+}

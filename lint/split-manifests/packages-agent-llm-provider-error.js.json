@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/provider-error.js",
+  "kind": "cjs",
+  "planSha256": "dceade76961ec09f5d21142e6aa4b65d4f50b7fc27f1707cb03e44291c8c3133",
+  "state": "packages/agent/llm/provider-error/state.js",
+  "files": [
+    "packages/agent/llm/provider-error.js",
+    "packages/agent/llm/provider-error/state.js",
+    "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+    "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "packages/agent/llm/provider-error/parts/03-record-provider.js",
+    "packages/agent/llm/provider-error/init/01.js"
+  ],
+  "names": {
+    "computeRetryable": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+    "structuredStatus": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+    "classifyProviderErrorChannel": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+    "isTypedProviderOrTransportFailure": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+    "providerLabel": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "redactSecrets": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "tryJson": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "collectStrings": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "extractStatus": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "extractRetryAfter": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "extractRetryAfterMs": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "_stringProviderField": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "upstreamProviderFromError": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "buildRawMessage": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "matchProviderErrorSignature": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "extractErrorType": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "classifyType": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "messageForType": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "classifyProviderError": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "decorateProviderError": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "unavailableProviderError": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "toApiPayload": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+    "recordProviderFailureAlert": "packages/agent/llm/provider-error/parts/03-record-provider.js",
+    "fallbackErrorDetail": "packages/agent/llm/provider-error/parts/03-record-provider.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+      "name": "computeRetryable",
+      "originalLine": 26
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+      "name": "structuredStatus",
+      "originalLine": 43
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+      "name": "classifyProviderErrorChannel",
+      "originalLine": 59
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/01-compute-retryable.js",
+      "name": "isTypedProviderOrTransportFailure",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "providerLabel",
+      "originalLine": 141
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "redactSecrets",
+      "originalLine": 146
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "tryJson",
+      "originalLine": 172
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "collectStrings",
+      "originalLine": 177
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "extractStatus",
+      "originalLine": 201
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "extractRetryAfter",
+      "originalLine": 219
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "extractRetryAfterMs",
+      "originalLine": 239
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "_stringProviderField",
+      "originalLine": 257
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "upstreamProviderFromError",
+      "originalLine": 274
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "buildRawMessage",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "matchProviderErrorSignature",
+      "originalLine": 359
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "extractErrorType",
+      "originalLine": 378
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "classifyType",
+      "originalLine": 409
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "messageForType",
+      "originalLine": 477
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "classifyProviderError",
+      "originalLine": 578
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "decorateProviderError",
+      "originalLine": 706
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "unavailableProviderError",
+      "originalLine": 719
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/02-extract-retry.js",
+      "name": "toApiPayload",
+      "originalLine": 735
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/03-record-provider.js",
+      "name": "recordProviderFailureAlert",
+      "originalLine": 745
+    },
+    {
+      "file": "packages/agent/llm/provider-error/parts/03-record-provider.js",
+      "name": "fallbackErrorDetail",
+      "originalLine": 785
+    }
+  ],
+  "oversize": []
+}

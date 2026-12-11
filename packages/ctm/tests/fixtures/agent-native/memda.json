@@ -1,0 +1,27 @@
+{
+  "provenance": {
+    "recorded": true,
+    "sanitized": true,
+    "recordedAt": "2026-07-14",
+    "cliVersion": "memda 0.1.0",
+    "sourceFormat": "memda coding JSONL + CTM runtime controls",
+    "note": "Field values and identifiers are synthetic; native record shapes come from local Memda coding transcripts."
+  },
+  "provider": "memda",
+  "records": [
+    { "id": "w-restore", "type": "session.restoring", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reload" } },
+    { "type": "session_meta", "sessionId": "recorded-memda-session", "runtimeMode": "agent", "modelId": "recorded-model" },
+    { "id": "w-prompt", "type": "message.completed", "source": "ctm-control", "fidelity": "runtime", "role": "user", "text": "Inspect the fixture and implement the requested change.", "data": { "attachments": [{ "kind": "file", "name": "spec.md", "ref": "attachment:spec" }] } },
+    { "type": "memda_part", "uuid": "w-turn-start", "partType": "runtime_turn", "data": { "threadId": "w-thread", "turnId": "w-turn", "status": "in_progress" } },
+    { "type": "memda_part", "uuid": "w-read", "partType": "runtime_item", "data": { "threadId": "w-thread", "turnId": "w-turn", "itemId": "w-read-call", "role": "tool", "name": "read_file", "status": "completed", "output": "package metadata read" } },
+    { "type": "memda_part", "uuid": "w-shell", "partType": "runtime_item", "data": { "threadId": "w-thread", "turnId": "w-turn", "itemId": "w-shell-call", "role": "tool", "name": "run_shell", "status": "completed", "output": "tests passed" } },
+    { "type": "memda_part", "uuid": "w-patch", "partType": "runtime_item", "data": { "threadId": "w-thread", "turnId": "w-turn", "itemId": "w-patch-call", "role": "tool", "name": "edit_file", "status": "completed", "output": "fixture updated" } },
+    { "type": "memda_part", "uuid": "w-approval", "partType": "approval_request", "data": { "approvalId": "w-approval-1", "toolCallId": "w-shell-call", "tool": "run_shell", "reason": "Command needs confirmation", "status": "pending" } },
+    { "id": "w-queue", "type": "queue.updated", "source": "ctm-control", "fidelity": "runtime", "data": { "mode": "manual", "status": "running", "items": [{ "id": "w-q1", "text": "Run the focused tests", "status": "pending" }] } },
+    { "id": "w-artifact", "type": "artifact.updated", "source": "ctm-control", "fidelity": "runtime", "artifactId": "w-diff", "data": { "id": "w-diff", "kind": "diff", "title": "fixture.js" } },
+    { "id": "w-cancel", "type": "turn.cancelled", "source": "ctm-control", "fidelity": "runtime", "turnId": "w-cancelled-turn", "data": { "reason": "user" } },
+    { "type": "memda_part", "uuid": "w-final", "partType": "runtime_item", "data": { "threadId": "w-thread", "turnId": "w-turn", "itemId": "w-final-message", "role": "assistant", "name": "assistant_message", "status": "completed", "text": "Implemented and verified the change.", "isFinal": true } },
+    { "type": "memda_part", "uuid": "w-turn-finish", "partType": "runtime_turn", "data": { "threadId": "w-thread", "turnId": "w-turn", "status": "completed" } },
+    { "id": "w-ready", "type": "session.ready", "source": "ctm-control", "fidelity": "runtime", "data": { "reason": "reconnected" } }
+  ]
+}

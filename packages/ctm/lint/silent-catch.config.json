@@ -1,0 +1,33 @@
+{
+  "roots": [
+    "server.js",
+    "db.js",
+    "api-*.js",
+    "lib",
+    "workers",
+    "public/index.html",
+    "public/js",
+    "public/m",
+    "bin"
+  ],
+  "exclude": [
+    "tests",
+    "docs",
+    "node_modules",
+    "lint",
+    "public/js/vendor/xterm-6.0.0-ctm.js",
+    "public/js/vendor/dompurify-3.4.17.min.js",
+    "public/js/vendor/marked-15.0.12.min.js",
+    "public/js/vendor/highlight-11.9.0.min.js",
+    "public/js/vendor/addon-fit-0.11.0.js",
+    "public/js/vendor/addon-search-0.16.0.js",
+    "public/js/vendor/html2canvas-1.4.1.min.js"
+  ],
+  "baselinePath": "silent-catch-baseline.json",
+  "recognizedSinks": [
+    "errorSink.",
+    "sink.report",
+    "ClientErrors.",
+    "reportError("
+  ]
+}

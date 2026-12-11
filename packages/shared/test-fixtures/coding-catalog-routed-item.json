@@ -1,0 +1,88 @@
+{
+  "id": "deepseek|deepseek-v4.1-flash",
+  "catalog_id": "deepseek|deepseek-v4.1-flash",
+  "model_id": "deepseek-v4.1-flash",
+  "display_name": "DeepSeek v4.1 Flash",
+  "provider_type": "deepseek",
+  "provider_name": "DeepSeek",
+  "capabilities": [
+    "chat",
+    "code",
+    "tools"
+  ],
+  "enabled": 1,
+  "selectable": true,
+  "available": true,
+  "coding_capable": true,
+  "coding_reason": "chat+tools",
+  "source": "registry",
+  "availability_state": "configured",
+  "route_mode": "policy",
+  "route_policy": "auto",
+  "route_provider_id": "portkey-int-example-dev-modal",
+  "route_provider_name": "modal",
+  "route_connection_kind": "portkey",
+  "route_label": "routes via Portkey",
+  "preferred_registry_id": "portkey-int-example-dev-modal:deepseek-v4p1-flash",
+  "live_available": false,
+  "last_seen_at": "2026-10-17T02:39:56.104Z",
+  "identity_id": "deepseek/deepseek-v4.1-flash",
+  "identity_display_name": "DeepSeek v4.1 Flash",
+  "context_window": 1048576,
+  "reasoning_control": {
+    "mode": "levels",
+    "default_value": null,
+    "default_label": "Model default",
+    "native_default": "off",
+    "coding_default_value": "off",
+    "coding_default_label": "Coding default (Off)",
+    "values": [
+      {
+        "value": "off",
+        "label": "Off"
+      },
+      {
+        "value": "high",
+        "label": "High"
+      },
+      {
+        "value": "max",
+        "label": "Maximum"
+      }
+    ],
+    "override_supported": true,
+    "route_coverage": "all",
+    "note": ""
+  },
+  "route_count": 2,
+  "routes": [
+    {
+      "model_id": "deepseek-v4p1-flash",
+      "display_name": "deepseek-v4p1-flash",
+      "provider_id": "portkey-int-example-dev-modal",
+      "provider_name": "modal",
+      "connection_kind": "portkey",
+      "source": "portkey",
+      "has_key": true,
+      "reasoning_levels": [
+        "low",
+        "medium",
+        "xhigh"
+      ]
+    },
+    {
+      "model_id": "deepseek-v4p1-flash",
+      "display_name": "deepseek-v4p1-flash",
+      "provider_id": "portkey-int-example-team-modal",
+      "provider_name": "modal",
+      "connection_kind": "portkey",
+      "source": "portkey",
+      "has_key": true,
+      "reasoning_levels": [
+        "low",
+        "medium",
+        "xhigh"
+      ]
+    }
+  ]
+}

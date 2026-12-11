@@ -1,0 +1,148 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/lib/resume-session-coordinator.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          30
+        ],
+        [
+          67,
+          74
+        ],
+        [
+          1342,
+          1344
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/resume-session-coordinator",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 10 alone holds 1269 lines, more than the part budget 850"
+  ],
+  "parts": [
+    {
+      "alias": "recordClassify",
+      "id": "01-record-classify",
+      "names": [
+        "recordClassifyMiss"
+      ],
+      "ranges": [
+        [
+          30,
+          67
+        ]
+      ]
+    },
+    {
+      "alias": "createResume",
+      "id": "02-create-resume",
+      "names": [
+        "createResumeSessionCoordinator"
+      ],
+      "ranges": [
+        [
+          74,
+          1342
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "b8a838ce9b25ec4f79c34a30404fc045b8cdf8d888c1b21007e4907d6ac22ddf",
+  "state": {
+    "bound": [
+      "RESUME_EVENT",
+      "RESUME_PHASE",
+      "createResumeAttempt",
+      "normalizeGeneration",
+      "reduceResumeAttempt",
+      "serializeResumeAttempt",
+      "shouldVacatePrompt",
+      "classifyResumeViewport",
+      "viewportFingerprint",
+      "predictResumeInterstitial",
+      "PROBE_RESPONSE_WINDOW_MS",
+      "evidenceProbeDecision",
+      "resumeEvidenceProbeEnabled",
+      "resumeProbeEscalationEnabled",
+      "resumeProbeTelemetryEnabled",
+      "detectCodexStartupDialog",
+      "inputReadinessDecision"
+    ],
+    "kinds": {
+      "CLASSIFY_RETRY_MAX_ATTEMPTS": "const",
+      "PROBE_RESPONSE_WINDOW_MS": "const",
+      "RESUME_EVENT": "const",
+      "RESUME_PHASE": "const",
+      "UNREADABLE_VIEWPORT_MAX_MS": "const",
+      "classifyResumeViewport": "const",
+      "createResumeAttempt": "const",
+      "detectCodexStartupDialog": "const",
+      "evidenceProbeDecision": "const",
+      "inputReadinessDecision": "const",
+      "normalizeGeneration": "const",
+      "predictResumeInterstitial": "const",
+      "reduceResumeAttempt": "const",
+      "resumeEvidenceProbeEnabled": "const",
+      "resumeProbeEscalationEnabled": "const",
+      "resumeProbeTelemetryEnabled": "const",
+      "serializeResumeAttempt": "const",
+      "shouldVacatePrompt": "const",
+      "stripAnsi": "const",
+      "viewportFingerprint": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "stripAnsi",
+      "CLASSIFY_RETRY_MAX_ATTEMPTS",
+      "UNREADABLE_VIEWPORT_MAX_MS"
+    ]
+  },
+  "target": 900,
+  "version": 1
+}

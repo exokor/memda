@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101419">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CTM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="ctm-mobile-asset-version" content="__CTM_MOBILE_ASSET__">
+  <title>Pair this device - CTM</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+  <link rel="manifest" href="/m/manifest.json">
+  <link rel="stylesheet" href="/m/app.css?v=__CTM_MOBILE_ASSET__">
+</head>
+<body>
+  <main class="claim-shell">
+    <section class="claim-panel" aria-live="polite">
+      <div class="eyebrow">CTM Device Access</div>
+      <h1>Pair this device</h1>
+      <p id="claim-status">Checking pairing link...</p>
+      <div class="claim-summary" id="claim-summary" hidden></div>
+      <!-- Connection health is secondary information and never the sign-in verdict, so it
+           lives behind a native disclosure (keyboard accessible, no script) instead of a banner. -->
+      <details class="claim-summary claim-health" id="claim-details" hidden>
+        <summary id="claim-details-label">Connection details</summary>
+        <p id="claim-details-value"></p>
+      </details>
+      <button id="claim-action" class="primary-action" type="button" disabled>Continue</button>
+      <a class="secondary-link" href="/m/">Open mobile dashboard</a>
+    </section>
+  </main>
+  <!-- The shared auth vocabulary + bounded trace load before this page's inline
+       claim consumer, so a claim entry classifies identity through ONE contract. -->
+  <script src="/js/auth-recovery-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/auth-recovery-trace.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The claim controller — identity-first entry, one pending-request owner. It requires
+       the shared jitter policy (public/m/reconnect-policy.js), so that file loads first. -->
+  <script src="/m/reconnect-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/claim-recovery.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script>
+  (function() {
+    'use strict';
+
+    var params = new URLSearchParams(location.search);
+    var claim = params.get('claim') || '';
+    var secret = params.get('secret') || '';
+    var reason = params.get('reason') || '';
+    // The phone's no-pairing dead end lands here with ?auto=1, so the owner does
+    // not have to tap anything before a code appears.
+    var auto = params.get('auto') === '1';
+    // A desktop entry pairs with ?return_to=%2F and is a browser, never a phone; the
+    // device noun keeps every user-visible string honest on both entries.
+    var device = params.get('return_to') === '/' ? 'browser' : 'phone';
+    var statusEl = document.getElementById('claim-status');
+    var summaryEl = document.getElementById('claim-summary');
+    var detailsEl = document.getElementById('claim-details');
+    var detailsValueEl = document.getElementById('claim-details-value');
+    var actionEl = document.getElementById('claim-action');
+    var publicKeyOptions = null;
+    var passkeyMode = 'register';
+    var actionHandler = null;
+    var sessionSnapshotKey = 'ctm.mobile.sessionSnapshot.v1';
+    var forceFullRefreshKey = 'ctm.mobile.forceFullRefresh.v1';
+    // The one action vocabulary the controller renders. The passkey ceremony below owns its
+    // own two labels; every other phase is driven from this table.
+    var ACTION_LABELS = {
+      'request-pairing': 'Request Pairing',
+      'retry': 'Retry',
+      'request-again': 'Request Again',
+      'open-dashboard': 'Open Dashboard',
+      'open-phone-url': 'Open Paired URL',
+    };
+    var PHASE_LABELS = {
+      'checking': 'Checking...',
+      'pending': 'Waiting for approval',
+      'explicit-claim': 'Checking...',
+    };
+    var ERROR_PHASES = {
+      'denied': true,
+      'retrying': true,
+      'retry-paused': true,
+      'expired': true,
+      'rejected': true,
+      // The one terminal answer that is not an expiry: this computer has no such pairing request.
+      'gone': true,
+    };
+
+    function setStatus(text, isError) {
+      statusEl.textContent = text;
+      statusEl.className = isError ? 'error-text' : '';
+    }
+
+    function friendlyError(err) {
+      var message = err && err.message ? String(err.message) : 'Pairing failed';
+      // Rotation first: its code contains "origin" and the generic test below would mask it.
+      if (message === 'phone_origin_rotation_required') {
+        return 'This ' + device + ' already has a CTM passkey for another URL. Open that URL, or revoke the old pairing in CTM Settings, then pair again.';
+      }
+      if (/rpid|rp id|origin|related origins/i.test(message)) {
+        return 'Pairing origin did not match this tunnel URL. Refresh the setup page on the coordinator, create a new QR from the active tunnel URL, and try again.';
+      }
+      return message;
+    }
+
+    function setAction(text, handler, disabled) {
+      actionEl.textContent = text;
+      actionEl.disabled = !!disabled;
+      actionHandler = typeof handler === 'function' ? handler : null;
+    }
+
+    function setSummary(text) {
+      summaryEl.hidden = !text;
+      summaryEl.textContent = text || '';
+    }
+
+    function dashboardUrl() {
+      // A desktop entry pairs with ?return_to=%2F and returns to the dashboard root;
+      // every other value (including an absolute or protocol-relative URL) is not honoured.
+      return new URLSearchParams(location.search).get('return_to') === '/' ? '/' : '/m/#status';
+    }
+
+    function openDashboard() {
+      location.href = dashboardUrl();
+    }
+
+    function enterDashboard() {
+      location.replace(dashboardUrl());
+    }
+
+    function markPairingCompleted() {
+      try {
+        localStorage.removeItem(sessionSnapshotKey);
+        localStorage.setItem(forceFullRefreshKey, JSON.stringify({
+          reason: 'phone-pairing-completed',
+          at: Date.now(),
+        }));
+      } catch (_) {}
+    }
+
+    // The controller's one render surface. The explicit-claim phase is owned by the passkey
+    // ceremony below, which writes its own status/summary/button.
+    function render(view) {
+      var state = view || {};
+      // Connection details are secondary information and are always refreshed, even while the
+      // passkey ceremony owns the panel (and even when /api/phone/health fails).
+      var details = state.details || null;
+      if (detailsEl) {
+        detailsEl.hidden = !details;
+        if (details && detailsValueEl) detailsValueEl.textContent = details.value || '';
+      }
+      // A details-only refresh (a late health/instance answer) never touches the ceremony's copy;
+      // every ordinary paint — including the "Checking pairing link..." the controller emits before
+      // it invokes the ceremony — does update the status and the button's enabled state.
+      if (state.detailsOnly) return;
+      setStatus(state.status || '', ERROR_PHASES[state.phase] === true
+        || (state.phase === 'explicit-claim' && state.action === 'retry'));
+      setSummary(state.summary || '');
+      var action = typeof state.action === 'string' ? state.action : 'none';
+      var label = ACTION_LABELS[action] || PHASE_LABELS[state.phase] || 'Continue';
+      setAction(label, null, action === 'none' || !state.actionEnabled);
+      actionEl.dataset.action = action;
+    }
+
+    function b64urlToBuffer(value) {
+      var base64 = String(value || '').replace(/-/g, '+').replace(/_/g, '/');
+      base64 += '='.repeat((4 - base64.length % 4) % 4);
+      var binary = atob(base64);
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function bufferToB64url(buffer) {
+      var bytes = new Uint8Array(buffer);
+      var binary = '';
+      for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function prepareCreationOptions(options) {
+      var publicKey = Object.assign({}, options);
+      publicKey.challenge = b64urlToBuffer(publicKey.challenge);
+      publicKey.user = Object.assign({}, publicKey.user, { id: b64urlToBuffer(publicKey.user.id) });
+      publicKey.excludeCredentials = (publicKey.excludeCredentials || []).map(function(c) {
+        return Object.assign({}, c, { id: b64urlToBuffer(c.id) });
+      });
+      return { publicKey: publicKey };
+    }
+
+    function prepareAuthenticationOptions(options) {
+      var publicKey = Object.assign({}, options);
+      publicKey.challenge = b64urlToBuffer(publicKey.challenge);
+      publicKey.allowCredentials = (publicKey.allowCredentials || []).map(function(c) {
+        return Object.assign({}, c, { id: b64urlToBuffer(c.id) });
+      });
+      return { publicKey: publicKey };
+    }
+
+    function credentialToJSON(credential) {
+      return {
+        id: credential.id,
+        rawId: bufferToB64url(credential.rawId),
+        type: credential.type,
+        response: {
+          clientDataJSON: bufferToB64url(credential.response.clientDataJSON),
+          attestationObject: bufferToB64url(credential.response.attestationObject),
+          transports: typeof credential.response.getTransports === 'function' ? credential.response.getTransports() : [],
+        },
+        clientExtensionResults: credential.getClientExtensionResults ? credential.getClientExtensionResults() : {},
+      };
+    }
+
+    function assertionToJSON(credential) {
+      return {
+        id: credential.id,
+        rawId: bufferToB64url(credential.rawId),
+        type: credential.type,
+        response: {
+          authenticatorData: bufferToB64url(credential.response.authenticatorData),
+          clientDataJSON: bufferToB64url(credential.response.clientDataJSON),
+          signature: bufferToB64url(credential.response.signature),
+          userHandle: credential.response.userHandle ? bufferToB64url(credential.response.userHandle) : null,
+        },
+        clientExtensionResults: credential.getClientExtensionResults ? credential.getClientExtensionResults() : {},
+      };
+    }
+
+    // The deliberate passkey ceremony for a complete claim+secret link is unchanged (it keeps
+    // the ceremony verbatim); the controller only decides WHEN it runs, exactly once per start().
+    async function beginExplicitClaim(request) {
+      var linkClaim = request.claim;
+      var linkSecret = request.secret;
+      if (!window.isSecureContext) {
+        setStatus('Pairing needs HTTPS. Open the Tailscale HTTPS URL from setup.', true);
+        return;
+      }
+      if (!navigator.credentials || !window.PublicKeyCredential) {
+        setStatus('This browser does not support passkeys.', true);
+        return;
+      }
+      var res = await fetch('/api/auth/claim/begin-passkey', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ claim: linkClaim, secret: linkSecret }),
+      });
+      var data = await res.json();
+      if (!res.ok || !data.ok) {
+        // The rotation refusal keeps its CODE (the server's prose would match the generic origin
+        // copy) and carries the URL this device is already paired at, when the box still serves it.
+        var rotation = data.error === 'phone_origin_rotation_required';
+        var beginErr = new Error(rotation ? data.error : (data.message || data.error || 'Pairing failed'));
+        beginErr.stableOrigin = rotation && typeof data.stable_origin === 'string' ? data.stable_origin : '';
+        throw beginErr;
+      }
+      publicKeyOptions = data.options;
+      passkeyMode = data.mode === 'recover' ? 'recover' : 'register';
+      setSummary((data.claim.label || (device === 'browser' ? 'Browser' : 'Phone')) + ' - ' + (data.claim.scopes || []).join(', '));
+      if (passkeyMode === 'recover') {
+        setStatus('Verify your passkey to reconnect this already-paired ' + device + '.');
+        setAction('Verify & Reconnect', finish, false);
+      } else {
+        setStatus('Verify your passkey once to pair this ' + device + ' to CTM.');
+        setAction('Verify & Pair', finish, false);
+      }
+    }
+
+    async function finish() {
+      if (!publicKeyOptions) return;
+      actionEl.disabled = true;
+      setStatus('Waiting for pairing confirmation...');
+      try {
+        var isRecover = passkeyMode === 'recover';
+        var credential = isRecover
+          ? await navigator.credentials.get(prepareAuthenticationOptions(publicKeyOptions))
+          : await navigator.credentials.create(prepareCreationOptions(publicKeyOptions));
+        var res = await fetch('/api/auth/claim/finish', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            claim: claim,
+            secret: secret,
+            mode: passkeyMode,
+            response: isRecover ? assertionToJSON(credential) : credentialToJSON(credential),
+          }),
+        });
+        var data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.message || data.error || 'Pairing failed');
+        // markPairingCompleted stays here only: an ordinary identity recovery must never evict the
+        // cached session snapshot, only an actually finished pairing may.
+        markPairingCompleted();
+        setStatus('This ' + device + ' is paired. Opening dashboard...');
+        setAction('Open Dashboard', openDashboard, false);
+        enterDashboard();
+      } catch (err) {
+        setStatus(friendlyError(err), true);
+        actionEl.disabled = false;
+      }
+    }
+
+    // Safari can throw on the storage PROPERTY itself (private mode, fenced storage). An
+    // unavailable store makes the controller use in-memory state for this page — it is never a
+    // reason to refuse to run.
+    function safeStore(get) {
+      try {
+        var store = get();
+        return store && typeof store.getItem === 'function' && typeof store.setItem === 'function' ? store : null;
+      } catch (_) { return null; }
+    }
+
+    var controller = null;
+    try {
+      if (!window.CTMClaimRecovery || typeof window.CTMClaimRecovery.createController !== 'function') {
+        throw new Error('claim_recovery_missing_asset:claim-recovery');
+      }
+      var pendingStore = safeStore(function() { return window.localStorage; });
+      var traceStore = safeStore(function() { return window.sessionStorage; });
+      // Fail closed: without the shared assets the page refuses to build a controller and never
+      // creates a pairing request.
+      controller = window.CTMClaimRecovery.createController({
+        fetch: window.fetch.bind(window),
+        location: window.location,
+        document: document,
+        storage: pendingStore,
+        // The recovery trace is same-tab diagnostic state, never a durable credential store.
+        trace: window.CTMAuthRecoveryTrace
+          ? window.CTMAuthRecoveryTrace.createRecoveryTrace({ storage: traceStore })
+          : null,
+        render: render,
+        beginExplicitClaim: beginExplicitClaim,
+        enterDashboard: enterDashboard,
+        now: Date.now,
+        monotonicNow: function() { return performance.now(); },
+        setTimeout: window.setTimeout.bind(window),
+        clearTimeout: window.clearTimeout.bind(window),
+        random: Math.random,
+      });
+    } catch (err) {
+      setStatus('This page could not load its recovery module: ' + friendlyError(err) + ' Reload the page.', true);
+      setSummary('');
+      setAction('Reload', function() { location.reload(); }, false);
+    }
+
+    actionEl.addEventListener('click', function() {
+      if (actionEl.disabled) return;
+      if (actionHandler) { actionHandler(); return; }
+      if (!controller) { location.reload(); return; }
+      var action = actionEl.dataset.action;
+      if (action === 'request-pairing' || action === 'request-again') controller.requestPairing();
+      else if (action === 'retry') controller.retry();
+      else if (action === 'open-dashboard') openDashboard();
+      else if (action === 'open-phone-url') controller.openPhoneUrl();
+    });
+
+    if (controller) {
+      window.addEventListener('pagehide', function(event) {
+        if (event && event.persisted) return;
+        controller.dispose();
+      });
+      controller.start({ claim: claim, secret: secret, reason: reason, auto: auto });
+    }
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Stop digests for the `place` family: a name in places.digest.json that is also a common word or
+# code name in THIS repository, used here as something other than a place. Format is
+# `<sha256 under the places salt><TAB><reason>`; the reason must be at least 20 characters and must
+# NOT spell the name it stops. Add an entry with:
+#   node tools/real-life-lint/build-places.js --stop-add "<name>" --reason "<why>"
+# (the script hashes the name; nobody hashes by hand). Built from the measured noise of a tree run;
+# the remaining hits are recorded in lint/real-life-baseline.json.
+72851a3a73794a44d4357379bc9d113109380e2da4ac58068558a120a8e70fbf	a CSS serif font family name used in this repository
+55e67cb1b26d8cccb3de84b1bb5aa81bab291270a8f119800687866a297db598	an internal restart/recovery component name, not a city
+119b7c09c4bf9146b73820cde6c06c2bf94d797a297c02fde8076e4069959f48	a color-theme name, not a city
+a3a1febfc4621b92b4995cbce9bf472c52c180bdeb2cfb7023da614fd84e9370	a local variable name in a test, not a place
+da2160d84471aa26cb5af23f8231ebf1c436e4b1cd0de938e14a7ad86086344f	a color channel property name, not a place
+00693187006a3c74e1cdbcfeb39c6e092d9d608692f0fb462f33bf0087a9ca20	a NATO phonetic code word and a bundle directory name, not a place
+be17d599bea9114e1cd31a630476ecbde5d5597503ca886339b10aa19a4f220d	a NATO phonetic code word, not a place

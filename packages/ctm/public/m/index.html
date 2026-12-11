@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en" data-theme-mode="dark" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101419">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CTM">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="ctm-mobile-asset-version" content="__CTM_MOBILE_ASSET__">
+  <title>CTM Mobile</title>
+  <script>
+  (function initMobileThemeBootstrap() {
+    var key = 'ctm.theme.mode';
+    var valid = { dark: true, light: true, system: true };
+    function get() { try { return localStorage.getItem(key) || ''; } catch (_) { return ''; } }
+    function set(value) { try { localStorage.setItem(key, value); } catch (_) {} }
+    function sanitize(mode) {
+      mode = String(mode || '').toLowerCase();
+      return valid[mode] ? mode : 'dark';
+    }
+    function resolve(mode) {
+      mode = sanitize(mode);
+      if (mode !== 'system') return mode;
+      try { return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (_) { return 'dark'; }
+    }
+    function themeColor(theme) {
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#eef2f6' : '#101419');
+    }
+    function apply(mode, saveLocal) {
+      mode = sanitize(mode);
+      var theme = resolve(mode);
+      document.documentElement.dataset.themeMode = mode;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+      themeColor(theme);
+      if (saveLocal) set(mode);
+    }
+    window.CTMMobileTheme = { apply: apply, sanitize: sanitize, resolve: resolve };
+    apply(get(), false);
+    try {
+      var media = matchMedia('(prefers-color-scheme: light)');
+      var onChange = function() {
+        if (document.documentElement.dataset.themeMode === 'system') apply('system', true);
+      };
+      if (media.addEventListener) media.addEventListener('change', onChange);
+      else if (media.addListener) media.addListener(onChange);
+    } catch (_) {}
+  })();
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+  <link rel="manifest" href="/m/manifest.json">
+  <!-- The shared Memda surface styles. Class-scoped (it is the
+       desktop panel's sheet, not a layout), so it loads here as-is; the phone's
+       own overrides live in /m/app.css, which is linked AFTER it. -->
+  <link rel="stylesheet" href="/css/agent-ui-primitives.css?v=__CTM_MOBILE_ASSET__">
+  <link rel="stylesheet" href="/css/memda.css?v=__CTM_MOBILE_ASSET__">
+  <link rel="stylesheet" href="/m/app.css?v=__CTM_MOBILE_ASSET__">
+  <!-- The phone's ONE notice foundation
+       and the 60 px session header with a middle-cut path. Loaded right after
+       app.css and before landscape.css, so compact height still wins without editing
+       app.css (another lane owns it). -->
+  <link rel="stylesheet" href="/m/session-chrome.css?v=__CTM_MOBILE_ASSET__">
+  <!-- The compact
+       landscape layout. Every rule lives inside one (orientation:landscape) and (max-height:500px)
+       block, so portrait is untouched by construction and a landscape tablet never matches. Loaded
+       right after app.css so its overrides win without editing app.css (another lane owns it). -->
+  <link rel="stylesheet" href="/m/landscape.css?v=__CTM_MOBILE_ASSET__">
+  <link rel="stylesheet" href="/css/native-subagent-review.css?v=__CTM_MOBILE_ASSET__">
+  <link rel="stylesheet" href="/css/machine-access.css?v=__CTM_MOBILE_ASSET__">
+  <script src="/js/vendor/dompurify-3.4.17.min.js?v=__CTM_MOBILE_ASSET__"></script><!-- The shared dismiss store + ×, loaded before any banner code so the phone's warnings route through it. --><script src="/js/core/notice-dismiss.js?v=__CTM_MOBILE_ASSET__"></script>
+</head>
+<body class="mobile-app" data-mobile-tab="status">
+  <dialog id="native-subagent-review" class="native-subagent-review" hidden aria-labelledby="native-subagent-review-title" aria-modal="true"></dialog>
+  <header class="app-topbar">
+    <div>
+      <div class="app-kicker">CTM</div>
+      <h1 id="app-title">Status</h1>
+    </div>
+    <div class="topbar-actions">
+      <button id="connection-chip" class="connection-chip stale" type="button" aria-label="Connection status: Stale" title="Refresh connection status">Stale</button>
+      <button id="refresh-btn" class="icon-btn" type="button" aria-label="Refresh" title="Refresh">↻</button>
+    </div>
+  </header>
+  <section id="app-reload-banner" class="app-reload-banner" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div>
+      <strong id="app-reload-title">Update installed</strong>
+      <span id="app-reload-msg">Reload to use the latest CTM / Memda UI.</span>
+    </div>
+    <button id="app-reload-now-btn" type="button">Reload</button>
+  </section>
+  <!-- A host that died with sessions still attached:
+       Same copy and same one action as the desktop
+       restart banner (public/index.html #restart-banner-resume); reuses the app-reload-banner
+       styling rather than inventing a second notice system. Filled and toggled from the phone app script. -->
+  <section id="host-dead-banner" class="app-reload-banner" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div>
+      <strong id="host-dead-title">Sessions lost with their host</strong>
+      <span id="host-dead-msg"></span>
+    </div>
+    <button id="host-dead-resume-btn" type="button" hidden>Resume</button>
+  </section>
+  <!-- The arrival banner after a pool failover ("<from> is unreachable — switched to <this>").
+       public/m/pool-failover.js fills it from ?poolFrom=<id>; empty and inert otherwise. -->
+  <div id="pool-from-banner" class="pool-from-banner-host"></div>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <section id="view-status" class="mobile-view active" aria-labelledby="status-heading">
+      <h2 id="status-heading" class="sr-only">Status</h2>
+      <div id="status-content" class="view-content">
+        <div id="status-head"></div>
+        <!-- The phone twin of the desktop
+             update banner. public/m/update-notice.js fills it from GET /api/updates/check; empty
+             and inert otherwise. -->
+        <div id="update-notice-host" class="update-notice-host"></div>
+        <!-- The phone's
+             owner-ask inbox — "N need you" over every machine's approvals, grants, questions, access
+             asks and choice waits, grouped by machine. public/m/owner-asks.js fills it from
+             GET /api/owner-asks through app.js's own api(); empty and hidden when nothing needs you. -->
+        <div id="owner-asks-host" class="owner-asks-host" hidden></div>
+        <!-- The phone's
+             browser-pairing approvals — one card per browser that asked to act as this owner, with
+             Approve / Deny and no passkey. public/m/desktop-pairing-card.js fills it from
+             GET /api/auth/desktop-pairing/pending through app.js's own api(); empty and hidden when
+             nothing is waiting, and it paints nothing at all when that read fails. -->
+        <div id="desktop-pairing-host" class="desktop-pairing-host" hidden></div>
+        <div id="home-search" class="home-search" role="search">
+          <div class="home-search-box">
+            <span class="home-search-icon" aria-hidden="true">⌕</span>
+            <label class="sr-only" for="home-search-input">Filter active sessions</label>
+            <input id="home-search-input" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Filter active sessions">
+            <button id="home-search-clear" class="home-search-clear" type="button" aria-label="Clear home search" title="Clear home search">&times;</button>
+          </div>
+          <div id="home-search-status" class="home-search-status" aria-live="polite"></div>
+          <!-- The box filter's host, directly under the search input. Empty and
+               hidden unless the sessions span more than one box; public/m/box-filter.js fills it (the
+               list on the left is the Status/Home list, the same rows the counts above it count). -->
+          <div id="home-box-filter" class="home-box-filter" hidden></div>
+        </div>
+
+        <div id="status-body"></div>
+      </div>
+    </section>
+
+    <section id="view-agents" class="mobile-view" aria-labelledby="agents-heading">
+      <div class="view-heading">
+        <h2 id="agents-heading">Agents</h2>
+        <button id="new-session-btn" class="primary-fab" type="button" aria-label="New session" title="New session">+</button>
+      </div>
+      <div id="agents-content" class="view-content"></div>
+    </section>
+
+    <section id="view-memda" class="mobile-view" aria-labelledby="memda-heading">
+      <h2 id="memda-heading" class="sr-only">Memda</h2>
+      <div id="memda-content" class="view-content"></div>
+    </section>
+
+    <section id="view-search" class="mobile-view" aria-labelledby="search-heading">
+      <h2 id="search-heading" class="sr-only">Search</h2>
+      <div class="mobile-search-shell" role="search">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="search-input">Search CTM sessions</label>
+          <input id="search-input" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Session, prompt, branch, path">
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" title="Clear search">&times;</button>
+        </div>
+        <div id="search-status" class="search-status" aria-live="polite"></div>
+      </div>
+      <div id="search-suggestions" class="search-suggestions" aria-label="Suggested searches"></div>
+      <div id="search-content" class="view-content"></div>
+    </section>
+
+    <section id="view-more" class="mobile-view" aria-labelledby="more-heading">
+      <h2 id="more-heading" class="sr-only">More</h2>
+      <div id="more-content" class="view-content"></div>
+    </section>
+  </main>
+
+  <aside id="detail-view" class="detail-view" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <header class="detail-topbar">
+      <button id="detail-back" class="icon-btn detail-back-btn" type="button" aria-label="Back" title="Back">
+        <span class="detail-back-glyph" aria-hidden="true">←</span>
+        <span class="detail-back-label" aria-hidden="true">Back</span>
+      </button>
+      <div class="detail-title-block">
+        <h2 id="detail-title">Agent</h2>
+        <button id="detail-meta-toggle" class="detail-meta-toggle" type="button" aria-expanded="false" aria-controls="detail-fold" aria-label="Session details: model and actions, collapsed"><span id="detail-machine" class="detail-machine" hidden></span><span id="detail-meta"></span><span class="detail-meta-chevron" aria-hidden="true"></span></button>
+      </div>
+      <div class="detail-topbar-actions">
+        <span id="detail-status" class="state-chip">idle</span>
+      </div>
+    </header>
+    <div id="detail-fold" class="detail-fold" hidden>
+      <div id="detail-model-control" class="detail-model-control" hidden></div>
+      <div id="detail-session-actions" class="detail-session-actions"></div>
+    </div>
+    <section id="detail-alert" class="detail-alert phone-notice phone-notice--stacked phone-notice--danger" hidden></section><div id="program-grant-cards" class="program-grant-cards" style="flex:0 0 auto;max-height:45%;overflow:auto;" hidden aria-label="Approvals waiting"></div>
+    <section id="detail-controls" class="detail-controls" hidden></section>
+    <div id="detail-timeline-toggle" class="timeline-layout-toggle" role="group" aria-label="Transcript layout">
+      <button type="button" class="timeline-layout-segment active" data-timeline-mode="conversation" aria-pressed="true">By prompt</button>
+      <button type="button" class="timeline-layout-segment" data-timeline-mode="normal" aria-pressed="false">Full log</button>
+    </div>
+    <!-- The transcript's scroll-container
+         WRAPPER. The freshness marker is a sibling of the scroller, not a child: a child would be a
+         mutation inside #detail-messages, which the MutationObserver (childList + subtree) must never
+         see, and absolutely positioning it against this wrapper is what keeps it off the layout. -->
+    <div class="detail-timeline-shell">
+      <section id="detail-messages" class="detail-messages" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section>
+      <div id="detail-freshness" class="detail-freshness" role="status" aria-live="polite" hidden></div>
+    </div>
+    <!-- The one-time
+         "Add to Home Screen" hint. A direct child of #detail-view so landscape.css can place it in the
+         compact-landscape panel's 1fr SPACER row (row 9) — it never covers the transcript (column 2) and
+         never pushes the composer off screen. Hidden by default; public/m/home-screen-hint.js clears
+         `hidden` ONLY in iOS Safari, not-standalone, not-dismissed, and hides it for good on "Got it". -->
+    <aside id="phone-home-screen-hint" class="phone-home-screen-hint" aria-label="Add CTM to your Home Screen" hidden>
+      <p class="phone-home-screen-hint-copy"><strong>Full screen, no Safari bars:</strong> Share &rarr; Add to Home Screen, then open CTM from its icon and pair this phone once there.</p>
+      <button id="phone-home-screen-hint-dismiss" class="phone-home-screen-hint-dismiss" type="button">Got it</button>
+    </aside>
+    <!-- The slim banner a screen the phone did not trigger shows — never an auto-open.
+         public/m/prompt-card-triggers.js toggles it; its Open action opens the card for the active session. -->
+    <div id="phone-screen-banner" class="phone-screen-banner phone-notice phone-notice--strip phone-notice--neutral" role="status" hidden>
+      <span class="phone-screen-banner-text phone-notice-title">The terminal is showing a screen</span>
+      <button id="phone-screen-banner-open" class="phone-screen-banner-open phone-notice-action" type="button">Open</button>
+    </div>
+    <form id="detail-composer" class="composer" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true">
+      <div class="composer-field">
+        <span id="detail-input-label" class="sr-only">Reply</span>
+        <div id="composer-attachments" class="composer-attachments" aria-label="Attachments" hidden></div>
+        <div id="prompt-history-strip" class="prompt-history-strip" hidden>
+          <div class="prompt-history-copy">
+            <strong id="prompt-history-title">Prompt history</strong>
+            <span id="prompt-history-meta">Previous prompt loaded.</span>
+          </div>
+          <div class="prompt-history-actions" aria-label="Prompt history controls">
+            <button id="prompt-history-prev" type="button">Previous</button>
+            <button id="prompt-history-next" type="button">Next</button>
+            <button id="prompt-history-edit" type="button">Edit</button>
+            <button id="prompt-history-close" type="button" aria-label="Hide prompt history controls">&times;</button>
+          </div>
+        </div>
+        <div id="detail-input" class="composer-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="detail-input-label" aria-describedby="composer-status" data-placeholder="Type a reply" inputmode="text" enterkeyhint="send" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" data-form-type="other" data-text-assist="natural"></div>
+        <button id="detail-clear" class="composer-clear" type="button" aria-label="Clear reply" title="Clear reply" hidden><span aria-hidden="true">&times;</span></button>
+        <div id="mobile-skill-picker" class="mobile-skill-picker" role="listbox" aria-label="Skill suggestions" hidden></div>
+      </div>
+      <span class="memda-dictation-mic-slot" id="detail-mic-slot"></span>
+      <button id="detail-send" class="send-btn" type="submit" aria-label="Send" aria-haspopup="menu" aria-expanded="false"><span aria-hidden="true">➤</span></button>
+      <div id="send-menu" class="send-menu" role="menu" hidden>
+        <div class="send-menu-header" role="presentation">
+          <strong>Session actions</strong>
+          <span>Review the queue, recall a prompt, choose a model, attach context, or control the live terminal.</span>
+        </div>
+        <button id="send-model-option" class="send-menu-item send-menu-model" type="button" role="menuitem" aria-haspopup="dialog" aria-expanded="false" hidden>
+          <span class="send-menu-item-kicker">Model</span>
+          <span id="send-model-label" class="send-menu-item-main">Auto model</span>
+        </button>
+        <button id="send-queue-builder-option" class="send-menu-item send-menu-queue" type="button" role="menuitem" aria-haspopup="dialog" data-send-menu-queue>
+          <span class="send-menu-item-kicker">Queue</span>
+          <span class="send-menu-item-main">Review, edit, send</span>
+        </button>
+        <button id="send-prev-prompt-option" class="send-menu-item" type="button" role="menuitem" data-send-menu-control="previous">Previous prompt</button>
+        <button id="send-next-prompt-option" class="send-menu-item" type="button" role="menuitem" data-send-menu-control="next">Next prompt</button>
+        <button id="send-copy-url-option" class="send-menu-item" type="button" role="menuitem" data-send-menu-copy>Copy session URL</button>
+        <button id="send-show-terminal-option" class="send-menu-item" type="button" role="menuitem">Show terminal</button>
+        <button id="send-esc-option" class="send-menu-item warn" type="button" role="menuitem">Send Esc</button>
+        <button id="send-attach-image-option" class="send-menu-item" type="button" role="menuitem" data-send-menu-attach="image">Attach image</button>
+        <button id="send-attach-file-option" class="send-menu-item" type="button" role="menuitem" data-send-menu-attach="file">Attach file</button>
+      </div>
+      <!-- The status line is a
+           direct child of the composer form, so it can take the `status` grid row of its own instead
+           of reserving 16px inside `.composer-field`. `setComposerStatus` (app.js) finds it by id, so
+           no JS changed: it is the row's last cell, below the field/mic/send band. -->
+      <div id="composer-status" class="composer-status" aria-live="polite"></div>
+      <div id="composer-attachments-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </form>
+    <input id="detail-image-input" class="file-picker-input" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+    <input id="detail-file-input" class="file-picker-input" type="file" multiple tabindex="-1" aria-hidden="true">
+  </aside>
+
+  <aside id="review-view" class="detail-view review-view" role="dialog" aria-modal="true" aria-labelledby="review-title" aria-hidden="true">
+    <header class="detail-topbar">
+      <button id="review-back" class="icon-btn detail-back-btn" type="button" aria-label="Back">← Back</button>
+      <div class="detail-title-block">
+        <h2 id="review-title">Review</h2>
+        <p id="review-meta"></p>
+      </div>
+      <div class="detail-topbar-actions">
+        <button id="review-files-btn" class="timeline-mode-toggle" type="button">Files</button>
+        <button id="review-base-btn" class="timeline-mode-toggle" type="button">Base</button>
+      </div>
+    </header>
+    <section id="review-body" class="review-body"></section>
+    <footer id="review-verdict" class="review-verdict" hidden>
+      <button id="review-approve" class="review-verdict-btn approve" type="button">✓ Approve</button>
+      <button id="review-request" class="review-verdict-btn request" type="button">✗ Request changes</button>
+      <span id="review-comment-count" class="review-verdict-count"></span>
+      <span id="review-status" class="review-status" aria-live="polite"></span>
+    </footer>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="Mobile sections">
+    <a class="nav-item active" href="#status" data-tab="status" aria-current="page"><span>●</span>Status</a>
+    <a class="nav-item" href="#agents" data-tab="agents"><span>▤</span>Agents</a>
+    <a class="nav-item" href="#memda" data-tab="memda"><span>◆</span>Memda</a>
+    <a class="nav-item" href="#search" data-tab="search"><span>⌕</span>Search</a>
+    <a class="nav-item" href="#more" data-tab="more"><span>⋯</span>More</a>
+  </nav>
+
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <div id="workflow-route-sheet" class="modal-backdrop" hidden>
+    <section class="stepup-sheet workflow-route-sheet" role="dialog" aria-modal="true" aria-labelledby="workflow-route-title" aria-describedby="workflow-route-copy">
+      <p class="sheet-kicker">Smart routing</p>
+      <h2 id="workflow-route-title">Run matched workflow?</h2>
+      <p id="workflow-route-copy">CTM found a workflow for this prompt.</p>
+      <div class="workflow-route-actions">
+        <button id="workflow-route-cancel" class="secondary-btn" type="button">Cancel</button>
+        <button id="workflow-route-normal" class="secondary-btn" type="button">Send normally</button>
+        <button id="workflow-route-confirm" class="primary-btn" type="button">Run workflow</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- The phone's ONE session-GROUP sheet.
+       A phone has no drag, so this sheet is the only door to a group write: "New group — <session>",
+       "Add to an existing group" and "Remove from group" for a session row's LONG PRESS (public/m/session-row.js
+       marks the row data-phone-session-more; no per-row ⋯ button -- one action plus the pin is allowed),
+       and Rename / Pin / Close group / Ungroup for a group head's ⋯
+       (public/js/core/program-group-render.js writes data-phone-group-more). public/m/session-groups.js
+       paints #phone-group-sheet-body from the cards' own group stamp and calls the same seven
+       /api/session-groups routes the desktop uses; the app's back gesture closes this sheet through
+       OVERLAYS, which the module joins with its own descriptor. -->
+  <div id="phone-group-sheet" class="modal-backdrop" hidden>
+    <section class="stepup-sheet phone-group-sheet" role="dialog" aria-modal="true" aria-labelledby="phone-group-sheet-title">
+      <div class="phone-group-sheet-head">
+        <div>
+          <p id="phone-group-sheet-kicker" class="sheet-kicker">Session groups</p>
+          <h2 id="phone-group-sheet-title">Session group</h2>
+        </div>
+        <button id="phone-group-sheet-close" class="model-picker-close" type="button" aria-label="Close group actions" data-group-sheet-close="1">&times;</button>
+      </div>
+      <div id="phone-group-sheet-body" class="phone-group-sheet-body"></div>
+    </section>
+  </div>
+
+  <div id="model-picker-sheet" class="modal-backdrop" hidden>
+    <section class="model-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="model-picker-title">
+      <div class="model-picker-head">
+        <div>
+          <h2 id="model-picker-title">Session model</h2>
+          <p id="model-picker-current">Use a specific coding model for this Memda session.</p>
+        </div>
+        <button id="model-picker-close" class="model-picker-close" type="button" aria-label="Close model picker">&times;</button>
+      </div>
+      <div id="model-picker-tabs" class="model-sheet-tabs" role="tablist" aria-label="Model scope" hidden></div>
+      <p id="model-picker-count" class="model-picker-count"></p>
+      <input id="model-picker-search" class="model-picker-search" type="search" placeholder="Search models" aria-label="Search models" autocomplete="off">
+      <div id="model-picker-list" class="model-picker-list" role="listbox" aria-label="Available coding models"></div>
+      <div id="model-picker-detail" class="model-sheet-detail" hidden></div>
+      <p id="model-picker-error" class="model-sheet-error" role="alert" hidden></p>
+      <div id="model-picker-actions" class="model-sheet-actions" hidden></div>
+    </section>
+  </div>
+
+  <div id="review-sheet" class="modal-backdrop" hidden>
+    <section class="model-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="review-sheet-title">
+      <div class="model-picker-head">
+        <h2 id="review-sheet-title">Files</h2>
+        <button id="review-sheet-close" class="model-picker-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="review-sheet-list" class="model-picker-list" role="listbox"></div>
+    </section>
+  </div>
+
+  <div id="approval-request-sheet" class="modal-backdrop" hidden></div>
+
+  <!-- The phone picker for a pool of more than MACHINE_PICKER_CARD_LIMIT machines
+       — the twin of the desktop "All machines (N)…" search card. Same model-sheet chrome as the model
+       picker; public/m/machines.js fills #machine-search-list with the Favorites / Recent / All /
+       Offline groups (offline rows disabled, hidden rows never rendered). -->
+  <div id="machine-search-sheet" class="modal-backdrop" hidden>
+    <section class="model-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="machine-search-title">
+      <div class="model-picker-head">
+        <div>
+          <h2 id="machine-search-title">Choose a machine</h2>
+          <p id="machine-search-count" class="model-picker-count"></p>
+        </div>
+        <button id="machine-search-close" class="model-picker-close" type="button" aria-label="Close machine picker">&times;</button>
+      </div>
+      <input id="machine-search-input" class="model-picker-search" type="search" placeholder="Search machines" aria-label="Search machines" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="machine-search-list" class="model-picker-list" role="listbox" aria-label="Machines in this pool"></div>
+    </section>
+  </div>
+
+  <div id="review-comment-sheet" class="modal-backdrop" hidden>
+    <section class="model-picker-sheet rv-comment-sheet" role="dialog" aria-modal="true" aria-labelledby="rv-comment-label">
+      <div class="model-picker-head">
+        <h2 id="rv-comment-label">Comment</h2>
+        <button id="rv-comment-cancel" class="model-picker-close" type="button" aria-label="Cancel">×</button>
+      </div>
+      <div class="rv-comment-body">
+        <textarea id="rv-comment-text" class="rv-comment-textarea" rows="5" placeholder="Leave a comment…"></textarea>
+        <select id="rv-comment-severity" class="rv-comment-severity">
+          <option value="comment">Comment</option>
+          <option value="suggestion">Suggestion</option>
+          <option value="issue">Issue</option>
+          <option value="nit">Nit</option>
+          <option value="question">Question</option>
+        </select>
+        <div class="rv-comment-actions">
+          <button id="rv-comment-save" class="primary-btn" type="button">Save</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="queue-builder-sheet" class="modal-backdrop queue-builder-backdrop" hidden>
+    <section class="mobile-queue-builder-sheet" role="dialog" aria-modal="true" aria-labelledby="queue-builder-title">
+      <div class="queue-builder-head">
+        <div>
+          <p class="sheet-kicker">Session queue</p>
+          <h2 id="queue-builder-title">Review queue</h2>
+          <p id="queue-builder-subtitle">Load pending prompts for this session.</p>
+        </div>
+        <button id="queue-builder-close" class="model-picker-close" type="button" aria-label="Close queue builder">&times;</button>
+      </div>
+      <div class="queue-builder-toolbar" role="group" aria-label="Queue mode and controls">
+        <button id="queue-builder-mode" class="queue-builder-chip" type="button" aria-pressed="false">Manual</button>
+        <button id="queue-builder-clear" class="queue-builder-chip danger" type="button">Clear sent</button>
+      </div>
+      <div id="queue-builder-status" class="queue-builder-status" role="status" aria-live="polite"></div>
+      <div id="queue-builder-list" class="mobile-queue-list" aria-label="Queued prompts"></div>
+      <form id="queue-builder-add-form" class="queue-builder-add-form">
+        <label for="queue-builder-input">Add prompt</label>
+        <textarea id="queue-builder-input" rows="3" placeholder="Type a queued prompt..." autocomplete="off" spellcheck="true"></textarea>
+        <button id="queue-builder-add" class="secondary-btn" type="submit">Add to queue</button>
+      </form>
+      <div class="queue-builder-actions">
+        <button id="queue-builder-send-next" class="secondary-btn" type="button">Send next</button>
+        <button id="queue-builder-send-all" class="primary-btn" type="button">Send all</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="worktree-finish-sheet" class="modal-backdrop" hidden>
+    <section class="stepup-sheet worktree-finish-sheet" role="dialog" aria-modal="true" aria-labelledby="worktree-finish-title">
+      <h2 id="worktree-finish-title">Finish worktree</h2>
+      <p id="worktree-finish-copy">Ask the owning coding session to finish the local work.</p>
+      <div class="worktree-finish-card">
+        <div>
+          <span>Branch</span>
+          <strong id="worktree-finish-branch">main</strong>
+        </div>
+        <div>
+          <span>Path</span>
+          <strong id="worktree-finish-path"></strong>
+        </div>
+        <div>
+          <span>Session</span>
+          <strong id="worktree-finish-session"></strong>
+        </div>
+        <div>
+          <span>Changes</span>
+          <strong id="worktree-finish-counts"></strong>
+        </div>
+        <div>
+          <span>Skill</span>
+          <strong id="worktree-finish-skill"></strong>
+        </div>
+      </div>
+      <div class="worktree-finish-action-group" aria-label="Worktree action">
+        <span>Action</span>
+        <div class="worktree-finish-action-options" role="radiogroup" aria-label="Worktree command action">
+          <button id="worktree-finish-action-finish" type="button" role="radio" aria-checked="true" data-worktree-finish-action="finish">
+            Finish & merge
+          </button>
+          <button id="worktree-finish-action-pr" type="button" role="radio" aria-checked="false" data-worktree-finish-action="pr">
+            Create PR
+          </button>
+        </div>
+      </div>
+      <label class="worktree-finish-session-picker" for="worktree-finish-session-select">
+        <span>Send command to</span>
+        <select id="worktree-finish-session-select"></select>
+      </label>
+      <div class="worktree-finish-plan">
+        <strong>Request flow</strong>
+        <ol id="worktree-finish-plan"></ol>
+      </div>
+      <p id="worktree-finish-error" class="worktree-finish-error" hidden></p>
+      <div class="sheet-actions">
+        <button id="worktree-finish-cancel" class="secondary-btn" type="button">Cancel</button>
+        <button id="worktree-finish-confirm" class="primary-btn" type="button">Ask session to finish</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="new-session-sheet" class="modal-backdrop" hidden>
+    <form id="new-session-form" class="stepup-sheet" role="dialog" aria-modal="true" aria-labelledby="new-session-title">
+      <h2 id="new-session-title">New Session</h2>
+      <label class="field-label">
+        Project
+        <select id="new-session-project"></select>
+      </label>
+      <label class="field-label" id="new-session-machine-field" hidden>
+        Machine
+        <select id="new-session-machine"></select>
+        <!-- Above MACHINE_PICKER_CARD_LIMIT machines the picker is the search sheet, so the
+             field shows this row instead of the <select> (which stays in the DOM as the value store). -->
+        <button type="button" id="new-session-machine-row" class="secondary-btn machine-picker-row" hidden>◈ This computer</button>
+        <span id="new-session-machine-hint" class="machine-hint" hidden></span>
+      </label>
+      <label class="field-label">
+        Agent
+        <select id="new-session-agent">
+          <option value="claude">Claude Code</option>
+          <option value="codex">Codex</option>
+          <option value="gemini">Gemini</option>
+          <option value="memda">Memda Coding</option>
+          <option value="dsh">DeepSeek Harness</option>
+          <option value="shell">Shell</option>
+        </select>
+      </label>
+      <label class="field-label">
+        Initial Prompt
+        <textarea id="new-session-prompt" rows="3" placeholder="Optional" autocomplete="off"></textarea>
+      </label>
+      <div class="sheet-actions">
+        <button id="new-session-cancel" class="secondary-btn" type="button">Cancel</button>
+        <button class="primary-btn" type="submit">Spawn</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    window.CTM_ENABLE_CODING_AGENT_WORKFLOW_ROUTING =
+      window.CTM_ENABLE_CODING_AGENT_WORKFLOW_ROUTING === true ||
+      __CTM_CODING_AGENT_WORKFLOW_ROUTING_ENABLED__;
+    window.escHtml = function escHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+      });
+    };
+  </script>
+  <script src="/js/mobile-markdown-fallback.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/mobile-review-core.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/porter-stemmer.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/agent-command.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/session-search-utils.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/session-phase.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/session-home-buckets.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/machine-owner-label.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/active-session-groups.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/fs-path.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/client-platform.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/worker-tree.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/program-groups.js?v=__CTM_MOBILE_ASSET__"></script><!-- The user-GROUP rule (membership, name, pin markup, rollup chip) is the desktop's own public/js/core/user-groups.js -- one rule for both surfaces, so a group reads the same on the phone as on the Mac. It must load before program-group-render.js, whose phoneProgramRowsHtml resolves it for the group layer. --><script src="/js/core/user-groups.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/service-groups.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/program-group-render.js?v=__CTM_MOBILE_ASSET__"></script><!-- The phone's ONE Status model. It resolves programDisplayBucket out of program-group-render.js and the Automation grouping rule out of service-groups.js, so both load before it; nothing calls it yet (the home view renders it). --><script src="/js/core/phone-home-model.js?v=__CTM_MOBILE_ASSET__"></script><!-- Grant failure copy: the card module reads its globals, so it must load first. --><script src="/js/core/grant-failure-text.js?v=__CTM_MOBILE_ASSET__"></script><!-- The hub's grant-decision queue, the desktop's own public/js/core/grant-card-queue.js. grant-card.js resolves `CtmGrantCardQueue` global-first at CALL time, so it must be loaded before an Approve/Deny is clicked. --><script src="/js/core/grant-card-queue.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/grant-card-util.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/grant-card.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/grant-card-hub-asks.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/pasted-content.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/message-origin.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/provider-user-context-patterns.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/turn-activity-fold.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/disclosure-state.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/session-update-runs.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/background-work.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/model-chip-label.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/image-normalize.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/ctm-uploader.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/turn-step-model.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/conversation-turn-cards.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/core.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/parts/01-functions.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/parts/02-functions.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/parts/03-functions.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/parts/04-functions.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/init/01.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/init/02.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/init/03.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/message-renderer/init/04.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/native-subagent-review.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- file-context-menu.js MUST load before document-review-links.js. Without it
+       window.FileContextMenu is undefined, openReference() can never take the source
+       branch, and every source path on mobile fell through to the document reviewer —
+       which 400s for anything but .md/.txt (lib/document-review.js:298). -->
+  <!-- The cross-box review chokepoint loads before every review-aware module. The phone
+       passes its own machine explicitly (no window._ctmState here), so this is only the url()/apiPath()
+       chokepoint; ReviewTarget.forSession degrades to '' on the phone shell. -->
+  <script src="/js/review-target.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/file-resolution-client.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/file-context-menu.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/file-reference.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/terminal-reference-adapter.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/document-review-links.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/mobile-file-link-router.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/client-error-sink.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda-turn-event-reducer.js?v=__CTM_MOBILE_ASSET__"></script>
+<script src="/js/memda/dictation.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/app/models-paged-client.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/private-model-lifetime.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/coding-session-model-presentation.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/session-model-picker-delegate-rows.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/session-model-picker.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/model-search.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/model-sheet.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/detail-fold.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/overlay-navigation.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/reconnect-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/phone-presence.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/transcript-freshness.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- Shared auth vocabulary + bounded trace, loaded before every auth consumer. -->
+  <script src="/js/auth-recovery-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/auth-recovery-trace.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- Defines window.CTMMobileUpdateNotice,
+       which public/m/app.js installs with its own authenticated request path. -->
+  <script src="/m/update-notice.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/desktop-auth-bootstrap.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/principal-access.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's honest unreachable notice + its ONE Try again sequence, read
+       by /m/app.js's empty-state renderer and its delegated retry handler. -->
+  <script src="/m/reachability-notice.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The session view's honest unreachable banner + its
+       cached-transcript renderer, read by /m/app.js's timeline renderer at call time. Pure markup/copy,
+       so app.js (line-frozen) gains only the two call sites; must precede /m/app.js. -->
+  <script src="/m/session-unreachable.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The
+       transient-verify code, the single detail re-run and the identity-pause notice. app.js
+       reads window.CTMMobileTranscriptRetry at load and calls into it later, so this must precede it. -->
+  <script src="/m/transcript-retry.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The blocked-state classifier and the ONE blocked card public/m/app.js's
+       status renderer delegates to. app.js reads window.CTMPhoneBlockedState at load, so this must
+       precede it; nothing here touches the DOM or the network. -->
+  <script src="/m/phone-blocked-state.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/principal-ui-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The ONE outcome-code
+       registry, then the phone's one state machine over it. Both must precede command-outcome-policy.js,
+       which delegates its failure classification to CTMSendOutcome at load. -->
+  <script src="/js/core/remote-outcome-codes.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The PhonePrompt model and the ONE prompt card. phone-prompt.js must load before prompt-card.js (the card reads window.CTMPhonePrompt), prompt-card-screen.js (the card's inline-row renderer + mount pass, split out in a fix round), prompt-card-geometry.js (the geometry-borrow state machine, split out in a fix round) and prompt-card-feedback.js (the pinned foot + the "every tap answers" feedback, split out in a fix round) must load before prompt-card.js, which reads window.CTMPromptCardScreen / window.CTMPromptCardGeometry / window.CTMPromptCardFeedback at load. -->
+  <script src="/js/core/phone-prompt.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/prompt-card-screen.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/prompt-card-geometry.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/prompt-card-feedback.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/prompt-card.js?v=__CTM_MOBILE_ASSET__"></script><script src="/m/prompt-card-triggers.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/send-outcome.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The ONE send-refusal copy table — the phone
+       and the desktop Conv composer read the same sentence. app.js reads window.CTMSendRefusalCopy from
+       remoteSendErrorMessage, so this must precede it. -->
+  <script src="/js/send-refusal-copy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The pending-echo rules — the dangling attachment-token
+       strip and the supersede test. Loaded before app.js, which calls window.CTMSentEcho from
+       normalizedTimelineTextMatches and remoteSubmissionNeedsPromptEcho. -->
+  <script src="/m/pending-echo.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/command-outcome-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/outbox-persistence.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/private-state-scope.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-state-runtime.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-cache.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-api.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-health-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-worktree-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-history-skill-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-queue-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-push-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/private-terminal-choice-actions.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/session-pins.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- session-row.js also carries the phone's ONE titleView renderer (the same body as
+       the desktop's js/core/session-selectors.js helper), published as CTMMobileSessionTitleView for
+       session-groups.js and app.js. It loads before both of them, so no separate module is needed. -->
+  <script src="/m/session-row.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's session-GROUP actions. A phone has no drag, so every group write
+       the desktop reaches by gesture or context menu (create, add, remove, rename, pin, close with the
+       running confirm, ungroup) is a button in this module's one sheet; it reuses public/js/core/user-groups.js
+       for every rule and calls the same seven /api/session-groups routes. Loaded before /m/app.js, which
+       calls its install() with the app's authenticated request path and its private-lease runner. -->
+  <script src="/m/session-groups.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- public/m/program-collapse.js, public/m/box-filter.js: the phone's two
+       list-shaping modules, loaded before /m/app.js, which reads the first through
+       `expandedProgramIds` at its four program-group call sites and mounts the second under the
+       home search input. Both are classic scripts with no dependencies, precached by public/m/sw.js.
+       public/m/box-self.js comes FIRST: it owns the box-identity helpers ("what is THIS machine
+       called") that box-filter.js re-exports as `CTMBoxFilter.*`, so the control exists before app.js
+       mounts it. -->
+  <script src="/m/program-collapse.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/box-self.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/box-filter.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's ONE delivery-status copy
+       table — stage + target -> sentence — so no send/queue/status site hard-codes a machine word and the
+       owner-facing wording is pinned in tests/delivery-status-copy.test.js. Loaded before /m/app.js, which
+       calls CTMDeliveryStatusCopy.line(stage, deliveryTarget(sessionId)); precached by public/m/sw.js. -->
+  <script src="/m/delivery-status-copy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The shared Memda surface. MEMDA is no longer a phone-only
+       screen: this is the same shell + seven native views the desktop panel
+       mounts (public/js/memda/*), so a view added or fixed on one surface is on
+       both. Loaded before /m/app.js, which mounts it in the MEMDA tab.
+       Dependency order mirrors public/index.html:
+         agent-ui-primitives.js — the shared approval card (Inbox approvals and
+                         chat permission cards; without it neither can be decided);
+         memda-core.js   — esc/renderMarkdown the conversation renders through;
+         transport.js    — MemdaTransport.phone (this phone's leased relay);
+         shell.js        — MemdaShell.create + the ONE view list;
+         views/*,!chat   — workspace views (no dependency on the conversation);
+         chat-conversation.js — the shared conversation (chat.js mounts it);
+         views/chat.js   — the Chat view that owns the thread list. -->
+  <script src="/js/agent-ui-primitives.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda-core.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/transport.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/shell.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/inbox.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/jobs.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/connections.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/location.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/slack-cards.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/chat-conversation.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The one owner of the composer
+       textarea's auto-grow. Loaded right after the conversation that renders `.memda-chat-input`,
+       which it fits on input/focus/Enter and after Send. -->
+  <script src="/js/memda/composer-autosize.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/chat.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/skills.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/memory.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/memda/views/system.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The ONE DOM-free machine-pool presenter copy (order, search text, groups, load line,
+       sparkline, pairing container) — the same file the desktop loads, so a phone row and a desktop
+       row can never disagree. Loaded before /m/app.js, which calls into it. -->
+  <script src="/js/machine-pool-hub-bridge.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/machine-pool-shared.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/pool-config-shared.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's
+       "Shared configuration" section — the SAME two files the desktop loads, so a phone section and a
+       desktop section can never disagree. Loaded before /m/machines.js, which renders it. -->
+  <script src="/js/pool-config-controller.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/machines-shared-config-section.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The same pure Machines view
+       model the desktop loads, so a phone card and a desktop card can never disagree. -->
+  <script src="/js/machines-view-model.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The view model's own coordinator-switch
+       half, split out of machines-view-model.js and loaded immediately after it, exactly as the desktop. -->
+  <script src="/js/machines-switch-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The view model's own box-DB copy half,
+       split out of machines-view-model.js and loaded immediately after the switch half, exactly as the desktop. -->
+  <script src="/js/machines-replicas-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The view model's own card HTML builders,
+       split out of machines-view-model.js and loaded immediately after it, exactly as the desktop does. -->
+  <script src="/js/machines-card-html.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- machine-rename lane: the ONE name-box commit seam — the
+       script that guards the name input the card HTML just above renders. It follows the card builders
+       because the shell's load-order guard pins view-model → switch-view → card-builders with
+       nothing but comments between them; the seam resolves at event time, so it needs no earlier slot. -->
+  <script src="/js/machines-name-edit.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The same
+       DOM-free Fleet settings section the desktop renders, so a phone card and a desktop card offer
+       the SAME fleet-wide controls in the SAME place. Loaded before /m/machines.js, which renders it. -->
+  <script src="/js/fleet-settings-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/machine-access-shared.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The shared "Access methods"
+       group — the pure view, the controller and the mount — loaded after machine-access-shared.js and
+       before /m/machines.js, exactly as public/index.html loads the trio, so the phone renders the same
+       rows the desktop does. The mount injects the view's ACCESS_METHODS_CSS once. -->
+  <script src="/js/access-methods-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/access-methods-controller.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/access-methods-mount.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone-origin fleet fact, split out of machine-access-shared.js at its 1500-line cap;
+       loaded immediately after it, exactly as the desktop page loads the pair. -->
+  <script src="/js/machine-phone-origin.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The ONE "Join a pool" flow both
+       shells run — it drives the shared dialog markup machine-access-shared.js renders, right after it. -->
+  <script src="/js/machine-join-pool.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone-URL
+       readiness surface (the standby card's line + the switch dialog's warning) — loaded after both
+       files above, exactly as the desktop page loads the triple. -->
+  <script src="/js/phone-url-readiness-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- Multiple hubs: the ONE DOM-free Hub role/readiness presenter and its controller — the
+       same two files the desktop loads, so a phone card and a desktop card read the same facts. -->
+  <script src="/js/machine-hub-presenter.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The presenter's own coordinator-switch
+       words, split out of machine-hub-presenter.js and loaded immediately after it, as the desktop does. -->
+  <script src="/js/machine-hub-switch-words.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/machine-hub-controls.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- Phone pool. In the cached shell (sw.js SHELL_ASSETS) and loaded BEFORE /m/app.js, so the
+       boot-failure failover can run in the offline shell when the current origin does not answer. -->
+  <script src="/m/pool-failover.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/machines.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone section's first-paint lifecycle (render + its ONE initial load), loaded before
+       /m/app.js, whose More-page paint calls window.CtmMachineSurfaceLifecycle.render(...). -->
+  <script src="/m/machine-surface-lifecycle.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The desktop
+       banner's own policy module, so the phone's host-death notice is the SAME text with the SAME
+       button — PHONE = DESKTOP parity. Loaded before /m/app.js, which reads window.RestartBannerPolicy. -->
+  <script src="/js/restart-banner-policy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/landing-chip-text.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/git-count-text.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The decision the phone makes when the WS hello's
+       instance is not its lease's — keep the queue by re-keying it, or show the re-pair card. Loaded
+       before /m/app.js, whose ONE mismatch branch hands this module the call; precached by public/m/sw.js. -->
+  <script src="/m/instance-change.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's owner-ask inbox, loaded BEFORE /m/app.js, whose
+       one install line hands it the app's authenticated api() and the app's own open-session path. The
+       core module is the desktop's own file (public/js/core/owner-asks-inbox.js), so the phone and the
+       desktop render the same items with the same buttons; both are ordinary <script src> files. -->
+  <script src="/js/core/owner-asks-inbox-style.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-asks-external.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-asks-inbox-dismiss.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-asks-outcome.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The answered/settled question read, the deterministic question txnId and
+       the 1500 ms answered linger, split out because owner-asks-cards.js is at the 1,500-line cap. Loaded
+       just before the card renderer that reads it, exactly as the desktop page does. -->
+  <script src="/js/core/owner-asks-answered.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The
+       `permission` kind's card — its "Open on <machine>" / "Check again" action row, its result line and its
+       ONE click leg. Loaded IMMEDIATELY BEFORE owner-asks-cards.js, exactly as the desktop page does, so its
+       top-level function declarations are page globals when the card renderer resolves them at eval time. On
+       the phone the click leg routes through /m/owner-asks.js's authenticated `request` (the deps seam below),
+       never a raw fetch. -->
+  <script src="/js/core/owner-asks-permission-card.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-waiting-rule.js?v=__CTM_MOBILE_ASSET__"></script><script src="/js/core/owner-asks-cards.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's grant-slot mount, the
+       same core module the desktop loads. It reads grant-card.js (loaded above) global-first and is read
+       by /m/owner-asks.js below, so it sits between them, as an ordinary <script src> file. -->
+  <script src="/js/core/owner-ask-grant-card.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-asks-seen.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The per-browser durable hide behind every card's Dismiss, loaded
+       before /m/owner-asks.js so its `createOwnerAskHidden` is a page global the phone's dismiss ctx reads. -->
+  <script src="/js/core/owner-asks-hidden.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/core/owner-asks-inbox.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's
+       owner-presence beat — the same core module the desktop loads, so a phone surface is reported
+       from the socket that already carries the page. -->
+  <script src="/js/core/owner-presence-beat.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/owner-asks.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's
+       one-line service-health banner, loaded before /m/app.js, which renders it into #memda-health-slot
+       (precached by public/m/sw.js). -->
+  <script src="/m/memda-health.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's ONE notice
+       foundation (noticeHtml / noticeClass / applyNotice) and the header path split (splitPathTail /
+       headerMetaHtml). Loaded before /m/wake-status.js and /m/app.js, which read
+       `window.CTMSessionChrome`; precached by public/m/sw.js. -->
+  <script src="/m/session-chrome.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's
+       wake record, the failure test and the words that name the computer — loaded before /m/app.js, which
+       wraps them (`window.CTMWakeStatus`), and precached by public/m/sw.js. -->
+  <script src="/m/wake-status.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's one-line relay
+       link status in #composer-status. Loaded before /m/app.js, whose ONE dispatch case calls
+       `window.CTMRelayLinkStatus.handleRelayLinkState(msg)` and whose ONE install call hands it the open
+       session's machine and the app's machine-label helper. Needs a MOBILE_SHELL_FILES row in
+       server/init/12.js and a public/m/sw.js SHELL_ASSETS row (offline precache). -->
+  <script src="/js/core/link-delay-view.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/relay-link-status.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- Step-up ceremony removed: no step-up module is loaded on the phone. -->
+  <!-- The phone's "tap the By-prompt turn to fold/unfold its responses" gesture guard (CTMPromptTurnTap):
+       one tap on the "You" prompt card toggles the turn like the ▶ already does, while a drag-select of
+       the prompt text and a scroll that started on the card are refused. Loaded BEFORE /m/app.js, whose
+       wireMobilePromptTurns hands each turn header to `window.CTMPromptTurnTap.bindTurnTap`, and
+       precached by public/m/sw.js. Not the public/m/prompt-card*.js family (the approval card). -->
+  <script src="/m/prompt-turn-tap.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The Status page's freshness
+       model + return-receipt sender (window.CTMStatusFreshness) and the ONE shared row-age ticker
+       (window.CTMRowAgeTicker). Both are classic scripts with no dependencies, loaded before /m/app.js,
+       which only calls them, and precached by public/m/sw.js. -->
+  <script src="/m/status-freshness.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/row-age-ticker.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The phone's
+       browser-pairing approval cards, loaded BEFORE /m/app.js, whose ONE appended install line hands it
+       the app's authenticated api() and the #desktop-pairing-host element. Not in public/m/sw.js's
+       offline SHELL_ASSETS yet (the pending read needs the network anyway); the install call is
+       optional-chained, so a missing script is a no-op. -->
+  <script src="/m/desktop-pairing-card.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The desktop's pure
+       clean-copy ladder (TerminalCleanCopy) plus the phone's copy listener over the Live-terminal bodies.
+       clean-copy.js FIRST (live-tail-copy.js reads window.TerminalCleanCopy at copy time and
+       self-installs on document), both before /m/app.js so the panel's rows are covered the moment they
+       render. -->
+  <script src="/js/terminal/clean-copy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/live-tail-copy.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/image-composer-scan.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/composer-image-tokens.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/composer-image-inline.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/app.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/js/sidebar-active-reveal.js?v=__CTM_MOBILE_ASSET__"></script>
+  <script src="/m/active-row-reveal.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The Top / Latest jump cluster.
+       It self-installs on #detail-messages + #detail-composer, so it lives OUTSIDE the scroller (whose
+       children are replaced on every live repaint) and adds zero lines to the line-frozen app.js. -->
+  <script src="/m/scroll-nav.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The
+       expanded reply card's own Show less dock. It self-installs on #detail-messages (right after the
+       scroll-nav.js tag, exactly like scroll-nav.js / reading-anchor.js), so it adds zero lines to the
+       line-frozen app.js and never touches the tap handler. -->
+  <script src="/m/show-less-dock.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The one-time "Add to
+       Home Screen" hint. It self-installs on #phone-home-screen-hint (which landscape.css places, and
+       hides, in the compact-landscape panel), so it adds zero lines to the line-frozen app.js; no
+       timers (a UA/media-query read at load plus one click listener). -->
+  <script src="/m/home-screen-hint.js?v=__CTM_MOBILE_ASSET__"></script>
+  <!-- The reading
+       anchor. Keeps the top visible row/block/fraction across ANY box change of #detail-messages from
+       a ResizeObserver, so a portrait<->landscape rotation no longer lands the reader turns away. Zero
+       lines added to the line-frozen app.js; no timers (rAF + observers + listeners only). -->
+  <script src="/m/reading-anchor.js?v=__CTM_MOBILE_ASSET__"></script>
+</body>
+</html>

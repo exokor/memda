@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "spawns-server": {
+      "maxConcurrent": 4
+    },
+    "fixed-port": {
+      "maxConcurrent": 1
+    },
+    "real-sqlite": {
+      "maxConcurrent": 4
+    },
+    "child-process": {
+      "maxConcurrent": 4
+    },
+    "real-timers": {
+      "maxConcurrent": 4
+    },
+    "wall-clock": {
+      "maxConcurrent": 1
+    }
+  }
+}

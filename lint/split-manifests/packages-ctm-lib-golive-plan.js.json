@@ -1,0 +1,270 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/golive-plan.js",
+  "kind": "cjs",
+  "planSha256": "64bf7cf24e48b68a9cbae7b9093640ef85b83a06ec2f79f4a7f03801d59cb13a",
+  "state": "packages/ctm/lib/golive-plan/state.js",
+  "files": [
+    "packages/ctm/lib/golive-plan.js",
+    "packages/ctm/lib/golive-plan/state.js",
+    "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "packages/ctm/lib/golive-plan/init/01.js"
+  ],
+  "names": {
+    "stateFilePath": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "defaultStepState": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "defaultState": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "loadState": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "saveState": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "recordEvidenceHistory": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verified": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "pendingResult": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "failedResult": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "userAction": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "errMessage": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "safeCall": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "golivenBackupsDir": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "listGoliveSnapshots": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "snapshotTimestampMs": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "isoToSnapshotName": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "defaultCopyLiveDb": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyPreflight": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runPreflight": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "routerCheckScanNote": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyRouterCheck": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runRouterCheck": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyIdentityLock": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runIdentityLock": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyPrivatePath": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runPrivatePath": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "resolveTunnelDeps": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyTunnelSignin": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runTunnelSignin": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyTunnelCreate": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runTunnelCreate": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyOriginLock": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runOriginLock": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyPairPasskey": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runPairPasskey": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "priorStepsSettled": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "verifyAcceptance": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "runAcceptance": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "redactGolivePlanSteps": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "normalizeDeps": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "stepTitle": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+    "createGolivePlan": "packages/ctm/lib/golive-plan/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "stateFilePath",
+      "originalLine": 57
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "defaultStepState",
+      "originalLine": 65
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "defaultState",
+      "originalLine": 69
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "loadState",
+      "originalLine": 80
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "saveState",
+      "originalLine": 102
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "recordEvidenceHistory",
+      "originalLine": 108
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verified",
+      "originalLine": 114
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "pendingResult",
+      "originalLine": 122
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "failedResult",
+      "originalLine": 126
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "userAction",
+      "originalLine": 130
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "errMessage",
+      "originalLine": 134
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "safeCall",
+      "originalLine": 138
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "golivenBackupsDir",
+      "originalLine": 147
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "listGoliveSnapshots",
+      "originalLine": 155
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "snapshotTimestampMs",
+      "originalLine": 170
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "isoToSnapshotName",
+      "originalLine": 179
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "defaultCopyLiveDb",
+      "originalLine": 183
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyPreflight",
+      "originalLine": 186
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runPreflight",
+      "originalLine": 221
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "routerCheckScanNote",
+      "originalLine": 293
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyRouterCheck",
+      "originalLine": 310
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runRouterCheck",
+      "originalLine": 326
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyIdentityLock",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runIdentityLock",
+      "originalLine": 390
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyPrivatePath",
+      "originalLine": 402
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runPrivatePath",
+      "originalLine": 458
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "resolveTunnelDeps",
+      "originalLine": 469
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyTunnelSignin",
+      "originalLine": 506
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runTunnelSignin",
+      "originalLine": 546
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyTunnelCreate",
+      "originalLine": 560
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runTunnelCreate",
+      "originalLine": 599
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyOriginLock",
+      "originalLine": 609
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runOriginLock",
+      "originalLine": 645
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyPairPasskey",
+      "originalLine": 660
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runPairPasskey",
+      "originalLine": 688
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "priorStepsSettled",
+      "originalLine": 695
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "verifyAcceptance",
+      "originalLine": 703
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "runAcceptance",
+      "originalLine": 760
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "redactGolivePlanSteps",
+      "originalLine": 782
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "normalizeDeps",
+      "originalLine": 802
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "stepTitle",
+      "originalLine": 814
+    },
+    {
+      "file": "packages/ctm/lib/golive-plan/parts/01-functions.js",
+      "name": "createGolivePlan",
+      "originalLine": 821
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,907 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-catalog.js",
+  "planSha256": "ec6671ebc917eb7bab98cc59b210e58421cf042d63daf7451bc3e4f4acc16a81",
+  "files": {
+    "packages/ctm/lib/remote-machine-catalog/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:boolFlag,registerFlag,strFlag",
+          "lines": 38
+        },
+        {
+          "key": "const:makeDedupeLogger",
+          "lines": 1
+        },
+        {
+          "key": "const:atomicWriteFile",
+          "lines": 4
+        },
+        {
+          "key": "const:resolveAmbientTargetIds,isAmbientTargetAllowed",
+          "lines": 5
+        },
+        {
+          "key": "const:catalogWatch",
+          "lines": 4
+        },
+        {
+          "key": "const:plannedRestart",
+          "lines": 6
+        },
+        {
+          "key": "const:createMachineForwarders",
+          "lines": 5
+        },
+        {
+          "key": "const:_machineRowForMirror,resolveForwardTarget,forwardLifecycleRequest,forwardLeadModelRequest,forwardDelegatePrefsRequest,forwardWorkersRetireRequest,forwardSessionTitleWrite,resumeMachineFor,forwardResumeOnMachine",
+          "lines": 1
+        },
+        {
+          "key": "const:MACHINE_FIELDS",
+          "lines": 7
+        },
+        {
+          "key": "const:_lastGood",
+          "lines": 37
+        },
+        {
+          "key": "let:_lastGoodWriteTimer",
+          "lines": 2
+        },
+        {
+          "key": "let:_injected",
+          "lines": 2
+        },
+        {
+          "key": "let:_wired",
+          "lines": 3
+        },
+        {
+          "key": "const:_catalogs",
+          "lines": 3
+        },
+        {
+          "key": "const:_nonProvisionalSeen",
+          "lines": 4
+        },
+        {
+          "key": "const:_firstListReported",
+          "lines": 4
+        },
+        {
+          "key": "const:_registryCache",
+          "lines": 1
+        },
+        {
+          "key": "let:_lastMergeSignature",
+          "lines": 4
+        },
+        {
+          "key": "const:_syncMirrorCache",
+          "lines": 1
+        },
+        {
+          "key": "let:_healthUnsubscribe",
+          "lines": 7
+        },
+        {
+          "key": "const:FENCE_REASONS",
+          "lines": 9
+        },
+        {
+          "key": "const:OWNER_FIELDS",
+          "lines": 7
+        },
+        {
+          "key": "const:_fenceCounters",
+          "lines": 3
+        },
+        {
+          "key": "const:_fenceTotals",
+          "lines": 1
+        },
+        {
+          "key": "let:_fenceLogDeps",
+          "lines": 7
+        },
+        {
+          "key": "const:_fenceLog",
+          "lines": 7
+        },
+        {
+          "key": "stmt:registerFlag('CTM_HUB_INGEST_FENCE', {",
+          "lines": 10
+        },
+        {
+          "key": "const:_seedSkippedAt",
+          "lines": 6
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 65
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 4,
+          "di": 1,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 2,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 11
+        },
+        {
+          "kind": "drop",
+          "ri": 12,
+          "di": 3,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 4,
+          "surplus": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 14,
+          "di": 5,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 6,
+          "surplus": 15
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 7,
+          "surplus": 3
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 8,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 18,
+          "di": 9,
+          "surplus": 3
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 36
+        },
+        {
+          "kind": "drop",
+          "ri": 37,
+          "di": 10,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 39
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-catalog/parts/01-configure.js": {
+      "blocks": [
+        {
+          "key": "fn:configure",
+          "lines": 17
+        },
+        {
+          "key": "fn:configureProduction",
+          "lines": 13
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-catalog/parts/02-last-good.js": {
+      "blocks": [
+        {
+          "key": "fn:_peer",
+          "lines": 17
+        },
+        {
+          "key": "fn:_string",
+          "lines": 4
+        },
+        {
+          "key": "fn:_productionDeps",
+          "lines": 16
+        },
+        {
+          "key": "fn:_localSessionLookup",
+          "lines": 16
+        },
+        {
+          "key": "fn:_localInstanceIdFn",
+          "lines": 11
+        },
+        {
+          "key": "fn:_ownerLineageFn",
+          "lines": 11
+        },
+        {
+          "key": "fn:_ledgerOwnerFn",
+          "lines": 13
+        },
+        {
+          "key": "fn:_localMirrorLookup",
+          "lines": 10
+        },
+        {
+          "key": "fn:_d",
+          "lines": 6
+        },
+        {
+          "key": "fn:_dropHealthSubscription",
+          "lines": 7
+        },
+        {
+          "key": "fn:_ensureHealthSubscription",
+          "lines": 13
+        },
+        {
+          "key": "fn:_report",
+          "lines": 7
+        },
+        {
+          "key": "fn:_lastGoodEnabled",
+          "lines": 16
+        },
+        {
+          "key": "fn:_lastGoodPath",
+          "lines": 13
+        },
+        {
+          "key": "fn:_lastGoodLog",
+          "lines": 8
+        },
+        {
+          "key": "fn:_cappedRows",
+          "lines": 5
+        },
+        {
+          "key": "fn:_noteLastGood",
+          "lines": 16
+        },
+        {
+          "key": "fn:_scheduleLastGoodWrite",
+          "lines": 17
+        },
+        {
+          "key": "fn:_writeLastGoodFile",
+          "lines": 26
+        },
+        {
+          "key": "fn:loadLastGood",
+          "lines": 50
+        },
+        {
+          "key": "fn:lastGoodFor",
+          "lines": 8
+        },
+        {
+          "key": "fn:_cancelLastGoodWrite",
+          "lines": 8
+        },
+        {
+          "key": "fn:machineRows",
+          "lines": 33
+        },
+        {
+          "key": "fn:_enabledMachines",
+          "lines": 4
+        },
+        {
+          "key": "fn:_findMachine",
+          "lines": 6
+        },
+        {
+          "key": "fn:isLocalOwnerId",
+          "lines": 24
+        },
+        {
+          "key": "fn:machineTagInputs",
+          "lines": 42
+        },
+        {
+          "key": "fn:_fenceEnabled",
+          "lines": 6
+        },
+        {
+          "key": "fn:_rowOwner",
+          "lines": 9
+        },
+        {
+          "key": "fn:_bumpFenceCounters",
+          "lines": 14
+        },
+        {
+          "key": "fn:_reportFenceRejection",
+          "lines": 6
+        },
+        {
+          "key": "fn:_fenceVerdict",
+          "lines": 69
+        },
+        {
+          "key": "fn:ingestFenceCounters",
+          "lines": 7
+        },
+        {
+          "key": "fn:recordSessionList",
+          "lines": 85
+        },
+        {
+          "key": "fn:_reportFirstList",
+          "lines": 15
+        },
+        {
+          "key": "fn:_notifyChanged",
+          "lines": 11
+        },
+        {
+          "key": "fn:lastMergeSignature",
+          "lines": 5
+        },
+        {
+          "key": "fn:catalogFor",
+          "lines": 4
+        },
+        {
+          "key": "fn:catalogSessionIds",
+          "lines": 6
+        },
+        {
+          "key": "fn:findListedSessionsByIdPrefix",
+          "lines": 65
+        },
+        {
+          "key": "fn:hasEnabledMachines",
+          "lines": 6
+        },
+        {
+          "key": "fn:catalogPendingCount",
+          "lines": 25
+        },
+        {
+          "key": "fn:fetchCatalog",
+          "lines": 35
+        },
+        {
+          "key": "fn:_nowMs",
+          "lines": 5
+        },
+        {
+          "key": "fn:_logSeed",
+          "lines": 9
+        },
+        {
+          "key": "fn:_logSeedSkipped",
+          "lines": 13
+        },
+        {
+          "key": "fn:_fetchCatalogInner",
+          "lines": 30
+        },
+        {
+          "key": "fn:refreshAll",
+          "lines": 20
+        },
+        {
+          "key": "fn:refreshIfStale",
+          "lines": 11
+        },
+        {
+          "key": "fn:_watchDeps",
+          "lines": 26
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        }
+      ]
+    },
+    "packages/ctm/lib/remote-machine-catalog/parts/03-on-link.js": {
+      "blocks": [
+        {
+          "key": "fn:onLinkReady",
+          "lines": 16
+        },
+        {
+          "key": "fn:_readSyncMirrorRows",
+          "lines": 25
+        },
+        {
+          "key": "fn:_syncMirrorIndex",
+          "lines": 10
+        },
+        {
+          "key": "fn:_mirrorSessionRow",
+          "lines": 42
+        },
+        {
+          "key": "fn:getMirrorSessionMachine",
+          "lines": 75
+        },
+        {
+          "key": "fn:remoteRows",
+          "lines": 71
+        },
+        {
+          "key": "fn:mirrorRowsForMachine",
+          "lines": 12
+        },
+        {
+          "key": "fn:mergeSessionRows",
+          "lines": 44
+        },
+        {
+          "key": "fn:_resetForTests",
+          "lines": 27
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        }
+      ]
+    }
+  }
+}

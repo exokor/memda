@@ -1,0 +1,21 @@
+{
+  "fixture": "claude-main.jsonl",
+  "provider": "claude",
+  "cli_version": "2.1.288",
+  "line_count": 21,
+  "assistant_lines": 11,
+  "expected_attempts": 4,
+  "attempt_ids": [
+    "claude:msg_01FixtureMainAaaa0001:req_011FixtureMainAaaa0001",
+    "claude:msg_01FixtureMainAaaa0002:req_011FixtureMainAaaa0002",
+    "claude:msg_01FixtureMainAaaa0003:req_011FixtureMainAaaa0003",
+    "claude:msg_01FixtureMainAaaa0004:req_011FixtureMainAaaa0004"
+  ],
+  "by_model": {
+    "claude-fable-5-1": { "attempts": 3, "input_tokens": 37, "output_tokens": 570, "cache_read_input_tokens": 11000, "cache_creation_input_tokens": 300, "cache_creation_5m": 100, "cache_creation_1h": 200 },
+    "claude-opus-5": { "attempts": 1, "input_tokens": 5, "output_tokens": 50, "cache_read_input_tokens": 100, "cache_creation_input_tokens": 1000, "cache_creation_5m": 0, "cache_creation_1h": 1000 }
+  },
+  "diagnostics": { "excluded_synthetic": 2, "excluded_no_request_id": 1, "replay_skipped": 0, "parse_errors": 0 },
+  "open_message_at_eof": false,
+  "growing_message": { "message_id": "msg_01FixtureMainAaaa0002", "lines": 4, "output_by_line": [1, 40, 120, 300], "final_output": 300 }
+}

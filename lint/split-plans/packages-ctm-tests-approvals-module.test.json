@@ -1,0 +1,305 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/approvals-module.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          108,
+          121
+        ],
+        [
+          121,
+          137
+        ],
+        [
+          137,
+          147
+        ],
+        [
+          147,
+          156
+        ],
+        [
+          156,
+          163
+        ],
+        [
+          163,
+          169
+        ],
+        [
+          169,
+          185
+        ],
+        [
+          185,
+          190
+        ],
+        [
+          190,
+          203
+        ],
+        [
+          203,
+          236
+        ],
+        [
+          236,
+          286
+        ],
+        [
+          286,
+          335
+        ],
+        [
+          404,
+          416
+        ],
+        [
+          416,
+          443
+        ],
+        [
+          443,
+          453
+        ],
+        [
+          453,
+          463
+        ],
+        [
+          463,
+          473
+        ],
+        [
+          473,
+          481
+        ],
+        [
+          481,
+          500
+        ],
+        [
+          500,
+          506
+        ],
+        [
+          506,
+          517
+        ],
+        [
+          517,
+          540
+        ],
+        [
+          540,
+          615
+        ],
+        [
+          615,
+          666
+        ],
+        [
+          666,
+          727
+        ],
+        [
+          727,
+          757
+        ],
+        [
+          757,
+          784
+        ],
+        [
+          784,
+          846
+        ],
+        [
+          846,
+          899
+        ],
+        [
+          899,
+          948
+        ],
+        [
+          948,
+          1001
+        ],
+        [
+          1001,
+          1059
+        ],
+        [
+          1059,
+          1100
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1100,
+          1150
+        ],
+        [
+          1150,
+          1188
+        ],
+        [
+          1188,
+          1214
+        ],
+        [
+          1214,
+          1253
+        ],
+        [
+          1253,
+          1284
+        ],
+        [
+          1284,
+          1319
+        ],
+        [
+          1319,
+          1352
+        ],
+        [
+          1352,
+          1407
+        ],
+        [
+          1407,
+          1421
+        ],
+        [
+          1421,
+          1442
+        ],
+        [
+          1463,
+          1477
+        ],
+        [
+          1477,
+          1488
+        ],
+        [
+          1488,
+          1497
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/approvals-module.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pmakeDeps",
+      "id": "01-make-deps",
+      "names": [
+        "makeDeps",
+        "deliveryNoticeHarness",
+        "driftHarness",
+        "driftDiagnostics"
+      ],
+      "ranges": [
+        [
+          9,
+          108
+        ],
+        [
+          335,
+          404
+        ],
+        [
+          1442,
+          1459
+        ],
+        [
+          1459,
+          1463
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "daddcf6237c89179be2e7789d3792fa960c1d9c7fb44526263418d12dcdf1a10",
+  "state": {
+    "bound": [
+      "createApprovals",
+      "createApprovalAttentionRuntime",
+      "UNRECOGNIZED_APPROVAL_SCREEN"
+    ],
+    "kinds": {
+      "UNRECOGNIZED_APPROVAL_SCREEN": "const",
+      "assert": "const",
+      "createApprovalAttentionRuntime": "const",
+      "createApprovals": "const",
+      "crypto": "const",
+      "fs": "const",
+      "path": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "test",
+      "crypto",
+      "fs",
+      "path"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

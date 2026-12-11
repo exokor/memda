@@ -1,0 +1,230 @@
+{
+  "_comment": "Transcript-open ratchet (session-transcript-storage). Flags fs calls whose path argument carries a provider transcript path outside the allowed modules. KNOWN FAILURE MODE: a reader whose path lives in a variable that is not named after a seed, not built from a seed/resolver/'.jsonl' literal, and not passed through a recognised resolver call passes unnoticed. Name new path carriers after a seed or extend seedNames/resolverCalls/pathLiterals. Baseline rows are keyed without line numbers; a stale row is tolerated, a new site fails; rows with a `keep` reason are sites that must stay plain (live stream, hook boundary, watcher, live writer).",
+  "projectRoot": "../../..",
+  "baselinePath": "transcript-open-baseline.json",
+  "roots": [
+    "packages/ctm/server.js",
+    "packages/ctm/lib",
+    "packages/ctm/workers",
+    "packages/agent"
+  ],
+  "globs": [
+    "packages/ctm/api-*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "docs",
+    "packages/ctm/tests",
+    "packages/ctm/tests-integration",
+    "packages/ctm/tests-e2e",
+    "packages/ctm/tests-slow",
+    "packages/ctm/public",
+    "packages/agent/tests",
+    "packages/agent/tests-integration",
+    "packages/agent/tests-e2e",
+    "packages/agent/tests-slow",
+    "packages/agent/data",
+    "packages/agent/eval",
+    "packages/agent/public"
+  ],
+  "allowedModules": [
+    "packages/ctm/lib/transcript-source.js",
+    "packages/ctm/lib/transcript-archiver.js",
+    "packages/ctm/lib/transcript-archive-codec.js",
+    "packages/ctm/lib/resume-transcript-writers.js",
+    "packages/ctm/lib/session-transcript-trash.js",
+    "packages/ctm/lib/acp/dsh-transcript.js"
+  ],
+  "seedNames": [
+    "jsonl_path",
+    "jsonlPath",
+    "rolloutPath",
+    "rollout_path",
+    "transcript_path",
+    "transcriptPath"
+  ],
+  "resolverCalls": [
+    "locateCodexRollout",
+    "findCodexStateRolloutPath",
+    "transcriptReadablePathSync",
+    "logicalTranscriptPath",
+    "_codexResolveRolloutPath",
+    "_claudeJsonlPathFromParts",
+    "_memdaTranscriptPathForSession"
+  ],
+  "pathLiterals": [
+    "\\.jsonl",
+    "rollout-"
+  ],
+  "dirNames": [
+    "sessionsRoot",
+    "sessionsDir",
+    "projectsDir",
+    "claudeProjectsDir",
+    "codexSessionsDir"
+  ],
+  "contextSeedNames": [
+    "bakPath",
+    "filePath",
+    "fp",
+    "livePath",
+    "readPath",
+    "sourcePath",
+    "source_path",
+    "storedPath"
+  ],
+  "contextMarker": "jsonl_path|jsonlPath|rolloutPath|rollout_path|transcript_path|transcriptPath",
+  "notTranscript": [
+    {
+      "file": "packages/ctm/api-prompts.js",
+      "scope": "handleServeImage",
+      "reason": "serves an uploaded image, not a transcript"
+    },
+    {
+      "file": "packages/ctm/api-prompts.js",
+      "scope": "_pathExists",
+      "reason": "hotkey/screen-auth helper binaries"
+    },
+    {
+      "file": "packages/ctm/api-prompts.js",
+      "scope": "_readTailText",
+      "reason": "hotkey helper log tail"
+    },
+    {
+      "file": "packages/ctm/api-prompts.js",
+      "scope": "_readFileMagicUInt32",
+      "reason": "Mach-O magic of the screen-auth helper binary"
+    },
+    {
+      "file": "packages/ctm/api-prompts.js",
+      "scope": "_isScreenAuthBinaryValid",
+      "reason": "screen-auth helper binary"
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "statProviderCacheFile",
+      "reason": "Claude Desktop Electron cache file"
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "loadPublishedSnapshotFile",
+      "reason": "Claude Desktop published snapshot"
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "parseCacheConversationFile",
+      "reason": "Claude Desktop Electron HTTP cache entry"
+    },
+    {
+      "file": "packages/ctm/lib/claude-desktop-sessions/parts/01-functions.js",
+      "scope": "readSstableEntries",
+      "reason": "Claude Desktop LevelDB table"
+    },
+    {
+      "file": "packages/ctm/server/parts/16-recent-session.js",
+      "scope": "apiGetRules",
+      "reason": "rules file (CLAUDE.md / AGENTS.md) picked by the user, not a transcript"
+    },
+    {
+      "file": "packages/ctm/server/parts/16-recent-session.js",
+      "scope": "apiPutRules",
+      "reason": "rules file (CLAUDE.md / AGENTS.md) picked by the user, not a transcript"
+    },
+    {
+      "file": "packages/ctm/server/parts/28-terminal-tail.js",
+      "scope": "_hydrateMemdaAttachment",
+      "reason": "uploaded image attachment",
+      "call": "readFile"
+    },
+    {
+      "file": "packages/ctm/server/parts/28-terminal-tail.js",
+      "scope": "_queuedMemdaAttachments",
+      "reason": "uploaded image attachment",
+      "call": "readFile"
+    },
+    {
+      "file": "packages/ctm/workers/read-pool-worker/parts/04-run-op.js",
+      "scope": "_runOp",
+      "reason": "terminal scrollback snapshot file, not a transcript",
+      "call": "readFileSync",
+      "arg": "filePath"
+    },
+    {
+      "file": "packages/ctm/workers/watchdog-worker.js",
+      "scope": "writeRecord",
+      "reason": "watchdog stall log"
+    },
+    {
+      "file": "packages/ctm/lib/session-image-ref-repair.js",
+      "scope": "_readManifest",
+      "reason": "image manifest file"
+    },
+    {
+      "file": "packages/ctm/lib/provider-login-broker.js",
+      "scope": "_latestBrowserUrls",
+      "reason": "browser-open sink file of a login flow"
+    },
+    {
+      "file": "packages/ctm/lib/media-journal.js",
+      "scope": "createMediaJournal",
+      "reason": "media journal file"
+    },
+    {
+      "file": "packages/ctm/lib/relay-acme.js",
+      "scope": "appendIssued",
+      "reason": "the box's append-only ACME issuance ledger (issued.jsonl), not a session transcript"
+    },
+    {
+      "file": "packages/ctm/lib/relay-acme.js",
+      "scope": "issued",
+      "reason": "the box's append-only ACME issuance ledger (issued.jsonl), not a session transcript"
+    },
+    {
+      "file": "packages/ctm/lib/jsonl-conversation-parser/parts/01-functions.js",
+      "scope": "_readSubagentFileInfo",
+      "reason": "subagent .meta.json sidecar, not a transcript"
+    },
+    {
+      "file": "packages/agent/runtime/evaluation/harvester.js",
+      "scope": "runHarvest",
+      "reason": "appends derived training samples to the generated harvest output; never modifies a provider transcript",
+      "call": "appendFileSync",
+      "arg": "outputPath"
+    },
+    {
+      "file": "packages/agent/runtime/evaluation/meta-harness/trace-exporter.js",
+      "scope": "findTranscriptPath",
+      "reason": "locates a current benchmark-owned artifact stream filename; never opens provider transcript bytes",
+      "call": "existsSync",
+      "arg": "direct"
+    },
+    {
+      "file": "packages/agent/runtime/evaluation/meta-harness/trace-exporter.js",
+      "scope": "findTranscriptPath",
+      "reason": "enumerates the current benchmark artifact output directory for metadata references, not provider transcript discovery",
+      "call": "readdirSync",
+      "arg": "sessionsDir"
+    },
+    {
+      "file": "packages/agent/runtime/evaluation/meta-harness/trace-exporter.js",
+      "scope": "writeJson",
+      "reason": "serializes benchmark result and workspace manifest JSON into the owned artifact output; not a provider transcript writer",
+      "call": "writeFileSync",
+      "arg": "filePath"
+    },
+    {
+      "file": "packages/agent/runtime/evaluation/meta-harness/trace-exporter.js",
+      "scope": "sha256File",
+      "reason": "hashes changed project workspace files for benchmark artifact metadata; not a provider transcript read",
+      "call": "readFileSync",
+      "arg": "filePath"
+    }
+  ],
+  "contextFilePattern": "packages/ctm/lib/.*(transcript|jsonl|rollout|history-window|conversation-import|session-stream|token-usage|compact-stitch|session-verify|ghost-reaper|resume-lineage|decode-project-entry|session-restore|memda-history|memda-incremental|relink|session-jobs)",
+  "pathCalls": [
+    "sourcePathForStat",
+    "logicalTranscriptPath",
+    "realpathSync",
+    "resolve"
+  ]
+}

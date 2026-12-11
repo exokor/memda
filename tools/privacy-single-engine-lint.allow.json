@@ -1,0 +1,17 @@
+{
+  "_comment": "SHRINK-ONLY allowlist for bin/privacy-single-engine-lint.js. Every entry is a file still pending migration off its private copy of the term engine; `count` is the number of entries this file was created with and the lint FAILS when the list grows past it. Remove an entry when the file is migrated — never add one to make a new copy pass. Keys are written in the TOOLS spelling (`bin/…`); the lint respells the leading bin-directory segment through the tree it is running in (shared/repo-root.js), so the OSS export — where the directory is `tools/` — reads the same entries.",
+  "version": 1,
+  "count": 10,
+  "allowed": {
+    "bin/flag-lint.js": "reads bin/export/routing.json denyTerms and compiles its own RegExp for the exported-baseline key guard.",
+    "bin/export/lib/export.js": "consumer: imports the legacy matcher and reads routing.cfg.denyTerms for the residue scan.",
+    "bin/export/lib/isolation.js": "consumer: imports the legacy matcher and reads routing.cfg.denyTerms for the isolation check.",
+    "bin/export/lib/routing.js": "the routing compiler: owns the denyTerms slice until the policy module is the only reader.",
+    "bin/export/lib/term-match.js": "the legacy matcher itself (onTokenBoundary/camelStep).",
+    "bin/platform-skips-lib.js": "reads bin/export/routing.json denyTerms for the exported-baseline key guard.",
+    "bin/quarantine-lib.js": "reads bin/export/routing.json denyTerms for the exported-baseline key guard.",
+    "bin/silent-catch-lint.js": "reads bin/export/routing.json denyTerms for the exported-baseline key guard.",
+    "bin/source-pin-lint.js": "reads routing denyTerms to pin a term by class:sha256 instead of its spelling.",
+    "parity/dest-equiv/classify.js": "parity harness: its own camelStep/onTokenBoundary copy and its own denyTerms read; parity/** migrates."
+  }
+}

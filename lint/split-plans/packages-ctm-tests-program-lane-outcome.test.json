@@ -1,0 +1,465 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/program-lane-outcome.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          30,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          57,
+          61
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          69,
+          71
+        ],
+        [
+          71,
+          72
+        ],
+        [
+          72,
+          142
+        ],
+        [
+          142,
+          149
+        ],
+        [
+          149,
+          211
+        ],
+        [
+          259,
+          390
+        ],
+        [
+          429,
+          548
+        ],
+        [
+          548,
+          594
+        ],
+        [
+          594,
+          596
+        ],
+        [
+          662,
+          777
+        ],
+        [
+          777,
+          869
+        ],
+        [
+          869,
+          919
+        ],
+        [
+          919,
+          927
+        ],
+        [
+          927,
+          930
+        ],
+        [
+          938,
+          998
+        ],
+        [
+          998,
+          1004
+        ],
+        [
+          1004,
+          1005
+        ],
+        [
+          1005,
+          1007
+        ],
+        [
+          1075,
+          1077
+        ],
+        [
+          1077,
+          1160
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1160,
+          1195
+        ],
+        [
+          1195,
+          1250
+        ],
+        [
+          1250,
+          1285
+        ],
+        [
+          1285,
+          1342
+        ],
+        [
+          1342,
+          1368
+        ],
+        [
+          1368,
+          1436
+        ],
+        [
+          1436,
+          1455
+        ],
+        [
+          1462,
+          1463
+        ],
+        [
+          1468,
+          1469
+        ],
+        [
+          1469,
+          1480
+        ],
+        [
+          1480,
+          1499
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/program-lane-outcome.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "popenStore",
+      "id": "01-open-store",
+      "names": [
+        "openStore",
+        "world",
+        "addLane",
+        "outcomeRows",
+        "writeLandingJob",
+        "settlementWorld",
+        "sessionOf",
+        "buildFixture",
+        "runCli",
+        "columnsOf",
+        "openPolicyStore",
+        "policyWorld",
+        "markedWorktree",
+        "economyMarker",
+        "addFinalReviews",
+        "sourceHunk",
+        "makeLane"
+      ],
+      "ranges": [
+        [
+          211,
+          226
+        ],
+        [
+          226,
+          244
+        ],
+        [
+          244,
+          252
+        ],
+        [
+          252,
+          259
+        ],
+        [
+          390,
+          403
+        ],
+        [
+          403,
+          429
+        ],
+        [
+          596,
+          600
+        ],
+        [
+          600,
+          649
+        ],
+        [
+          649,
+          662
+        ],
+        [
+          930,
+          938
+        ],
+        [
+          1007,
+          1019
+        ],
+        [
+          1019,
+          1035
+        ],
+        [
+          1035,
+          1046
+        ],
+        [
+          1046,
+          1058
+        ],
+        [
+          1058,
+          1075
+        ],
+        [
+          1455,
+          1462
+        ],
+        [
+          1463,
+          1468
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "5b96f91fffd5d8a632273ff3b597210879af922063ed70da646e7a613f5052c5",
+  "state": {
+    "bound": [
+      "describe",
+      "test",
+      "DatabaseSync",
+      "NEEDS",
+      "FAILURE_CODES",
+      "LONG_CONTEXT_TOKENS",
+      "DROP_CAUSES",
+      "labelFor",
+      "recordLaneOutcome",
+      "buildLaneOutcomeRow",
+      "refreshUnsettledLaneOutcomes",
+      "failureCodesOfText",
+      "extractTranscriptSignals",
+      "normalizeFailureCodes",
+      "isFailureCode",
+      "normalizeDropCause",
+      "LANE_CREATE_NEEDS",
+      "recordLaneCloseOutcome",
+      "startProgram",
+      "laneEnd",
+      "releaseLane",
+      "getLane",
+      "createProgramStore",
+      "backfill",
+      "scorecard",
+      "ensureLaneOutcomePolicyColumnsSchema",
+      "LANE_OUTCOME_POLICY_ALTERS",
+      "columnNameOf",
+      "ensureProgramLaneOutcomesSchema",
+      "createLaneReviewStore",
+      "MARKER_FILENAME",
+      "OPEN_DBS",
+      "TL_STAFFING",
+      "FIXTURE",
+      "EXPECTED_TOTALS",
+      "POLICY_COLUMNS",
+      "PAIR_KEY",
+      "SETTLED",
+      "endDeps",
+      "laneSignals"
+    ],
+    "kinds": {
+      "AT": "const",
+      "DROP_CAUSES": "const",
+      "Database": "const",
+      "DatabaseSync": "const",
+      "ECONOMY_MODEL": "const",
+      "EXPECTED_TOTALS": "const",
+      "FAILURE_CODES": "const",
+      "FIXTURE": "const",
+      "LANE_CREATE_NEEDS": "const",
+      "LANE_OUTCOME_POLICY_ALTERS": "const",
+      "LONG_CONTEXT_TOKENS": "const",
+      "MARKER_FILENAME": "const",
+      "NEEDS": "const",
+      "OPEN_DBS": "const",
+      "PAIR_KEY": "const",
+      "POLICY_AT": "const",
+      "POLICY_COLUMNS": "const",
+      "REFUSAL": "const",
+      "SETTLED": "const",
+      "STRONG_MODEL": "const",
+      "TL_STAFFING": "const",
+      "assert": "const",
+      "backfill": "const",
+      "buildLaneOutcomeRow": "const",
+      "columnNameOf": "const",
+      "createLaneReviewStore": "const",
+      "createProgramStore": "const",
+      "describe": "const",
+      "endDeps": "const",
+      "ensureLaneOutcomePolicyColumnsSchema": "const",
+      "ensureProgramLaneOutcomesSchema": "const",
+      "extractTranscriptSignals": "const",
+      "failureCodesOfText": "const",
+      "fs": "const",
+      "getLane": "const",
+      "isFailureCode": "const",
+      "labelFor": "const",
+      "laneEnd": "const",
+      "laneSignals": "const",
+      "normalizeDropCause": "const",
+      "normalizeFailureCodes": "const",
+      "os": "const",
+      "path": "const",
+      "recordLaneCloseOutcome": "const",
+      "recordLaneOutcome": "const",
+      "refreshUnsettledLaneOutcomes": "const",
+      "releaseLane": "const",
+      "savedGate": "let",
+      "scorecard": "const",
+      "startProgram": "const",
+      "test": "const"
+    },
+    "mutable": [
+      "savedGate"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "Database",
+      "AT",
+      "REFUSAL",
+      "POLICY_AT",
+      "ECONOMY_MODEL",
+      "STRONG_MODEL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

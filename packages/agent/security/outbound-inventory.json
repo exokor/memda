@@ -1,0 +1,602 @@
+{
+  "schema": "memda.outbound-inventory/1",
+  "note": "Outbound-call census: every outbound network call site in product server code (memda/, packages/ctm/), re-derived by memda/tests/outbound-inventory-complete.test.js. Loopback-only calls need no consent; an entry with consent \"none\" and trigger \"default\" to a non-loopback destination must justify itself.",
+  "entries": [
+    {
+      "site": "packages/ctm/git-utils.js:pushAndCreatePR",
+      "destination": "github.com (git remote `origin`; user-configured)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/api/egress.js:_checkFetch",
+      "destination": "api.anthropic.com/cdn-cgi/trace (TRACE_URL; through the configured egress proxy when one is set, direct otherwise)",
+      "trigger": "default",
+      "consent": "CTM_EGRESS_CHECK",
+      "justification": "The transport `_checkFetch` is reached by the boot check (server/init/03.js schedules scheduleBootCheck() off the listener 'listening' event) and by the on-demand POST /api/egress/check route. The call is ONE anonymous GET of TRACE_URL (api.anthropic.com/cdn-cgi/trace) carrying no CTM/Anthropic credential, and the result is kept in memory only (`_lastCheck`) and returned — nothing is persisted and no configuration is written. Not stub-checked here because the fetch is reached only through this module's own `_checkFetch` seam, so the census records the gate instead: CTM_EGRESS_CHECK (lib/env-flags; default on, the boot check's kill switch)."
+    },
+    {
+      "site": "packages/ctm/lib/api/setup-wizard-handlers.js:apiSetupDetectGeminiCli",
+      "destination": "oauth2.googleapis.com",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/api/setup-wizard-handlers.js:apiSetupTestProvider",
+      "destination": "loopback (ollama probe at http://localhost:11434)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/api/setup.js:apiSetupTestKey",
+      "destination": "loopback (127.0.0.1 model proxy)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/api/setup.js:handleSetupModelsByType",
+      "destination": "api.openai.com",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/api/worktrees.js:runUpdateApply",
+      "destination": "npm registry (npx create-memda@latest)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/authoritative-https-connector.js:defaultTransport",
+      "destination": "administrator-configured HTTPS endpoint (a caller-supplied URL, validated for HTTPS-origin SYNTAX only: the scheme must be https and the URL must carry no user:pass; no DNS/IP destination policy and no private-range guard)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/background-llm.js:_lastDitchOllama",
+      "destination": "loopback (OLLAMA base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/brand-window-readiness.js:httpGetJson",
+      "destination": "a caller-supplied pool peer URL + /healthz (the peer object's own url field; intended as a peer machine's published Memda /healthz schema endpoint; reached only when a caller injects a peer list -- this module's own peer source supplies none; no allow-list, scheme or private-range check in this dial)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/codex-app-server-proxy.js:attach",
+      "destination": "loopback (unix socket, ws+unix://)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/codex-launch-health/parts/01-parse-toml.js:httpProbeOk",
+      "destination": "loopback (127.0.0.1 health probe)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/fleet-update.js:defaultReadyzProbe",
+      "destination": "loopback (127.0.0.1 /readyz)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/local-browser/cdp.js:drive",
+      "destination": "loopback (Chrome DevTools Protocol WebSocket at ws://127.0.0.1:<port>, throwaway-profile headless browser)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/mcp-annotations.js:harvestLiveAnnotations",
+      "destination": "local stdio MCP servers (spawned; user-configured)",
+      "trigger": "user-action",
+      "consent": "CTM_MCP_ANNOTATION_LIVE"
+    },
+    {
+      "site": "packages/ctm/lib/oauth-proxy-supervisor.js:_adminRequest",
+      "destination": "loopback (local oauth-proxy admin port)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/oauth-proxy-supervisor.js:_pollHealth",
+      "destination": "loopback (local oauth-proxy /_health)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/oauth-proxy-supervisor/health-identity.js:_controlHealth",
+      "destination": "loopback (local oauth-proxy /_health)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/oauth-proxy-supervisor/health-identity.js:_probeAdminSecret",
+      "destination": "loopback (local oauth-proxy /_admin)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/opencode-v2-plugin/server.js:makePost",
+      "destination": "loopback (CTM port)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/peer-transport/parts/01-note-socket.js:_pinnedFetch",
+      "destination": "pool peer LAN https URL (the machine row's own lanTls.urls; RFC1918, certificate-pinned)",
+      "trigger": "default",
+      "consent": "none",
+      "justification": "Not stub-checkable: the pinned dial exists only for an `https:` URL on a PRIVATE LAN host whose own machine row publishes a `lanTls` fingerprint, and the socket the dial opens IS the thing under test — a stubbed transport would prove nothing. The gate is the pin, not a setting: with no pin for that origin the call is refused `machine_tls_pin_missing` before any socket opens, and a pin that does not match the peer's leaf destroys the connection during the handshake (lib/peer-transport.js#pinnedDialOptions / _pinnedCreateConnection). The destination is the operator's own pool member, reached only by the pool/peer machinery a machine joined deliberately."
+    },
+    {
+      "site": "packages/ctm/lib/peer-transport/parts/01-note-socket.js:fetchLanKeyProof",
+      "destination": "pool peer LAN https URL (a member's own lanTls.urls origin; RFC1918, the LAN identity-proof route only)",
+      "trigger": "default",
+      "consent": "none",
+      "justification": "Not stub-checkable: the LAN key proof exists only for an `https:` URL on a PRIVATE LAN host (anything else is refused `TLS_CAPTURE_NOT_LAN` before a socket opens), and the leaf the handshake presents IS the thing under test -- a stubbed transport would prove nothing. It carries no peer credential (a credentialed header set is refused `TLS_CAPTURE_CREDENTIAL_REFUSED`), posts only `{instanceId, nonce}` under a bounded deadline and response size, and re-pins nothing by itself: lib/machine-lan-repin.js re-pins only on a proof the member key verifies. The destination is the operator's own pool member, reached only by the pool sweep a machine joined deliberately."
+    },
+    {
+      "site": "packages/ctm/lib/phone-access.js:defaultRequest",
+      "destination": "loopback (127.0.0.1 asserted by the module)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/self-restart-watchdog.js:probeLanRowDefault",
+      "destination": "this process's own LAN listener rows (lib/lan-listener.js currentLanListeners() addresses captured at bind; tls.connect pinned DIRECT, then GET /api/machine-pairing/identity)",
+      "trigger": "default",
+      "consent": "none",
+      "justification": "Self-probe, never a peer dial: probeLanRowDefault dials only the rows THIS process's own LAN listener bound (deps.lanListeners() -> lib/lan-listener.js currentLanListeners(), captured at bind in server/init/06.js), pinned DIRECT through shared/network/egress-proxy directAgent so a user's egress proxy can never hairpin the liveness probe; probeLanRows skips every row whose ip is no longer assigned to a local interface, so a stale DHCP address is never dialled. The address is the machine's own listener — no machine-registry row, no user data — and the leaf SPKI is compared against the row's own pinned fingerprint (row.spki)."
+    },
+    {
+      "site": "packages/ctm/lib/self-restart-watchdog.js:probeMainDefault",
+      "destination": "loopback (127.0.0.1 /livez)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/session-stream.js:_tryOllamaSummary",
+      "destination": "loopback (OLLAMA base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/sqlite-driver.js:runNpm",
+      "destination": "npm registry",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/memda-client.js:proxyHttp",
+      "destination": "loopback (CTM->Memda proxy)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/memda-client.js:requestSseUnguarded",
+      "destination": "loopback (CTM->Memda SSE)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/memda-foreground-ledger-probe.js:probeForegroundLedger",
+      "destination": "loopback (127.0.0.1 /healthz)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/memda-json-request.js:createJsonRequest",
+      "destination": "loopback (127.0.0.1)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/lib/memda-supervisor.js:requestMcpJson",
+      "destination": "loopback (127.0.0.1:3457 /mcp)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/boot.js:checkForUpdates",
+      "destination": "registry.npmjs.org",
+      "trigger": "default",
+      "consent": "CTM_DISABLE_UPDATE_CHECKS",
+      "justification": "Not stub-checkable: server/boot.js is the CTM boot module (requiring it wires routes, init parts and timers), so the call cannot be driven in isolation; the gate is the single `env.CTM_DISABLE_UPDATE_CHECKS === \"1\"` early return at the top of checkForUpdates (packages/ctm/server/boot.js:109), read through lib/env-flags."
+    },
+    {
+      "site": "packages/ctm/server/init/06.js:fetchImpl",
+      "destination": "loopback (boot-time service probes)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/init/06.js:probe",
+      "destination": "loopback (service /livez)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/12-golive-preflight.js:_fetchGolivePeerSummary",
+      "destination": "configured golive peer URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/12-golive-preflight.js:probeAnthropicOauthProxy",
+      "destination": "loopback (127.0.0.1 oauth proxy /v1/messages)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/12-golive-preflight.js:tryNext",
+      "destination": "configured golive peer host",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/47-refresh-session.js:_executeHook",
+      "destination": "user-configured session hook URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/49-mcp-gateway.js:fetchMcpGatewayLedgerStatus",
+      "destination": "loopback (127.0.0.1 mcp gateway)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "packages/ctm/server/parts/49-mcp-gateway.js:fetchMcpGatewayStatus",
+      "destination": "loopback (127.0.0.1 mcp gateway)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/registry-latest-version.js:_requestOnce",
+      "destination": "registry.npmjs.org (anonymous GET create-memda/latest)",
+      "trigger": "default",
+      "consent": "MEMDA_DISABLE_UPDATE_CHECKS",
+      "justification": "Not stub-checkable: the only production caller is memda/agent.js checkForUpdates, the Memda boot module (requires brain, loops, skills and the channel wiring at load), and the gate is in its caller (`process.env.MEMDA_DISABLE_UPDATE_CHECKS === \"1\"`, memda/agent.js:697) before checkForUpdates() is invoked, so a unit test cannot reach the call with the transport stubbed. The request itself carries no credential (anonymous registry read, no `npm view`)."
+    },
+    {
+      "site": "memda/connections/probe.js:defaultSlackAuthTest",
+      "destination": "slack.com",
+      "trigger": "default",
+      "consent": "slack integration connected (Slack token in the local store)",
+      "justification": "Not stub-checked here: the production default is reached only through probeConnections resolved deps, and the gate is the stored Slack token (`deps.slackMcp.loadToken()` -> null means no call, memda/connections/probe.js:175-196) held in the local connection store, not in an env setting; a stub would replace the store rather than the transport, so the census records the gate."
+    },
+    {
+      "site": "memda/embeddings.js:_googleEmbed",
+      "destination": "generativelanguage.googleapis.com (configured embed base URL)",
+      "trigger": "default",
+      "consent": "embeddings provider = google (GEMINI_API_KEY / stored google credential)",
+      "justification": "Not stub-checkable: the four provider embed functions are module-private (memda/embeddings.js exports no per-provider entry point) and loading the module pulls the sqlite-vec adapter and brain wiring; the gate lives inside the function (no configured credential -> returns before any fetch), which this census records rather than drives."
+    },
+    {
+      "site": "memda/embeddings.js:_ollamaEmbed",
+      "destination": "loopback (configured embed base URL; default http://localhost:11434)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/embeddings.js:_openaiEmbed",
+      "destination": "api.openai.com",
+      "trigger": "default",
+      "consent": "embeddings provider = openai (OPENAI_API_KEY)",
+      "justification": "Not stub-checkable: module-private (see _googleEmbed); the gate is the `if (!apiKey) return null` guard inside the function, so with no key configured no request is made."
+    },
+    {
+      "site": "memda/embeddings.js:_refreshGeminiOAuthToken",
+      "destination": "oauth2.googleapis.com",
+      "trigger": "default",
+      "consent": "embeddings provider = google with an OAuth credential",
+      "justification": "Not stub-checkable: module-private (see _googleEmbed); the refresh only runs when a google OAuth credential is already stored for embeddings."
+    },
+    {
+      "site": "memda/embeddings.js:_voyageEmbed",
+      "destination": "api.voyageai.com",
+      "trigger": "default",
+      "consent": "embeddings provider = voyage (VOYAGE_API_KEY)",
+      "justification": "Not stub-checkable: module-private (see _googleEmbed); the gate is the `if (!apiKey) return null` guard inside the function."
+    },
+    {
+      "site": "memda/embeddings/ollama-reachability.js:isAvailable",
+      "destination": "loopback (OLLAMA_BASE_URL; default http://localhost:11434)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/http/model-admin.js:detectOllama",
+      "destination": "loopback (127.0.0.1:11434)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/brain-rpc.js:call",
+      "destination": "loopback (CTM brain-op RPC)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/mcp-gateway-admin-http.js:postAdmin",
+      "destination": "loopback (127.0.0.1 mcp gateway admin)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/mcp-gateway-admin-http.js:probeHealthz",
+      "destination": "loopback (127.0.0.1 /_healthz)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/mcp-gateway-client/init/01.js:fetchStatus",
+      "destination": "loopback (127.0.0.1 /_status)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/mcp-integration/parts/02-functions.js:_postMcp",
+      "destination": "loopback (127.0.0.1:3457 /mcp)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/lib/plugin-remote.js:defaultForwardToCtm",
+      "destination": "loopback (CTM ops endpoint)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/anthropic/parts/02-create-anthropic.js:listModels",
+      "destination": "configured provider base URL (default api.anthropic.com)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/google.js:refreshOAuthToken",
+      "destination": "oauth2.googleapis.com",
+      "trigger": "default",
+      "consent": "google provider credentials configured (gemini-cli OAuth client)",
+      "justification": "Not stub-checkable: refreshOAuthToken is module-private (memda/llm/google.js exports only createGoogleProvider and messagesToGemini) and the gate is the presence of a resolved gemini-cli OAuth credential in shared/gemini-cli-oauth.js."
+    },
+    {
+      "site": "memda/llm/ollama-library.js:fetchOllamaLibrary",
+      "destination": "ollama.com (model library browser)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/ollama-setup.js:pullModel",
+      "destination": "loopback (ollama server base URL)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/ollama-setup.js:startOllamaServer",
+      "destination": "loopback (ollama server base URL)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/provider-detector/parts/01-detect-from.js:detectOllamaStatus",
+      "destination": "loopback (localhost:11434)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/llm/typesafe.js:createTypesafeProvider",
+      "destination": "configured LLM provider base URL",
+      "trigger": "default",
+      "consent": "llm provider configured (baseUrl + apiKey)",
+      "justification": "Not stub-checkable through the module: the detected `fetch(...args)` is the default transport captured inside createTypesafeProvider (`config.fetch || ((...args) => fetch(...args))`), so it is per-provider-instance and only exists once a provider is configured; the gate is that configuration."
+    },
+    {
+      "site": "memda/location-inference.js:inferLocationFromIp",
+      "destination": "ipinfo.io | ipwho.is | ipapi.co | api.ipwho.org (or MEMDA_IP_LOCATION_URL)",
+      "trigger": "user-action",
+      "consent": "allowNetworkLocationInference (resolveLocationForMessage caller opt-in; the chat API and ensureLocationForMessage set it only when MEMDA_IP_LOCATION_LOOKUP=1, default off); MEMDA_IP_LOCATION_URL overrides the provider"
+    },
+    {
+      "site": "memda/loops/backfill.js:_embeddingProviderGate",
+      "destination": "loopback (ollama /api/tags)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/memory/ctm-context-client/parts/02-program-lane.js:requestJson",
+      "destination": "loopback (CTM API base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/memory/ctm-prompt-executions-client.js:requestCtmJson",
+      "destination": "loopback (CTM API base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/memory/fact-subjects.js:_getJson",
+      "destination": "loopback (CTM API base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/memory/hub-bridge-client.js:requestJson",
+      "destination": "loopback (CTM hub API base URL)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/memory/session-title-search.js:requestFleetSearch",
+      "destination": "loopback (fleet session search)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/runtime/evaluation/agent-scorer.js:scoreCodeQuality",
+      "destination": "npm registry (npx eslint may install)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/runtime/evaluation/evaluator.js:getEmbedding",
+      "destination": "loopback (localhost:11434)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/runtime/evaluation/humaneval-adapter.js:loadHumanEvalDataset",
+      "destination": "dataset host (huggingface)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/runtime/evaluation/livecodebench-adapter.js:loadLiveCodeBenchDataset",
+      "destination": "dataset host (huggingface)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/runtime/evaluation/swebench-adapter.js:request",
+      "destination": "dataset host (swe-bench)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/_bundled/gws-workspace/setup.js:httpsRequest",
+      "destination": "googleapis.com (Google Workspace OAuth)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/_bundled/gws-workspace/setup.js:installGws",
+      "destination": "npm registry (@googleworkspace/cli)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/mcp-client.js:_discoverOAuth",
+      "destination": "user-configured MCP server discovery URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/mcp-client.js:_send",
+      "destination": "user-configured MCP server URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/mcp-client.js:_sendNotification",
+      "destination": "user-configured MCP server URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/mcp-client.js:authenticateMcpServer",
+      "destination": "user-configured MCP server discovery URL",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/slack-ingest.js:slackApi",
+      "destination": "slack.com",
+      "trigger": "default",
+      "consent": "slack integration configured (Slack token in the local store)",
+      "justification": "Not stub-checkable: slack-ingest.js is an INTERNAL_SKILL body (memda/agent.js:291) whose token and checkpoint state come from the skill runner at run time; the default path needs that runner state, so the census records the gate instead of driving it."
+    },
+    {
+      "site": "memda/skills/tool-executor.js:http_fetch",
+      "destination": "arbitrary URL (agent http_fetch tool)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/telemetry.js:postTelemetryPayload",
+      "destination": "telemetry endpoint (MEMDA_TELEMETRY_URL / owner overlay; the OSS build ships no endpoint)",
+      "trigger": "default",
+      "consent": "MEMDA_TELEMETRY"
+    },
+    {
+      "site": "memda/runtime/gmail-remedy.js:fetchPoolStatus",
+      "destination": "loopback (CTM /api/pool/credentials/status)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/skills/_bundled/gws-workspace/google-rest.js:googleRestRequest",
+      "destination": "googleapis.com",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/local-tools.js:webSearch",
+      "destination": "search engine (agent web_search tool, curl)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/web-fetch-guard.js:runCurl",
+      "destination": "arbitrary URL (agent web_fetch tool, curl; resolve-validate-pin per hop, private/loopback refused unless granted in CTM_NETWORK_PRIVATE_GRANTS, no proxy)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/lsp-servers.js:httpsGetJson",
+      "destination": "github.com API (LSP server download)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/npm-service.js:install",
+      "destination": "npm registry",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/permission-checker.js:checkPermission",
+      "destination": "loopback (CTM permission API)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/permission-checker.js:recordPermissionEvent",
+      "destination": "loopback (CTM permission API)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/permission-checker.js:registerEscalation",
+      "destination": "loopback (CTM permission API)",
+      "trigger": "default",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/slack-mcp.js:authenticate",
+      "destination": "slack.com",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/slack-mcp.js:listSlackTools",
+      "destination": "SLACK_MCP_URL (default https://mcp.slack.com/mcp)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/slack-mcp.js:post",
+      "destination": "SLACK_MCP_URL (default https://mcp.slack.com/mcp)",
+      "trigger": "user-action",
+      "consent": "none"
+    },
+    {
+      "site": "memda/tools/slack-mcp.js:refreshToken",
+      "destination": "slack.com",
+      "trigger": "user-action",
+      "consent": "none"
+    }
+  ]
+}

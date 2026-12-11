@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "context": "wake-digest",
+  "sourceFunction": "_applyWakeDigestEvent",
+  "unknownBehavior": "ignore",
+  "replayPolicy": "deferred-digest",
+  "switch": [
+    "session-activity",
+    "session.status",
+    "data-changed",
+    "conversation-content-generation",
+    "conversation-updated",
+    "session-image-refs-updated",
+    "stream-init",
+    "stream-event",
+    "stream-status"
+  ],
+  "module": [
+    "memda-user",
+    "memda-progress",
+    "memda-response",
+    "memda-history",
+    "memda-history-reproject-result",
+    "memda-resume-context-downgraded",
+    "memda-transcript-append",
+    "memda-model",
+    "memda-error"
+  ],
+  "overlap": [],
+  "union": [
+    "conversation-content-generation",
+    "conversation-updated",
+    "data-changed",
+    "memda-error",
+    "memda-history",
+    "memda-history-reproject-result",
+    "memda-model",
+    "memda-progress",
+    "memda-response",
+    "memda-resume-context-downgraded",
+    "memda-transcript-append",
+    "memda-user",
+    "session-activity",
+    "session-image-refs-updated",
+    "session.status",
+    "stream-event",
+    "stream-init",
+    "stream-status"
+  ]
+}

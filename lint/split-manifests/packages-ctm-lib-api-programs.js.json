@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/programs.js",
+  "kind": "cjs",
+  "planSha256": "f15f54242137d7dfd214053e0ba27820ab2d227c788bbd0d4836c7e94f939ec9",
+  "state": "packages/ctm/lib/api/programs/state.js",
+  "files": [
+    "packages/ctm/lib/api/programs.js",
+    "packages/ctm/lib/api/programs/state.js",
+    "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "packages/ctm/lib/api/programs/parts/03-register.js",
+    "packages/ctm/lib/api/programs/init/01.js"
+  ],
+  "names": {
+    "superAgentEnabled": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "grantsEnabled": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "defaultRequestMemdaData": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "defaultLoadCatalogItems": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "catalogItemsToOptions": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "defaultListModelOptions": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "listOptionsFor": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "writeJson": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+    "readBody": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "respond": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "coreHandle": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "programMutate": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "requireRuntimeBearer": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetBoard": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostReport": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "routeStageChange": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "inboxFor": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "applyBoundarySafely": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "programRulings": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostRuling": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostRulingRevoke": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "programGrants": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "readGrantForEvent": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "callerSessionIdOf": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "mintCardNonce": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "claimCardNonce": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "ownerAuthOf": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "readJsonOr400": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "decodeParam": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "grantsDoorOpen": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "routeGrantIssued": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "grantRefusal": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostGrantRequest": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetGrantCheck": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostGrantConsume": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostGrantRevoke": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetGrantCard": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetPendingGrants": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostGrantDecision": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetStaffing": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePutStaffing": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "isLocalRepo": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "localLaneMachine": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "laneMachines": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "laneLaunchDeps": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "laneRefusalStatus": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostLaneCreate": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "opsRefusalStatus": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "programOpsDeps": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "respondOpsRefusal": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handleGetMyBoard": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostProgramStart": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostLaneMessage": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostLaneEnd": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostLaneModel": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "handlePostAdopt": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "batchDoorDeps": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+    "register": "packages/ctm/lib/api/programs/parts/03-register.js",
+    "productionOwnerEvidence": "packages/ctm/lib/api/programs/parts/03-register.js",
+    "configure": "packages/ctm/lib/api/programs/parts/03-register.js",
+    "_handlers": "packages/ctm/lib/api/programs/parts/03-register.js",
+    "setEventRouter": "packages/ctm/lib/api/programs/parts/03-register.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "superAgentEnabled",
+      "originalLine": 138
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "grantsEnabled",
+      "originalLine": 142
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "defaultRequestMemdaData",
+      "originalLine": 148
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "defaultLoadCatalogItems",
+      "originalLine": 181
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "catalogItemsToOptions",
+      "originalLine": 187
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "defaultListModelOptions",
+      "originalLine": 210
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "listOptionsFor",
+      "originalLine": 228
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/01-super-agent.js",
+      "name": "writeJson",
+      "originalLine": 234
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "readBody",
+      "originalLine": 242
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "respond",
+      "originalLine": 259
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "coreHandle",
+      "originalLine": 264
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "programMutate",
+      "originalLine": 276
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "requireRuntimeBearer",
+      "originalLine": 288
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetBoard",
+      "originalLine": 303
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostReport",
+      "originalLine": 322
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "routeStageChange",
+      "originalLine": 392
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "inboxFor",
+      "originalLine": 408
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "applyBoundarySafely",
+      "originalLine": 424
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "programRulings",
+      "originalLine": 436
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostRuling",
+      "originalLine": 445
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostRulingRevoke",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "programGrants",
+      "originalLine": 506
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "readGrantForEvent",
+      "originalLine": 515
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "callerSessionIdOf",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "mintCardNonce",
+      "originalLine": 536
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "claimCardNonce",
+      "originalLine": 547
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "ownerAuthOf",
+      "originalLine": 563
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "readJsonOr400",
+      "originalLine": 582
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "decodeParam",
+      "originalLine": 593
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "grantsDoorOpen",
+      "originalLine": 603
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "routeGrantIssued",
+      "originalLine": 613
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "grantRefusal",
+      "originalLine": 633
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostGrantRequest",
+      "originalLine": 638
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetGrantCheck",
+      "originalLine": 672
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostGrantConsume",
+      "originalLine": 696
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostGrantRevoke",
+      "originalLine": 711
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetGrantCard",
+      "originalLine": 732
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetPendingGrants",
+      "originalLine": 743
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostGrantDecision",
+      "originalLine": 760
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetStaffing",
+      "originalLine": 786
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePutStaffing",
+      "originalLine": 807
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "isLocalRepo",
+      "originalLine": 850
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "localLaneMachine",
+      "originalLine": 875
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "laneMachines",
+      "originalLine": 934
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "laneLaunchDeps",
+      "originalLine": 943
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "laneRefusalStatus",
+      "originalLine": 955
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostLaneCreate",
+      "originalLine": 975
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "opsRefusalStatus",
+      "originalLine": 1035
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "programOpsDeps",
+      "originalLine": 1059
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "respondOpsRefusal",
+      "originalLine": 1085
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handleGetMyBoard",
+      "originalLine": 1089
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostProgramStart",
+      "originalLine": 1110
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostLaneMessage",
+      "originalLine": 1137
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostLaneEnd",
+      "originalLine": 1159
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostLaneModel",
+      "originalLine": 1178
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "handlePostAdopt",
+      "originalLine": 1197
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/02-handle-post.js",
+      "name": "batchDoorDeps",
+      "originalLine": 1363
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "name": "register",
+      "originalLine": 1381
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "name": "productionOwnerEvidence",
+      "originalLine": 1395
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "name": "configure",
+      "originalLine": 1406
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "name": "_handlers",
+      "originalLine": 1489
+    },
+    {
+      "file": "packages/ctm/lib/api/programs/parts/03-register.js",
+      "name": "setEventRouter",
+      "originalLine": 1502
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,346 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/agent-bundle-push.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          40,
+          44
+        ],
+        [
+          44,
+          52
+        ],
+        [
+          52,
+          56
+        ],
+        [
+          56,
+          62
+        ],
+        [
+          99,
+          102
+        ],
+        [
+          164,
+          231
+        ],
+        [
+          231,
+          250
+        ],
+        [
+          250,
+          295
+        ],
+        [
+          295,
+          318
+        ],
+        [
+          318,
+          350
+        ],
+        [
+          350,
+          363
+        ],
+        [
+          363,
+          378
+        ],
+        [
+          378,
+          394
+        ],
+        [
+          394,
+          428
+        ],
+        [
+          435,
+          453
+        ],
+        [
+          453,
+          480
+        ],
+        [
+          480,
+          510
+        ],
+        [
+          510,
+          528
+        ],
+        [
+          528,
+          552
+        ],
+        [
+          552,
+          566
+        ],
+        [
+          566,
+          575
+        ],
+        [
+          575,
+          585
+        ],
+        [
+          603,
+          642
+        ],
+        [
+          642,
+          686
+        ],
+        [
+          686,
+          723
+        ],
+        [
+          723,
+          800
+        ],
+        [
+          800,
+          833
+        ],
+        [
+          833,
+          899
+        ],
+        [
+          899,
+          935
+        ],
+        [
+          935,
+          967
+        ],
+        [
+          967,
+          1018
+        ],
+        [
+          1018,
+          1066
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1110,
+          1157
+        ],
+        [
+          1157,
+          1207
+        ],
+        [
+          1207,
+          1255
+        ],
+        [
+          1255,
+          1332
+        ],
+        [
+          1332,
+          1357
+        ],
+        [
+          1357,
+          1430
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/agent-bundle-push.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "psha256",
+      "id": "01-sha256",
+      "names": [
+        "sha256",
+        "fakeBundle",
+        "afterCapabilities",
+        "fakeFetch",
+        "manifestBodyOf",
+        "haveTreePath",
+        "hasOwn",
+        "sizedBundle",
+        "recordingBuild",
+        "selectingBuild",
+        "passesLegacyPrefixCheck",
+        "respondWithoutCapabilities"
+      ],
+      "ranges": [
+        [
+          62,
+          66
+        ],
+        [
+          66,
+          99
+        ],
+        [
+          102,
+          113
+        ],
+        [
+          113,
+          151
+        ],
+        [
+          151,
+          155
+        ],
+        [
+          155,
+          164
+        ],
+        [
+          428,
+          435
+        ],
+        [
+          585,
+          603
+        ],
+        [
+          1066,
+          1082
+        ],
+        [
+          1082,
+          1097
+        ],
+        [
+          1097,
+          1102
+        ],
+        [
+          1102,
+          1110
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "17de38c8bf91485708fd8e31443f247af021461630281b85adc8014997cd56f2",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "beforeEach",
+      "afterEach",
+      "push",
+      "computeTreeHash",
+      "MACHINE",
+      "HEADERS"
+    ],
+    "kinds": {
+      "CAPABILITIES_PATH": "const",
+      "HEADERS": "const",
+      "MACHINE": "const",
+      "after": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "before": "const",
+      "beforeEach": "const",
+      "computeTreeHash": "const",
+      "crypto": "const",
+      "fs": "const",
+      "os": "const",
+      "path": "const",
+      "push": "const",
+      "test": "const",
+      "tmpRoot": "let"
+    },
+    "mutable": [
+      "tmpRoot"
+    ],
+    "pure": [
+      "assert",
+      "crypto",
+      "fs",
+      "os",
+      "path",
+      "CAPABILITIES_PATH"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

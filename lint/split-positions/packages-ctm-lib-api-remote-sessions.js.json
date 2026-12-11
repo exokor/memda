@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/api/remote-sessions.js",
+  "planSha256": "36b85d45df0a0642870b82d9c4d3610f0a48a95b9e2d31ecd68bfbfc69410162",
+  "files": {
+    "packages/ctm/lib/api/remote-sessions/init/01.js": {
+      "blocks": [
+        {
+          "key": "let:_deps",
+          "lines": 47
+        },
+        {
+          "key": "let:handleInput",
+          "lines": 1
+        },
+        {
+          "key": "const:extractHostImagePathRefs",
+          "lines": 2
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        }
+      ]
+    },
+    "packages/ctm/lib/api/remote-sessions/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_recordPhonePromptImageRefs",
+          "lines": 24
+        },
+        {
+          "key": "fn:configure",
+          "lines": 5
+        },
+        {
+          "key": "fn:handleRemoteApi",
+          "lines": 520
+        },
+        {
+          "key": "fn:_sendRemoteTerminalSubmission",
+          "lines": 270
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        }
+      ]
+    },
+    "packages/ctm/lib/api/remote-sessions/parts/02-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:_selectRemoteTerminalChoiceBody",
+          "lines": 259
+        },
+        {
+          "key": "fn:_observeRemoteSubmission",
+          "lines": 242
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    }
+  }
+}

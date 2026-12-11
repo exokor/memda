@@ -1,0 +1,24 @@
+{
+  "name": "@memda/shared",
+  "version": "0.13.0",
+  "private": true,
+  "description": "Modules shared by CTM and Memda (storage backend, permission/reasoning contracts, network guard).",
+  "scripts": {
+    "lint": "node ../../tools/lint-parallel.js --config lint/lint-chain.json",
+    "test": "node --test --test-force-exit tests/*.test.js storage/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@memda/ctm": "*",
+    "acorn": "^8.15.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exokor/memda.git",
+    "directory": "packages/shared"
+  },
+  "homepage": "https://github.com/exokor/memda#readme",
+  "bugs": {
+    "url": "https://github.com/exokor/memda/issues"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "deepseek",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "DeepSeek V4 (chat + deep thinking)",
+  "entry": "./deepseek.js",
+  "factoryExport": "createDeepseekProvider",
+  "label": "DeepSeek",
+  "defaultModel": "deepseek-v4-flash",
+  "modelPrefixes": ["deepseek-"],
+  "capabilities": {
+    "chat": true,
+    "tools": true,
+    "vision": false,
+    "thinking": true,
+    "streaming": true
+  },
+  "requires": {
+    "envOneOf": ["DEEPSEEK_API_KEY"]
+  }
+}

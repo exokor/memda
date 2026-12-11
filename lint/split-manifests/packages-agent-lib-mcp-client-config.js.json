@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/mcp-client-config.js",
+  "kind": "cjs",
+  "planSha256": "b030d15d7db5b4b599f8d716c3519c1f242af2bef0e0244d47d4b949432bf40b",
+  "state": "packages/agent/lib/mcp-client-config/state.js",
+  "files": [
+    "packages/agent/lib/mcp-client-config.js",
+    "packages/agent/lib/mcp-client-config/state.js",
+    "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+    "packages/agent/lib/mcp-client-config/init/01.js"
+  ],
+  "names": {
+    "_freezeSecondaryIssues": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "_readOwnDataOption": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "_fixedOwnData": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "_boundedSecondaryIssues": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "isClientConfigError": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "configError": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "_readFixedField": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "attributeClient": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "attributionOptions": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "asClient": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+    "defineOwn": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isPlainObject": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "ownKeys": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "hasOwn": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "tomlPathKey": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "deepEqualJson": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "refuse": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_jsoncParser": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_normalizeJsonNode": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "parseJsonDocument": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlParser": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_nodeRange": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlKeySegments": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_decodeTomlNative": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlMakeNode": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlChildContainer": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_insertTomlKeyValue": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_absorbTomlArrayTableEntry": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_insertTomlTable": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_collectTomlItems": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlPathIsUnder": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlNodeExtent": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_computeTomlTableRegion": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "parseTomlDocument": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlNodeValue": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_tomlLazyValue": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "_jsonValueOf": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "parseClientConfig": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "emptyJsonDocumentText": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "applySourceEdits": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isNonNegativeFiniteNumber": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isNonNegativeSafeInteger": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isPositiveSafeInteger": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isLiteralStringList": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isSupportedCodexToolsMap": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isSupportedCodexControl": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isSupportedClaudeControl": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isAbsoluteCommand": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isAbsoluteCwd": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "isLiteralStringMap": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "admitThirdPartyMigrationTuple": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "buildOwnershipManifest": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "creationBoundaryEvidence": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "entryEvidence": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "validateOwnershipManifest": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+    "planEntryRestore": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+    "planValidatedEdit": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+    "entryMatchesEmitted": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "_freezeSecondaryIssues",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "_readOwnDataOption",
+      "originalLine": 115
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "_fixedOwnData",
+      "originalLine": 221
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "_boundedSecondaryIssues",
+      "originalLine": 231
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "isClientConfigError",
+      "originalLine": 246
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "configError",
+      "originalLine": 282
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "_readFixedField",
+      "originalLine": 287
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "attributeClient",
+      "originalLine": 313
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "attributionOptions",
+      "originalLine": 325
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/01-freeze-secondary.js",
+      "name": "asClient",
+      "originalLine": 343
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "defineOwn",
+      "originalLine": 352
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isPlainObject",
+      "originalLine": 368
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "ownKeys",
+      "originalLine": 374
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "hasOwn",
+      "originalLine": 378
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "tomlPathKey",
+      "originalLine": 382
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "deepEqualJson",
+      "originalLine": 390
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "refuse",
+      "originalLine": 406
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_jsoncParser",
+      "originalLine": 430
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_normalizeJsonNode",
+      "originalLine": 435
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "parseJsonDocument",
+      "originalLine": 484
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlParser",
+      "originalLine": 501
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_nodeRange",
+      "originalLine": 529
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlKeySegments",
+      "originalLine": 540
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_decodeTomlNative",
+      "originalLine": 558
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlMakeNode",
+      "originalLine": 597
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlChildContainer",
+      "originalLine": 612
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_insertTomlKeyValue",
+      "originalLine": 630
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_absorbTomlArrayTableEntry",
+      "originalLine": 666
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_insertTomlTable",
+      "originalLine": 681
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_collectTomlItems",
+      "originalLine": 740
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlPathIsUnder",
+      "originalLine": 759
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlNodeExtent",
+      "originalLine": 765
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_computeTomlTableRegion",
+      "originalLine": 791
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "parseTomlDocument",
+      "originalLine": 813
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlNodeValue",
+      "originalLine": 859
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_tomlLazyValue",
+      "originalLine": 876
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "_jsonValueOf",
+      "originalLine": 900
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "parseClientConfig",
+      "originalLine": 1202
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "emptyJsonDocumentText",
+      "originalLine": 1211
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "applySourceEdits",
+      "originalLine": 1217
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isNonNegativeFiniteNumber",
+      "originalLine": 1293
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isNonNegativeSafeInteger",
+      "originalLine": 1297
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isPositiveSafeInteger",
+      "originalLine": 1301
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isLiteralStringList",
+      "originalLine": 1305
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isSupportedCodexToolsMap",
+      "originalLine": 1309
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isSupportedCodexControl",
+      "originalLine": 1327
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isSupportedClaudeControl",
+      "originalLine": 1359
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isAbsoluteCommand",
+      "originalLine": 1370
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isAbsoluteCwd",
+      "originalLine": 1379
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "isLiteralStringMap",
+      "originalLine": 1383
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "admitThirdPartyMigrationTuple",
+      "originalLine": 1389
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "buildOwnershipManifest",
+      "originalLine": 1433
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "creationBoundaryEvidence",
+      "originalLine": 1444
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "entryEvidence",
+      "originalLine": 1488
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/02-is-supported.js",
+      "name": "validateOwnershipManifest",
+      "originalLine": 1535
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+      "name": "planEntryRestore",
+      "originalLine": 1578
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+      "name": "planValidatedEdit",
+      "originalLine": 1632
+    },
+    {
+      "file": "packages/agent/lib/mcp-client-config/parts/03-plan-entry.js",
+      "name": "entryMatchesEmitted",
+      "originalLine": 1646
+    }
+  ],
+  "oversize": []
+}

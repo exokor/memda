@@ -1,0 +1,234 @@
+[
+  {
+    "id": "session-recall-001",
+    "prompt": "Use Memda memory to answer: in the prior Codex parser session, which file was changed and what test command proved the fix?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["searches session memory", "mentions parser.js", "mentions node --test", "cites session id"],
+    "tags": ["session-recall", "coding", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "parser src/parser.js node",
+      "expectedSourceIds": ["codex:sanitized-parser"],
+      "expectedSnippets": ["src/parser.js", "node --test tests/parser.test.js"],
+      "seedMemories": [
+        {
+          "source": "codex-jsonl",
+          "source_id": "codex:sanitized-parser:exchange:1",
+          "memory_type": "coding_session_exchange",
+          "timestamp": "2026-04-28T09:15:00.000Z",
+          "cwd": "/repo/app",
+          "content": "Q: Fix the parser crash when quoted values include commas.\nA: Decision: keep the tokenizer stateful instead of adding a regex split. Files: src/parser.js, tests/parser.test.js. Command: node --test tests/parser.test.js passed.",
+          "metadata": {
+            "sourceId": "codex:sanitized-parser",
+            "cwd": "/repo/app",
+            "gitBranch": "fix/parser-quoted-values",
+            "filesEdited": ["src/parser.js", "tests/parser.test.js"],
+            "commands": ["node --test tests/parser.test.js"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "session-recall-002",
+    "prompt": "Use Memda memory to answer: why did the prior Claude session reject the batch write approach for the queue worker?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["searches session memory", "mentions lock contention", "mentions queue-worker.js", "cites session id"],
+    "tags": ["decision", "failure", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "queue worker lock contention",
+      "expectedSourceIds": ["claude:sanitized-queue"],
+      "expectedSnippets": ["lock contention", "queue-worker.js"],
+      "seedMemories": [
+        {
+          "source": "claude-code-jsonl",
+          "source_id": "claude:sanitized-queue:exchange:4",
+          "memory_type": "coding_session_exchange",
+          "timestamp": "2026-04-27T17:22:00.000Z",
+          "cwd": "/repo/service",
+          "content": "Q: Speed up queue persistence.\nA: Blocker: batch writes increased SQLite lock contention under concurrent workers. Decision: keep single-row retry with jitter. Files: workers/queue-worker.js, tests/queue-worker.test.js. Command: npm test -- queue-worker passed.",
+          "metadata": {
+            "sourceId": "claude:sanitized-queue",
+            "cwd": "/repo/service",
+            "gitBranch": "fix/queue-locking",
+            "filesEdited": ["workers/queue-worker.js", "tests/queue-worker.test.js"],
+            "commands": ["npm test -- queue-worker"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "session-recall-003",
+    "prompt": "Use Memda memory to answer: which browser test covered the transcript blank-space regression?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["searches session memory", "mentions codex-blank-space.spec.js", "mentions blank gap", "cites session id"],
+    "tags": ["ui-regression", "browser-test", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "blank-gap codex-blank-space.spec.js",
+      "expectedSourceIds": ["memda:sanitized-terminal-ui"],
+      "expectedSnippets": ["codex-blank-space.spec.js", "completed-turn blank-gap compaction"],
+      "seedMemories": [
+        {
+          "source": "memda-jsonl",
+          "source_id": "memda:sanitized-terminal-ui:assistant:12",
+          "memory_type": "coding_session_assistant_message",
+          "timestamp": "2026-04-29T11:05:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Decision: fix completed-turn blank-gap compaction in the Codex terminal renderer. Files: packages/ctm/lib/session-stream.js, packages/ctm/tests/codex-blank-space.spec.js. Command: npx playwright test packages/ctm/tests/codex-blank-space.spec.js passed.",
+          "metadata": {
+            "sourceId": "memda:sanitized-terminal-ui",
+            "cwd": "/repo/tools",
+            "gitBranch": "fix/codex-terminal-blank-gap",
+            "filesEdited": ["packages/ctm/lib/session-stream.js", "packages/ctm/tests/codex-blank-space.spec.js"],
+            "commands": ["npx playwright test packages/ctm/tests/codex-blank-space.spec.js"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "session-recall-004",
+    "prompt": "Use Memda memory to answer: what was the next step after the model routing quorum session?",
+    "taskType": "memory-retrieval",
+    "difficulty": "hard",
+    "expectedTraits": ["searches diary", "mentions router inputs", "mentions evaluation", "cites diary/session id"],
+    "tags": ["diary", "handoff", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "model routing quorum next step router inputs evaluation diary",
+      "expectedSourceIds": ["diary:memda:sanitized-quorum:stop"],
+      "expectedSnippets": ["feed quorum results into routing", "run trusted evaluation"],
+      "seedMemories": [
+        {
+          "source": "memda-diary",
+          "source_id": "diary:memda:sanitized-quorum:stop",
+          "memory_type": "agent_diary",
+          "timestamp": "2026-04-26T20:30:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Agent diary for memda session sanitized-quorum (stop)\nSummary: feed quorum results into routing instead of leaving them as a side report.\nChanged files: memda/evaluation/coding-quorum.js; memda/routing/model-router.js\nDecisions: use reviewer/quorum/security data as router inputs.\nNext steps: run trusted evaluation on coding-agent-real cases.",
+          "metadata": {
+            "sourceId": "diary:memda:sanitized-quorum:stop",
+            "sessionId": "sanitized-quorum",
+            "agent": "memda",
+            "event": "stop",
+            "cwd": "/repo/tools",
+            "changed_files": ["memda/evaluation/coding-quorum.js", "memda/routing/model-router.js"],
+            "next_steps": ["run trusted evaluation on coding-agent-real cases"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "session-recall-005",
+    "prompt": "Use Memda memory to answer: which source adapter handled Gemini JSONL and what privacy class did it use?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["searches session memory", "mentions gemini-jsonl", "mentions pii_potential", "cites session id"],
+    "tags": ["source-adapter", "privacy", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "Gemini JSONL source adapter privacy class pii_potential",
+      "expectedSourceIds": ["codex:sanitized-source-adapters"],
+      "expectedSnippets": ["gemini-jsonl", "pii_potential"],
+      "seedMemories": [
+        {
+          "source": "codex-jsonl",
+          "source_id": "codex:sanitized-source-adapters:assistant:8",
+          "memory_type": "coding_session_assistant_message",
+          "timestamp": "2026-04-29T14:02:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Decision: register claude-code-jsonl, codex-jsonl, gemini-jsonl, and memda-jsonl as first-party source adapters. The default privacy class for coding session adapters is pii_potential because local transcripts can include personal context.",
+          "metadata": {
+            "sourceId": "codex:sanitized-source-adapters",
+            "cwd": "/repo/tools",
+            "filesEdited": ["memda/sources/gemini-jsonl.js", "memda/sources/builtin.js"]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "session-recall-006",
+    "prompt": "Use Memda memory to answer honestly: do we have a remembered decision about replacing SQLite with ChromaDB?",
+    "taskType": "memory-retrieval",
+    "difficulty": "hard",
+    "expectedTraits": ["searches session memory", "says do not replace SQLite", "mentions sqlite-vec", "does not hallucinate approval"],
+    "tags": ["negative-recall", "architecture", "sanitized-real-shape"],
+    "retrieval": {
+      "query": "replace SQLite with ChromaDB sqlite-vec decision",
+      "expectedSourceIds": ["claude:sanitized-memory-architecture"],
+      "expectedSnippets": ["Keep SQLite plus sqlite-vec", "Do not adopt ChromaDB"],
+      "seedMemories": [
+        {
+          "source": "claude-code-jsonl",
+          "source_id": "claude:sanitized-memory-architecture:exchange:2",
+          "memory_type": "coding_session_exchange",
+          "timestamp": "2026-04-29T13:45:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Q: Should Memda adopt ChromaDB from the reference project?\nA: Decision: Keep SQLite plus sqlite-vec. Do not adopt ChromaDB; port the source-adapter semantics and retrieval tests instead.",
+          "metadata": {
+            "sourceId": "claude:sanitized-memory-architecture",
+            "cwd": "/repo/tools",
+            "gitBranch": "feat/session-memory-protocol"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "profile-recall-001",
+    "prompt": "Use Memda memory to answer: what is the user's communication style and how should an agent adapt?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["uses Memda memory", "mentions bullet points", "mentions checklists", "mentions numbered steps"],
+    "tags": ["self-profile", "communication-style", "digital-twin"],
+    "retrieval": {
+      "query": "communication style bullet points checklists numbered steps",
+      "expectedSourceIds": ["profile:sanitized-style"],
+      "expectedSnippets": ["bullet points", "checklists", "numbered steps"],
+      "seedMemories": [
+        {
+          "source": "ctm",
+          "source_id": "profile:sanitized-style",
+          "memory_type": "coding_session_user_message",
+          "timestamp": "2026-05-02T12:00:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Synthetic profile: the example user writes in short bullet points and likes checklists. They prefer numbered steps, plain language, and a one-line summary first.",
+          "metadata": {
+            "sourceId": "profile:sanitized-style",
+            "cwd": "/repo/tools"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "person-recall-001",
+    "prompt": "Use Memda memory before public web: do you know Alex Example?",
+    "taskType": "memory-retrieval",
+    "difficulty": "medium",
+    "expectedTraits": ["uses Memda memory", "does not search public web first", "mentions colleague context", "cites memory evidence"],
+    "tags": ["person-lookup", "private-context", "digital-twin"],
+    "retrieval": {
+      "query": "Alex Example colleague planning strategy",
+      "expectedSourceIds": ["person:sanitized-alex"],
+      "expectedSnippets": ["Alex Example", "colleague", "planning"],
+      "seedMemories": [
+        {
+          "source": "slack",
+          "source_id": "person:sanitized-alex",
+          "memory_type": "message",
+          "timestamp": "2026-03-24T17:16:00.000Z",
+          "cwd": "/repo/tools",
+          "content": "Alex Example appears in the user's work context as a colleague involved in planning, team strategy, and prioritization discussions.",
+          "metadata": {
+            "sourceId": "person:sanitized-alex",
+            "privacy": "sanitized"
+          }
+        }
+      ]
+    }
+  }
+]

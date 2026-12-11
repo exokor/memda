@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "entry": "tests-integration/test-resource-scheduler.test.js",
+  "kind": "node-test-shared",
+  "planSha256": "b7fbc8a2d783cde63fd3c638121c54d7ffd623d7409203f5af363437c38d11da",
+  "state": "tests-integration/test-resource-scheduler.test/state.js",
+  "files": [
+    "tests-integration/test-resource-scheduler.test.js",
+    "tests-integration/test-resource-scheduler.test/state.js",
+    "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "tests-integration/test-resource-scheduler.test/init/01.js",
+    "tests-integration/test-resource-scheduler.test/init/02.js",
+    "tests-integration/test-resource-scheduler.test/init/03.js"
+  ],
+  "names": {
+    "makeFakeBroker": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "exitContractChildSource": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "runExitContractChild": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "parseChildObservation": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "closedReaderLauncherChildSource": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "runClosedReaderLauncherChild": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "nodeSqlite": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "nativeGuardApi": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "projectSnapshot": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "projectTeardown": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "releaseFaults": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "makeLogicalPool": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "openSqlite": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "createProtocolAnchor": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "readProtocolRows": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "statIdentityOf": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "beginImmediateSucceeds": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "findAnchors": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "attempt": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "sqliteRefusal": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "applyObservationFault": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "readNativeTransaction": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "faultyGuardDatabaseFactory": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+    "recordingFs": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "logicalGuardHolderChildSource": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "runLogicalGuardHolderChild": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "logicalOwnerExitChildSource": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "runLogicalOwnerExitChild": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "logicalOwnerLoanExitChildSource": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "runLogicalOwnerLoanExitChild": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "schedulerReleaseExitChildSource": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "runSchedulerReleaseExitChild": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "requireReleaseExitObservation": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "schedulerExitReentryChildSource": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+    "runExitReentryChild": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js"
+  },
+  "splices": [
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "makeFakeBroker",
+      "originalLine": 69
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "exitContractChildSource",
+      "originalLine": 290
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "runExitContractChild",
+      "originalLine": 381
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "parseChildObservation",
+      "originalLine": 420
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "closedReaderLauncherChildSource",
+      "originalLine": 564
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "runClosedReaderLauncherChild",
+      "originalLine": 629
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "nodeSqlite",
+      "originalLine": 717
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "nativeGuardApi",
+      "originalLine": 721
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "projectSnapshot",
+      "originalLine": 732
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "projectTeardown",
+      "originalLine": 738
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "releaseFaults",
+      "originalLine": 742
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "makeLogicalPool",
+      "originalLine": 759
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "openSqlite",
+      "originalLine": 788
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "createProtocolAnchor",
+      "originalLine": 793
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "readProtocolRows",
+      "originalLine": 806
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "statIdentityOf",
+      "originalLine": 814
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "beginImmediateSucceeds",
+      "originalLine": 824
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "findAnchors",
+      "originalLine": 835
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "attempt",
+      "originalLine": 848
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "sqliteRefusal",
+      "originalLine": 852
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "applyObservationFault",
+      "originalLine": 859
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "readNativeTransaction",
+      "originalLine": 874
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/01-make-fake.js",
+      "name": "faultyGuardDatabaseFactory",
+      "originalLine": 880
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "recordingFs",
+      "originalLine": 949
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "logicalGuardHolderChildSource",
+      "originalLine": 974
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "runLogicalGuardHolderChild",
+      "originalLine": 992
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "logicalOwnerExitChildSource",
+      "originalLine": 2215
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "runLogicalOwnerExitChild",
+      "originalLine": 2309
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "logicalOwnerLoanExitChildSource",
+      "originalLine": 2382
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "runLogicalOwnerLoanExitChild",
+      "originalLine": 2511
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "schedulerReleaseExitChildSource",
+      "originalLine": 2645
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "runSchedulerReleaseExitChild",
+      "originalLine": 2816
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "requireReleaseExitObservation",
+      "originalLine": 2854
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "schedulerExitReentryChildSource",
+      "originalLine": 3040
+    },
+    {
+      "file": "tests-integration/test-resource-scheduler.test/parts/02-run-logical.js",
+      "name": "runExitReentryChild",
+      "originalLine": 3122
+    }
+  ],
+  "oversize": []
+}

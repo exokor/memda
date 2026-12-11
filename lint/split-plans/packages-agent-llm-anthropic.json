@@ -1,0 +1,225 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/anthropic.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          83,
+          89
+        ],
+        [
+          337,
+          343
+        ],
+        [
+          805,
+          815
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/anthropic",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "portkeyMessages",
+      "id": "01-portkey-messages",
+      "names": [
+        "buildClientOptsFromEnv",
+        "reasoningCaptureEnabled",
+        "portkeyMessagesUrl",
+        "portkeyMessagesHeaders",
+        "normalizeAnthropicUsage",
+        "markCompatibilityRepairAttempted",
+        "captureAnthropicProviderResponse",
+        "parseAnthropicSse",
+        "normalizeAnthropicStream"
+      ],
+      "ranges": [
+        [
+          19,
+          83
+        ],
+        [
+          89,
+          93
+        ],
+        [
+          93,
+          99
+        ],
+        [
+          99,
+          115
+        ],
+        [
+          115,
+          126
+        ],
+        [
+          126,
+          136
+        ],
+        [
+          136,
+          153
+        ],
+        [
+          153,
+          182
+        ],
+        [
+          182,
+          337
+        ]
+      ]
+    },
+    {
+      "alias": "createAnthropic",
+      "id": "02-create-anthropic",
+      "names": [
+        "_stripCacheControl",
+        "_blockSupportsCacheControl",
+        "applyAnthropicPromptCaching",
+        "_prettyAnthropicName",
+        "createAnthropicProvider",
+        "createAnthropicFromEnv"
+      ],
+      "ranges": [
+        [
+          343,
+          351
+        ],
+        [
+          351,
+          359
+        ],
+        [
+          359,
+          428
+        ],
+        [
+          428,
+          445
+        ],
+        [
+          445,
+          789
+        ],
+        [
+          789,
+          805
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "aa5c99593c5e8772d438df4f4c186bcec7e9bf87a2924e01629bc0d708c31a8d",
+  "state": {
+    "bound": [
+      "fetchWithRetry",
+      "filterToSupportedModels",
+      "supportedModelsForProvider",
+      "isPortkeyProviderConfig",
+      "portkeyUsageMetadataHeader",
+      "getUsageContext",
+      "isAllowlistedAnthropicSamplingCompatibilityError",
+      "stripAnthropicUnsupportedParams",
+      "providerReasoningParams",
+      "guardProviderFactory",
+      "captureReplayArtifact",
+      "createAnthropicToolNameCodec",
+      "annotateProviderToolOrdinal",
+      "assertWireToolNames",
+      "MODELS",
+      "EPHEMERAL"
+    ],
+    "kinds": {
+      "Anthropic": "const",
+      "EPHEMERAL": "const",
+      "MODELS": "const",
+      "annotateProviderToolOrdinal": "const",
+      "assertWireToolNames": "const",
+      "captureReplayArtifact": "const",
+      "createAnthropicToolNameCodec": "const",
+      "fetchWithRetry": "const",
+      "filterToSupportedModels": "const",
+      "getUsageContext": "const",
+      "guardProviderFactory": "const",
+      "isAllowlistedAnthropicSamplingCompatibilityError": "const",
+      "isPortkeyProviderConfig": "const",
+      "portkeyUsageMetadataHeader": "const",
+      "providerReasoningParams": "const",
+      "stripAnthropicUnsupportedParams": "const",
+      "supportedModelsForProvider": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "Anthropic"
+    ]
+  },
+  "target": 652,
+  "version": 1
+}

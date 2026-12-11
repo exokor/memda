@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/slack-web.js",
+  "kind": "cjs",
+  "planSha256": "25dff0b1faa555088dc8d13d5285cc0c57c75449515358d2269e5fd128630f8a",
+  "state": "packages/agent/lib/slack-web/state.js",
+  "files": [
+    "packages/agent/lib/slack-web.js",
+    "packages/agent/lib/slack-web/state.js",
+    "packages/agent/lib/slack-web/parts/01-functions.js",
+    "packages/agent/lib/slack-web/init/01.js"
+  ],
+  "names": {
+    "teamIdCacheNow": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "teamIdFingerprint": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "getCachedTeamId": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "cacheTeamId": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "resolveTeamId": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "resetTeamIdCacheForTests": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "getTeamIdCacheStatsForTests": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "redactSlackCredentials": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "escapeRegExp": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "sanitizedSlackError": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "resolveToken": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "slackWebApi": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "storedTeamIdForToken": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "slackReadError": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "readSlackPermalink": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "stripMessageContext": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "refreshDmAliasMap": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "resolveDmChannelForUser": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "makeDmResolver": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "fetchMessageByRef": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "fetchMessageByPermalink": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "fetchThreadByPermalink": "packages/agent/lib/slack-web/parts/01-functions.js",
+    "getPermalink": "packages/agent/lib/slack-web/parts/01-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "teamIdCacheNow",
+      "originalLine": 40
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "teamIdFingerprint",
+      "originalLine": 44
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "getCachedTeamId",
+      "originalLine": 48
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "cacheTeamId",
+      "originalLine": 61
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "resolveTeamId",
+      "originalLine": 72
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "resetTeamIdCacheForTests",
+      "originalLine": 93
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "getTeamIdCacheStatsForTests",
+      "originalLine": 98
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "redactSlackCredentials",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "escapeRegExp",
+      "originalLine": 117
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "sanitizedSlackError",
+      "originalLine": 121
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "resolveToken",
+      "originalLine": 127
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "slackWebApi",
+      "originalLine": 136
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "storedTeamIdForToken",
+      "originalLine": 234
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "slackReadError",
+      "originalLine": 244
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "readSlackPermalink",
+      "originalLine": 264
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "stripMessageContext",
+      "originalLine": 285
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "refreshDmAliasMap",
+      "originalLine": 298
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "resolveDmChannelForUser",
+      "originalLine": 319
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "makeDmResolver",
+      "originalLine": 343
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "fetchMessageByRef",
+      "originalLine": 348
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "fetchMessageByPermalink",
+      "originalLine": 367
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "fetchThreadByPermalink",
+      "originalLine": 375
+    },
+    {
+      "file": "packages/agent/lib/slack-web/parts/01-functions.js",
+      "name": "getPermalink",
+      "originalLine": 384
+    }
+  ],
+  "oversize": []
+}

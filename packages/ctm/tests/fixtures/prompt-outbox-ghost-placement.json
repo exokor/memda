@@ -1,0 +1,18 @@
+{
+  "sessionId": "sess-outbox-fixture",
+  "outbox": {
+    "clientMessageId": "umsg-ghost-1743",
+    "state": "failed",
+    "stateReason": "read_only_mirror",
+    "createdAt": "2026-03-11T17:43:00-07:00",
+    "text": "draft a short summary of the sample notes and list anything unusual"
+  },
+  "durableRows": [
+    { "messageIndex": 47, "role": "user", "uuid": "umsg-95c10766-3622-fixture", "timestamp": "2026-03-11T09:46:35-07:00", "content": "draft a short summary of the sample notes and list anything unusual" },
+    { "messageIndex": 50, "role": "assistant", "uuid": "e0d184f4-e967-fixture", "timestamp": "2026-03-11T09:47:21-07:00", "content": "Re-read the sample notes this turn" },
+    { "messageIndex": 51, "role": "user", "uuid": "umsg-448cbafc-d87e-fixture", "timestamp": "2026-03-11T20:42:32-07:00", "content": "draft a short summary of the sample notes and list anything unusual" },
+    { "messageIndex": 54, "role": "assistant", "uuid": "a2e61236-e480-fixture", "timestamp": "2026-03-11T20:43:23-07:00", "content": "Re-ran the sample check this turn" },
+    { "messageIndex": 55, "role": "user", "uuid": "umsg-4c3c31b6-0963-fixture", "timestamp": "2026-03-11T21:30:40-07:00", "content": "draft a short summary of the sample notes and list anything unusual" },
+    { "messageIndex": 58, "role": "assistant", "uuid": "228a955d-702f-fixture", "timestamp": "2026-03-11T21:32:20-07:00", "content": "Re-opened the sample notes this turn" }
+  ]
+}

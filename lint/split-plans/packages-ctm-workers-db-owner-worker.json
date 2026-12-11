@@ -1,0 +1,801 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/workers/db-owner-worker.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          39,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          48
+        ],
+        [
+          48,
+          50
+        ],
+        [
+          50,
+          51
+        ],
+        [
+          51,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          59
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          63
+        ],
+        [
+          63,
+          66
+        ],
+        [
+          66,
+          73
+        ],
+        [
+          73,
+          76
+        ],
+        [
+          76,
+          79
+        ],
+        [
+          79,
+          118
+        ],
+        [
+          118,
+          119
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          120,
+          121
+        ],
+        [
+          121,
+          122
+        ],
+        [
+          122,
+          132
+        ],
+        [
+          165,
+          168
+        ],
+        [
+          168,
+          174
+        ],
+        [
+          174,
+          179
+        ],
+        [
+          189,
+          191
+        ],
+        [
+          191,
+          192
+        ],
+        [
+          192,
+          193
+        ],
+        [
+          193,
+          194
+        ],
+        [
+          194,
+          195
+        ],
+        [
+          195,
+          196
+        ],
+        [
+          196,
+          197
+        ],
+        [
+          197,
+          198
+        ],
+        [
+          198,
+          199
+        ],
+        [
+          199,
+          200
+        ],
+        [
+          200,
+          201
+        ],
+        [
+          201,
+          202
+        ],
+        [
+          202,
+          203
+        ],
+        [
+          203,
+          204
+        ],
+        [
+          204,
+          205
+        ],
+        [
+          205,
+          206
+        ],
+        [
+          206,
+          207
+        ],
+        [
+          207,
+          208
+        ],
+        [
+          208,
+          209
+        ],
+        [
+          209,
+          210
+        ],
+        [
+          210,
+          214
+        ],
+        [
+          214,
+          215
+        ],
+        [
+          215,
+          216
+        ],
+        [
+          216,
+          217
+        ],
+        [
+          217,
+          228
+        ],
+        [
+          228,
+          234
+        ],
+        [
+          234,
+          235
+        ],
+        [
+          235,
+          242
+        ],
+        [
+          242,
+          243
+        ],
+        [
+          243,
+          244
+        ],
+        [
+          244,
+          245
+        ],
+        [
+          245,
+          273
+        ],
+        [
+          444,
+          446
+        ],
+        [
+          450,
+          452
+        ],
+        [
+          456,
+          458
+        ],
+        [
+          462,
+          464
+        ],
+        [
+          468,
+          470
+        ],
+        [
+          474,
+          476
+        ],
+        [
+          485,
+          487
+        ],
+        [
+          497,
+          505
+        ],
+        [
+          1718,
+          1731
+        ],
+        [
+          1784,
+          1789
+        ],
+        [
+          2057,
+          2086
+        ],
+        [
+          2086,
+          2088
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/workers/db-owner-worker",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 112 alone holds 1133 lines, more than the part budget 950"
+  ],
+  "parts": [
+    {
+      "alias": "sampleIngest",
+      "id": "01-sample-ingest",
+      "names": [
+        "_sampleIngestAdmission",
+        "_urgentRequestPending",
+        "_interactiveRequestPending",
+        "_capStackFrames",
+        "_wedgeDir",
+        "_writeWedgeDump",
+        "_startWedgeProfile",
+        "_payloadHint",
+        "_serializeError",
+        "_argsSummary",
+        "_withAsyncDeadline",
+        "_status",
+        "_postStatus",
+        "_ensureReady",
+        "_apiPrompts",
+        "_promptHarvest",
+        "_sessionIntegrity",
+        "_transcriptStore",
+        "_sessionUtils",
+        "_sessionHistory",
+        "_persistMemdaProjectionManifest",
+        "_stripTerminalReplies",
+        "_numberOption",
+        "_backgroundTranscriptOptions",
+        "_statJsonlCandidate",
+        "_agentSessionFileInfoForRestore",
+        "_taskCancelled",
+        "_assertTaskLive"
+      ],
+      "ranges": [
+        [
+          132,
+          156
+        ],
+        [
+          156,
+          160
+        ],
+        [
+          160,
+          165
+        ],
+        [
+          179,
+          189
+        ],
+        [
+          273,
+          279
+        ],
+        [
+          279,
+          311
+        ],
+        [
+          311,
+          342
+        ],
+        [
+          342,
+          351
+        ],
+        [
+          351,
+          361
+        ],
+        [
+          361,
+          373
+        ],
+        [
+          373,
+          390
+        ],
+        [
+          390,
+          436
+        ],
+        [
+          436,
+          440
+        ],
+        [
+          440,
+          444
+        ],
+        [
+          446,
+          450
+        ],
+        [
+          452,
+          456
+        ],
+        [
+          458,
+          462
+        ],
+        [
+          464,
+          468
+        ],
+        [
+          470,
+          474
+        ],
+        [
+          476,
+          480
+        ],
+        [
+          480,
+          485
+        ],
+        [
+          487,
+          491
+        ],
+        [
+          491,
+          497
+        ],
+        [
+          505,
+          518
+        ],
+        [
+          518,
+          537
+        ],
+        [
+          537,
+          571
+        ],
+        [
+          571,
+          578
+        ],
+        [
+          578,
+          586
+        ]
+      ]
+    },
+    {
+      "alias": "runOp",
+      "id": "02-run-op",
+      "names": [
+        "_runOp"
+      ],
+      "ranges": [
+        [
+          586,
+          1718
+        ]
+      ]
+    },
+    {
+      "alias": "rowCursor",
+      "id": "03-row-cursor",
+      "names": [
+        "_rowCursorSourceIds",
+        "_runOpWithCursorPublication",
+        "_schedulePump",
+        "_pump",
+        "_enqueue",
+        "_postCancelledResponse",
+        "_cancel",
+        "_close",
+        "_boot"
+      ],
+      "ranges": [
+        [
+          1731,
+          1760
+        ],
+        [
+          1760,
+          1784
+        ],
+        [
+          1789,
+          1790
+        ],
+        [
+          1790,
+          1954
+        ],
+        [
+          1954,
+          2002
+        ],
+        [
+          2002,
+          2014
+        ],
+        [
+          2014,
+          2022
+        ],
+        [
+          2022,
+          2033
+        ],
+        [
+          2033,
+          2057
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a1544159925531eaa135551142276e6fd8431fa9dd3453382d3daae26ba6ce73",
+  "state": {
+    "bound": [
+      "parentPort",
+      "workerData",
+      "retireStartupTask",
+      "readMediaStoreRegistryOperation",
+      "serializeCleanupError",
+      "retryOnWriteLockBusy",
+      "isRetryableDbOwnerWriteError",
+      "createErrorSink",
+      "DbOwnerTaskQueue",
+      "DB_OWNER_OPS",
+      "getDbOwnerOpDeclaration",
+      "getDbOwnerDispatchDeclaration",
+      "getDbOwnerBudgetMs",
+      "assertDbOwnerOpDispatch",
+      "getAdmissionDispatchDecision",
+      "rowCursorRegistry",
+      "reapStubAgentRows",
+      "decodeTransferPayload",
+      "liveDecoderCount",
+      "runWithAsyncDeadline",
+      "createDbOwnerHeartbeat",
+      "opIdForName",
+      "createFailureRollup",
+      "createDbOwnerOpQuarantine",
+      "sourceKeyForDbOwnerPayload",
+      "createWorkSignal",
+      "shouldYieldToPending",
+      "createIngestAdmissionController",
+      "createIngestAdmissionSignal",
+      "createHardTierWalRepairController",
+      "PROJECTION_AUTHORITY",
+      "commitProviderAppend",
+      "memdaLineageGroup",
+      "DB_OWNER_PAYLOAD_LIMITS",
+      "boundedPayloadArray",
+      "db",
+      "memdaTranscript",
+      "deriveClaudeTranscriptPath",
+      "verifyClaudeTranscriptAt",
+      "persistModelSelectionBatch",
+      "errorSink",
+      "workSignal",
+      "ingestAdmissionSignal",
+      "dbOwnerHeartbeat",
+      "ingestAdmission",
+      "ADMISSION_BOOT_EXEMPT_ENABLED",
+      "hardTierWalRepair",
+      "INGEST_ADMISSION_OPS",
+      "observeLowDispatch",
+      "WRITE_LOCK_RETRIES",
+      "_writeLockRetryRollup",
+      "QUARANTINE_COOLDOWN_MS",
+      "opQuarantine",
+      "AUTO_RECYCLE",
+      "AUTO_RECYCLE_AFTER",
+      "queue",
+      "admissionSampler",
+      "SLOW_OP_WARN_MS",
+      "WEDGE_WARN_MS",
+      "WEDGE_PROFILE_MS",
+      "WATCHDOG_FLOOR_MS",
+      "CATCH_UP_TRANSCRIPT_SLICE_MS",
+      "ROW_CURSOR_PUBLISHING_OPS"
+    ],
+    "kinds": {
+      "ADMISSION_BOOT_EXEMPT_ENABLED": "const",
+      "AUTO_RECYCLE": "const",
+      "AUTO_RECYCLE_AFTER": "const",
+      "CATCH_UP_TRANSCRIPT_SLICE_MS": "const",
+      "DB_OWNER_OPS": "const",
+      "DB_OWNER_PAYLOAD_LIMITS": "const",
+      "DbOwnerTaskQueue": "const",
+      "INGEST_ADMISSION_OPS": "const",
+      "PROJECTION_AUTHORITY": "const",
+      "QUARANTINE_COOLDOWN_MS": "const",
+      "ROW_CURSOR_PUBLISHING_OPS": "const",
+      "SLOW_OP_WARN_MS": "const",
+      "WATCHDOG_FLOOR_MS": "const",
+      "WEDGE_PROFILE_MS": "const",
+      "WEDGE_WARN_MS": "const",
+      "WRITE_LOCK_RETRIES": "const",
+      "_pumpScheduled": "let",
+      "_writeLockRetryRollup": "const",
+      "active": "let",
+      "activeBudgetLogged": "let",
+      "activeDecl": "let",
+      "activeHint": "let",
+      "activeSince": "let",
+      "activeTask": "let",
+      "activeWedgeDumped": "let",
+      "admissionRetryTimer": "let",
+      "admissionSampler": "const",
+      "apiPrompts": "let",
+      "assertDbOwnerOpDispatch": "const",
+      "boundedPayloadArray": "const",
+      "closing": "let",
+      "commitProviderAppend": "const",
+      "completed": "let",
+      "consecutiveHeadDeadlines": "let",
+      "createDbOwnerHeartbeat": "const",
+      "createDbOwnerOpQuarantine": "const",
+      "createErrorSink": "const",
+      "createFailureRollup": "const",
+      "createHardTierWalRepairController": "const",
+      "createIngestAdmissionController": "const",
+      "createIngestAdmissionSignal": "const",
+      "createWorkSignal": "const",
+      "db": "const",
+      "dbOwnerHeartbeat": "const",
+      "deadlineCount": "let",
+      "decodeTransferPayload": "const",
+      "deriveClaudeTranscriptPath": "const",
+      "enqueued": "let",
+      "errorSink": "const",
+      "failed": "let",
+      "fs": "const",
+      "ftsDebtStatus": "let",
+      "getAdmissionDispatchDecision": "const",
+      "getDbOwnerBudgetMs": "const",
+      "getDbOwnerDispatchDeclaration": "const",
+      "getDbOwnerOpDeclaration": "const",
+      "hardTierWalRepair": "const",
+      "ingestAdmission": "const",
+      "ingestAdmissionSignal": "const",
+      "isRetryableDbOwnerWriteError": "const",
+      "isolationRecycleCount": "let",
+      "lastAdmissionLogKey": "let",
+      "lastWalBytes": "let",
+      "lastWalSampleAt": "let",
+      "liveDecoderCount": "const",
+      "observeLowDispatch": "const",
+      "opIdForName": "const",
+      "opQuarantine": "const",
+      "parentPort": "const",
+      "persistModelSelectionBatch": "const",
+      "promptHarvest": "let",
+      "queue": "const",
+      "queueFull": "let",
+      "queueFullHigh": "let",
+      "queueFullLow": "let",
+      "queueFullUrgent": "let",
+      "readMediaStoreRegistryOperation": "const",
+      "ready": "let",
+      "reapStubAgentRows": "const",
+      "retireStartupTask": "const",
+      "retryOnWriteLockBusy": "const",
+      "rowCursorRegistry": "const",
+      "runWithAsyncDeadline": "const",
+      "serializeCleanupError": "const",
+      "sessionHistory": "let",
+      "sessionIntegrity": "let",
+      "sessionUtils": "let",
+      "shouldYieldToPending": "const",
+      "sourceKeyForDbOwnerPayload": "const",
+      "stripTerminalReplies": "let",
+      "transcriptStore": "let",
+      "verifyClaudeTranscriptAt": "const",
+      "memdaLineageGroup": "const",
+      "memdaTranscript": "const",
+      "workSignal": "const",
+      "workerData": "const"
+    },
+    "mutable": [
+      "lastWalSampleAt",
+      "lastWalBytes",
+      "admissionRetryTimer",
+      "lastAdmissionLogKey",
+      "ready",
+      "closing",
+      "active",
+      "activeTask",
+      "activeSince",
+      "activeHint",
+      "activeDecl",
+      "activeWedgeDumped",
+      "activeBudgetLogged",
+      "enqueued",
+      "completed",
+      "failed",
+      "queueFull",
+      "queueFullUrgent",
+      "queueFullHigh",
+      "queueFullLow",
+      "deadlineCount",
+      "consecutiveHeadDeadlines",
+      "isolationRecycleCount",
+      "ftsDebtStatus",
+      "apiPrompts",
+      "promptHarvest",
+      "sessionIntegrity",
+      "transcriptStore",
+      "sessionUtils",
+      "sessionHistory",
+      "stripTerminalReplies",
+      "_pumpScheduled"
+    ],
+    "pure": [
+      "fs"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

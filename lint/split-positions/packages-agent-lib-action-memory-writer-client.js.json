@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/action-memory-writer-client.js",
+  "planSha256": "fa440322c31b6470d152f7122e3ce2ba25adcc92654ee59a9a9ec47478e84025",
+  "files": {
+    "packages/agent/lib/action-memory-writer-client/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:fork",
+          "lines": 4
+        },
+        {
+          "key": "const:defaultActionMemoryArtifactsDir,defaultActionMemoryDbPath",
+          "lines": 1
+        },
+        {
+          "key": "const:redactPositionalSecretArray,redactSecretText",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_WORKER_PATH",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_MAX_IPC_BYTES",
+          "lines": 2
+        },
+        {
+          "key": "const:MAX_LIVE_ENTRY_BYTES",
+          "lines": 4
+        },
+        {
+          "key": "const:MAX_STRING_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:MAX_PATCH_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:OWNER_ENV_KEYS",
+          "lines": 6
+        },
+        {
+          "key": "const:SAFE_INPUT_KEYS",
+          "lines": 11
+        },
+        {
+          "key": "const:SAFE_CONTEXT_KEYS",
+          "lines": 7
+        },
+        {
+          "key": "const:SAFE_CONTEXT_METADATA_KEYS",
+          "lines": 1
+        },
+        {
+          "key": "let:sharedActionMemoryWriterClient",
+          "lines": 2
+        },
+        {
+          "key": "let:sharedActionMemoryWriterClosePromise",
+          "lines": 1
+        },
+        {
+          "key": "assign:ActionMemoryWriterClient",
+          "lines": 335
+        },
+        {
+          "key": "assign:ActionMemoryOwnerStore",
+          "lines": 18
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 11
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 2,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 8
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 10,
+          "di": 5,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 11,
+          "di": 6,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 14
+        },
+        {
+          "kind": "drop",
+          "ri": 15,
+          "di": 7,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 8,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 17,
+          "di": 9,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 21
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 10,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 27
+        }
+      ]
+    },
+    "packages/agent/lib/action-memory-writer-client/parts/01-finite-int.js": {
+      "blocks": [
+        {
+          "key": "fn:finiteInt",
+          "lines": 5
+        },
+        {
+          "key": "fn:truncateUtf8",
+          "lines": 14
+        },
+        {
+          "key": "fn:redactString",
+          "lines": 4
+        },
+        {
+          "key": "fn:isSensitiveKey",
+          "lines": 8
+        },
+        {
+          "key": "fn:sanitizeValue",
+          "lines": 25
+        },
+        {
+          "key": "fn:allowlistedObject",
+          "lines": 17
+        },
+        {
+          "key": "fn:normalizeOutcome",
+          "lines": 22
+        },
+        {
+          "key": "fn:buildLiveActionMemoryEntry",
+          "lines": 79
+        },
+        {
+          "key": "fn:buildWorkerEnv",
+          "lines": 17
+        },
+        {
+          "key": "fn:killChild",
+          "lines": 5
+        },
+        {
+          "key": "fn:killAndWaitForExit",
+          "lines": 16
+        },
+        {
+          "key": "fn:getSharedActionMemoryWriterClient",
+          "lines": 4
+        },
+        {
+          "key": "fn:setSharedActionMemoryWriterClient",
+          "lines": 11
+        },
+        {
+          "key": "fn:closeSharedActionMemoryWriterClient",
+          "lines": 13
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        }
+      ]
+    }
+  }
+}

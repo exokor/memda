@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Sign in to CTM</title>
+  <link rel="stylesheet" href="/css/owner-login.css?v=__CTM_ASSET_EPOCH__">
+  <script src="/js/owner-login.js?v=__CTM_ASSET_EPOCH__" defer></script>
+</head>
+<body>
+  <main class="owner-card" aria-labelledby="page-title">
+    <a class="brand" href="/" aria-label="CTM home"><span class="brand-mark" aria-hidden="true">C</span><span>CTM</span></a>
+    <p class="eyebrow">Private desktop access</p>
+    <h1 id="page-title">Sign in to CTM</h1>
+    <p class="intro">Use the Microsoft account approved for this CTM host.</p>
+
+    <div id="owner-login-status" class="status" role="status" aria-live="polite">
+      Checking owner sign-in availability…
+    </div>
+
+    <button id="owner-sign-in" class="primary-button" type="button" disabled>
+      Continue with Microsoft
+    </button>
+    <button id="owner-retry" class="secondary-button" type="button" hidden>Check again</button>
+    <p class="privacy-note">CTM keeps the browser session in a secure, HTTP-only cookie. Your sign-in details are not shown here.</p>
+  </main>
+</body>
+</html>

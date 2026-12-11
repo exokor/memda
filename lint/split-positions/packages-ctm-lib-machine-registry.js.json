@@ -1,0 +1,847 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/machine-registry.js",
+  "planSha256": "5930c7b67282dad50ad29cfadfc865783bd97cf1cc778417d3e34777bd202162",
+  "files": {
+    "packages/ctm/lib/machine-registry/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:dispatchOwnerMutation",
+          "lines": 24
+        },
+        {
+          "key": "const:createErrorSink",
+          "lines": 1
+        },
+        {
+          "key": "const:registryChangeListeners",
+          "lines": 1
+        },
+        {
+          "key": "const:resolveAmbientTargetIds,isAmbientTargetAllowed",
+          "lines": 2
+        },
+        {
+          "key": "const:healthTransitions,recordHealthTransition",
+          "lines": 1
+        },
+        {
+          "key": "const:plannedRestart",
+          "lines": 4
+        },
+        {
+          "key": "const:bundleInventory",
+          "lines": 9
+        },
+        {
+          "key": "const:ORIGIN_TTL_MS",
+          "lines": 5
+        },
+        {
+          "key": "const:manifestInstanceId,manifestHostBlock,manifestBuildBlock,manifestHubBlock",
+          "lines": 6
+        },
+        {
+          "key": "const:createMachineManifestCache",
+          "lines": 1
+        },
+        {
+          "key": "const:accessStatus",
+          "lines": 1
+        },
+        {
+          "key": "const:grace",
+          "lines": 4
+        },
+        {
+          "key": "const:_string,_trimUrl,_hostLabel,_isPinned",
+          "lines": 1
+        },
+        {
+          "key": "const:reach",
+          "lines": 3
+        },
+        {
+          "key": "const:rotation",
+          "lines": 11
+        },
+        {
+          "key": "const:errorSink",
+          "lines": 3
+        },
+        {
+          "key": "const:HEALTH_STATES",
+          "lines": 11
+        },
+        {
+          "key": "const:_missStreak",
+          "lines": 18
+        },
+        {
+          "key": "stmt:grace.onResumeClearMisses(() => _missStreak.clear());",
+          "lines": 5
+        },
+        {
+          "key": "const:_agentAuth",
+          "lines": 5
+        },
+        {
+          "key": "const:_agentPresence",
+          "lines": 8
+        },
+        {
+          "key": "const:_hostStats",
+          "lines": 5
+        },
+        {
+          "key": "const:manifestCache",
+          "lines": 7
+        },
+        {
+          "key": "const:_agentBundlePush",
+          "lines": 7
+        },
+        {
+          "key": "const:_skillInventory",
+          "lines": 7
+        },
+        {
+          "key": "const:_machineModels",
+          "lines": 7
+        },
+        {
+          "key": "const:MODELS_REFRESH_MS",
+          "lines": 3
+        },
+        {
+          "key": "const:_hubItemCache",
+          "lines": 5
+        },
+        {
+          "key": "let:_lastSweep",
+          "lines": 3
+        },
+        {
+          "key": "let:_awayPathProxyExists",
+          "lines": 4
+        },
+        {
+          "key": "let:_revision",
+          "lines": 5
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 49
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 19
+        },
+        {
+          "kind": "drop",
+          "ri": 20,
+          "di": 4,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 21,
+          "di": 5,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 22,
+          "di": 6,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 23
+        },
+        {
+          "kind": "drop",
+          "ri": 24,
+          "di": 7,
+          "surplus": 5
+        },
+        {
+          "kind": "drop",
+          "ri": 25,
+          "di": 8,
+          "surplus": 10
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 40
+        }
+      ]
+    },
+    "packages/ctm/lib/machine-registry/parts/01-probe-agent.js": {
+      "blocks": [
+        {
+          "key": "fn:registryRevision",
+          "lines": 5
+        },
+        {
+          "key": "fn:noteRegistryChanged",
+          "lines": 9
+        },
+        {
+          "key": "fn:_now",
+          "lines": 4
+        },
+        {
+          "key": "fn:manifestHostFor",
+          "lines": 9
+        },
+        {
+          "key": "fn:_peerHeadersFor",
+          "lines": 25
+        },
+        {
+          "key": "fn:_dialUrls",
+          "lines": 12
+        },
+        {
+          "key": "fn:_isLocalOnlyHost",
+          "lines": 25
+        },
+        {
+          "key": "fn:machineAwayReason",
+          "lines": 26
+        },
+        {
+          "key": "fn:_getJsonBox",
+          "lines": 35
+        },
+        {
+          "key": "fn:_probeManifest",
+          "lines": 14
+        },
+        {
+          "key": "fn:_probeMachineManifest",
+          "lines": 31
+        },
+        {
+          "key": "fn:_probeHostStats",
+          "lines": 10
+        },
+        {
+          "key": "fn:_machinePool",
+          "lines": 10
+        },
+        {
+          "key": "fn:_selfInstanceId",
+          "lines": 21
+        },
+        {
+          "key": "fn:_agentLoginState",
+          "lines": 7
+        },
+        {
+          "key": "fn:_probeAgentAuth",
+          "lines": 20
+        },
+        {
+          "key": "fn:_probeAgentAvailability",
+          "lines": 23
+        },
+        {
+          "key": "fn:_dshPresenceFromBody",
+          "lines": 18
+        },
+        {
+          "key": "fn:_setAgentPresence",
+          "lines": 15
+        },
+        {
+          "key": "fn:recordAgentAuthObservation",
+          "lines": 12
+        },
+        {
+          "key": "fn:_probeSkillInventory",
+          "lines": 15
+        },
+        {
+          "key": "fn:_probeModelsAvailability",
+          "lines": 24
+        },
+        {
+          "key": "fn:_modelsBlockFrom",
+          "lines": 52
+        },
+        {
+          "key": "fn:_setMachineModels",
+          "lines": 15
+        },
+        {
+          "key": "fn:modelsFor",
+          "lines": 6
+        },
+        {
+          "key": "fn:_hubItemsForPlatform",
+          "lines": 35
+        },
+        {
+          "key": "fn:_classifyInventory",
+          "lines": 20
+        },
+        {
+          "key": "fn:_setSkillInventory",
+          "lines": 15
+        },
+        {
+          "key": "fn:_rows",
+          "lines": 6
+        },
+        {
+          "key": "fn:_machineView",
+          "lines": 69
+        },
+        {
+          "key": "fn:listMachines",
+          "lines": 6
+        },
+        {
+          "key": "fn:notePlannedRestart",
+          "lines": 15
+        },
+        {
+          "key": "fn:notePlannedRestartEnded",
+          "lines": 19
+        },
+        {
+          "key": "fn:registerMachine",
+          "lines": 62
+        },
+        {
+          "key": "fn:probeMachinesOnce",
+          "lines": 241
+        },
+        {
+          "key": "fn:seedMachinesFromSyncPeers",
+          "lines": 49
+        },
+        {
+          "key": "fn:summarizeMachines",
+          "lines": 6
+        },
+        {
+          "key": "fn:agentAuthFor",
+          "lines": 5
+        },
+        {
+          "key": "fn:agentAvailabilityFor",
+          "lines": 12
+        },
+        {
+          "key": "fn:_excludePluginsFor",
+          "lines": 29
+        },
+        {
+          "key": "fn:_pluginNamesFromItems",
+          "lines": 22
+        },
+        {
+          "key": "fn:_pluginsFromResult",
+          "lines": 15
+        },
+        {
+          "key": "fn:_pushTimingsOf",
+          "lines": 20
+        },
+        {
+          "key": "fn:_skillsView",
+          "lines": 5
+        },
+        {
+          "key": "fn:_skillsViewFrom",
+          "lines": 27
+        },
+        {
+          "key": "fn:_skillsChanged",
+          "lines": 6
+        },
+        {
+          "key": "fn:agentBundlePushFor",
+          "lines": 5
+        },
+        {
+          "key": "fn:recordAgentBundlePush",
+          "lines": 57
+        },
+        {
+          "key": "fn:hostStatsFor",
+          "lines": 10
+        },
+        {
+          "key": "fn:invalidateHubItemCache",
+          "lines": 11
+        },
+        {
+          "key": "fn:markSkillInventoryStale",
+          "lines": 15
+        },
+        {
+          "key": "fn:forgetMachineModelRoutes",
+          "lines": 18
+        },
+        {
+          "key": "fn:markMachineModelsStale",
+          "lines": 8
+        },
+        {
+          "key": "fn:_resetMachineRegistryStateForTests",
+          "lines": 19
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        },
+        {
+          "kind": "pair",
+          "si": 23,
+          "ri": 23
+        },
+        {
+          "kind": "pair",
+          "si": 24,
+          "ri": 24
+        },
+        {
+          "kind": "pair",
+          "si": 25,
+          "ri": 25
+        },
+        {
+          "kind": "pair",
+          "si": 26,
+          "ri": 26
+        },
+        {
+          "kind": "pair",
+          "si": 27,
+          "ri": 27
+        },
+        {
+          "kind": "pair",
+          "si": 28,
+          "ri": 28
+        },
+        {
+          "kind": "pair",
+          "si": 29,
+          "ri": 29
+        },
+        {
+          "kind": "pair",
+          "si": 30,
+          "ri": 30
+        },
+        {
+          "kind": "pair",
+          "si": 31,
+          "ri": 31
+        },
+        {
+          "kind": "pair",
+          "si": 32,
+          "ri": 32
+        },
+        {
+          "kind": "pair",
+          "si": 33,
+          "ri": 33
+        },
+        {
+          "kind": "pair",
+          "si": 34,
+          "ri": 34
+        },
+        {
+          "kind": "pair",
+          "si": 35,
+          "ri": 35
+        },
+        {
+          "kind": "pair",
+          "si": 36,
+          "ri": 36
+        },
+        {
+          "kind": "pair",
+          "si": 37,
+          "ri": 37
+        },
+        {
+          "kind": "pair",
+          "si": 38,
+          "ri": 38
+        },
+        {
+          "kind": "pair",
+          "si": 39,
+          "ri": 39
+        },
+        {
+          "kind": "pair",
+          "si": 40,
+          "ri": 40
+        },
+        {
+          "kind": "pair",
+          "si": 41,
+          "ri": 41
+        },
+        {
+          "kind": "pair",
+          "si": 42,
+          "ri": 42
+        },
+        {
+          "kind": "pair",
+          "si": 43,
+          "ri": 43
+        },
+        {
+          "kind": "pair",
+          "si": 44,
+          "ri": 44
+        },
+        {
+          "kind": "pair",
+          "si": 45,
+          "ri": 45
+        },
+        {
+          "kind": "pair",
+          "si": 46,
+          "ri": 46
+        },
+        {
+          "kind": "pair",
+          "si": 47,
+          "ri": 47
+        },
+        {
+          "kind": "pair",
+          "si": 48,
+          "ri": 48
+        },
+        {
+          "kind": "pair",
+          "si": 49,
+          "ri": 49
+        },
+        {
+          "kind": "pair",
+          "si": 50,
+          "ri": 50
+        },
+        {
+          "kind": "pair",
+          "si": 51,
+          "ri": 51
+        },
+        {
+          "kind": "pair",
+          "si": 52,
+          "ri": 52
+        },
+        {
+          "kind": "pair",
+          "si": 53,
+          "ri": 53
+        }
+      ]
+    }
+  }
+}

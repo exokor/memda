@@ -1,0 +1,343 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/llm/provider-health-state.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          19,
+          29
+        ],
+        [
+          810,
+          843
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/llm/provider-health-state",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "publicModel",
+      "id": "01-public-model",
+      "names": [
+        "nowIso",
+        "canonicalProvider",
+        "canonicalModel",
+        "providerModelKey",
+        "providerStatusIssueId",
+        "parseProviderStatusIssueId",
+        "parseStatusMap",
+        "writeStatusMap",
+        "numberOption",
+        "modelCircuitOptions",
+        "parseCircuitMap",
+        "writeCircuitMap",
+        "isoFromMs",
+        "checkedMsFor",
+        "eventMs",
+        "errorType",
+        "shouldTrackCircuitEvent",
+        "isImmediateCircuitFailure",
+        "consecutiveFailures",
+        "nextProbeIntervalMs",
+        "circuitStats",
+        "publicModelCircuit",
+        "publicModelCircuitStats",
+        "pruneCircuitEntries",
+        "updateProviderModelCircuit",
+        "publicProviderStatus",
+        "recordProviderHealthStatus",
+        "getProviderHealthStatus",
+        "listProviderHealthStatuses"
+      ],
+      "ranges": [
+        [
+          29,
+          33
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          41,
+          54
+        ],
+        [
+          54,
+          60
+        ],
+        [
+          60,
+          76
+        ],
+        [
+          76,
+          87
+        ],
+        [
+          87,
+          93
+        ],
+        [
+          93,
+          101
+        ],
+        [
+          101,
+          116
+        ],
+        [
+          116,
+          127
+        ],
+        [
+          127,
+          133
+        ],
+        [
+          133,
+          137
+        ],
+        [
+          137,
+          142
+        ],
+        [
+          142,
+          147
+        ],
+        [
+          147,
+          151
+        ],
+        [
+          151,
+          158
+        ],
+        [
+          158,
+          163
+        ],
+        [
+          163,
+          176
+        ],
+        [
+          176,
+          184
+        ],
+        [
+          184,
+          194
+        ],
+        [
+          194,
+          236
+        ],
+        [
+          236,
+          270
+        ],
+        [
+          270,
+          286
+        ],
+        [
+          286,
+          479
+        ],
+        [
+          479,
+          502
+        ],
+        [
+          502,
+          553
+        ],
+        [
+          553,
+          594
+        ],
+        [
+          594,
+          617
+        ]
+      ]
+    },
+    {
+      "alias": "getProvider",
+      "id": "02-get-provider",
+      "names": [
+        "clearProviderHealthStatus",
+        "getProviderModelCircuit",
+        "getProviderModelCircuitStats",
+        "getFirstProviderModelCircuit",
+        "getFirstProviderModelCircuitStats",
+        "buildProviderModelCircuitLookup",
+        "listProviderModelCircuits",
+        "reserveProviderModelCircuitProbe",
+        "isProviderModelCircuitOpen",
+        "circuitStateFor"
+      ],
+      "ranges": [
+        [
+          617,
+          652
+        ],
+        [
+          652,
+          665
+        ],
+        [
+          665,
+          678
+        ],
+        [
+          678,
+          697
+        ],
+        [
+          697,
+          709
+        ],
+        [
+          709,
+          741
+        ],
+        [
+          741,
+          760
+        ],
+        [
+          760,
+          792
+        ],
+        [
+          792,
+          796
+        ],
+        [
+          796,
+          810
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "66c6e69b03db21d7cb349ba9eded24c327b8dea8db873eac79e946f327b18a71",
+  "state": {
+    "bound": [
+      "DEFAULT_PROVIDER_STATUS_MAX_AGE_MS",
+      "DEFAULT_MODEL_CIRCUIT_WINDOW_MS",
+      "DEFAULT_MODEL_CIRCUIT_PROBE_INTERVAL_MS",
+      "DEFAULT_MODEL_CIRCUIT_MAX_PROBE_INTERVAL_MS",
+      "DEFAULT_MODEL_CIRCUIT_FAST_WINDOW_MS",
+      "IMMEDIATE_CIRCUIT_ERROR_TYPES",
+      "NON_CIRCUIT_ERROR_TYPES"
+    ],
+    "kinds": {
+      "DEFAULT_MODEL_CIRCUIT_ERROR_RATE": "const",
+      "DEFAULT_MODEL_CIRCUIT_FAST_CONSECUTIVE_FAILURES": "const",
+      "DEFAULT_MODEL_CIRCUIT_FAST_WINDOW_MS": "const",
+      "DEFAULT_MODEL_CIRCUIT_MAX_EVENTS": "const",
+      "DEFAULT_MODEL_CIRCUIT_MAX_PROBE_INTERVAL_MS": "const",
+      "DEFAULT_MODEL_CIRCUIT_MIN_CALLS": "const",
+      "DEFAULT_MODEL_CIRCUIT_MIN_FAILURES": "const",
+      "DEFAULT_MODEL_CIRCUIT_PROBE_INTERVAL_MS": "const",
+      "DEFAULT_MODEL_CIRCUIT_RECOVERY_SUCCESSES": "const",
+      "DEFAULT_MODEL_CIRCUIT_WINDOW_MS": "const",
+      "DEFAULT_PROVIDER_STATUS_MAX_AGE_MS": "const",
+      "IMMEDIATE_CIRCUIT_ERROR_TYPES": "const",
+      "MODEL_CIRCUIT_KV_KEY": "const",
+      "NON_CIRCUIT_ERROR_TYPES": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "MODEL_CIRCUIT_KV_KEY",
+      "DEFAULT_MODEL_CIRCUIT_MIN_CALLS",
+      "DEFAULT_MODEL_CIRCUIT_MIN_FAILURES",
+      "DEFAULT_MODEL_CIRCUIT_ERROR_RATE",
+      "DEFAULT_MODEL_CIRCUIT_MAX_EVENTS",
+      "DEFAULT_MODEL_CIRCUIT_FAST_CONSECUTIVE_FAILURES",
+      "DEFAULT_MODEL_CIRCUIT_RECOVERY_SUCCESSES"
+    ]
+  },
+  "target": 674,
+  "version": 1
+}

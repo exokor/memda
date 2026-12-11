@@ -1,0 +1,404 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests-integration/population-history-flow.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          56
+        ],
+        [
+          56,
+          68
+        ],
+        [
+          219,
+          266
+        ],
+        [
+          266,
+          308
+        ],
+        [
+          308,
+          330
+        ],
+        [
+          330,
+          385
+        ],
+        [
+          385,
+          405
+        ],
+        [
+          405,
+          428
+        ],
+        [
+          428,
+          451
+        ],
+        [
+          451,
+          486
+        ],
+        [
+          486,
+          522
+        ],
+        [
+          522,
+          543
+        ],
+        [
+          543,
+          598
+        ],
+        [
+          598,
+          631
+        ],
+        [
+          631,
+          670
+        ],
+        [
+          670,
+          686
+        ],
+        [
+          686,
+          699
+        ],
+        [
+          699,
+          718
+        ],
+        [
+          718,
+          752
+        ],
+        [
+          752,
+          766
+        ],
+        [
+          766,
+          790
+        ],
+        [
+          790,
+          811
+        ],
+        [
+          811,
+          846
+        ],
+        [
+          846,
+          883
+        ],
+        [
+          883,
+          896
+        ],
+        [
+          896,
+          921
+        ],
+        [
+          921,
+          944
+        ],
+        [
+          944,
+          952
+        ],
+        [
+          1170,
+          1277
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests-integration/population-history-flow.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "useAs",
+      "id": "01-use-as",
+      "names": [
+        "useAsPrimary",
+        "journalCounts",
+        "clearPoolJournal",
+        "machineRow",
+        "runtimeSeam",
+        "configSeam",
+        "receiverFront",
+        "fakeReq",
+        "fakeRes",
+        "configureApi",
+        "hitApi",
+        "ownerFileDescriptors",
+        "throwingServingDb",
+        "scriptedPeer",
+        "pinAssignmentMid",
+        "ownFolderEntry",
+        "replicaCursor"
+      ],
+      "ranges": [
+        [
+          68,
+          89
+        ],
+        [
+          89,
+          104
+        ],
+        [
+          104,
+          115
+        ],
+        [
+          115,
+          119
+        ],
+        [
+          119,
+          139
+        ],
+        [
+          139,
+          146
+        ],
+        [
+          146,
+          163
+        ],
+        [
+          163,
+          188
+        ],
+        [
+          188,
+          201
+        ],
+        [
+          201,
+          212
+        ],
+        [
+          212,
+          219
+        ],
+        [
+          952,
+          964
+        ],
+        [
+          964,
+          979
+        ],
+        [
+          979,
+          1127
+        ],
+        [
+          1127,
+          1154
+        ],
+        [
+          1154,
+          1161
+        ],
+        [
+          1161,
+          1170
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "bbe3a0883765f847d2219724e10883eaba39e8ff9ba8b16128ff88e707214070",
+  "state": {
+    "bound": [
+      "test",
+      "before",
+      "after",
+      "flow",
+      "transportModule",
+      "api",
+      "createDataReceiver",
+      "dataNative",
+      "assignmentDigest",
+      "HEADER_SCOPE",
+      "HEADER_ASSIGNMENT",
+      "STORAGE_BRAND_HEADER",
+      "CTM_WRITE_OPS",
+      "OP_META",
+      "createBulkBudget"
+    ],
+    "kinds": {
+      "CTM_WRITE_OPS": "const",
+      "HEADER_ASSIGNMENT": "const",
+      "HEADER_SCOPE": "const",
+      "LEAF": "const",
+      "OFFLINE": "const",
+      "OP_META": "const",
+      "POOL": "const",
+      "SELF": "const",
+      "STANDBY": "const",
+      "STORAGE_BRAND_HEADER": "const",
+      "after": "const",
+      "api": "const",
+      "assert": "const",
+      "assignmentDigest": "const",
+      "before": "const",
+      "createBulkBudget": "const",
+      "createDataReceiver": "const",
+      "dataNative": "const",
+      "db": "let",
+      "flow": "const",
+      "fs": "const",
+      "os": "const",
+      "path": "const",
+      "priorEnv": "let",
+      "test": "const",
+      "tmpDir": "let",
+      "transportModule": "const"
+    },
+    "mutable": [
+      "db",
+      "tmpDir",
+      "priorEnv"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "SELF",
+      "STANDBY",
+      "LEAF",
+      "OFFLINE",
+      "POOL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

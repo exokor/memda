@@ -1,0 +1,496 @@
+{
+  "cap": 1500,
+  "entry": "tools/check-isolated-commit.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          32
+        ],
+        [
+          32,
+          46
+        ],
+        [
+          46,
+          70
+        ],
+        [
+          86,
+          93
+        ],
+        [
+          102,
+          111
+        ],
+        [
+          341,
+          369
+        ],
+        [
+          369,
+          372
+        ],
+        [
+          735,
+          739
+        ],
+        [
+          739,
+          744
+        ],
+        [
+          786,
+          803
+        ],
+        [
+          848,
+          864
+        ],
+        [
+          899,
+          909
+        ],
+        [
+          1119,
+          1128
+        ],
+        [
+          1361,
+          1363
+        ],
+        [
+          1363,
+          1425
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "tools/check-isolated-commit",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "isFreeze",
+      "id": "01-is-freeze",
+      "names": [
+        "inScope",
+        "isCompanionGolden",
+        "isQuarantineLedger",
+        "isLintBaseline",
+        "isFreezeLedger",
+        "parseFreezeDiff",
+        "isFreezeLowerOrRemoveDiff",
+        "isFreezeSplitRelocationDiff",
+        "freezeWithinParents",
+        "freezeWithinBound",
+        "emittedFreezeKeysFor",
+        "freezeLedgerRaises",
+        "committedFileExists",
+        "isSafeRepoRelative",
+        "planPathFor",
+        "parseSplitTrailer",
+        "isSplitManifest",
+        "stagedBytes",
+        "parentBytes",
+        "inheritedFromParent",
+        "stagedRawChanges",
+        "isProvedMetadataRelocation",
+        "isStagedDeletion",
+        "detectSplitCommit",
+        "testFamilyRelocations",
+        "inheritedBrowserFamily",
+        "browserMetadataSelection",
+        "detectSplitBatch",
+        "browserCohortPeers",
+        "splitVerifyResult",
+        "checkCommitMessage",
+        "isGoldenFile",
+        "isRatchetFile",
+        "isSensitive",
+        "isDeflakeEvidence",
+        "classifyFiles",
+        "isSourcePins",
+        "owningProjectDir",
+        "declaredDynamicRequireFiles",
+        "rafBaselineRemovedRows",
+        "ratchetCompanionScope",
+        "isCompanionRatchet",
+        "checkIsolatedCommit"
+      ],
+      "ranges": [
+        [
+          70,
+          74
+        ],
+        [
+          74,
+          82
+        ],
+        [
+          82,
+          86
+        ],
+        [
+          93,
+          102
+        ],
+        [
+          111,
+          118
+        ],
+        [
+          118,
+          150
+        ],
+        [
+          150,
+          165
+        ],
+        [
+          165,
+          188
+        ],
+        [
+          188,
+          216
+        ],
+        [
+          216,
+          239
+        ],
+        [
+          239,
+          251
+        ],
+        [
+          251,
+          329
+        ],
+        [
+          329,
+          341
+        ],
+        [
+          372,
+          379
+        ],
+        [
+          379,
+          385
+        ],
+        [
+          385,
+          398
+        ],
+        [
+          398,
+          406
+        ],
+        [
+          406,
+          422
+        ],
+        [
+          422,
+          438
+        ],
+        [
+          438,
+          450
+        ],
+        [
+          450,
+          482
+        ],
+        [
+          482,
+          498
+        ],
+        [
+          498,
+          519
+        ],
+        [
+          519,
+          542
+        ],
+        [
+          542,
+          592
+        ],
+        [
+          592,
+          615
+        ],
+        [
+          615,
+          663
+        ],
+        [
+          663,
+          680
+        ],
+        [
+          680,
+          699
+        ],
+        [
+          699,
+          735
+        ],
+        [
+          744,
+          781
+        ],
+        [
+          781,
+          786
+        ],
+        [
+          803,
+          818
+        ],
+        [
+          818,
+          822
+        ],
+        [
+          822,
+          828
+        ],
+        [
+          828,
+          848
+        ],
+        [
+          864,
+          871
+        ],
+        [
+          871,
+          880
+        ],
+        [
+          880,
+          899
+        ],
+        [
+          909,
+          935
+        ],
+        [
+          935,
+          956
+        ],
+        [
+          956,
+          965
+        ],
+        [
+          965,
+          1059
+        ]
+      ]
+    },
+    {
+      "alias": "pmergeCommit",
+      "id": "02-merge-commit",
+      "names": [
+        "mergeCommitInProgress",
+        "listStagedFiles",
+        "resolveFiles",
+        "unchangedCtmRelocations",
+        "stagedCtmRelocations",
+        "parseKeyLine",
+        "keysPairExactly",
+        "isKeyMoveOnlyDiff",
+        "stagedIdenticalRenames",
+        "retargetRenamedPaths",
+        "isRenameRetargetOnlyLedger",
+        "keyMoveOnlyLedgers",
+        "stagedRelocations",
+        "optionValue",
+        "checkCommitMessageMode",
+        "classifyJsonMode",
+        "main"
+      ],
+      "ranges": [
+        [
+          1059,
+          1074
+        ],
+        [
+          1074,
+          1079
+        ],
+        [
+          1079,
+          1092
+        ],
+        [
+          1092,
+          1113
+        ],
+        [
+          1113,
+          1119
+        ],
+        [
+          1128,
+          1141
+        ],
+        [
+          1141,
+          1166
+        ],
+        [
+          1166,
+          1183
+        ],
+        [
+          1183,
+          1207
+        ],
+        [
+          1207,
+          1222
+        ],
+        [
+          1222,
+          1237
+        ],
+        [
+          1237,
+          1278
+        ],
+        [
+          1278,
+          1286
+        ],
+        [
+          1286,
+          1291
+        ],
+        [
+          1291,
+          1320
+        ],
+        [
+          1320,
+          1327
+        ],
+        [
+          1327,
+          1361
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a1b477e05023318147d370af99899fbbd0633f462525e9a93988d6304d000807",
+  "state": {
+    "bound": [
+      "execFileSync",
+      "spawnSync",
+      "freezeMergeBound",
+      "isSplitMetadataRelocation",
+      "parseStagedChanges",
+      "RULE_TEXT",
+      "GOLDEN_FILES",
+      "GOLDEN_SOURCE_SCOPES",
+      "SPLIT_MOVE_RULE",
+      "splitMoveSubstitutions",
+      "splitMoveProof",
+      "orphanedSplitMoves",
+      "splitMoveRefusal",
+      "stagedStatusRows",
+      "RATCHET_FILES"
+    ],
+    "kinds": {
+      "DYNAMIC_REQUIRES_LEDGER": "const",
+      "FREEZE_LEDGER_RULE": "const",
+      "GOLDEN_FILES": "const",
+      "GOLDEN_SOURCE_SCOPES": "const",
+      "KEY_LINE": "const",
+      "MANIFEST_DIR": "const",
+      "PRIVATE_DATA_BASELINE": "const",
+      "RAF_SITE_BASELINE": "const",
+      "RATCHET_FILES": "const",
+      "RULE_TEXT": "const",
+      "SPLIT_MOVE_RULE": "const",
+      "SPLIT_RECORDS_LEDGER": "const",
+      "SPLIT_TRAILER": "const",
+      "crypto": "const",
+      "execFileSync": "const",
+      "freezeMergeBound": "const",
+      "fs": "const",
+      "isSplitMetadataRelocation": "const",
+      "orphanedSplitMoves": "const",
+      "parseStagedChanges": "const",
+      "path": "const",
+      "spawnSync": "const",
+      "splitMoveProof": "const",
+      "splitMoveRefusal": "const",
+      "splitMoveSubstitutions": "const",
+      "stagedStatusRows": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "path",
+      "crypto",
+      "PRIVATE_DATA_BASELINE",
+      "FREEZE_LEDGER_RULE",
+      "SPLIT_TRAILER",
+      "MANIFEST_DIR",
+      "SPLIT_RECORDS_LEDGER",
+      "DYNAMIC_REQUIRES_LEDGER",
+      "RAF_SITE_BASELINE",
+      "KEY_LINE"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

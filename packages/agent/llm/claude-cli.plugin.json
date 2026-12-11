@@ -1,0 +1,23 @@
+{
+  "id": "claude-cli",
+  "kind": "provider",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Claude Code CLI provider — shells out to `claude -p` so token usage bills against the user's claude.ai subscription instead of an API key. No tool use in v1.",
+  "entry": "./claude-cli.js",
+  "factoryExport": "createClaudeCliProvider",
+  "envFactoryExport": "createClaudeCliFromEnv",
+  "label": "Claude Code (subscription)",
+  "defaultModel": "claude-haiku-4-5-20251001",
+  "modelPrefixes": [],
+  "capabilities": {
+    "chat": true,
+    "tools": false,
+    "vision": true,
+    "thinking": true,
+    "streaming": false
+  },
+  "requires": {
+    "binary": "claude"
+  }
+}

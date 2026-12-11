@@ -1,0 +1,17 @@
+{
+  "id": "claude-web",
+  "kind": "adapter",
+  "pluginApi": "0.1.0",
+  "version": "1.0.0",
+  "description": "Claude.ai web export import adapter — drop JSON into ~/.memda/imports/claude-web/",
+  "entry": "./claude-web.js",
+  "label": "claude.ai export",
+  "mode": "import",
+  "classExport": false,
+  "capabilities": {
+    "live": false,
+    "incremental": false,
+    "memoryTypes": ["chat"]
+  },
+  "requires": {}
+}

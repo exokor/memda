@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/remote-machine-create.js",
+  "kind": "cjs",
+  "planSha256": "063129eb5baf5bb2e6382a1cb4bc98d8370063fecc6434c6f99629604c8b9c91",
+  "state": "packages/ctm/lib/remote-machine-create/state.js",
+  "files": [
+    "packages/ctm/lib/remote-machine-create.js",
+    "packages/ctm/lib/remote-machine-create/state.js",
+    "packages/ctm/lib/remote-machine-create/parts/01-configure.js",
+    "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "packages/ctm/lib/remote-machine-create/init/01.js"
+  ],
+  "names": {
+    "configure": "packages/ctm/lib/remote-machine-create/parts/01-configure.js",
+    "_string": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_trimUrl": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_productionDeps": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_deps": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "filterRemoteCreateForward": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "githubAccountForwardError": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "remoteCreateAgentKey": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_localInstanceId": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "isRemoteMachineTarget": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_findMachine": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_boxAgentMissing": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_parsePeerTokenMap": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_envPeerToken": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_ownForwardId": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "buildPeerControlHeaders": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_liveReachLink": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_isPoolMember": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_poolToken": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "peerCredentialState": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_credentialClassOf": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "forwardedByOf": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "peerCredentialMissingMessage": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_wsUrlFor": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_dialRow": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "preparePeerDial": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "peerClientInfoFrame": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_noTimings": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "sendRemoteCreate": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "agentBundlePlatformFor": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "bundlePeerHeadersFor": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_recordPushOutcome": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "pushAgentBundleForCreate": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+    "_sendFrame": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "_fail": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "formatRemoteCreateLine": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "forwardRemoteCreate": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "_refreshCatalog": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "_pushMs": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "recordMirrorSession": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "getMirrorSessionMachine": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "forgetMirrorSession": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "getLocalMirrorSession": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "listMirrorSessions": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+    "_resetMirrorSessionsForTests": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/01-configure.js",
+      "name": "configure",
+      "originalLine": 136
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_string",
+      "originalLine": 141
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_trimUrl",
+      "originalLine": 145
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_productionDeps",
+      "originalLine": 149
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_deps",
+      "originalLine": 183
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "filterRemoteCreateForward",
+      "originalLine": 187
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "githubAccountForwardError",
+      "originalLine": 207
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "remoteCreateAgentKey",
+      "originalLine": 240
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_localInstanceId",
+      "originalLine": 253
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "isRemoteMachineTarget",
+      "originalLine": 266
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_findMachine",
+      "originalLine": 280
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_boxAgentMissing",
+      "originalLine": 288
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_parsePeerTokenMap",
+      "originalLine": 324
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_envPeerToken",
+      "originalLine": 350
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_ownForwardId",
+      "originalLine": 358
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "buildPeerControlHeaders",
+      "originalLine": 363
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_liveReachLink",
+      "originalLine": 461
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_isPoolMember",
+      "originalLine": 476
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_poolToken",
+      "originalLine": 486
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "peerCredentialState",
+      "originalLine": 496
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_credentialClassOf",
+      "originalLine": 509
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "forwardedByOf",
+      "originalLine": 522
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "peerCredentialMissingMessage",
+      "originalLine": 528
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_wsUrlFor",
+      "originalLine": 536
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_dialRow",
+      "originalLine": 548
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "preparePeerDial",
+      "originalLine": 577
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "peerClientInfoFrame",
+      "originalLine": 643
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_noTimings",
+      "originalLine": 673
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "sendRemoteCreate",
+      "originalLine": 683
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "agentBundlePlatformFor",
+      "originalLine": 937
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "bundlePeerHeadersFor",
+      "originalLine": 956
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "_recordPushOutcome",
+      "originalLine": 976
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/02-peer-credential.js",
+      "name": "pushAgentBundleForCreate",
+      "originalLine": 1001
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "_sendFrame",
+      "originalLine": 1093
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "_fail",
+      "originalLine": 1104
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "formatRemoteCreateLine",
+      "originalLine": 1133
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "forwardRemoteCreate",
+      "originalLine": 1172
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "_refreshCatalog",
+      "originalLine": 1370
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "_pushMs",
+      "originalLine": 1382
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "recordMirrorSession",
+      "originalLine": 1394
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "getMirrorSessionMachine",
+      "originalLine": 1407
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "forgetMirrorSession",
+      "originalLine": 1429
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "getLocalMirrorSession",
+      "originalLine": 1438
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "listMirrorSessions",
+      "originalLine": 1443
+    },
+    {
+      "file": "packages/ctm/lib/remote-machine-create/parts/03-send-frame.js",
+      "name": "_resetMirrorSessionsForTests",
+      "originalLine": 1448
+    }
+  ],
+  "oversize": []
+}

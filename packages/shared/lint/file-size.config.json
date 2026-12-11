@@ -1,0 +1,20 @@
+{
+  "roots": [
+    "."
+  ],
+  "include": [
+    "*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "tests",
+    "tests-integration",
+    "tests-e2e",
+    "docs",
+    "test-fixtures",
+    "*.min.js"
+  ],
+  "maxFileLines": 1500,
+  "baselinePath": "file-size-baseline.json",
+  "freezePath": "file-size-freeze.json"
+}

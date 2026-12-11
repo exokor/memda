@@ -1,0 +1,233 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BASE="${CTM_UPDATE_URL:-http://127.0.0.1:${CTM_PORT:-3456}}"
+RELEASE_ROOT="${CTM_RELEASE_ROOT:-$HOME/.memda/releases}"
+CURRENT_LINK="$RELEASE_ROOT/current"
+COMMAND="${1:-status}"
+[[ $# -gt 0 ]] && shift || true
+
+DRY_RUN=0
+FORCE=0
+RELEASE=""
+HEALTH_TIMEOUT="${CTM_UPDATE_HEALTH_TIMEOUT_SECONDS:-45}"
+
+usage() {
+  cat <<'EOF'
+Usage: tools/ctm-update status
+       tools/ctm-update gate [--url http://127.0.0.1:3456]
+       tools/ctm-update apply [--release PATH] [--force] [--dry-run]
+
+Gates hosted-primary updates on the same active-session policy used by CTM
+restart. With --release, apply atomically switches ~/.memda/releases/current.
+Without --release, apply fast-forwards the current checkout and rebuilds native
+modules in place, then asks systemd or the CTM API to restart.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --url) BASE="${2:-}"; shift 2 ;;
+    --release) RELEASE="${2:-}"; shift 2 ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --force) FORCE=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage; exit 2 ;;
+  esac
+done
+
+gate() {
+  curl -fsS "$BASE/api/instance/update-gate"
+}
+
+restart_ctm() {
+  if command -v systemctl >/dev/null 2>&1 && systemctl --user status "${CTM_SERVICE_NAME:-ctm.service}" >/dev/null 2>&1; then
+    systemctl --user restart "${CTM_SERVICE_NAME:-ctm.service}"
+  else
+    local restart_url="$BASE/api/restart/ctm"
+    if [[ "$FORCE" == "1" ]]; then restart_url="$restart_url?force=true"; fi
+    curl -fsS -X POST "$restart_url" -H "X-CTM-Restart-Requester: ctm-update pid=$$ tty=no-tty" >/dev/null
+  fi
+}
+
+write_build_info() {
+  local release_dir="${1:-$ROOT}"
+  if [[ -x "$release_dir/tools/write-build-info.js" || -f "$release_dir/tools/write-build-info.js" ]]; then
+    if CTM_RELEASE_ID="${CTM_RELEASE_ID:-$(basename "$release_dir")}" node "$release_dir/tools/write-build-info.js" "$release_dir"; then
+      return 0
+    fi
+    echo "WARNING: write-build-info failed for $release_dir; readyz build identity check will be degraded" >&2
+  fi
+  printf '{}'
+}
+
+read_build_info() {
+  local release_dir="${1:-$ROOT}"
+  node -e '
+const fs = require("fs");
+const path = require("path");
+try {
+  const b = JSON.parse(fs.readFileSync(path.join(process.argv[1], "build-info.json"), "utf8"));
+  process.stdout.write(JSON.stringify({ release: b.release || "", sha: b.sha || "" }));
+} catch {
+  process.stdout.write("{}");
+}
+' "$release_dir"
+}
+
+wait_readyz() {
+  local expected_release="${1:-}"
+  local expected_sha="${2:-}"
+  local deadline=$((SECONDS + HEALTH_TIMEOUT))
+  local body=""
+  while [[ $SECONDS -le $deadline ]]; do
+    body="$(curl -fsS "$BASE/readyz" 2>/dev/null || true)"
+    if [[ -n "$body" ]] && node -e '
+const b = JSON.parse(process.argv[1]);
+const expectedRelease = process.argv[2] || "";
+const expectedSha = process.argv[3] || "";
+if (!b || b.ok !== true || b.status !== "ready") process.exit(1);
+if (expectedRelease && (!b.build || b.build.release !== expectedRelease)) process.exit(1);
+if (expectedSha && (!b.build || b.build.sha !== expectedSha)) process.exit(1);
+' "$body" "$expected_release" "$expected_sha" >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+apply_release_symlink() {
+  local target="$1"
+  local next_link="$RELEASE_ROOT/.next-current"
+  ln -sfn "$target" "$next_link"
+  mv -Tf "$next_link" "$CURRENT_LINK"
+}
+
+case "$COMMAND" in
+  status)
+    echo "root: $ROOT"
+    echo "release_root: $RELEASE_ROOT"
+    if [[ -L "$CURRENT_LINK" || -e "$CURRENT_LINK" ]]; then
+      echo "current: $(readlink "$CURRENT_LINK" 2>/dev/null || printf '%s' "$CURRENT_LINK")"
+    else
+      echo "current: missing"
+    fi
+    ;;
+  gate)
+    gate
+    ;;
+  apply)
+    if [[ "$FORCE" != "1" ]]; then
+      gate >/dev/null
+    fi
+    if [[ -n "$RELEASE" ]]; then
+      if [[ ! -d "$RELEASE" ]]; then
+        echo "Release path does not exist: $RELEASE" >&2
+        exit 1
+      fi
+      mkdir -p "$RELEASE_ROOT"
+      previous_target="$(readlink "$CURRENT_LINK" 2>/dev/null || true)"
+      if [[ "$DRY_RUN" == "1" ]]; then
+        echo "dry-run: node $RELEASE/tools/write-build-info.js $RELEASE"
+        echo "dry-run: switch current release to $RELEASE"
+        echo "dry-run: restart CTM"
+        echo "dry-run: poll $BASE/readyz and rollback to ${previous_target:-<none>} on failure"
+        exit 0
+      fi
+      build_info="$(write_build_info "$RELEASE")"
+      expected_release="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.release||"")}catch{}' "$build_info")"
+      expected_sha="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.sha||"")}catch{}' "$build_info")"
+      if [[ -z "$expected_release" || -z "$expected_sha" ]]; then
+        echo "WARNING: expected release identity is incomplete; readyz build assertion degraded" >&2
+      fi
+      apply_release_symlink "$RELEASE"
+      if ! restart_ctm || ! wait_readyz "$expected_release" "$expected_sha"; then
+        echo "release health check failed: $RELEASE" >&2
+        if [[ -n "$previous_target" && -d "$previous_target" ]]; then
+          echo "rolling back current release to $previous_target" >&2
+          previous_info="$(read_build_info "$previous_target")"
+          previous_release="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.release||"")}catch{}' "$previous_info")"
+          previous_sha="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.sha||"")}catch{}' "$previous_info")"
+          apply_release_symlink "$previous_target"
+          if ! restart_ctm; then
+            echo "MANUAL START REQUIRED: rollback target restored but CTM restart failed" >&2
+          else
+            if ! wait_readyz "$previous_release" "$previous_sha"; then
+              echo "MANUAL START REQUIRED: rollback target restored but did not become ready with expected build identity" >&2
+            fi
+          fi
+        fi
+        exit 1
+      fi
+      echo "switched current release to $RELEASE"
+      exit 0
+    fi
+    if [[ "$DRY_RUN" == "1" ]]; then
+      echo "dry-run: git pull --ff-only"
+      echo "dry-run: npm ci --prefix packages/ctm"
+      echo "dry-run: npm rebuild --prefix packages/ctm better-sqlite3 node-pty"
+      # ctm-update is the HOSTED/git-checkout updater (dev machines running from a git clone),
+      # NOT the path a notarized-runtime npx user ever takes, so the no-npm-ci-for-npx-users
+      # rule does not apply here. memda ships its own native modules and must be
+      # installed + rebuilt in lockstep with CTM or the two packages drift.
+      echo "dry-run: npm ci --prefix memda"
+      echo "dry-run: npm rebuild --prefix memda better-sqlite3 sqlite-vec tree-sitter-bash"
+      echo "dry-run: verify ctm + agent package deps (tools/deps-doctor.js)"
+      echo "dry-run: restart CTM"
+      exit 0
+    fi
+    pre_pull_sha="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || true)"
+    git -C "$ROOT" pull --ff-only
+    npm ci --prefix "$ROOT/packages/ctm"
+    npm rebuild --prefix "$ROOT/packages/ctm" better-sqlite3 node-pty
+    # memda is updated in lockstep with CTM -- ctm-update is the HOSTED
+    # git-checkout updater (dev machines), not the notarized-runtime npx path the
+    # no-npm-ci rule targets, so npm ci is correct here.
+    npm ci --prefix "$ROOT/packages/agent"
+    npm rebuild --prefix "$ROOT/packages/agent" better-sqlite3 sqlite-vec tree-sitter-bash --ignore-scripts=false
+    deps_ok=1
+    # Per-user log dir, never a fixed world-writable /tmp path (predictable
+    # /tmp names are symlink-attackable on multi-user systems).
+    DEPS_LOG_DIR="${CTM_DEPS_LOG_DIR:-$HOME/.memda/logs}"
+    mkdir -p "$DEPS_LOG_DIR" 2>/dev/null || DEPS_LOG_DIR="${TMPDIR:-/tmp}"
+    # The two project DIRECTORIES, spelled as $ROOT paths (not bare names) so a tree that lays the
+    # projects out elsewhere (the OSS export's packages/*) maps them like the install lines above.
+    for PKG_DIR in "$ROOT/packages/ctm" "$ROOT/packages/agent"; do
+      PKG="$(basename "$PKG_DIR")"
+      if ! node "$ROOT/tools/deps-doctor.js" "$PKG_DIR" >"$DEPS_LOG_DIR/ctm-update-deps-doctor-$PKG.log" 2>&1; then
+        echo "dependency verification FAILED for $PKG after update (report: $DEPS_LOG_DIR/ctm-update-deps-doctor-$PKG.log)" >&2
+        deps_ok=0
+      fi
+    done
+    if [[ "$deps_ok" != "1" ]]; then
+      if [[ -n "$pre_pull_sha" ]]; then
+        echo "RECOVERY: git -C \"$ROOT\" reset --hard $pre_pull_sha && tools/ctm-update apply --force" >&2
+      fi
+      exit 1
+    fi
+    build_info="$(write_build_info "$ROOT")"
+    expected_release="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.release||"")}catch{}' "$build_info")"
+    expected_sha="$(node -e 'try{const b=JSON.parse(process.argv[1]||"{}"); process.stdout.write(b.sha||"")}catch{}' "$build_info")"
+    if [[ -z "$expected_release" || -z "$expected_sha" ]]; then
+      echo "WARNING: expected release identity is incomplete; readyz build assertion degraded" >&2
+    fi
+    if ! restart_ctm || ! wait_readyz "$expected_release" "$expected_sha"; then
+      echo "current checkout updated but CTM did not become ready" >&2
+      if [[ -n "$pre_pull_sha" ]]; then
+        echo "RECOVERY: git -C \"$ROOT\" reset --hard $pre_pull_sha && tools/ctm-update apply --force" >&2
+      fi
+      exit 1
+    fi
+    echo "updated current checkout"
+    ;;
+  -h|--help|help)
+    usage
+    ;;
+  *)
+    echo "Unknown command: $COMMAND" >&2
+    usage
+    exit 2
+    ;;
+esac

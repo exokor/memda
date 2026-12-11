@@ -1,0 +1,77 @@
+{
+  "name": "memda",
+  "version": "0.13.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Memda — your personal digital twin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exokor/memda.git"
+  },
+  "homepage": "https://github.com/exokor/memda#readme",
+  "bugs": {
+    "url": "https://github.com/exokor/memda/issues"
+  },
+  "memdaRuntime": {
+    "schemaVersion": 1,
+    "role": "source",
+    "check": "minimum"
+  },
+  "engines": {
+    "node": ">=24.22.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "preinstall": "node tools/check-node-abi.js",
+    "prerebuild": "node tools/check-node-abi.js",
+    "start": "node packages/ctm/server.js",
+    "stop": "curl -sX POST http://localhost:${CTM_PORT:-3456}/api/stop/memda; echo 'Stopped.'",
+    "setup": "node tools/setup.js",
+    "clean:dev": "node tools/ctm-dev-cleanup.js --kill --stale --max-age-min 1440",
+    "doctor:dev": "node tools/ctm-dev-cleanup.js --stale --max-age-min 1440",
+    "lint": "node tools/lint-parallel.js --config lint/lint-chain.json",
+    "lint:oss": "npm run lint && npm run lint -w @memda/shared -w create-memda && npm run lint:doc-files && node tools/real-life-rule-sync.js --check",
+    "lint:doc-files": "node tools/doc-file-lint.js --tree",
+    "scan:private": "node tools/check-private-data.js --export",
+    "scan:private:tree": "node tools/check-private-data.js",
+    "dev": "bash tools/dev.sh",
+    "dev:fresh": "bash tools/dev.sh --fresh",
+    "dev:refresh": "bash tools/dev.sh --refresh"
+  },
+  "dependencies": {
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "eslint-visitor-keys": "^3.4.3",
+    "acorn-walk": "8.3.4",
+    "better-sqlite3": "12.11.1",
+    "node-pty": "1.2.0-beta.12",
+    "playwright": "1.59.1",
+    "sqlite-vec": "0.1.9",
+    "ws": "8.23.1"
+  },
+  "optionalDependencies": {
+    "libpq": "^1.11.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "fsevents@2.3.2": true,
+    "koffi@3.3.3": true,
+    "libpq@1.11.0": true,
+    "node-pty@1.2.0-beta.12": true,
+    "protobufjs@7.6.6": true,
+    "puppeteer@25.14.0": true,
+    "tree-sitter-bash@0.25.1": true
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "pac-proxy-agent@9.1.0": "file:./packages/ctm/vendor/proxy-patches/pac-proxy-agent-9.1.0-memda.1.tgz",
+    "get-uri@8.0.1": "file:./packages/ctm/vendor/proxy-patches/get-uri-8.0.1-memda.1.tgz",
+    "basic-ftp": "6.2.4",
+    "hono": "4.13.19",
+    "@hono/node-server": "2.1.11"
+  }
+}

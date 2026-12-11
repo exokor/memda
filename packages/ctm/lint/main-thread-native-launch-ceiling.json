@@ -1,0 +1,8 @@
+{
+  "ceiling": 49,
+  "reason-typing-delay-first-measure": "typing-delay: first measured count of exempted native process launches (lib/fleet-update.js git reads already brokered). Isolated.",
+  "reason-fleet-converge-union": "fleet convergence (the landing-queue program): the local main added the derived-pin check (lib/landing/merge-pin-check.js, land CLI only, justified exemption) and origin added one native launch; each side was at 51 alone, the union is 52. Isolated.",
+  "reason-plugin-reload-ps": "main-green: lib/ctm-plugin-session-reload.js's ps probe launches through lib/process-launch, so the union measures 51. Isolated.",
+  "reason-warm-sweep-child": "warm-sweep child: the land runner runs the warm sweep as ONE child process per pass (lib/landing/warm-child.js, land CLI only, justified exemption) so its synchronous per-file graph build no longer holds the runner's event loop, where it could wedge the runner for a long stretch and then exhaust the heap. Isolated.",
+  "reason-typing-round3-process-launch": "typing-delay follow-up: timer launches in microsoft-dev-tunnel-setup/tailscale-setup moved to lib/process-launch; measured 49. Isolated."
+}

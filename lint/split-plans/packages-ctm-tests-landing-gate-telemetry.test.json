@@ -1,0 +1,403 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/landing-gate-telemetry.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          171,
+          193
+        ],
+        [
+          193,
+          218
+        ],
+        [
+          218,
+          265
+        ],
+        [
+          338,
+          382
+        ],
+        [
+          382,
+          428
+        ],
+        [
+          428,
+          464
+        ],
+        [
+          464,
+          516
+        ],
+        [
+          516,
+          538
+        ],
+        [
+          538,
+          561
+        ],
+        [
+          561,
+          586
+        ],
+        [
+          586,
+          616
+        ],
+        [
+          616,
+          656
+        ],
+        [
+          656,
+          685
+        ],
+        [
+          685,
+          720
+        ],
+        [
+          720,
+          744
+        ],
+        [
+          744,
+          781
+        ],
+        [
+          781,
+          840
+        ],
+        [
+          840,
+          882
+        ],
+        [
+          882,
+          908
+        ],
+        [
+          908,
+          937
+        ],
+        [
+          937,
+          969
+        ],
+        [
+          969,
+          1013
+        ],
+        [
+          1052,
+          1089
+        ],
+        [
+          1089,
+          1125
+        ],
+        [
+          1125,
+          1159
+        ],
+        [
+          1159,
+          1172
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1172,
+          1199
+        ],
+        [
+          1199,
+          1207
+        ],
+        [
+          1207,
+          1237
+        ],
+        [
+          1237,
+          1239
+        ],
+        [
+          1239,
+          1240
+        ],
+        [
+          1240,
+          1247
+        ],
+        [
+          1330,
+          1363
+        ],
+        [
+          1363,
+          1373
+        ],
+        [
+          1373,
+          1401
+        ],
+        [
+          1401,
+          1414
+        ],
+        [
+          1414,
+          1429
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/landing-gate-telemetry.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pskipAtom",
+      "id": "01-skip-atom",
+      "names": [
+        "skipAtom",
+        "splitArguments",
+        "matchBracket",
+        "topLevelKeys",
+        "finishJobCalls",
+        "tmpRoot",
+        "batchEvidence",
+        "selectionRows",
+        "inProgressIds",
+        "dispositionOf",
+        "selectionSnapshot",
+        "obligation",
+        "manifestFor",
+        "selectionInput",
+        "jobRecord",
+        "metricRows",
+        "loadBatchRunner",
+        "runBatchWithReason"
+      ],
+      "ranges": [
+        [
+          42,
+          85
+        ],
+        [
+          85,
+          115
+        ],
+        [
+          115,
+          133
+        ],
+        [
+          133,
+          146
+        ],
+        [
+          146,
+          171
+        ],
+        [
+          265,
+          273
+        ],
+        [
+          273,
+          294
+        ],
+        [
+          294,
+          298
+        ],
+        [
+          298,
+          302
+        ],
+        [
+          302,
+          308
+        ],
+        [
+          308,
+          312
+        ],
+        [
+          312,
+          316
+        ],
+        [
+          316,
+          320
+        ],
+        [
+          320,
+          338
+        ],
+        [
+          1013,
+          1039
+        ],
+        [
+          1039,
+          1052
+        ],
+        [
+          1247,
+          1261
+        ],
+        [
+          1261,
+          1330
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a108a4c3061512e7dce2e20fdca3e1557ccf393e4bcca0dae3c819e95d8d2ee3",
+  "state": {
+    "bound": [
+      "ROOT",
+      "LAND_JS",
+      "QUEUE_JS",
+      "GATE_JS",
+      "BATCH_RUNNER_JS",
+      "CTM_JSON",
+      "queue",
+      "gate",
+      "state",
+      "landingTrain",
+      "gatesHash",
+      "read",
+      "landingWindow",
+      "BATCH_RUNNER_PATH",
+      "BATCH_CONFIG"
+    ],
+    "kinds": {
+      "BATCH_CONFIG": "const",
+      "BATCH_RUNNER_JS": "const",
+      "BATCH_RUNNER_PATH": "const",
+      "CTM_JSON": "const",
+      "GATE_JS": "const",
+      "LAND_JS": "const",
+      "QUEUE_JS": "const",
+      "ROOT": "const",
+      "assert": "const",
+      "fs": "const",
+      "gate": "const",
+      "gatesHash": "const",
+      "landingTrain": "const",
+      "landingWindow": "const",
+      "os": "const",
+      "path": "const",
+      "queue": "const",
+      "read": "const",
+      "state": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "test"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

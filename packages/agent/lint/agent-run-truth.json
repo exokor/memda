@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "integrity": {
+    "missingTerminalEvents": 0,
+    "duplicateToolTerminals": 0,
+    "committedWithUnmetEvidence": 0,
+    "droppedRequiredFollowUps": 0,
+    "restartProjectionMismatches": 0,
+    "unexplainedShadowMismatches": 0
+  },
+  "cutover": {
+    "minimumObservations": 200,
+    "requiredScenarioClasses": [
+      "no-tool-answer",
+      "edit",
+      "multi-tool",
+      "permission-wait",
+      "provider-retry",
+      "tool-failure",
+      "budget-exhaustion",
+      "cancellation",
+      "restart-reconnect",
+      "completion-verification"
+    ]
+  },
+  "performanceBaseline": null
+}

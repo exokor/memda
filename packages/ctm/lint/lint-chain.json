@@ -1,0 +1,1499 @@
+{
+  "scripts": [
+    [
+      "node",
+      "bin/inline-script-parse-lint.js"
+    ],
+    [
+      "node",
+      "bin/main-thread-lint.js"
+    ],
+    [
+      "node",
+      "bin/landing-transition-lint.js"
+    ],
+    [
+      "node",
+      "bin/pty-input-path-lint.js"
+    ],
+    [
+      "node",
+      "bin/client-write-path-lint.js"
+    ],
+    [
+      "node",
+      "bin/memda-view-boundary-lint.js"
+    ],
+    [
+      "node",
+      "bin/conversation-provenance-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/silent-catch-lint.js",
+      "--config",
+      "lint/silent-catch.config.json"
+    ],
+    [
+      "node",
+      "bin/tunnel-host-gate-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/test-timing-lint.js",
+      "--project-root",
+      ".",
+      "--baseline",
+      "lint/test-timing-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/test-timing-lint.js",
+      "--browser-specs",
+      "--project-root",
+      ".",
+      "--baseline",
+      "lint/browser-test-timing-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/test-timing-lint.js",
+      "--project-root",
+      "../..",
+      "--baseline",
+      "../../lint/test-timing-baseline.json"
+    ],
+    [
+      "node",
+      "bin/status-verdict-lint.js",
+      "--config",
+      "lint/status-verdict.config.json"
+    ],
+    [
+      "node",
+      "bin/toast-key-lint.js",
+      "--config",
+      "lint/toast-key.config.json"
+    ],
+    [
+      "node",
+      "bin/resume-loading-contract-lint.js"
+    ],
+    [
+      "node",
+      "bin/probe-metric-lint.js"
+    ],
+    [
+      "node",
+      "bin/terminal-grid-provenance-lint.js"
+    ],
+    [
+      "node",
+      "bin/conv-order-write-lint.js"
+    ],
+    [
+      "node",
+      "bin/keyframe-admission-lint.js"
+    ],
+    [
+      "node",
+      "bin/keyframe-req-sender-lint.js"
+    ],
+    [
+      "node",
+      "bin/term-container-band-lint.js"
+    ],
+    [
+      "node",
+      "bin/attachment-tray-geometry-lint.js"
+    ],
+    [
+      "node",
+      "bin/submission-wire-name-lint.js"
+    ],
+    [
+      "node",
+      "bin/memda-web-view-reader-lint.js"
+    ],
+    [
+      "node",
+      "bin/sidebar-age-unit-lint.js"
+    ],
+    [
+      "node",
+      "bin/mobile-css-floor-lint.js"
+    ],
+    [
+      "node",
+      "bin/review-empty-render-lint.js"
+    ],
+    [
+      "node",
+      "bin/review-machine-route-lint.js"
+    ],
+    [
+      "node",
+      "bin/memory-guard-default-lint.js",
+      "--config",
+      "lint/memory-guard-default.config.json"
+    ],
+    [
+      "node",
+      "bin/terminal-write-lint.js"
+    ],
+    [
+      "node",
+      "bin/mainloop-sync-io-lint.js"
+    ],
+    [
+      "node",
+      "bin/session-access-lint.js",
+      "--config",
+      "lint/session-access.config.json"
+    ],
+    [
+      "node",
+      "bin/baseline-owner-lint.js"
+    ],
+    [
+      "node",
+      "bin/provider-state-write-lint.js",
+      "--config",
+      "lint/provider-state-write.config.json"
+    ],
+    [
+      "node",
+      "bin/client-globals-lint.js",
+      "--config",
+      "lint/client-globals.config.json"
+    ],
+    [
+      "node",
+      "bin/xterm-dom-contract-lint.js"
+    ],
+    [
+      "node",
+      "bin/overlay-mount-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/dangling-global-lint.js",
+      "--client"
+    ],
+    [
+      "node",
+      "../../tools/dangling-global-lint.js",
+      "--server"
+    ],
+    [
+      "node",
+      "../../tools/dangling-global-lint.js",
+      "--specs"
+    ],
+    [
+      "node",
+      "../../tools/file-size-lint.js",
+      "--config",
+      "lint/file-size.config.json"
+    ],
+    [
+      "node",
+      "../../tools/flag-lint.js",
+      "--config",
+      "lint/flag-read.config.json"
+    ],
+    [
+      "node",
+      "../../tools/codex-version-literal-lint.js"
+    ],
+    [
+      "node",
+      "bin/startup-pointer-writer-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/ddl-outside-runner-lint.js",
+      "--config",
+      "lint/ddl-outside-runner.config.json"
+    ],
+    [
+      "node",
+      "bin/memory-decision-inputs-lint.js",
+      "--config",
+      "lint/memory-decision-inputs.config.json"
+    ],
+    [
+      "node",
+      "../../tools/tier-placement-lint.js",
+      "--config",
+      "lint/test-tier.config.json"
+    ],
+    [
+      "node",
+      "../../tools/env-mutation-lint.js",
+      "--config",
+      "lint/test-env-mutation.config.json"
+    ],
+    [
+      "node",
+      "../../tools/flag-registry-lint.js",
+      "--config",
+      "lint/feature-registry.config.json"
+    ],
+    [
+      "node",
+      "bin/client-server-boundary-lint.js"
+    ],
+    [
+      "node",
+      "bin/off-protocol-send-lint.js"
+    ],
+    [
+      "node",
+      "bin/occluding-dom-writer-lint.js",
+      "--config",
+      "lint/occluding-dom-writer.config.json"
+    ],
+    [
+      "node",
+      "../../tools/dependency-lint.js",
+      "--config",
+      "lint/dependency-rules.json"
+    ],
+    [
+      "node",
+      "bin/session-create-fanout-lint.js"
+    ],
+    [
+      "node",
+      "bin/round3-target-lint.js",
+      "--config",
+      "lint/round3-targets.json"
+    ],
+    [
+      "node",
+      "bin/deadline-lint.js",
+      "--config",
+      "lint/deadline-lint.config.json"
+    ],
+    [
+      "node",
+      "bin/read-pool-caller-lint.js",
+      "--config",
+      "lint/read-pool-caller-lint.config.json"
+    ],
+    [
+      "node",
+      "bin/approval-delivery-truth-lint.js"
+    ],
+    [
+      "node",
+      "bin/delivery-contract-lint.js",
+      "--config",
+      "lint/delivery-contract.config.json"
+    ],
+    [
+      "node",
+      "../../tools/doc-status-lint.js",
+      "--repo-root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/doc-file-lint.js",
+      "--tree",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/answer-owner-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/capability-manifest-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/test-hygiene-lint.js",
+      "--config",
+      "lint/test-hygiene.config.json"
+    ],
+    [
+      "node",
+      "../../tools/render-spec-lint.js",
+      "--config",
+      "lint/render-spec.config.json"
+    ],
+    [
+      "node",
+      "../../tools/source-pin-lint.js",
+      "--config",
+      "lint/source-pins.json"
+    ],
+    [
+      "node",
+      "../../tools/repo-root-join-lint.js",
+      "--root",
+      "../..",
+      "--baseline",
+      "../../lint/repo-root-join-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/egress-proxy-lint.js",
+      "--root",
+      "../..",
+      "--baseline",
+      "../../lint/egress-proxy-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/test-data-dir-adoption-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/fixture-tree-copy-lint.js",
+      "--baseline",
+      "../../lint/fixture-tree-copy-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/test-file-count-lint.js",
+      "--config",
+      "lint/test-file-count-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/test-reach-lint.js",
+      "--config",
+      "lint/test-reach-baseline.json"
+    ],
+    [
+      "node",
+      "../../tools/dynamic-require-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/landing-rule-lint.js"
+    ],
+    [
+      "node",
+      "bin/render-ungated-lint.js"
+    ],
+    [
+      "node",
+      "bin/hidden-storm-coverage-lint.js"
+    ],
+    [
+      "node",
+      "bin/raf-site-lint.js",
+      "--baseline",
+      "lint/raf-site-baseline.json"
+    ],
+    [
+      "node",
+      "bin/freeze-detector-reader-lint.js"
+    ],
+    [
+      "node",
+      "bin/header-identity-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/transcript-open-lint.js",
+      "--config",
+      "lint/transcript-open.config.json"
+    ],
+    [
+      "node",
+      "../../tools/routing-authority-lint.js",
+      "--config",
+      "../agent/lint/routing-authority.config.json"
+    ],
+    [
+      "node",
+      "../../tools/real-cli-spawn-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/no-file-shipping-lint.js"
+    ],
+    [
+      "node",
+      "bin/session-host-kill-lint.js"
+    ],
+    [
+      "node",
+      "bin/credential-dir-fixture-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/kv-key-literal-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/session-prefix-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/layout-literal-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/split-ledger-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/ledger-driver-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/exemption-expiry-lint.js",
+      "--project",
+      "ctm",
+      "--warn-only"
+    ],
+    [
+      "node",
+      "../../tools/stabilization-lint.js"
+    ],
+    [
+      "node",
+      "bin/owner-prompt-surface-lint.js"
+    ],
+    [
+      "node",
+      "bin/oneoff-door-lint.js"
+    ],
+    [
+      "node",
+      "bin/program-oversight-gate.js"
+    ],
+    [
+      "node",
+      "bin/landing-state-vocab-lint.js",
+      "--config",
+      "lint/landing-state-vocab.config.json"
+    ],
+    [
+      "node",
+      "bin/owner-location-text-lint.js",
+      "--config",
+      "lint/owner-location-text.config.json"
+    ],
+    [
+      "node",
+      "../../tools/config-scope-lint.js",
+      "--root",
+      "../.."
+    ],
+    [
+      "node",
+      "../../tools/node-sqlite-in-process-lint.js",
+      "--allow",
+      "lint/node-sqlite-in-process.allow.json"
+    ],
+    [
+      "node",
+      "bin/relay-policy-lint.js"
+    ],
+    [
+      "node",
+      "../../tools/design-tag-lint.js",
+      "--config",
+      "../../lint/design-tag.config.json"
+    ]
+  ],
+  "entries": {
+    "node bin/inline-script-parse-lint.js": {
+      "remedy": "Fix the inline <script> so it parses (run `node -e \"new Function(src)\"` on the block the report names) and delete any leftover merge-conflict markers.",
+      "inputs": [
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/main-thread-lint.js": {
+      "remedy": "Move the named sync fs / child_process / zlib / heavy-require / hot `getDb().prepare(` call off the main thread (await the async form, or hand it to a worker). A site that must stay needs a reasoned entry in lib/main-thread-lint-exemptions.json; the ratchet itself is refreshed with `node bin/main-thread-lint.js --write-baseline` in its own isolated commit.",
+      "inputs": [
+        "tools/*",
+        "packages/ctm/**",
+        "packages/installer/lib/*",
+        "lint/split-manifests/**",
+        "lint/split-plans/*",
+        "packages/shared/*",
+        "packages/shared/network/*",
+        "packages/shared/plugin-host/*",
+        "packages/shared/plugin-install/*",
+        "packages/shared/protocol/*",
+        "packages/shared/storage/*",
+        "packages/agent/*",
+        "packages/agent/coding/*",
+        "packages/agent/coding/goal/*",
+        "packages/agent/lib/*",
+        "packages/agent/llm/*",
+        "packages/agent/memory/*",
+        "packages/agent/search/*",
+        "packages/agent/tools/*"
+      ]
+    },
+    "node bin/landing-transition-lint.js": {
+      "remedy": "Record the landing state change through a recorder (appendTransition/appendMetric/holdJob/holdJobLocked/releaseHold/releaseHoldLocked) in lib/landing/* (or bin/land.js) instead of a bare updateJob/writeJob state write with no reason.",
+      "inputs": [
+        "tools/*",
+        "packages/ctm/lib/landing/**",
+        "lint/split-manifests/**",
+        "lint/split-plans/*",
+        "lint/split-positions/*"
+      ]
+    },
+    "node bin/pty-input-path-lint.js": {
+      "remedy": "Route the pty input write through the observation leaf's named owner; worker/approval literal writes stay forbidden, and unknown syntax or ownership fails closed (there is no baseline exemption).",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/*",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*",
+        "packages/ctm/workers/*"
+      ]
+    },
+    "node bin/client-write-path-lint.js": {
+      "remedy": "Send the bytes through the chunked writer, read the grid through the budgeted reader, and implement a yield only in public/js/main-thread-budget.js; a legitimate exception needs an explicit owner-reviewed entry in lib/client-write-path-lint-exemptions.json.",
+      "inputs": [
+        "packages/ctm/lib/*",
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/**"
+      ]
+    },
+    "node bin/memda-view-boundary-lint.js": {
+      "remedy": "A public/js/memda/** view may only reach the network or the global `#memda-body` node through public/js/memda/transport.js (and its ctx): move the fetch/XHR/MD.api/window.api/getElementById('memda-body')/`surface === ...` gate into the shell-provided seam.",
+      "inputs": [
+        "packages/ctm/**",
+        "lint/**"
+      ]
+    },
+    "node bin/conversation-provenance-lint.js": {
+      "remedy": "Classify provenance through packages/shared/conversation-provenance.js (`classifyUserProvenance`): stop inlining the ENVELOPES marker strings and stop calling the legacy `isProviderGeneratedUserContextText(` outside a named function-scoped allowance.",
+      "inputs": [
+        "packages/ctm/**",
+        "lint/**",
+        "packages/shared/**"
+      ]
+    },
+    "node ../../tools/silent-catch-lint.js --config lint/silent-catch.config.json": {
+      "remedy": "Give the catch/rejection tail a disposition -- RETHROW, HANDLE, REPORT, or a narrowly justified `/* expected: <reason> */`. The per-file count only shrinks: removal is written with `--ratchet` in its own isolated commit, never by adding to the baseline by hand.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/tunnel-host-gate-lint.js": {
+      "remedy": "Do not read a request's Host header (`x.headers.host`, `headers?.host`, `headers['host']`) near a managed-tunnel signal: call classifyTunnelRequest, the one allowlisted classifier, instead of re-deriving tunnel-ness from Host.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node ../../tools/test-timing-lint.js --project-root . --baseline lint/test-timing-baseline.json": {
+      "remedy": "Wait on a condition (bin/wait-for.js `waitFor`, default hang guard) or fake/inject the clock (mock.timers or an injected clock option) instead of sleeping, busy-waiting or asserting on a measured duration. Each site prints its own `fix:` line; the ceiling only lowers (`--write-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/test-timing-lint.js --browser-specs --project-root . --baseline lint/browser-test-timing-baseline.json": {
+      "remedy": "In a render spec, wait for the state itself (`await expect(locator).toBeVisible()`, a waitFor condition) instead of `page.waitForTimeout(N)`, and do not bound a measured duration in an assertion. Each site prints its own `fix:` line; the ceilings only lower (`--write-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests/rendering/**"
+      ]
+    },
+    "node ../../tools/test-timing-lint.js --project-root ../.. --baseline ../../lint/test-timing-baseline.json": {
+      "remedy": "Fix the timing rule in the test the report names (wait on a condition, or fake/inject the clock) -- this entry runs the repo-root tier roots. Each site prints its own `fix:` line; the ceiling only lowers (`--write-baseline`, its own commit).",
+      "inputs": [
+        "*",
+        "lint/*",
+        "tests-integration/**",
+        "tests/**"
+      ]
+    },
+    "node bin/status-verdict-lint.js --config lint/status-verdict.config.json": {
+      "remedy": "Keep each rule's count at or under its lint/status-verdict-baseline.json ceiling: build verdicts only in lib/session-status-ledger.js (or the Memda branch), read the status spine only inside status/verdict/standup/phase-named functions, and request a re-evaluation through scheduleWaitEvaluation rather than calling reconcileSessionWaitState directly. The baseline only lowers.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/toast-key-lint.js --config lint/toast-key.config.json": {
+      "remedy": "Give the error/warning toast a stable `key:` -- every `toast({ type: 'error'|'warning', ... })` and `showToast('...red/yellow...')` call must be addressable by key; the count only shrinks (`--write-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/resume-loading-contract-lint.js": {
+      "remedy": "Keep the resume contract in one place: public/js/resume-state.js must not own an independent ETA model (msPerGiB/resumeEtaMs) or a client-side readiness banner, and public/ must not carry the legacy pending-input hint, `_pendingResumeInput`, the input-flushed/input-held cases or 'Queued in this tab'.",
+      "inputs": [
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/probe-metric-lint.js": {
+      "remedy": "Stop the probe grading itself: a probe-outcome field must not be gated on a ternary/if that reads the same evidence source the probe establishes (probeResp/probeApplied/probeWinMs/...), and every `_resumeX` field read in a telemetry surface needs a real writer or a reasoned entry in bin/resume-dead-field-allowlist.json.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/bin/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*"
+      ]
+    },
+    "node bin/terminal-grid-provenance-lint.js": {
+      "remedy": "Do not write a literal `terminalDimsMeasured: true|false` or a literal `gridSource: '...'`: take both from the measured grid's real provenance.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/conv-order-write-lint.js": {
+      "remedy": "Route the write through applyTranscriptMutation. A reviewed legitimate direct `ws.messages/ws.auditMessages =` write (or `.orderedIds.push(`) must be reflected in lint/conv-order-writes.allowlist.json in the same commit with justification; the count must match exactly.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/js/*"
+      ]
+    },
+    "node bin/keyframe-admission-lint.js": {
+      "remedy": "Make throttled keyframe requests coalesce onto a scheduled grant: remove the `keyframe-req-dropped ... reason: 'throttled'` shape from server.js.",
+      "inputs": [
+        "packages/ctm/*"
+      ]
+    },
+    "node bin/keyframe-req-sender-lint.js": {
+      "remedy": "Route the request through `_requestStateSyncKeyframe(id, { reason, ... })` (public/js/terminal/runtime-16.js) -- the only sanctioned sender of `type: 'keyframe-req'` -- instead of emitting a raw wire message.",
+      "inputs": [
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/term-container-band-lint.js": {
+      "remedy": "A class mounted into `.term-container` must be positioned absolutely (or use `flex: 0 0 0` / zero min-height): follow the absolute-overlay precedent in public/index.html and public/css/app.css. Keep at least 6 `.term-container` anchors and 6 mount classes so discovery cannot pass vacuously.",
+      "inputs": [
+        "packages/ctm/public/*",
+        "packages/ctm/public/css/*",
+        "packages/ctm/public/js/*",
+        "packages/ctm/public/js/core/*",
+        "packages/ctm/public/js/terminal/*"
+      ]
+    },
+    "node bin/attachment-tray-geometry-lint.js": {
+      "remedy": "Fix the reported TRAY-n code in public/index.html / public/css/app.css / public/js/terminal-paste-classify.js: keep zero `terminal-attachment-strip` and `provider_token_absent` occurrences, exactly one static #session-attachment-tray immediately after #terminal-area (never inside a term-container) with its provider/chip slots, the one tray rule `flex: 0 0 auto; height: var(--session-tray-height, 26px); overflow: hidden` plus the 26px variable, no runtime tray style writes, and newline truth delegated to TerminalPasteClassify.",
+      "inputs": [
+        "packages/ctm/public/*",
+        "packages/ctm/public/css/*",
+        "packages/ctm/public/js/*",
+        "packages/ctm/public/js/core/*",
+        "packages/ctm/public/js/terminal/*"
+      ]
+    },
+    "node bin/submission-wire-name-lint.js": {
+      "remedy": "Drop the legacy identity fields (messageUuid/message_uuid/messageId/message_id/uuid) from the submit-prompt-status, memda-user and input-dropped frames -- identity is the channel plus the turn id.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/*",
+        "packages/ctm/lib/memda/*",
+        "packages/ctm/lint/*",
+        "packages/ctm/public/js/*"
+      ]
+    },
+    "node bin/memda-web-view-reader-lint.js": {
+      "remedy": "Reach Memda history through the raw fold (`readMemdaCtmTurnSource` + `_memdaHistoryForSessionUi`, which carries metadata.turnId). The sanitized `readMemdaCtmHistory(`/`_sanitizeStoredMemdaHistory(` is Conv-view-only; any production caller must be listed with a reason in lint/memda-web-view-readers.allowlist.json.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/bin/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*"
+      ]
+    },
+    "node bin/sidebar-age-unit-lint.js": {
+      "remedy": "Do not put `_lifecycleCompactMemory(` on a `label = ...` assignment inside `sessionLifecycleChipHtml()` (public/index.html): the age slot carries only park ages, never a memory size.",
+      "inputs": [
+        "packages/ctm/public/*"
+      ]
+    },
+    "node bin/mobile-css-floor-lint.js": {
+      "remedy": "Raise the declaration in public/m/app.css to the phone floor (font-size >= minFontPx; min-height/height >= minTargetPx on a configured interactive selector) or add the new interactive class to the config's interactiveSelectors. There is no baseline.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/m/*"
+      ]
+    },
+    "node bin/review-empty-render-lint.js": {
+      "remedy": "Fix the review page so it renders the empty state lib/review-contract-audit.js expects; lint/review-empty-render.config.json's maxViolations is a ceiling to lower, not room to grow.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/*"
+      ]
+    },
+    "node bin/review-machine-route-lint.js": {
+      "remedy": "Build every review request through the one chokepoint -- the reviews `api()` wrapper, `ReviewTarget.url()`, a `CTMFileResolutionClient.build*Url()`, or file-resolution-client.js's own `referenceUrl(route, ...)` -- instead of a raw `/api/review...` or `/review...` literal. A hub-only route belongs in `localOnly`; a phone site still awaiting its phone migration belongs in `pendingPhone`.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/js/**",
+        "packages/ctm/public/m/**"
+      ]
+    },
+    "node bin/memory-guard-default-lint.js --config lint/memory-guard-default.config.json": {
+      "remedy": "Declare the guard in lint/memory-guard-default.config.json and read it default-ON -- `<SYMBOL> !== '0'`, `boolFlag('<SYMBOL>', true)`, or the config's exact numeric default -- never `=== '1'`. A renamed or deleted guard must be removed from the config too (an undeclared or stale symbol fails).",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/bin/**",
+        "packages/ctm/db/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*",
+        "packages/ctm/server/**",
+        "packages/ctm/workers/**"
+      ]
+    },
+    "node bin/terminal-write-lint.js": {
+      "remedy": "Send the bytes through chunkedWrite / the state-sync chunk applier instead of a raw `.term.write(`/`_terminalWriteTracked*` site, or name the site with a justification in lib/terminal-write-lint-exemptions.json.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/*",
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/**"
+      ]
+    },
+    "node bin/mainloop-sync-io-lint.js": {
+      "remedy": "Move the sync fs / child_process / zlib call out of the setInterval/namedInterval callback body (await the async form, or hand the work to a worker or queue) so no tick blocks the main thread.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**"
+      ]
+    },
+    "node bin/session-access-lint.js --config lint/session-access.config.json": {
+      "remedy": "Read the session map through server-state.js's getSession/requireSession instead of `sessions.get/has/delete/set`. The per-file ceiling only lowers: `--update-baseline` in its own isolated commit.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/baseline-owner-lint.js": {
+      "remedy": "Keep one minter and one holder: the server frame route must not read the client ledger or fall back with `|| msg.seq`, each per-file count must stay inside lint/baseline-owner.config.json's ceiling (downward-only), and every `_stateSyncBaseline` write must be textually inside commitBaseline or resetFrameApplyState.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*",
+        "packages/ctm/public/**",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*"
+      ]
+    },
+    "node bin/provider-state-write-lint.js --config lint/provider-state-write.config.json": {
+      "remedy": "Never write provider state: push a rename through the vendor API (Claude Agent SDK renameSession, Codex thread/name/set) instead of a write sink (fs.writeFile*, createWriteStream, or `new Database(...)` without `readonly: true`) whose arguments name codexHome/codexStateDbPath/codexSessionsDir/session_index.jsonl/state_5.sqlite/.claude/projects. The ceiling only lowers.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/client-globals-lint.js --config lint/client-globals.config.json": {
+      "remedy": "Fix the core module's @provides/@needs header contract: provide each symbol in exactly one core file, @need only symbols some provider declares, declare every @provides name in that file itself, and never @need a const/let function expression from the inline script (not hoisted).",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/core/**"
+      ]
+    },
+    "node bin/xterm-dom-contract-lint.js": {
+      "remedy": "Do not reference `.xterm-viewport` in public/ (the single theme-painting CSS rule is the only exception): scrolling is `.xterm-scrollable-element`'s job now.",
+      "inputs": [
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/overlay-mount-lint.js": {
+      "remedy": "Keep exactly one `_mountOverlay` in public/js/terminal-history-viewport.js, with every `_buildDom(` call and `.active = true` assignment inside its body, and do not recreate public/js/history-window-controller.js.",
+      "inputs": [
+        "packages/ctm/public/js/*"
+      ]
+    },
+    "node ../../tools/dangling-global-lint.js --client": {
+      "remedy": "Declare the identifier the report names (it resolved to no tree-wide declaration, parameter/catch binding, builtin or allowlist entry) or delete the dead call -- and fix any non-exempt load-order finding in the client tree.",
+      "inputs": [
+        "packages/ctm/**",
+        "lint/**"
+      ]
+    },
+    "node ../../tools/dangling-global-lint.js --server": {
+      "remedy": "Declare or delete the identifier the report names (server.js + lib/**); a call site left behind by a refactor throws a ReferenceError the first time it runs.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node ../../tools/dangling-global-lint.js --specs": {
+      "remedy": "Declare or delete the identifier the report names in the render specs, so a refactor cannot leave a spec calling a function that no longer exists.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/**",
+        "packages/ctm/tests/rendering/**"
+      ]
+    },
+    "node ../../tools/file-size-lint.js --config lint/file-size.config.json": {
+      "remedy": "Shrink the file or function below its frozen size -- split it with tools/split-file.js or extract a helper. `--update-baseline`/`--write-freeze` only lower a value and belong in their own isolated commit; a file over config.maxFileLines needs a freeze-ledger entry, never a hand-edited baseline.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/flag-lint.js --config lint/flag-read.config.json": {
+      "remedy": "Read the flag through lib/env-flags.js (`boolFlag`/`strFlag`) instead of a raw `process.env.CTM_*`/`MEMDA_*` read. The baseline only shrinks (`--update-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node ../../tools/codex-version-literal-lint.js": {
+      "remedy": "Remove the version literal and any runtime reference to the historical table (isQualifiedCodexVersion/codexQualification/CODEX_QUALIFIED_VERSIONS/LATEST_QUALIFIED_CODEX_VERSION): the literal belongs in lib/codex-harness-qualification.js, the measurement record, and another approval list is never the fix.",
+      "inputs": [
+        "packages/ctm/lib/**"
+      ]
+    },
+    "node bin/startup-pointer-writer-lint.js": {
+      "remedy": "Write the startup_tasks pointer through db.updateStartupTaskAgentSession, the one guarded writer, instead of a raw `UPDATE startup_tasks SET args ...`; a legitimate exception is allow-listed in this lint with a one-line reason.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node ../../tools/ddl-outside-runner-lint.js --config lint/ddl-outside-runner.config.json": {
+      "remedy": "Move the DDL into the sanctioned runner (lib/migrations/) or the config's allowed locations. A new raw DDL site is not covered by `--write-baseline`, which only lowers a ceiling in its own isolated commit.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/memory-decision-inputs-lint.js --config lint/memory-decision-inputs.config.json": {
+      "remedy": "Read memory through sessionMemoryMB()/MemoryBudgetController.observe() instead of raw rssMB/liveRssMB/processTreeRssBytes inside a decision site (lib/session-lifecycle.js, lib/restore-auto-resume-policy.js, server.js's lifecycle sweep/cap regions). The ceiling only lowers.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/*",
+        "packages/ctm/lint/*",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*"
+      ]
+    },
+    "node ../../tools/tier-placement-lint.js --config lint/test-tier.config.json": {
+      "remedy": "Move the test file into the tier tools/classify-test-tier.js names (tests-integration/ or tests-e2e/), and sanitize every git spawn with sanitizedGitEnv() (bin/git-test-env.js) -- the git-spawn rule has no baseline.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/env-mutation-lint.js --config lint/test-env-mutation.config.json": {
+      "remedy": "Set process.env inside before()/beforeEach()/test() (restoring it in after()) instead of at module top level, so the mutation cannot leak into sibling files. A genuinely pre-existing violator stays frozen in the downward-only baseline.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/flag-registry-lint.js --config lint/feature-registry.config.json": {
+      "remedy": "Register the flag in the feature manifest and keep the non-'removed' count and health percentage at or under their baselines. An expired `stage: 'experimental'` entry is a hard failure, not a ratchet -- triage it to stable/ops/removed.",
+      "inputs": [
+        "tools/*",
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/client-server-boundary-lint.js": {
+      "remedy": "public/ may not require/import server internals, and the server may not read public/ internals: move the shared piece into protocol/ or the mirror generator (bin/generate-protocol-table.js), or add the case to this lint's ALLOWLIST with a comment.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/public/**"
+      ]
+    },
+    "node bin/off-protocol-send-lint.js": {
+      "remedy": "Route the send through _wsSend/_sendWsJsonBounded/ctx.send so env stamping applies; a direct `ws.send(`/`socket.send(`/`client.send(` needs its own baseline entry (`--update-baseline` only lowers, in its own commit).",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*"
+      ]
+    },
+    "node bin/occluding-dom-writer-lint.js --config lint/occluding-dom-writer.config.json": {
+      "remedy": "Route the cover/overlay/banner/modal class toggle (or `.hidden`/`style.display` on a known cover selector token) through public/js/presentation-arbiter.js. The per-file ceiling only lowers (`--write-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node ../../tools/dependency-lint.js --config lint/dependency-rules.json": {
+      "remedy": "Remove the boundary violation, cycle or orphan the report names -- move the module, break the require, or route it through the configured layer seam. `--update-baseline` only lowers a count and belongs in its own commit.",
+      "inputs": [
+        "*",
+        "tools/*",
+        "tools/lib/*",
+        "tools/split-file/*",
+        "tools/test-slot-broker/**",
+        "packages/ctm/*",
+        "packages/ctm/bench/**",
+        "packages/ctm/bin/**",
+        "packages/ctm/db/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*",
+        "packages/ctm/protocol/**",
+        "packages/ctm/providers/**",
+        "packages/ctm/public/js/*",
+        "packages/ctm/public/js/core/*",
+        "packages/ctm/public/js/message-renderer/**",
+        "packages/ctm/public/js/state-sync-client/**",
+        "packages/ctm/public/js/terminal/*",
+        "packages/ctm/public/js/memda/*",
+        "packages/ctm/public/js/memda/views/*",
+        "packages/ctm/public/js/ws/*",
+        "packages/ctm/public/m/*",
+        "packages/ctm/scripts/**",
+        "packages/ctm/server/**",
+        "packages/ctm/session-utils/**",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests/**",
+        "packages/ctm/workers/**",
+        "packages/installer/lib/*",
+        "packages/installer/lib/migrate/*",
+        "packages/shared/*",
+        "packages/shared/fixtures/*",
+        "packages/shared/network/*",
+        "packages/shared/plugin-host/**",
+        "packages/shared/plugin-install/**",
+        "packages/shared/protocol/*",
+        "packages/shared/storage/**",
+        "tests/helpers/*",
+        "packages/agent/*",
+        "packages/agent/brain/**",
+        "packages/agent/coding/*",
+        "packages/agent/coding/browser/*",
+        "packages/agent/coding/goal/*",
+        "packages/agent/coding/goal/goal-controller/**",
+        "packages/agent/coding/turn-ledger/*",
+        "packages/agent/data/*",
+        "packages/agent/embeddings/**",
+        "packages/agent/eval/*",
+        "packages/agent/github/*",
+        "packages/agent/http/*",
+        "packages/agent/lib/*",
+        "packages/agent/lib/client-config-lock/**",
+        "packages/agent/lib/mcp-client-config/**",
+        "packages/agent/lib/mcp-gateway-client/**",
+        "packages/agent/lib/mcp-integration/**",
+        "packages/agent/llm/*",
+        "packages/agent/llm/model-catalog/**",
+        "packages/agent/memory/*",
+        "packages/agent/memory/ctm-context-client/**",
+        "packages/agent/search/*",
+        "packages/agent/skills/*",
+        "packages/agent/tests/helpers/*",
+        "packages/agent/tools/*"
+      ]
+    },
+    "node bin/session-create-fanout-lint.js": {
+      "remedy": "Keep handleCreate inside its limits (MAX_LINES 800, MAX_FANOUT 20): extract helpers into their own modules instead of adding local declarations or branches to the handler.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*"
+      ]
+    },
+    "node bin/round3-target-lint.js --config lint/round3-targets.json": {
+      "remedy": "Bring the recomputed metric back to or below the row's `ceiling` in lint/round3-targets.json (and never relabel the measured value). A deliberately lowered ceiling goes in the same commit as the measured reduction; there is no `--update-baseline` mode.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node bin/deadline-lint.js --config lint/deadline-lint.config.json": {
+      "remedy": "Derive the wait from the caller's budget (`deriveInnerBudget()`) or register the timer with `createDeadlineRegistry`, or annotate the site with `/* deadline-exempt: <reason> */`. Per-file counts only shrink.",
+      "inputs": [
+        "packages/ctm/lib/*",
+        "packages/ctm/lib/state-sync/*",
+        "packages/ctm/lint/*"
+      ]
+    },
+    "node bin/read-pool-caller-lint.js --config lint/read-pool-caller-lint.config.json": {
+      "remedy": "Pass an explicit `{ timeoutMs, requestClass }` third argument to requestOnActiveReadPool/_runReadPoolOp -- the 30 s default wedges the page. lint/read-pool-caller-baseline.json is only-down: `--write-baseline` refuses to add a row.",
+      "inputs": [
+        "packages/ctm/lib/api/**",
+        "packages/ctm/lint/*"
+      ]
+    },
+    "node bin/approval-delivery-truth-lint.js": {
+      "remedy": "Restore the file/symbol the failed rule (L-1..L-8) names -- a rename or deletion fails closed with RULE_TARGET_MISSING. Fix a red rule rather than adding it to `--expect-red`, which also fails while an expected-red rule is green.",
+      "inputs": [
+        "packages/ctm/**"
+      ]
+    },
+    "node bin/delivery-contract-lint.js --config lint/delivery-contract.config.json": {
+      "remedy": "Use the sanctioned seam: no identifier or wire message type that the lint lists as deleted may reappear (the FAIL line names it), `type: 'view'` has exactly one sender inside `_declareView`, and the pinned keyframe-caller set, disposition enum and frame-fanout choke point must not grow.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/*",
+        "packages/ctm/public/**",
+        "packages/ctm/server/*",
+        "packages/ctm/server/init/*",
+        "packages/ctm/server/parts/*",
+        "packages/ctm/workers/**"
+      ]
+    },
+    "node ../../tools/doc-status-lint.js --repo-root ../..": {
+      "remedy": "Add or repair the doc's `<meta name=\"ctm-doc-status\" ...>` line with an allowed content value, and cite only commits reachable from HEAD or archived in docs/commit-provenance.json. In commit-message mode the commit must also touch the cited doc's status line (or docs/INDEX.html).",
+      "doc": "AGENTS.md",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/doc-file-lint.js --tree --root ../..": {
+      "remedy": "A design or evidence note is not kept in this public repository: write it in the maintainers' private docs repository (`git config --get memda.privateDocsDir`), or, for a legitimate runtime asset or test fixture, add a narrow glob with a one-line reason to lint/doc-files.allow.json. See CLAUDE.md \"Design docs\".",
+      "doc": "CLAUDE.md",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/answer-owner-lint.js": {
+      "remedy": "Do not reintroduce the deleted FINAL SUMMARY / LATEST ANSWER panel: no banned identifier or kebab class token under public|lib|server.js|workers|tests, and no innermost function that assigns textContent/innerHTML on a terminal surface while reading kind/stable_key/assistant_final/data-kind.",
+      "inputs": [
+        "packages/ctm/*",
+        "packages/ctm/lib/**",
+        "packages/ctm/public/**",
+        "packages/ctm/tests/**",
+        "packages/ctm/workers/**"
+      ]
+    },
+    "node ../../tools/capability-manifest-lint.js": {
+      "remedy": "Refresh the checked-in census with `node tools/capability-census.js --write` and classify every added or removed entry point (lane and disposition must be in the allowed enums), in its own commit.",
+      "inputs": [
+        "*",
+        "tools/*",
+        "packages/ctm/**",
+        "packages/installer/**",
+        "tools/lib/*",
+        "lint/*",
+        "lint/split-manifests/**",
+        "lint/split-plans/*",
+        "lint/split-positions/*",
+        "packages/shared/**",
+        "tests-integration/*",
+        "tests/*",
+        "tests/fixtures/*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/test-hygiene-lint.js --config lint/test-hygiene.config.json": {
+      "remedy": "Each violation prints its own fix line (H-3..H-8) -- apply it. A baselined pre-existing row is only lowered by `--update-baseline` in its own commit.",
+      "doc": "AGENTS.md",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/render-spec-lint.js --config lint/render-spec.config.json": {
+      "remedy": "Install the render isolation exactly once at top level (`installRenderIsolation(test)`, before the first describe/hook, no `installSessionCleanup(`). Write artifacts through `test.info().outputPath(...)`, never a cwd-relative test-results/ path or a hardcoded /tmp path. The baseline only lowers.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests/rendering/**"
+      ]
+    },
+    "node ../../tools/source-pin-lint.js --config lint/source-pins.json": {
+      "remedy": "Make the pinned text match (or stop matching) as the failing pin declares -- a pin is a contract, not a ratchet: fix the code, or change packages/ctm/lint/source-pins.json deliberately. A `<logical:...>` target must have its split manifest.",
+      "inputs": [
+        "*",
+        "packages/ctm/**",
+        "packages/installer/bin/*",
+        "lint/**",
+        "packages/shared/storage/*",
+        "packages/agent/*",
+        "packages/agent/http/*",
+        "packages/agent/llm/*"
+      ]
+    },
+    "node ../../tools/repo-root-join-lint.js --root ../.. --baseline ../../lint/repo-root-join-baseline.json": {
+      "remedy": "Join a repo-root base through packages/shared/repo-root.js (`binScript(name, fromDir, { root })` / `resolveBinDir(fromDir, { root })`) instead of a literal 'bin'/'memda' segment. The baseline only shrinks (`--update-baseline`, its own commit).",
+      "inputs": [
+        "**/*.js",
+        "**/*.cjs",
+        "**/*.mjs",
+        "packages/ctm/**",
+        "lint/**",
+        "*/*",
+        "package.json",
+        "packages/*/package.json"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/egress-proxy-lint.js --root ../.. --baseline ../../lint/egress-proxy-baseline.json": {
+      "remedy": "Pin the dial direct instead of leaking it through the env proxy: `agent: directAgent(...)` for an http(s)/ws dial, `fetchImpl = meshFetch` for a fetch-shaped one (shared/network/egress-proxy.js), or record the site in lint/egress-proxy-baseline.json with a keep reason (a no-change row). The baseline only shrinks (`--update-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/lib/**",
+        "packages/agent/**",
+        "packages/shared/**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/fixture-tree-copy-lint.js --baseline ../../lint/fixture-tree-copy-baseline.json": {
+      "remedy": "Copy only the require closure the test reads (tests/helpers/fixture-tree.js `copyFixtureClosure` plus an explicit include list) instead of a whole tree (`fs.cpSync(REPO_ROOT, ..., 'bin')`). `--write-baseline` regenerates in its own commit.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/test-file-count-lint.js --config lint/test-file-count-baseline.json": {
+      "remedy": "Add a test() to an existing file instead of a new *.test.js. Lowering a ceiling is `--update-baseline` (own commit); raising one is a deliberate isolated one-line edit to the count + headroom value this tool prints.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/test-reach-lint.js --config lint/test-reach-baseline.json": {
+      "remedy": "Cut an import edge into the hubs the report names (extract a leaf module, or take the value as a caller-injected argument) instead of raising the ceiling. Raising lint/test-reach-baseline.json is the last resort and belongs in its own isolated commit.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/dynamic-require-lint.js": {
+      "remedy": "Remove the computed require/import() (or make it statically analyzable). A declared one must be covered by tests/dynamic-requires.json (resolves / argument / literalized-away) and the baseline only shrinks.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/landing-rule-lint.js": {
+      "remedy": "Re-render the AGENTS.md marked block from packages/ctm/lib/landing/agent-rule.txt (byte-identical, `<target>` replaced) and keep the retired hand-recipe phrases out: `land sync` is the only published way to move main.",
+      "doc": "AGENTS.md",
+      "inputs": [
+        "*",
+        "packages/ctm/*",
+        "packages/ctm/lib/landing/*",
+        "packages/agent/*",
+        "packages/agent/skills/_templates/delegate-worker/templates/claude/*",
+        "packages/agent/skills/_templates/delegate-worker/templates/codex/*",
+        "packages/agent/skills/_templates/fleet-sync/templates/claude/*",
+        "packages/agent/skills/_templates/fleet-sync/templates/codex/*",
+        "packages/*/package.json"
+      ]
+    },
+    "node bin/render-ungated-lint.js": {
+      "remedy": "Add the spec to a gated Playwright project in packages/ctm/tests/rendering/playwright.config.js or delete it; lower lint/render-ungated-baseline.json in its own isolated commit, using `--print` for the current ungated list.",
+      "inputs": [
+        "tools/*",
+        "packages/ctm/lint/*",
+        "packages/ctm/tests/rendering/**"
+      ]
+    },
+    "node bin/hidden-storm-coverage-lint.js": {
+      "remedy": "Cover the new dispatcher case in tests/rendering/fixtures/hidden-storm.js (buildStorm) or add/refresh its EXEMPT key with a one-line reason -- a stale EXEMPT key, an empty/multi-line reason, or a malformed/nondeterministic storm also fails.",
+      "inputs": [
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/*",
+        "packages/ctm/public/js/core/*",
+        "packages/ctm/public/js/terminal/*"
+      ]
+    },
+    "node bin/raf-site-lint.js --baseline lint/raf-site-baseline.json": {
+      "remedy": "Route the requestAnimationFrame through `requestOwnerFrame` (public/js/core/frame-slot.js), or add the site to lint/raf-site-baseline.json with the reason letter (G gesture-only / F frame-only / B boot-once / S1 own slot) saying why it cannot accumulate hidden frames. That baseline is an artifact.",
+      "inputs": [
+        "packages/ctm/lint/*",
+        "packages/ctm/public/*",
+        "packages/ctm/public/js/**"
+      ]
+    },
+    "node bin/freeze-detector-reader-lint.js": {
+      "remedy": "Register the freeze-family event name in bin/freeze-census.js FREEZE_EVENT_TABLE with its reader (the `--events` census counts it), or remove the emit site; never add it to lint/freeze-detector-reader-baseline.json -- that ratchet only shrinks (its own commit via `--write-baseline`, which can only remove rows). A stale baseline row whose name is emitted nowhere is also a failure -- run `--write-baseline` to drop it. NOTE: client beacons funnelled through lib/client-diag-handler.js as `client-${event}` (client sources under public/) are NOT scanned -- a known, unenforced blind spot, not coverage.",
+      "inputs": [
+        "packages/ctm/bin/**",
+        "packages/ctm/db/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/lint/freeze-detector-reader-baseline.json",
+        "packages/ctm/server/**",
+        "packages/ctm/workers/**"
+      ],
+      "editTime": false
+    },
+    "node bin/header-identity-lint.js": {
+      "remedy": "Peer identity is the PROVEN principal from the caller's Ed25519 signature (req.ctmAuth.provenInstanceId / peerInstanceId), never a raw x-ctm-sync-peer / x-ctm-peer-id header the caller writes about itself. The ONLY module allowed to READ those headers is lib/auth-context.js (to record the CLAIM and refuse a mismatch). Read the proof instead; a genuine third read needs a row in lint/header-identity-baseline.json with its reason, and that ratchet only shrinks (`--write-baseline`, its own commit).",
+      "inputs": [
+        "packages/ctm/bin/header-identity-lint.js",
+        "packages/ctm/lib/**"
+      ]
+    },
+    "node ../../tools/transcript-open-lint.js --config lint/transcript-open.config.json": {
+      "remedy": "Read the transcript through lib/transcript-source.js instead of a direct fs call on a transcript path; a remaining site must be baselined with a `keep` (plain, with its reason) or `pending` row, and the baseline only shrinks.",
+      "inputs": [
+        "packages/ctm/**",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/routing-authority-lint.js --config ../agent/lint/routing-authority.config.json": {
+      "remedy": "Read the stored fallback list instead of enumerating and ranking provider rows: a forbidden enumerator call (or a `chatFallbackRegistry` read-op/case) must sit inside a config anchor, and a missing or stale anchor must be fixed -- never widened. The baseline is zero.",
+      "inputs": [
+        "packages/ctm/lib/*",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/real-cli-spawn-lint.js": {
+      "remedy": "Do not spawn the real `claude`/`codex`/`gh`/`gemini` binary from test or probe code -- use the stub runner, or bind the executable away from the real one. The baseline is shrink-only (`--update-baseline`; `--allow-grow` only for reviewed growth).",
+      "inputs": [
+        "tools/**",
+        "packages/ctm/bin/**",
+        "packages/ctm/scripts/**",
+        "packages/ctm/tests/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-slow/**",
+        "packages/installer/tests/**",
+        "packages/installer/tests-integration/**",
+        "lint/real-cli-spawn-baseline.json",
+        "tests/**",
+        "tests-integration/**",
+        "packages/agent/bin/**",
+        "packages/agent/tests/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-e2e/**",
+        "*/*",
+        "package.json"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/no-file-shipping-lint.js": {
+      "remedy": "No code may ship a transcript file, transcript chunk or transcript manifest between machines. Delete the producer/planner, or let the sync-apply consumer ACKNOWLEDGE and DROP the entry (`{ materialized: false, retired: 'transcript_copy_removed' }`); the retired `case` labels and the receiver's op allow-lists stay. Baseline is zero and shrink-only.",
+      "inputs": [
+        "tools/no-file-shipping-lint.js",
+        "packages/ctm/lib/**",
+        "packages/ctm/db/**",
+        "packages/ctm/server/**",
+        "packages/ctm/lint/no-file-shipping-baseline.json",
+        "tests/no-file-shipping-lint.test.js",
+        "tests/fixtures/no-file-shipping-lint/**",
+        "*/*",
+        "package.json"
+      ],
+      "editTime": false
+    },
+    "node bin/session-host-kill-lint.js": {
+      "remedy": "Kill a session host only through `sigkillSessionHost()` (tests/helpers/session-host-kill.js), or end the SIGKILL literal's line with `// host-kill: <reason>`.",
+      "inputs": [
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node bin/credential-dir-fixture-lint.js": {
+      "remedy": "Never create a credential directory under tmp from a fixture (mkdirSync/mkdir/writeFileSync/writeFile/symlinkSync/cpSync/copyFileSync/openSync/mkdtempSync of '.ssh'/'.aws'/...): pass the path to a pure assertion instead, or annotate the line with `// ctm-allow credential-dir-fixture: <reason>`.",
+      "inputs": [
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests/**"
+      ]
+    },
+    "node ../../tools/layout-literal-lint.js": {
+      "remedy": "Take the layout name from the tree's own resolvers (bin/lib-repo-layout.js `projectDirs()`, packages/shared/repo-root.js) instead of a 'packages/ctm'/'memda'/'bin' string literal in a test, and never add the literal to the baseline by hand -- lint/layout-literal-baseline.json only shrinks, in its own commit.",
+      "inputs": [
+        "**/*.spec.js",
+        "**/*.test.js",
+        "packages/ctm/tests/**",
+        "packages/ctm/tests-e2e/**",
+        "packages/ctm/tests-integration/**",
+        "packages/ctm/tests-slow/**",
+        "lint/layout-literal-baseline.json",
+        "tests/**",
+        "tests-integration/**",
+        "packages/agent/tests/**",
+        "packages/agent/tests-e2e/**",
+        "packages/agent/tests-integration/**",
+        "packages/agent/tests-slow/**",
+        "*/*",
+        "package.json",
+        "packages/*/package.json"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/split-ledger-lint.js --root ../..": {
+      "remedy": "Move a split entry and its lint/split-manifests + lint/split-plans records together in one commit (run tools/split-file.js rather than moving them by hand), so the manifest's entry/state/files[], the plan path and its planSha256 all agree.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/ledger-driver-lint.js --root ../..": {
+      "remedy": "Give each ledger the lint names a merge driver: add the `<path> merge=<kind>` row it prints to .gitattributes (kinds live in tools/ledger-merge.js; a NEW kind also registers `merge.<kind>.driver` in tools/install-hooks.sh). The ledgers checked are LEDGER_PATHSPECS in tools/ledger-driver-lint.js: `**/lint/*baseline*.json`, `*-freeze.json`, `*golden*.json`, `*ceiling*.json`, `*pins*.json` and `**/tests/quarantine.json`; a ledger outside them extends that list in the same commit. A ledger rebuilt whole by its own writer instead gets a reasoned entry in that script's EXEMPT list naming the writer.",
+      "inputs": [
+        "**/lint/*baseline*.json",
+        "**/lint/*-freeze.json",
+        "**/lint/*golden*.json",
+        "**/lint/*ceiling*.json",
+        "**/lint/*pins*.json",
+        "**/tests/quarantine.json",
+        ".gitattributes",
+        "**/.gitattributes",
+        "*/*",
+        "package.json"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/exemption-expiry-lint.js --project ctm --warn-only": {
+      "remedy": "Renew or retire the dated exemption the line names (tests/quarantine.json row, telemetry exemption, ...) before it lapses; the nightly fails on expiry while this chain entry only warns.",
+      "inputs": [
+        "*",
+        "tools/*",
+        "packages/ctm/**",
+        "packages/installer/**",
+        "packages/installer/*",
+        "tools/lib/*",
+        "lint/*",
+        "packages/shared/**",
+        "tests-integration/*",
+        "tests/*",
+        "packages/agent/**",
+        "bin/bounded.js",
+        "bin/node-bin.sh"
+      ]
+    },
+    "node ../../tools/stabilization-lint.js": {
+      "remedy": "Register every new stabilization surface in release/ownership-registry.json: a row whose fingerprint is `<kind>:` + sha256(`<kind>\\0<locator>`) for the kind and locator the lint names (process-role for node:child_process use, recovery-timer `file:setTimeout#N` for a timer, feature-flag for a new flag), copying the capabilityId/refactorRequirement/contractScenarios/transition shape of a sibling row. Never register the same fingerprint twice (a clean textual merge can duplicate a row), and drop a row whose surface is gone with `node tools/register-stabilization-surfaces.js --prune-stale`.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/test-data-dir-adoption-lint.js --root ../..": {
+      "remedy": "Do not adopt the inherited MEMDA_DATA_DIR / CTM_DATA_DIR in test code: use tools/lib-test-home.js tempDataDir(t) (or an fs.mkdtempSync dir the file owns and removes) instead of assigning or falling back to the inherited value.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node bin/owner-prompt-surface-lint.js": {
+      "remedy": "A new site that picks a prompt by role/kind (`<x>.role === 'user'` or `<x>.kind === 'user_prompt'`) should ask the one origin predicate (public/js/core/message-origin.js messageOrigin/isOwnerPrompt) instead; a site that legitimately needs ALL user rows gets a row in lint/owner-prompt-surface.config.json (file + enclosing scope) with a one-line reason.",
+      "inputs": [
+        "packages/ctm/bin/owner-prompt-surface-lint.js",
+        "packages/ctm/lint/owner-prompt-surface.config.json",
+        "packages/ctm/lib/**",
+        "packages/ctm/public/js/**"
+      ]
+    },
+    "node bin/oneoff-door-lint.js": {
+      "remedy": "Create a landing/sync session only through spawnOneOff() (lib/oneoff/spawn.js): it writes the oneoff_attempts intent row first and calls effects.prepareWorkspace/resolvePick/createSession for you. A new production caller of runAutomaticRoot() or effects.createSession() must be added to the lint's ALLOW_LIST with a reason.",
+      "inputs": [
+        "packages/ctm/lib/**",
+        "packages/ctm/server/**",
+        "packages/ctm/db/**",
+        "packages/ctm/workers/**"
+      ]
+    },
+    "node ../../tools/session-prefix-lint.js --root ../..": {
+      "remedy": "Route the session-id prefix through packages/shared/session-id.js: mint the CURRENT prefix, read BOTH (hasSessionIdPrefix/stripSessionIdPrefix/sessionIdCandidates/resolveSessionAgentId). A non-session-id hit (WS channel, event type, job kind, dev dir, model name, instance id) belongs in the lint's ALLOW list with its reason.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/kv-key-literal-lint.js --root ../..": {
+      "remedy": "A brand-spelled brain kv key literal must be either a position-0 token the migrator's kv-key rule rewrites or a suffix family in the lint's ALLOW list (its suffix is a session/run id, read as stored).",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node bin/program-oversight-gate.js": {
+      "remedy": "The fixture corpus breaches a census threshold or a recorded ratio moved (the drift row names it): fix the metric — or, when the change is deliberate, regenerate the ratchet in its own isolated commit with `bash tools/regen-golden.sh oversight-metrics`. The corpus itself is packages/ctm/bin/program-oversight-fixture.js and the metric rules are packages/ctm/bin/program-oversight-census.js.",
+      "inputs": [
+        "packages/ctm/bin/program-oversight-census.js",
+        "packages/ctm/bin/program-oversight-gate.js",
+        "packages/ctm/lint/oversight-metrics.json",
+        "packages/ctm/bin/program-oversight-fixture.js"
+      ]
+    },
+    "node bin/landing-state-vocab-lint.js --config lint/landing-state-vocab.config.json": {
+      "remedy": "Import the canonical set (lib/landing/queue/init/01.js#JOB_STATES, reached through the queue facade) instead of re-spelling it; only init/01.js and the two shims may declare it.",
+      "inputs": [
+        "packages/ctm/lib/**",
+        "packages/ctm/bin/**",
+        "packages/agent/lib/**",
+        "packages/agent/mcp-contract/**"
+      ]
+    },
+    "node bin/owner-location-text-lint.js --config lint/owner-location-text.config.json": {
+      "remedy": "owner-location-text: the four hub-guess phrases must not reappear under packages/agent/mcp-contract, packages/agent/skills, packages/ctm/lib/program or packages/ctm/public/js — point at memda_owner_presence instead. authority-column: the two claimed authority columns may be read only by lib/prompt-origin-stamp.js, the v81 provenance migration, lib/api/prompt-provenance.js and the installer's column-class registry; a legitimate new occurrence joins the rule's allowFiles in lint/owner-location-text.config.json with a one-line reason (itself a reviewed diff).",
+      "inputs": [
+        "packages/ctm/bin/owner-location-text-lint.js",
+        "packages/ctm/lint/owner-location-text.config.json",
+        "packages/ctm/lib/program/**",
+        "packages/ctm/public/js/**",
+        "packages/agent/mcp-contract/**",
+        "packages/agent/skills/**",
+        "packages/installer/lib/migrate/column-classes.json"
+      ]
+    },
+    "node ../../tools/config-scope-lint.js --root ../..": {
+      "remedy": "Give the key ONE scope: add it to packages/shared/config-scope.js DECLARATIONS with `{scope: 'pool'|'machine'|'secret', why}` (or a prefix to FAMILIES), add a non-key literal to NOT_KEYS, or — if a pool declaration legitimately matches MACHINE_FACT_RE/SECRET_RE — carry `machineFactOverride` with a reason. Never declare an ADMIN_SETTING_KEYS key pool, never declare a key secret and leave it in lib/pool-config-registry.js, and never leave a declaration whose key is no longer enumerated.",
+      "inputs": [
+        "tools/config-scope-lint.js",
+        "tools/kv-key-literal-lint.js",
+        "packages/shared/config-scope.js",
+        "packages/shared/**",
+        "packages/ctm/lib/settings-key-policy.js",
+        "packages/ctm/lib/pool-config-registry.js",
+        "packages/ctm/public/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/server/**",
+        "packages/ctm/api-prompts.js",
+        "packages/agent/**"
+      ]
+    },
+    "node ../../tools/node-sqlite-in-process-lint.js --allow lint/node-sqlite-in-process.allow.json": {
+      "remedy": "A CTM server-loaded file (server.js, server/, lib/, db/, workers/) requires 'node:sqlite'. Open live SQLite through better-sqlite3 — the SAME SQLite copy this process uses — or through a child process, never a second SQLite copy: a POSIX close on its fd releases every lock this process holds on that file. A genuinely safe use needs a reasoned row in packages/ctm/lint/node-sqlite-in-process.allow.json.",
+      "inputs": [
+        "tools/node-sqlite-in-process-lint.js",
+        "packages/ctm/lint/node-sqlite-in-process.allow.json",
+        "packages/ctm/server.js",
+        "packages/ctm/server/**",
+        "packages/ctm/lib/**",
+        "packages/ctm/db/**",
+        "packages/ctm/workers/**"
+      ]
+    },
+    "node bin/relay-policy-lint.js": {
+      "remedy": "Give the relay dial a `purpose` that lib/relay-budget-registry.js resolves to a real feature: add `purpose: '<feature>'` to the `peerFetch`/`peerRowFetch`/`peerCall` init (a `peerCall` request declares `op`, and the feature is `hub-bridge:<op>`). The value may be a literal, a template literal with a literal prefix, or the name of a same-file string const (`purpose: REPLICA_PURPOSE`); a purpose naming no row reads `unspecified`, and an init that is not an object literal cannot be verified. A pass-through dial alias in the same file (`const dial = … : (t, init) => peerFetch(t, init, { row })`) is checked at its call sites, so declare the purpose there. A site that genuinely declares no purpose of its own (a pass-through adapter, or a purpose that arrives through a spread) gets a row in lint/relay-policy-baseline.json with a `keep` or `pending` reason; the row count only shrinks (`--write-baseline`, its own commit), and a row whose site is gone fails as stale.",
+      "inputs": [
+        "packages/ctm/lib/**",
+        "packages/ctm/server/**",
+        "packages/ctm/bin/relay-policy-lint.js",
+        "packages/ctm/lint/relay-policy-baseline.json"
+      ]
+    },
+    "node ../../tools/design-tag-lint.js --config ../../lint/design-tag.config.json": {
+      "remedy": "Describe what the code does instead of naming the design-doc label (write `the retry gate`, not a work-package code like the ones this rule refuses). If the label is a genuine functional id, add its pattern to lint/design-tag.config.json `functionalIds`; if the whole file is byte-pinned, add it to `keptFiles` with a reason. The per-file counts in lint/design-tag-baseline.json only shrink (`--write-baseline`, its own commit) -- never raise one to fit.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    }
+  }
+}

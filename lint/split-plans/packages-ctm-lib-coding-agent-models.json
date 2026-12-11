@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/coding-agent-models.js",
+  "kind": "cjs",
+  "sourceSha256": "9c745eb14011575c1f320de9a7a6ef3ef4be35d32a859c9bf14a45bc66864c5f",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/coding-agent-models",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "_scanJsonlForClaudeModelInfo",
+        "getClaudeCodeModelInfoFromJsonl",
+        "getClaudeSessionModelTruth",
+        "openCodexStateDb",
+        "getCodexThreadModelTruth",
+        "getCodexThreadModel",
+        "_scanJsonlForCodexTurnContextModel",
+        "getCodexTurnContextModelFromJsonl",
+        "opencodeDataDbPath",
+        "_parseOpencodeModelValue",
+        "getOpencodeSessionModel",
+        "getCodexThreadTitle",
+        "getCodexThreadTitleById",
+        "getCodexThreadAgentName",
+        "normalizeTitleText",
+        "isGenericCodingSessionLabel",
+        "resolveModelToRegistry",
+        "_modelArgValue",
+        "createCodingAgentModelSync"
+      ],
+      "ranges": [
+        [
+          41,
+          96
+        ],
+        [
+          105,
+          128
+        ],
+        [
+          128,
+          138
+        ],
+        [
+          138,
+          145
+        ],
+        [
+          148,
+          165
+        ],
+        [
+          165,
+          169
+        ],
+        [
+          169,
+          184
+        ],
+        [
+          189,
+          207
+        ],
+        [
+          207,
+          220
+        ],
+        [
+          220,
+          238
+        ],
+        [
+          238,
+          260
+        ],
+        [
+          260,
+          272
+        ],
+        [
+          272,
+          279
+        ],
+        [
+          279,
+          285
+        ],
+        [
+          285,
+          288
+        ],
+        [
+          288,
+          304
+        ],
+        [
+          304,
+          318
+        ],
+        [
+          318,
+          328
+        ],
+        [
+          328,
+          934
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          29,
+          31
+        ],
+        [
+          31,
+          39
+        ],
+        [
+          39,
+          41
+        ],
+        [
+          96,
+          105
+        ],
+        [
+          145,
+          147
+        ],
+        [
+          147,
+          148
+        ],
+        [
+          184,
+          189
+        ],
+        [
+          934,
+          952
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "dispatchOwnerMutation",
+      "transcriptSource",
+      "findCodexSessionFilesByFilename",
+      "findCodexThreadForSession",
+      "getCodexStateThreadById",
+      "getCodexThreadById",
+      "detectAgentType",
+      "getTitleSpec",
+      "codexPaths",
+      "_perfTracker",
+      "applyProviderTitle",
+      "canWriteTier3Title",
+      "rowCursorRegistry",
+      "createModelSyncDiagnosticReporter",
+      "createDurableModelResultApplier",
+      "modelProviderEnv",
+      "projectModelState",
+      "sameOwner",
+      "createCodingSessionModelSyncState",
+      "OPENCODE_DB_PATH",
+      "requestOnActiveDbOwner",
+      "normalizeClaudeModelId",
+      "createClaudeModelTruth",
+      "truthFromTranscriptFacts",
+      "viewToTruth",
+      "observeTranscriptTruth",
+      "claudeTruthFields",
+      "EMPTY_CLAUDE_TRUTH",
+      "CTM_MODEL_SYNC_SIGNATURE_TTL_MS",
+      "_CLAUDE_JSONL_MODEL_TAIL_BYTES",
+      "noThreadIdLogged",
+      "CODEX_MODEL_SOURCE_RANK",
+      "_CODEX_JSONL_MODEL_TAIL_BYTES"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "AGENT_MODEL_CACHE_TTL",
+      "MODEL_SYNC_BATCH_ITEMS"
+    ],
+    "kinds": {
+      "dispatchOwnerMutation": "const",
+      "fs": "const",
+      "transcriptSource": "const",
+      "path": "const",
+      "findCodexSessionFilesByFilename": "const",
+      "findCodexThreadForSession": "const",
+      "getCodexStateThreadById": "const",
+      "getCodexThreadById": "const",
+      "detectAgentType": "const",
+      "getTitleSpec": "const",
+      "codexPaths": "const",
+      "_perfTracker": "const",
+      "applyProviderTitle": "const",
+      "canWriteTier3Title": "const",
+      "rowCursorRegistry": "const",
+      "createModelSyncDiagnosticReporter": "const",
+      "createDurableModelResultApplier": "const",
+      "modelProviderEnv": "const",
+      "projectModelState": "const",
+      "sameOwner": "const",
+      "createCodingSessionModelSyncState": "const",
+      "OPENCODE_DB_PATH": "const",
+      "requestOnActiveDbOwner": "const",
+      "normalizeClaudeModelId": "const",
+      "createClaudeModelTruth": "const",
+      "truthFromTranscriptFacts": "const",
+      "viewToTruth": "const",
+      "observeTranscriptTruth": "const",
+      "claudeTruthFields": "const",
+      "EMPTY_CLAUDE_TRUTH": "const",
+      "AGENT_MODEL_CACHE_TTL": "const",
+      "CTM_MODEL_SYNC_SIGNATURE_TTL_MS": "const",
+      "MODEL_SYNC_BATCH_ITEMS": "const",
+      "_CLAUDE_JSONL_MODEL_TAIL_BYTES": "const",
+      "noThreadIdLogged": "const",
+      "CODEX_MODEL_SOURCE_RANK": "const",
+      "_CODEX_JSONL_MODEL_TAIL_BYTES": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

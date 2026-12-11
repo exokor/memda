@@ -1,0 +1,221 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/lead-model-switch.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          52
+        ],
+        [
+          52,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          57
+        ],
+        [
+          57,
+          58
+        ],
+        [
+          58,
+          61
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          65,
+          68
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          1603,
+          1613
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/lead-model-switch",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 22 alone holds 1493 lines, more than the part budget 950"
+  ],
+  "parts": [
+    {
+      "alias": "pstripBrackets",
+      "id": "01-strip-brackets",
+      "names": [
+        "stripBrackets",
+        "modelsMatch",
+        "isSwitchableModel",
+        "unsupportedReason"
+      ],
+      "ranges": [
+        [
+          73,
+          79
+        ],
+        [
+          79,
+          94
+        ],
+        [
+          94,
+          101
+        ],
+        [
+          101,
+          111
+        ]
+      ]
+    },
+    {
+      "alias": "createLead",
+      "id": "02-create-lead",
+      "names": [
+        "createLeadModelSwitch"
+      ],
+      "ranges": [
+        [
+          111,
+          1603
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "8754e7eae147b37b690248cc254960d22c42808bb726942b4f17ee1785aff2e4",
+  "state": {
+    "bound": [
+      "extractResumeTarget",
+      "ensureCodexResumeTarget",
+      "canonicalModelId",
+      "isValidOverrideModel",
+      "isValidEffort",
+      "CLAUDE_ALIASES",
+      "normalizeSessionModelAction",
+      "sessionModelActionKey",
+      "readSessionModelActionIntent",
+      "projectSessionModelConflictContext",
+      "buildSessionModelActionApproval",
+      "buildRecoveredSessionModelDescriptor",
+      "reconstructSessionModelTransitionSource",
+      "publicSessionModelRequest",
+      "historyPreparationMessage",
+      "parkRefusalDetail",
+      "PARK_REFUSAL_SENTENCES",
+      "sameCoreOwner",
+      "coreOwnerTuple",
+      "normalizeActionRefusal",
+      "SUPPORTED_AGENTS",
+      "SCOPES",
+      "TURN_SOURCES",
+      "NATIVE_SELECTION_SOURCES",
+      "NON_TRANSIENT_PROTECTIONS",
+      "REQUEUE_PARK_CODES",
+      "NOT_RESUMABLE_PARK_CODES",
+      "ACTIVE_JOURNAL_STATES",
+      "PERMANENT_TURN_FAILURE_STATUSES"
+    ],
+    "kinds": {
+      "ACTIVE_JOURNAL_STATES": "const",
+      "CLAUDE_ALIASES": "const",
+      "DEFAULT_RELAUNCH_DEADLINE_MS": "const",
+      "NATIVE_SELECTION_SOURCES": "const",
+      "NON_TRANSIENT_PROTECTIONS": "const",
+      "NOT_RESUMABLE_PARK_CODES": "const",
+      "PARK_REFUSAL_SENTENCES": "const",
+      "PERMANENT_TURN_FAILURE_STATUSES": "const",
+      "REQUEUE_PARK_CODES": "const",
+      "SCOPES": "const",
+      "SUPPORTED_AGENTS": "const",
+      "TURN_SOURCES": "const",
+      "buildRecoveredSessionModelDescriptor": "const",
+      "buildSessionModelActionApproval": "const",
+      "canonicalModelId": "const",
+      "coreOwnerTuple": "const",
+      "crypto": "const",
+      "ensureCodexResumeTarget": "const",
+      "extractResumeTarget": "const",
+      "historyPreparationMessage": "const",
+      "isValidEffort": "const",
+      "isValidOverrideModel": "const",
+      "normalizeActionRefusal": "const",
+      "normalizeSessionModelAction": "const",
+      "parkRefusalDetail": "const",
+      "projectSessionModelConflictContext": "const",
+      "publicSessionModelRequest": "const",
+      "readSessionModelActionIntent": "const",
+      "reconstructSessionModelTransitionSource": "const",
+      "sameCoreOwner": "const",
+      "sessionModelActionKey": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "crypto",
+      "DEFAULT_RELAUNCH_DEADLINE_MS"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

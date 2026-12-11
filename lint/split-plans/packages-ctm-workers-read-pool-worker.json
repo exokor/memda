@@ -1,0 +1,780 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/workers/read-pool-worker.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          58
+        ],
+        [
+          58,
+          59
+        ],
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          62
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          67
+        ],
+        [
+          67,
+          68
+        ],
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          80
+        ],
+        [
+          80,
+          84
+        ],
+        [
+          88,
+          96
+        ],
+        [
+          103,
+          110
+        ],
+        [
+          110,
+          111
+        ],
+        [
+          111,
+          112
+        ],
+        [
+          112,
+          113
+        ],
+        [
+          113,
+          114
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          117,
+          118
+        ],
+        [
+          118,
+          119
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          185,
+          198
+        ],
+        [
+          198,
+          199
+        ],
+        [
+          199,
+          200
+        ],
+        [
+          330,
+          343
+        ],
+        [
+          371,
+          381
+        ],
+        [
+          708,
+          726
+        ],
+        [
+          726,
+          727
+        ],
+        [
+          1134,
+          1147
+        ],
+        [
+          1147,
+          1150
+        ],
+        [
+          1203,
+          1207
+        ],
+        [
+          1207,
+          1208
+        ],
+        [
+          2669,
+          2687
+        ],
+        [
+          2706,
+          2708
+        ],
+        [
+          2708,
+          2709
+        ],
+        [
+          2722,
+          2748
+        ],
+        [
+          2765,
+          2785
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/workers/read-pool-worker",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 111 alone holds 1315 lines, more than the part budget 950"
+  ],
+  "parts": [
+    {
+      "alias": "pparser",
+      "id": "01-parser",
+      "names": [
+        "_parser",
+        "_scrollbackArchive"
+      ],
+      "ranges": [
+        [
+          84,
+          88
+        ],
+        [
+          96,
+          103
+        ]
+      ]
+    },
+    {
+      "alias": "parseJson",
+      "id": "02-parse-json",
+      "names": [
+        "_closeReadonlyDb",
+        "_recycleReadonlyDbIfNeeded",
+        "_requestReadonlyRecycle",
+        "_completeReadonlyOp",
+        "_readonlyDomainDb",
+        "_readonlyOwnerCoreDb",
+        "_readonlyUsageLedgerDb",
+        "_readonlyBaseFileDb",
+        "_readonlyDb",
+        "_usesConversationV2",
+        "_domainFlipped",
+        "_readonlyTelemetryDb",
+        "_schemaHandles",
+        "_readonlyRoutedDb",
+        "_parseJsonObject",
+        "_parseJsonArray",
+        "_sqliteTimestampMs",
+        "_runtimeReadAdapter",
+        "_runtimeInputEnvelopeProjection",
+        "_findRuntimeInputEnvelopeProjection",
+        "_promptSubmissionDiagnosticsProjection",
+        "_agentRowEpoch",
+        "_compareAgentRowsNewestFirst",
+        "_exactRequestedIdentity",
+        "_exactKeyPresent",
+        "_sessionExistenceHandle",
+        "_sessionExistenceProjection",
+        "_launchMetadataProjection",
+        "_sessionOwnershipProjection",
+        "_serializeError",
+        "_serializedResultBytes",
+        "_readSessionImageRefs",
+        "_toTransferBuffer",
+        "_framedJsonBuffer",
+        "_transferJson",
+        "_transferBuffer",
+        "_rowCursorSeedResult"
+      ],
+      "ranges": [
+        [
+          120,
+          152
+        ],
+        [
+          152,
+          169
+        ],
+        [
+          169,
+          181
+        ],
+        [
+          181,
+          185
+        ],
+        [
+          200,
+          227
+        ],
+        [
+          227,
+          239
+        ],
+        [
+          239,
+          275
+        ],
+        [
+          275,
+          296
+        ],
+        [
+          296,
+          312
+        ],
+        [
+          312,
+          330
+        ],
+        [
+          343,
+          361
+        ],
+        [
+          361,
+          371
+        ],
+        [
+          381,
+          393
+        ],
+        [
+          393,
+          436
+        ],
+        [
+          436,
+          445
+        ],
+        [
+          445,
+          454
+        ],
+        [
+          454,
+          462
+        ],
+        [
+          462,
+          585
+        ],
+        [
+          585,
+          619
+        ],
+        [
+          619,
+          635
+        ],
+        [
+          635,
+          696
+        ],
+        [
+          696,
+          705
+        ],
+        [
+          705,
+          708
+        ],
+        [
+          727,
+          735
+        ],
+        [
+          735,
+          744
+        ],
+        [
+          744,
+          782
+        ],
+        [
+          782,
+          838
+        ],
+        [
+          838,
+          903
+        ],
+        [
+          903,
+          930
+        ],
+        [
+          930,
+          939
+        ],
+        [
+          939,
+          948
+        ],
+        [
+          948,
+          952
+        ],
+        [
+          952,
+          961
+        ],
+        [
+          961,
+          1046
+        ],
+        [
+          1046,
+          1056
+        ],
+        [
+          1056,
+          1065
+        ],
+        [
+          1065,
+          1087
+        ]
+      ]
+    },
+    {
+      "alias": "scopedRow",
+      "id": "03-scoped-row",
+      "names": [
+        "_scopedRowCursorSeedResult",
+        "_boundedUtf8",
+        "_status",
+        "_telemetry",
+        "_perfSample",
+        "_perfStart",
+        "_perfDelta",
+        "_postStatus",
+        "_taskError",
+        "_isTaskCancelled",
+        "_assertTaskLive"
+      ],
+      "ranges": [
+        [
+          1087,
+          1091
+        ],
+        [
+          1091,
+          1098
+        ],
+        [
+          1098,
+          1113
+        ],
+        [
+          1113,
+          1134
+        ],
+        [
+          1150,
+          1154
+        ],
+        [
+          1154,
+          1160
+        ],
+        [
+          1160,
+          1176
+        ],
+        [
+          1176,
+          1180
+        ],
+        [
+          1180,
+          1186
+        ],
+        [
+          1186,
+          1193
+        ],
+        [
+          1193,
+          1203
+        ]
+      ]
+    },
+    {
+      "alias": "runOp",
+      "id": "04-run-op",
+      "names": [
+        "_runOp"
+      ],
+      "ranges": [
+        [
+          1208,
+          2522
+        ]
+      ]
+    },
+    {
+      "alias": "pump",
+      "id": "05-pump",
+      "names": [
+        "_pump",
+        "_enqueue",
+        "_postCancelledResponse",
+        "_cancel",
+        "_reportWorkerFault",
+        "_close",
+        "_setReadonlyRecycleLimitsForTests",
+        "_resetReadonlyDbForTests"
+      ],
+      "ranges": [
+        [
+          2522,
+          2616
+        ],
+        [
+          2616,
+          2645
+        ],
+        [
+          2645,
+          2656
+        ],
+        [
+          2656,
+          2669
+        ],
+        [
+          2687,
+          2706
+        ],
+        [
+          2709,
+          2722
+        ],
+        [
+          2748,
+          2754
+        ],
+        [
+          2754,
+          2765
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "a7f4f4458beefb952d6aff6d778034b63240ac36ba42d29d79a966508b50cb0a",
+  "state": {
+    "bound": [
+      "readPoolEnvironment",
+      "runRuntimeProjectionOp",
+      "runRuntimeHistoryOp",
+      "runConversationProjectionOp",
+      "runConversationPageOp",
+      "runHistoryRenderOp",
+      "runTranscriptReadOp",
+      "runTranscriptHistoryOp",
+      "parentPort",
+      "workerData",
+      "boolFlag",
+      "fs",
+      "path",
+      "transcriptSource",
+      "readAgentTitleBackfillPage",
+      "serializeCleanupError",
+      "createErrorSink",
+      "getReadPoolOp",
+      "getUndeclaredReadPoolOpError",
+      "decodeTransferPayload",
+      "liveDecoderCount",
+      "createCancelCadence",
+      "readSessionImageRefsFromDir",
+      "createStreamingByteBound",
+      "_schemaStatement",
+      "_hasTable",
+      "captureHistoryReaderContext",
+      "runtimeApprovalV2",
+      "runMemdaPermissionReconcileRead",
+      "observeRecentCatalogBacking",
+      "remoteCommandQueries",
+      "rootJobReadWorker",
+      "sourceExists",
+      "errorSink",
+      "historyReaderContext",
+      "queue",
+      "_perfTestHoldings",
+      "JSON_FRAME_MAX_BYTES",
+      "JSON_STRING_PART_BYTES",
+      "CANONICAL_AGENT_EVENTS_LIMIT",
+      "_roRecycleRequestIds",
+      "_roDomainDbs",
+      "_roOwnerCoreDbs",
+      "_ownerAuthFlippedBasePaths",
+      "_flipMemo",
+      "IDENTITY_KEY_MISMATCH",
+      "_perfAttributionOn",
+      "_threadCpu"
+    ],
+    "kinds": {
+      "CANONICAL_AGENT_EVENTS_LIMIT": "const",
+      "IDENTITY_KEY_MISMATCH": "const",
+      "JSON_FRAME_MAX_BYTES": "const",
+      "JSON_STRING_PART_BYTES": "const",
+      "SCHEMA_TABLE_RE": "const",
+      "SESSION_EXISTENCE_MAX_ID_BYTES": "const",
+      "_flipMemo": "const",
+      "_hasTable": "const",
+      "_lastFaultRequestId": "let",
+      "_manifestDbPath": "let",
+      "_ownerAuthFlippedBasePaths": "const",
+      "_perfAttributionOn": "const",
+      "_perfTestHoldings": "const",
+      "_roConnMaxAgeMs": "let",
+      "_roConnMaxOps": "let",
+      "_roConnRecycleEnabled": "let",
+      "_roDb": "let",
+      "_roDbOpenedAt": "let",
+      "_roDbOpsServed": "let",
+      "_roDbPath": "let",
+      "_roDomainDbs": "const",
+      "_roOwnerCoreDbs": "const",
+      "_roRecycleRequestIds": "const",
+      "_roRecycleRequested": "let",
+      "_schemaStatement": "const",
+      "_scrollbackArchiveStore": "let",
+      "_threadCpu": "const",
+      "active": "let",
+      "boolFlag": "const",
+      "captureHistoryReaderContext": "const",
+      "closing": "let",
+      "completed": "let",
+      "createCancelCadence": "const",
+      "createErrorSink": "const",
+      "createStreamingByteBound": "const",
+      "decodeTransferPayload": "const",
+      "enqueued": "let",
+      "errorSink": "const",
+      "failed": "let",
+      "fs": "const",
+      "getReadPoolOp": "const",
+      "getUndeclaredReadPoolOpError": "const",
+      "historyReaderContext": "const",
+      "liveDecoderCount": "const",
+      "observeRecentCatalogBacking": "const",
+      "parentPort": "const",
+      "parser": "let",
+      "path": "const",
+      "queue": "const",
+      "readAgentTitleBackfillPage": "const",
+      "readPoolEnvironment": "const",
+      "readSessionImageRefsFromDir": "const",
+      "ready": "let",
+      "remoteCommandQueries": "const",
+      "rootJobReadWorker": "const",
+      "runConversationPageOp": "const",
+      "runConversationProjectionOp": "const",
+      "runHistoryRenderOp": "const",
+      "runRuntimeHistoryOp": "const",
+      "runRuntimeProjectionOp": "const",
+      "runTranscriptHistoryOp": "const",
+      "runTranscriptReadOp": "const",
+      "runMemdaPermissionReconcileRead": "const",
+      "runtimeApprovalV2": "const",
+      "serializeCleanupError": "const",
+      "sourceExists": "const",
+      "transcriptSource": "const",
+      "v8": "const",
+      "workerData": "const"
+    },
+    "mutable": [
+      "ready",
+      "closing",
+      "active",
+      "enqueued",
+      "completed",
+      "failed",
+      "parser",
+      "_scrollbackArchiveStore",
+      "_roDb",
+      "_roDbPath",
+      "_roDbOpenedAt",
+      "_roDbOpsServed",
+      "_roConnRecycleEnabled",
+      "_roConnMaxAgeMs",
+      "_roConnMaxOps",
+      "_roRecycleRequested",
+      "_manifestDbPath",
+      "_lastFaultRequestId"
+    ],
+    "pure": [
+      "v8",
+      "SCHEMA_TABLE_RE",
+      "SESSION_EXISTENCE_MAX_ID_BYTES"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

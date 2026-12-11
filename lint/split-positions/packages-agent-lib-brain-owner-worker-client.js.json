@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/brain-owner-worker-client.js",
+  "planSha256": "d8c064c095b1f01baa4a10f7db3e7a8ed3b3710dffe6153d1394b75c63afc07b",
+  "files": {
+    "packages/agent/lib/brain-owner-worker-client/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:fork",
+          "lines": 3
+        },
+        {
+          "key": "const:Worker",
+          "lines": 1
+        },
+        {
+          "key": "const:compactHeap,compactMemoryInventory,compactSerialization",
+          "lines": 1
+        },
+        {
+          "key": "const:decodeIpcResult",
+          "lines": 1
+        },
+        {
+          "key": "const:buildOwnerEnv",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MAX_PENDING_REQUESTS,DEFAULT_MAX_PENDING_BYTES,compactOwnerWorkStatus",
+          "lines": 1
+        },
+        {
+          "key": "const:requestOwnerWork",
+          "lines": 1
+        },
+        {
+          "key": "stmt:{ const __split_t = require('./brain-owner-signal-drain'); createOwnerShutdownHandler = __split_t.createOwnerShutdownHan",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_OWNER_PATH",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_REQUEST_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_STARTUP_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_CLOSE_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_DEGRADE_COOLDOWN_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_MAX_IPC_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "assign:BrainOwnerWorkerClient",
+          "lines": 555
+        },
+        {
+          "key": "let:_sharedClient",
+          "lines": 5
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 12
+        },
+        {
+          "kind": "drop",
+          "ri": 13,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 15
+        },
+        {
+          "kind": "drop",
+          "ri": 16,
+          "di": 3,
+          "surplus": 5
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 19
+        }
+      ]
+    },
+    "packages/agent/lib/brain-owner-worker-client/parts/01-unwrap-brain.js": {
+      "blocks": [
+        {
+          "key": "fn:unwrapBrainCallResult",
+          "lines": 1
+        },
+        {
+          "key": "fn:_durationMs",
+          "lines": 4
+        },
+        {
+          "key": "fn:_terminateChild",
+          "lines": 18
+        },
+        {
+          "key": "fn:_spawnOwnerProcess",
+          "lines": 24
+        },
+        {
+          "key": "fn:createBrainOwnerWorkerClient",
+          "lines": 4
+        },
+        {
+          "key": "fn:setSharedBrainOwnerClient",
+          "lines": 6
+        },
+        {
+          "key": "fn:getSharedBrainOwnerClient",
+          "lines": 1
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        }
+      ]
+    }
+  }
+}

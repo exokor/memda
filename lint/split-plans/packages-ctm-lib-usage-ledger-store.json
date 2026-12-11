@@ -1,0 +1,142 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/lib/usage-ledger/store.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          1469,
+          1471
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/usage-ledger/store",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "statement 15 alone holds 1290 lines, more than the part budget 850"
+  ],
+  "parts": [
+    {
+      "alias": "textOr",
+      "id": "01-text-or",
+      "names": [
+        "textOrNull",
+        "textOrEmpty",
+        "parseFactKey",
+        "callParams",
+        "promptParams",
+        "spawnParams",
+        "delegationParams",
+        "attemptParams",
+        "aliasParams",
+        "agentParams",
+        "reportedParams",
+        "checkpointParams"
+      ],
+      "ranges": [
+        [
+          14,
+          21
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          66
+        ],
+        [
+          66,
+          88
+        ],
+        [
+          88,
+          97
+        ],
+        [
+          97,
+          114
+        ],
+        [
+          114,
+          131
+        ],
+        [
+          131,
+          143
+        ],
+        [
+          143,
+          154
+        ],
+        [
+          154,
+          164
+        ],
+        [
+          164,
+          180
+        ]
+      ]
+    },
+    {
+      "alias": "openUsage",
+      "id": "02-open-usage",
+      "names": [
+        "openUsageLedger"
+      ],
+      "ranges": [
+        [
+          180,
+          1469
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "6200cffd81885709f5d45e1159e214941077b7728eff39236df85f9787d2ab34",
+  "state": {
+    "bound": [
+      "applyUsageLedgerSchema",
+      "PRAGMAS"
+    ],
+    "kinds": {
+      "PRAGMAS": "const",
+      "applyUsageLedgerSchema": "const"
+    },
+    "mutable": [],
+    "pure": []
+  },
+  "target": 900,
+  "version": 1
+}

@@ -1,0 +1,44 @@
+{
+  "name": "create-memda",
+  "version": "0.13.0",
+  "description": "Thin installer for CTM + Memda: fetches the source, runs npm ci once at the repo root, and wraps start/stop/status/doctor/update/uninstall (macOS, Node >= 24.22.0).",
+  "bin": {
+    "create-memda": "bin/create-memda.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
+  "scripts": {
+    "lint": "node bin/run-tools.js lint-parallel.js --config lint/lint-chain.json",
+    "test": "node bin/run-tools.js with-test-slots.js --phase create-memda-unit -- node --test tests/*.test.js tests-integration/*.test.js",
+    "smoke": "bash tests-smoke/smoke.sh"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exokor/memda.git",
+    "directory": "packages/installer"
+  },
+  "homepage": "https://memda.sh",
+  "bugs": {
+    "url": "https://github.com/exokor/memda/issues"
+  },
+  "engines": {
+    "node": ">=24.22.0"
+  },
+  "keywords": [
+    "ctm",
+    "task-manager",
+    "memda",
+    "ai",
+    "claude",
+    "personal-assistant",
+    "coding-agents",
+    "codex",
+    "worktrees",
+    "mcp",
+    "memory"
+  ]
+}

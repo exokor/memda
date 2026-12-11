@@ -1,0 +1,213 @@
+/* public/css/machine-hub.css — rule "isolated machine-hub* classes". Loaded by BOTH pages (public/index.html and
+   public/m/index.html) and listed in the phone's service-worker shell.
+
+   Everything is namespaced `machine-hub*`, so nothing here can restyle an existing card, dialog or
+   terminal. The palette reuses the app's existing theme variables with literal fallbacks, so the
+   compact dark cards keep their look on a page that never defined them. The role section is SMALL:
+   a status pill, two fact lines and the actions — no card re-layout. */
+
+.machine-hub-host {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.machine-hub-role {
+  border: 1px solid var(--border-subtle, #2a2f3a);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  color: var(--text-primary, #d7dae0);
+}
+
+.machine-hub-line {
+  margin: 2px 0;
+}
+
+.machine-hub-facts {
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-reason {
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-note {
+  margin: 4px 0;
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-blocker {
+  margin: 4px 0;
+  color: var(--warn-text, #e8b84b);
+}
+
+.machine-hub-code {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+}
+
+/* The status pill: compact, high contrast, never colour-only (the label is always in the text). */
+.machine-hub-pill {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  /* the pill carries a short sentence now; it may wrap rather than overflow a phone card. */
+  white-space: normal;
+  max-width: 100%;
+}
+
+.machine-hub-pill-ok { color: var(--ok-text, #6bbf7a); }
+.machine-hub-pill-warn { color: var(--warn-text, #e8b84b); }
+.machine-hub-pill-bad { color: var(--danger-text, #e06c75); }
+.machine-hub-pill-pending { color: var(--accent, #7aa2f7); }
+.machine-hub-pill-muted { color: var(--text-secondary, #9aa3b2); }
+
+.machine-hub-desired {
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.machine-hub-btn {
+  appearance: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle, #2a2f3a);
+  background: var(--surface-3, rgba(255, 255, 255, 0.06));
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.machine-hub-btn:hover { border-color: var(--accent, #7aa2f7); }
+
+.machine-hub-btn:focus-visible,
+.machine-hub-choice input:focus-visible {
+  outline: 2px solid var(--accent, #7aa2f7);
+  outline-offset: 1px;
+}
+
+.machine-hub-btn[disabled],
+.machine-hub-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.machine-hub-primary {
+  border-color: var(--accent, #7aa2f7);
+}
+
+/* The modal: a small card, centred on desktop and full width on the phone. */
+.machine-hub-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.machine-hub-modal-card {
+  width: min(560px, 100%);
+  max-height: 82vh;
+  overflow: auto;
+  border: 1px solid var(--border-subtle, #2a2f3a);
+  border-radius: 8px;
+  padding: 14px;
+  background: var(--surface-1, #161920);
+  color: var(--text-primary, #d7dae0);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.machine-hub-modal-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.machine-hub-modal-status {
+  margin: 0 0 8px;
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-fieldset {
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid var(--border-subtle, #2a2f3a);
+  border-radius: 6px;
+}
+
+.machine-hub-choice {
+  display: block;
+  margin: 4px 0;
+}
+
+.machine-hub-effect-list {
+  margin: 4px 0;
+  padding-left: 16px;
+}
+
+.machine-hub-effects {
+  margin: 6px 0 2px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-3, rgba(255, 255, 255, 0.06));
+  overflow-wrap: anywhere;
+}
+
+/* An empty status region must not render as a stray padded box — but it stays in the accessibility
+   tree (a display:none live region is not reliably announced when its content arrives). */
+.machine-hub-effects:empty {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.machine-hub-effect-label {
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.machine-hub-effect-value {
+  margin-left: 4px;
+  color: var(--text-primary, #e6e9ef);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.machine-hub-channel {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-left: 2px solid var(--warn-text, #e8b84b);
+}
+
+/* PHONE: the role section is full width and stacks, so nothing is clipped on a narrow screen. */
+@media (max-width: 640px) {
+  .machine-hub-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .machine-hub-modal {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .machine-hub-modal-card {
+    width: 100%;
+    max-height: 92vh;
+  }
+}

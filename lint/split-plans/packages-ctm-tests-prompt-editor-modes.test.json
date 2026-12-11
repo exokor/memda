@@ -1,0 +1,316 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/prompt-editor-modes.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          218,
+          230
+        ],
+        [
+          230,
+          442
+        ],
+        [
+          675,
+          1134
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1227,
+          1685
+        ],
+        [
+          1685,
+          1700
+        ],
+        [
+          1700,
+          1727
+        ],
+        [
+          1727,
+          1733
+        ],
+        [
+          1733,
+          1767
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          1767,
+          2787
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "ranges": [
+        [
+          2787,
+          3599
+        ],
+        [
+          3657,
+          3704
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/prompt-editor-modes.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 41 alone holds 1021 lines, more than target 1000"
+  ],
+  "parts": [
+    {
+      "alias": "createPrompt",
+      "id": "01-create-prompt",
+      "names": [
+        "actualNetReliability",
+        "createPreferenceRuntimeFixture",
+        "installPePreferenceClosures",
+        "createPreferenceTestState",
+        "createHeldNativeJsonResponse",
+        "jsonResponse",
+        "createPromptDeleteCausalHarness",
+        "makeHeldNativeJson",
+        "createPromptImportBackupHarness",
+        "preparePromptImportBackupOwner",
+        "observePromptImportBackupAction",
+        "setPromptImportBackupOwnerSentinels",
+        "assertPromptImportBackupOwnerSentinels",
+        "promptImportBackupStateTargets",
+        "createPromptEditorActionHarness",
+        "installSeededEditorView",
+        "readPromptActionResponse",
+        "createFakeDom",
+        "createContext",
+        "createView"
+      ],
+      "ranges": [
+        [
+          17,
+          25
+        ],
+        [
+          34,
+          69
+        ],
+        [
+          69,
+          171
+        ],
+        [
+          171,
+          177
+        ],
+        [
+          177,
+          212
+        ],
+        [
+          212,
+          218
+        ],
+        [
+          442,
+          491
+        ],
+        [
+          491,
+          498
+        ],
+        [
+          498,
+          626
+        ],
+        [
+          626,
+          640
+        ],
+        [
+          640,
+          647
+        ],
+        [
+          647,
+          660
+        ],
+        [
+          660,
+          669
+        ],
+        [
+          669,
+          675
+        ],
+        [
+          1134,
+          1208
+        ],
+        [
+          1208,
+          1217
+        ],
+        [
+          1217,
+          1227
+        ],
+        [
+          3599,
+          3644
+        ],
+        [
+          3644,
+          3648
+        ],
+        [
+          3648,
+          3657
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "5fc129d74d8918b73966577343939bc75f790ad9436fbbeb33910821be4818b4",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "webcrypto",
+      "PrivateStateScope",
+      "RootPrivateStateRuntime",
+      "PEPrivatePreferences",
+      "PEPrivateContentLifetime",
+      "createBackupView",
+      "functionSpans",
+      "waitFor",
+      "estimateTokens",
+      "extractTemplateVars",
+      "highlightMarkdownSource",
+      "escapeHtml",
+      "decorateVarChips",
+      "stripVarChips"
+    ],
+    "kinds": {
+      "PEPrivateContentLifetime": "const",
+      "PEPrivatePreferences": "const",
+      "PrivateStateScope": "const",
+      "RootPrivateStateRuntime": "const",
+      "assert": "const",
+      "createBackupView": "const",
+      "decorateVarChips": "const",
+      "describe": "const",
+      "escapeHtml": "const",
+      "estimateTokens": "const",
+      "extractTemplateVars": "const",
+      "fs": "const",
+      "functionSpans": "const",
+      "highlightMarkdownSource": "const",
+      "it": "const",
+      "netReliabilityApi": "let",
+      "pathModule": "const",
+      "stripVarChips": "const",
+      "vm": "const",
+      "waitFor": "const",
+      "webcrypto": "const"
+    },
+    "mutable": [
+      "netReliabilityApi"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "pathModule",
+      "vm"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

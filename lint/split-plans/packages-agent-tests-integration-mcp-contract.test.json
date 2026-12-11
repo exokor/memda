@@ -1,0 +1,335 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/mcp-contract.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          14,
+          30
+        ],
+        [
+          30,
+          43
+        ],
+        [
+          43,
+          54
+        ],
+        [
+          54,
+          62
+        ],
+        [
+          62,
+          86
+        ],
+        [
+          86,
+          128
+        ],
+        [
+          128,
+          223
+        ],
+        [
+          223,
+          262
+        ],
+        [
+          262,
+          283
+        ],
+        [
+          283,
+          290
+        ],
+        [
+          290,
+          330
+        ],
+        [
+          330,
+          353
+        ],
+        [
+          353,
+          363
+        ],
+        [
+          363,
+          364
+        ],
+        [
+          413,
+          463
+        ],
+        [
+          463,
+          497
+        ],
+        [
+          497,
+          509
+        ],
+        [
+          509,
+          517
+        ],
+        [
+          517,
+          535
+        ],
+        [
+          535,
+          567
+        ],
+        [
+          567,
+          639
+        ],
+        [
+          639,
+          654
+        ],
+        [
+          654,
+          682
+        ],
+        [
+          682,
+          692
+        ],
+        [
+          692,
+          771
+        ],
+        [
+          771,
+          793
+        ],
+        [
+          793,
+          847
+        ],
+        [
+          847,
+          885
+        ],
+        [
+          885,
+          908
+        ],
+        [
+          908,
+          960
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          960,
+          1025
+        ],
+        [
+          1025,
+          1062
+        ],
+        [
+          1062,
+          1072
+        ],
+        [
+          1072,
+          1107
+        ],
+        [
+          1107,
+          1151
+        ],
+        [
+          1151,
+          1159
+        ],
+        [
+          1159,
+          1161
+        ],
+        [
+          1161,
+          1162
+        ],
+        [
+          1162,
+          1192
+        ],
+        [
+          1192,
+          1200
+        ],
+        [
+          1221,
+          1263
+        ],
+        [
+          1263,
+          1299
+        ],
+        [
+          1299,
+          1316
+        ],
+        [
+          1316,
+          1322
+        ],
+        [
+          1322,
+          1330
+        ],
+        [
+          1330,
+          1348
+        ],
+        [
+          1348,
+          1357
+        ],
+        [
+          1357,
+          1406
+        ],
+        [
+          1406,
+          1430
+        ],
+        [
+          1430,
+          1444
+        ],
+        [
+          1444,
+          1480
+        ],
+        [
+          1480,
+          1502
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/agent/tests-integration/mcp-contract.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "runStdio",
+      "id": "01-run-stdio",
+      "names": [
+        "runStdioProxy",
+        "instructionsFromStdio",
+        "listenLoopback",
+        "captureCtmFetch"
+      ],
+      "ranges": [
+        [
+          364,
+          399
+        ],
+        [
+          399,
+          405
+        ],
+        [
+          405,
+          413
+        ],
+        [
+          1200,
+          1221
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d5fe694849b32a444bd2a1da60d66e592b792cd51ce6c525f0781f54a0e51160",
+  "state": {
+    "bound": [
+      "test",
+      "spawnSync",
+      "contract",
+      "STDIO_BIN",
+      "PROGRAM_GRANT_TOOLS",
+      "GRANT_TOOL_NAMES",
+      "PROGRAM_TOOLS",
+      "PROGRAM_TOOL_NAMES"
+    ],
+    "kinds": {
+      "EXPLORE_GUIDANCE_HEAD": "const",
+      "GRANT_TOOL_NAMES": "const",
+      "PROGRAM_GRANT_TOOLS": "const",
+      "PROGRAM_TOOLS": "const",
+      "PROGRAM_TOOL_NAMES": "const",
+      "RELAYED_IS_NOT_APPROVAL": "const",
+      "STDIO_BIN": "const",
+      "STDIO_SPAWN_DEADLINE_MS": "const",
+      "assert": "const",
+      "contract": "const",
+      "path": "const",
+      "spawnSync": "const",
+      "test": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "path",
+      "EXPLORE_GUIDANCE_HEAD",
+      "STDIO_SPAWN_DEADLINE_MS",
+      "RELAYED_IS_NOT_APPROVAL"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

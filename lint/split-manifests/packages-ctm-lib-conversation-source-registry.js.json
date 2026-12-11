@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/conversation-source-registry.js",
+  "kind": "cjs",
+  "planSha256": "688bf5b9905b80771ac4e7441934e121e380f06fe2bfcfff5338c4db4d40b095",
+  "state": "packages/ctm/lib/conversation-source-registry/state.js",
+  "files": [
+    "packages/ctm/lib/conversation-source-registry.js",
+    "packages/ctm/lib/conversation-source-registry/state.js",
+    "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "packages/ctm/lib/conversation-source-registry/init/01.js"
+  ],
+  "names": {
+    "assertDebtReason": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "normalizeObservedDebtReason": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "classifyPermanentFault": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_flagEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "conversationKernelEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "conversationMigrationEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "conversationPublisherEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "conversationAdapterFlag": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "conversationAdapterEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "historySourceSupport": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "providerAdapterKind": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "isLogAdapterProvider": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "assertConversationIngestionEnabled": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "resumeEnabledConversationSources": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_columnNames": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_tableExists": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_addColumn": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_hasArtifactProvenancePkMarker": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_writeArtifactProvenancePkMarker": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_ensureMultiEdgeArtifactProvenance": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "locatorDigest": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_identityResolveTableDb": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "ensureConversationKernelTables": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "_sourceRow": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "getConversationSource": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "enrollConversationSource": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "upsertConversationSourceMember": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "advanceConversationSourceGeneration": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "reconcileConversationLogMember": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "listConversationSourcesForSession": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "listConversationSourceMembers": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "listConversationSourceManifest": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "markConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "observeConversationSourceMember": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "listConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+    "getConversationSourceDebtBacklog": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "recordConversationSourceDeferral": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "clearConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "quarantineConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "failConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "redriveConversationSourceDebt": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "repairLegacyConversationDeltaDebt": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "listConversationSourceMembersForAudit": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "getConversationImportAuditState": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+    "saveConversationImportAuditState": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "assertDebtReason",
+      "originalLine": 42
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "normalizeObservedDebtReason",
+      "originalLine": 50
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "classifyPermanentFault",
+      "originalLine": 65
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_flagEnabled",
+      "originalLine": 101
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "conversationKernelEnabled",
+      "originalLine": 106
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "conversationMigrationEnabled",
+      "originalLine": 110
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "conversationPublisherEnabled",
+      "originalLine": 114
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "conversationAdapterFlag",
+      "originalLine": 118
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "conversationAdapterEnabled",
+      "originalLine": 123
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "historySourceSupport",
+      "originalLine": 127
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "providerAdapterKind",
+      "originalLine": 144
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "isLogAdapterProvider",
+      "originalLine": 156
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "assertConversationIngestionEnabled",
+      "originalLine": 166
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "resumeEnabledConversationSources",
+      "originalLine": 205
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_columnNames",
+      "originalLine": 223
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_tableExists",
+      "originalLine": 228
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_addColumn",
+      "originalLine": 236
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_hasArtifactProvenancePkMarker",
+      "originalLine": 259
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_writeArtifactProvenancePkMarker",
+      "originalLine": 265
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_ensureMultiEdgeArtifactProvenance",
+      "originalLine": 275
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "locatorDigest",
+      "originalLine": 321
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_identityResolveTableDb",
+      "originalLine": 325
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "ensureConversationKernelTables",
+      "originalLine": 334
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "_sourceRow",
+      "originalLine": 779
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "getConversationSource",
+      "originalLine": 801
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "enrollConversationSource",
+      "originalLine": 806
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "upsertConversationSourceMember",
+      "originalLine": 883
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "advanceConversationSourceGeneration",
+      "originalLine": 921
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "reconcileConversationLogMember",
+      "originalLine": 943
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "listConversationSourcesForSession",
+      "originalLine": 962
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "listConversationSourceMembers",
+      "originalLine": 968
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "listConversationSourceManifest",
+      "originalLine": 980
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "markConversationSourceDebt",
+      "originalLine": 998
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "observeConversationSourceMember",
+      "originalLine": 1038
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/01-functions.js",
+      "name": "listConversationSourceDebt",
+      "originalLine": 1086
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "getConversationSourceDebtBacklog",
+      "originalLine": 1115
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "recordConversationSourceDeferral",
+      "originalLine": 1134
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "clearConversationSourceDebt",
+      "originalLine": 1153
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "quarantineConversationSourceDebt",
+      "originalLine": 1159
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "failConversationSourceDebt",
+      "originalLine": 1175
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "redriveConversationSourceDebt",
+      "originalLine": 1199
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "repairLegacyConversationDeltaDebt",
+      "originalLine": 1206
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "listConversationSourceMembersForAudit",
+      "originalLine": 1222
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "getConversationImportAuditState",
+      "originalLine": 1250
+    },
+    {
+      "file": "packages/ctm/lib/conversation-source-registry/parts/02-functions.js",
+      "name": "saveConversationImportAuditState",
+      "originalLine": 1259
+    }
+  ],
+  "oversize": []
+}

@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "entry": "packages/agent/lib/worker-thread-pool.js",
+  "planSha256": "6ea28d764f9757d34b33ed284a5f1a427d41761b8a14462f47b552f6934746ce",
+  "files": {
+    "packages/agent/lib/worker-thread-pool/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:Worker",
+          "lines": 3
+        },
+        {
+          "key": "const:decodeIpcResult",
+          "lines": 1
+        },
+        {
+          "key": "const:ParentOwnerRequestBridge",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_REQUEST_TIMEOUT_MS",
+          "lines": 2
+        },
+        {
+          "key": "const:DEFAULT_STARTUP_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_CLOSE_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MAX_QUEUED_BYTES",
+          "lines": 3
+        },
+        {
+          "key": "const:DEFAULT_MAX_REQUEST_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_MAX_RESULT_BYTES",
+          "lines": 1
+        },
+        {
+          "key": "const:DEFAULT_IDLE_TIMEOUT_MS",
+          "lines": 1
+        },
+        {
+          "key": "assign:WorkerThreadSlot",
+          "lines": 500
+        },
+        {
+          "key": "assign:WorkerThreadPool",
+          "lines": 157
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 8
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 2,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 16
+        }
+      ]
+    },
+    "packages/agent/lib/worker-thread-pool/parts/01-duration-ms.js": {
+      "blocks": [
+        {
+          "key": "fn:_durationMs",
+          "lines": 5
+        },
+        {
+          "key": "fn:_poolSize",
+          "lines": 6
+        },
+        {
+          "key": "fn:_serializeError",
+          "lines": 26
+        },
+        {
+          "key": "fn:_deserializeError",
+          "lines": 25
+        },
+        {
+          "key": "fn:_requestLabel",
+          "lines": 6
+        },
+        {
+          "key": "fn:_serializedBytes",
+          "lines": 5
+        },
+        {
+          "key": "fn:_limitError",
+          "lines": 7
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        }
+      ]
+    }
+  }
+}

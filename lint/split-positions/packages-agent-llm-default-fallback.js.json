@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/default-fallback.js",
+  "planSha256": "cf9434fc7936018d08197a5325279cf7a7c1ff95b5780a1c4a34700cb322f55b",
+  "files": {
+    "packages/agent/llm/default-fallback/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:classifyProviderError",
+          "lines": 27
+        },
+        {
+          "key": "const:portkeyRequestHeaders",
+          "lines": 1
+        },
+        {
+          "key": "const:TRANSIENT_CLASSES",
+          "lines": 4
+        },
+        {
+          "key": "const:FALLTHROUGH_CLASSES",
+          "lines": 9
+        },
+        {
+          "key": "const:_ENV_KEY_BY_TYPE",
+          "lines": 9
+        },
+        {
+          "key": "const:_CLI_BIN_BY_RUNTIME_TYPE",
+          "lines": 2
+        },
+        {
+          "key": "const:_CLI_LABEL_BY_RUNTIME_TYPE",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 20
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 8
+        }
+      ]
+    },
+    "packages/agent/llm/default-fallback/parts/01-classify.js": {
+      "blocks": [
+        {
+          "key": "fn:classify",
+          "lines": 8
+        },
+        {
+          "key": "fn:isTransientClass",
+          "lines": 2
+        },
+        {
+          "key": "fn:shouldFallThroughClass",
+          "lines": 1
+        },
+        {
+          "key": "fn:defaultDelay",
+          "lines": 1
+        },
+        {
+          "key": "fn:noEligibleProvidersError",
+          "lines": 26
+        },
+        {
+          "key": "fn:isAbortError",
+          "lines": 13
+        },
+        {
+          "key": "fn:isCliBinaryAvailable",
+          "lines": 18
+        },
+        {
+          "key": "fn:makeResilientClient",
+          "lines": 238
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        }
+      ]
+    },
+    "packages/agent/llm/default-fallback/parts/02-config-from.js": {
+      "blocks": [
+        {
+          "key": "fn:_configFromRow",
+          "lines": 11
+        },
+        {
+          "key": "fn:_hasEnvKey",
+          "lines": 5
+        },
+        {
+          "key": "fn:_isCliRoute",
+          "lines": 4
+        },
+        {
+          "key": "fn:buildDefaultProviderChain",
+          "lines": 132
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/codex-rollout-snapshot.js",
+  "planSha256": "9e445f98525858ea6f9edd3f04dca22c7208ca0763abfb655029ffd93657f326",
+  "files": {
+    "packages/ctm/lib/codex-rollout-snapshot/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:looksLikeCodexTranscriptPagerSnapshot",
+          "lines": 3
+        },
+        {
+          "key": "const:findDistinctiveSeamMatch,normalizedSeamLines",
+          "lines": 1
+        },
+        {
+          "key": "const:ageLabel",
+          "lines": 1
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 36
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "drop",
+          "ri": 5,
+          "di": 2,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 6,
+          "di": 3,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 7,
+          "di": 4,
+          "surplus": 1
+        },
+        {
+          "kind": "drop",
+          "ri": 8,
+          "di": 5,
+          "surplus": 2
+        },
+        {
+          "kind": "drop",
+          "ri": 9,
+          "di": 6,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/ctm/lib/codex-rollout-snapshot/parts/01-functions.js": {
+      "blocks": [
+        {
+          "key": "fn:snapshotScrollbackFingerprint",
+          "lines": 7
+        },
+        {
+          "key": "fn:stripAnsi",
+          "lines": 23
+        },
+        {
+          "key": "fn:normalizeLine",
+          "lines": 8
+        },
+        {
+          "key": "fn:SEAM_NEWER_TRANSCRIPT_TEXT",
+          "lines": 3
+        },
+        {
+          "key": "fn:markSeamNewerTranscript",
+          "lines": 9
+        },
+        {
+          "key": "fn:seamText",
+          "lines": 8
+        },
+        {
+          "key": "fn:seamLine",
+          "lines": 10
+        },
+        {
+          "key": "fn:appendSeam",
+          "lines": 11
+        },
+        {
+          "key": "fn:splitLines",
+          "lines": 5
+        },
+        {
+          "key": "fn:normalizeRenderedText",
+          "lines": 9
+        },
+        {
+          "key": "fn:lineStartOffset",
+          "lines": 14
+        },
+        {
+          "key": "fn:trimHistoryAtViewportSuffix",
+          "lines": 61
+        },
+        {
+          "key": "fn:firstFullyWitnessedLine",
+          "lines": 23
+        },
+        {
+          "key": "fn:trimHistoryAtGridSuffix",
+          "lines": 87
+        },
+        {
+          "key": "fn:viewportEntersAltScreen",
+          "lines": 16
+        },
+        {
+          "key": "fn:capHistoryAnsiLines",
+          "lines": 99
+        },
+        {
+          "key": "fn:composeCodexHistorySnapshot",
+          "lines": 160
+        },
+        {
+          "key": "fn:codexViewportLooksSettled",
+          "lines": 11
+        },
+        {
+          "key": "fn:cachedSnapshotServeDecision",
+          "lines": 14
+        },
+        {
+          "key": "fn:durableScrollbackSeedDecision",
+          "lines": 21
+        },
+        {
+          "key": "fn:frameOwnedCacheReplayDecision",
+          "lines": 13
+        },
+        {
+          "key": "fn:liveRolloutSnapshotComposeDecision",
+          "lines": 10
+        },
+        {
+          "key": "fn:shouldSuppressMidTurnRestore",
+          "lines": 16
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        },
+        {
+          "kind": "pair",
+          "si": 18,
+          "ri": 18
+        },
+        {
+          "kind": "pair",
+          "si": 19,
+          "ri": 19
+        },
+        {
+          "kind": "pair",
+          "si": 20,
+          "ri": 20
+        },
+        {
+          "kind": "pair",
+          "si": 21,
+          "ri": 21
+        },
+        {
+          "kind": "pair",
+          "si": 22,
+          "ri": 22
+        }
+      ]
+    }
+  }
+}

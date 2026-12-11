@@ -1,0 +1,14 @@
+{
+  "fixtureVersion": 1,
+  "requestKind": "pty_approval",
+  "provider": "codex",
+  "display": {
+    "label": "Run the focused test command?",
+    "reasonCode": "stable_sample_failed"
+  },
+  "samples": [
+    { "attempt": 1, "state": "missing", "queueWaitMs": 150, "writesPending": true, "frameGeneration": 17 },
+    { "attempt": 2, "state": "present", "queueWaitMs": 284, "writesPending": false, "frameGeneration": 18 }
+  ],
+  "expected": { "writes": 1, "outcome": "approved", "deliveryState": "acknowledged" }
+}

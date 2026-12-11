@@ -1,0 +1,141 @@
+{
+  "cap": 1500,
+  "entry": "packages/agent/tests-integration/mcp-session-memory.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          17,
+          1466
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/agent/tests-integration/mcp-session-memory.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [
+    "init statement 12 alone holds 1450 lines, more than target 600"
+  ],
+  "parts": [
+    {
+      "alias": "pwriteJsonl",
+      "id": "01-write-jsonl",
+      "names": [
+        "writeJsonl"
+      ],
+      "ranges": [
+        [
+          13,
+          17
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "30e90ac393f4e7f182c6a0b8e005a83dba0e4f2453ec7868f174d922677e96d9",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "beforeEach",
+      "afterEach",
+      "brain",
+      "MCP_TOOLS",
+      "executeTool",
+      "renderPromptContext",
+      "projectKnowledgeRow"
+    ],
+    "kinds": {
+      "Database": "const",
+      "MCP_TOOLS": "const",
+      "afterEach": "const",
+      "assert": "const",
+      "beforeEach": "const",
+      "brain": "const",
+      "describe": "const",
+      "executeTool": "const",
+      "fs": "const",
+      "it": "const",
+      "os": "const",
+      "path": "const",
+      "projectKnowledgeRow": "const",
+      "renderPromptContext": "const",
+      "savedEnv": "let",
+      "testDir": "let"
+    },
+    "mutable": [
+      "testDir",
+      "savedEnv"
+    ],
+    "pure": [
+      "assert",
+      "fs",
+      "os",
+      "path",
+      "Database"
+    ]
+  },
+  "target": 600,
+  "version": 1
+}

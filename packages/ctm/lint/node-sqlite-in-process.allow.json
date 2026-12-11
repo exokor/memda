@@ -1,0 +1,4 @@
+{
+  "_comment": "node-sqlite-in-process lint allowlist (tools/node-sqlite-in-process-lint.js). Each entry names a CTM server-loaded file that may require('node:sqlite'), with the reason it is safe. An entry that no longer matches fails the lint. Empty is the goal: no server-loaded file may open a live SQLite file through a second SQLite copy (a POSIX close on that copy's fd drops this process's locks).",
+  "entries": []
+}

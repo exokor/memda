@@ -1,0 +1,551 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/lib/peer-transport.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          51
+        ],
+        [
+          51,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          61
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          65,
+          66
+        ],
+        [
+          66,
+          86
+        ],
+        [
+          86,
+          91
+        ],
+        [
+          91,
+          92
+        ],
+        [
+          92,
+          93
+        ],
+        [
+          93,
+          94
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          95,
+          98
+        ],
+        [
+          98,
+          101
+        ],
+        [
+          101,
+          104
+        ],
+        [
+          128,
+          133
+        ],
+        [
+          133,
+          141
+        ],
+        [
+          141,
+          144
+        ],
+        [
+          144,
+          145
+        ],
+        [
+          145,
+          152
+        ],
+        [
+          152,
+          153
+        ],
+        [
+          153,
+          154
+        ],
+        [
+          154,
+          155
+        ],
+        [
+          155,
+          157
+        ],
+        [
+          157,
+          160
+        ],
+        [
+          160,
+          161
+        ],
+        [
+          161,
+          164
+        ],
+        [
+          164,
+          167
+        ],
+        [
+          167,
+          168
+        ],
+        [
+          168,
+          170
+        ],
+        [
+          210,
+          221
+        ],
+        [
+          441,
+          454
+        ],
+        [
+          464,
+          474
+        ],
+        [
+          868,
+          875
+        ],
+        [
+          875,
+          876
+        ],
+        [
+          893,
+          895
+        ],
+        [
+          901,
+          903
+        ],
+        [
+          916,
+          922
+        ],
+        [
+          1041,
+          1044
+        ],
+        [
+          1454,
+          1500
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/peer-transport",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "noteSocket",
+      "id": "01-note-socket",
+      "names": [
+        "pinHandshakeCeilingMs",
+        "connectBudgetMs",
+        "transportError",
+        "certificateSpkiSha256",
+        "_pinMismatchFields",
+        "_parse",
+        "_originOf",
+        "_normalizeFingerprint",
+        "_headerValue",
+        "carriesPeerCredential",
+        "isPrivateLanHost",
+        "pinFor",
+        "spkiPinFor",
+        "_pinFields",
+        "_pinMatches",
+        "rowForOrigin",
+        "createRowPinnedFetch",
+        "checkPinnedIdentity",
+        "setTunnelDialer",
+        "_failureRank",
+        "_mostSpecificFailure",
+        "_destroyQuietly",
+        "_startPinnedAttempt",
+        "_racePinned",
+        "_pinnedCreateConnection",
+        "_isLanDial",
+        "pinnedDialOptions",
+        "_fetchLikeResponse",
+        "_webStreamOf",
+        "_isWebStreamBody",
+        "_pinnedDirectAgent",
+        "_noteSocketPath",
+        "_noteSocketConnect",
+        "_purposeOf",
+        "_setPeerRequestLogForTests",
+        "_bodyByteLength",
+        "keepAliveEnabled",
+        "_destroyAgentQuietly",
+        "pinnedKeepAliveAgent",
+        "dropPinnedAgents",
+        "dropPinnedAgentsForRow",
+        "_keepAliveAgentForTests",
+        "_resetKeepAliveForTests",
+        "_pinnedFetch",
+        "peerFetch",
+        "peerWsOptions",
+        "boundedPeerWsOptions",
+        "fetchLanKeyProof"
+      ],
+      "ranges": [
+        [
+          104,
+          110
+        ],
+        [
+          110,
+          128
+        ],
+        [
+          170,
+          174
+        ],
+        [
+          174,
+          197
+        ],
+        [
+          197,
+          210
+        ],
+        [
+          221,
+          229
+        ],
+        [
+          229,
+          241
+        ],
+        [
+          241,
+          246
+        ],
+        [
+          246,
+          275
+        ],
+        [
+          275,
+          281
+        ],
+        [
+          281,
+          290
+        ],
+        [
+          290,
+          318
+        ],
+        [
+          318,
+          339
+        ],
+        [
+          339,
+          352
+        ],
+        [
+          352,
+          362
+        ],
+        [
+          362,
+          397
+        ],
+        [
+          397,
+          424
+        ],
+        [
+          424,
+          441
+        ],
+        [
+          454,
+          464
+        ],
+        [
+          474,
+          480
+        ],
+        [
+          480,
+          493
+        ],
+        [
+          493,
+          501
+        ],
+        [
+          501,
+          556
+        ],
+        [
+          556,
+          647
+        ],
+        [
+          647,
+          717
+        ],
+        [
+          717,
+          727
+        ],
+        [
+          727,
+          763
+        ],
+        [
+          763,
+          828
+        ],
+        [
+          828,
+          843
+        ],
+        [
+          843,
+          852
+        ],
+        [
+          852,
+          868
+        ],
+        [
+          876,
+          885
+        ],
+        [
+          885,
+          893
+        ],
+        [
+          895,
+          901
+        ],
+        [
+          903,
+          908
+        ],
+        [
+          908,
+          916
+        ],
+        [
+          922,
+          927
+        ],
+        [
+          927,
+          935
+        ],
+        [
+          935,
+          1020
+        ],
+        [
+          1020,
+          1041
+        ],
+        [
+          1044,
+          1053
+        ],
+        [
+          1053,
+          1059
+        ],
+        [
+          1059,
+          1065
+        ],
+        [
+          1065,
+          1256
+        ],
+        [
+          1256,
+          1297
+        ],
+        [
+          1297,
+          1315
+        ],
+        [
+          1315,
+          1341
+        ],
+        [
+          1341,
+          1454
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "d860cdcf92a1c283922b3f5e3bdb426488c09b18cfeb6e50beca8face129887e",
+  "state": {
+    "bound": [
+      "Readable",
+      "isPrivateLanIPv4",
+      "peerErrorStatus",
+      "directAgent",
+      "egressProxyActive",
+      "peerKeepAliveEnabled",
+      "lqWiring",
+      "PEER_TRANSPORT_CODES",
+      "PIN_HANDSHAKE_BUDGET",
+      "HANDSHAKE_SCHEMES",
+      "KEEPALIVE_PREBUFFER_MAX_BYTES",
+      "LAN_KEY_PROOF_MAX_BYTES",
+      "LAN_KEY_PROOF_BUDGET",
+      "presentedSpki",
+      "_FAILURE_RANK",
+      "_socketPath",
+      "_socketConnectMs",
+      "_keepAliveAgents",
+      "dropKeepAliveAgentsForOrigin"
+    ],
+    "kinds": {
+      "AUTHORIZATION_HEADER": "const",
+      "BEARER_POOL_RE": "const",
+      "HANDSHAKE_SCHEMES": "const",
+      "KEEPALIVE_FACTORY_OPTION": "const",
+      "KEEPALIVE_PREBUFFER_MAX_BYTES": "const",
+      "KEEPALIVE_SIGNAL_OPTION": "const",
+      "KEEPALIVE_UNREAD_BODY_RELEASE_MS": "const",
+      "LAN_KEY_PROOF_BUDGET": "const",
+      "LAN_KEY_PROOF_MAX_BYTES": "const",
+      "LAN_KEY_PROOF_PATH": "const",
+      "LAN_KEY_PROOF_TIMEOUT_MS": "const",
+      "PEER_DIAL_HANDSHAKE_MS": "const",
+      "PEER_KEEPALIVE_IDLE_MS": "const",
+      "PEER_KEEPALIVE_MAX_AGENTS": "const",
+      "PEER_KEEPALIVE_MAX_FREE_SOCKETS": "const",
+      "PEER_KEEPALIVE_MAX_SOCKETS": "const",
+      "PEER_KEEPALIVE_TCP_MS": "const",
+      "PEER_TRANSPORT_CODES": "const",
+      "PIN_CONNECT_FLOOR_MS": "const",
+      "PIN_HANDSHAKE_BUDGET": "const",
+      "PIN_HANDSHAKE_TIMEOUT_MS": "const",
+      "PIN_RE": "const",
+      "POOL_BEARER_PREFIX": "const",
+      "PURPOSE_MAX": "const",
+      "Readable": "const",
+      "SYNC_PEER_HEADER": "const",
+      "_FAILURE_RANK": "const",
+      "_keepAliveAgents": "const",
+      "_peerRequestLog": "let",
+      "_socketConnectMs": "const",
+      "_socketPath": "const",
+      "_tunnelDialer": "let",
+      "crypto": "const",
+      "directAgent": "const",
+      "dropKeepAliveAgentsForOrigin": "const",
+      "egressProxyActive": "const",
+      "https": "const",
+      "isPrivateLanIPv4": "const",
+      "lqWiring": "const",
+      "peerErrorStatus": "const",
+      "peerKeepAliveEnabled": "const",
+      "presentedSpki": "const",
+      "tls": "const"
+    },
+    "mutable": [
+      "_tunnelDialer",
+      "_peerRequestLog"
+    ],
+    "pure": [
+      "crypto",
+      "https",
+      "tls",
+      "POOL_BEARER_PREFIX",
+      "AUTHORIZATION_HEADER",
+      "SYNC_PEER_HEADER",
+      "BEARER_POOL_RE",
+      "PIN_RE",
+      "PIN_HANDSHAKE_TIMEOUT_MS",
+      "PIN_CONNECT_FLOOR_MS",
+      "PEER_DIAL_HANDSHAKE_MS",
+      "LAN_KEY_PROOF_PATH",
+      "LAN_KEY_PROOF_TIMEOUT_MS",
+      "PEER_KEEPALIVE_IDLE_MS",
+      "PEER_KEEPALIVE_MAX_SOCKETS",
+      "PEER_KEEPALIVE_MAX_FREE_SOCKETS",
+      "PEER_KEEPALIVE_TCP_MS",
+      "PEER_KEEPALIVE_MAX_AGENTS",
+      "KEEPALIVE_FACTORY_OPTION",
+      "KEEPALIVE_SIGNAL_OPTION",
+      "KEEPALIVE_UNREAD_BODY_RELEASE_MS",
+      "PURPOSE_MAX"
+    ]
+  },
+  "target": 1500,
+  "version": 1
+}

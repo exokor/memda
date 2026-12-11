@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/domain-split-migration.js",
+  "kind": "cjs",
+  "planSha256": "9394e036888932bf78fcadcc9dbd3a8febaef655c5b10373464c914a52ed0e56",
+  "state": "packages/ctm/lib/domain-split-migration/state.js",
+  "files": [
+    "packages/ctm/lib/domain-split-migration.js",
+    "packages/ctm/lib/domain-split-migration/state.js",
+    "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+    "packages/ctm/lib/domain-split-migration/init/01.js"
+  ],
+  "names": {
+    "setErrorSink": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "ensureSplitStateSchema": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "getDomainSplitState": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "getAllDomainSplitStates": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_upsertSplitState": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "currentClassificationHash": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_persistedTableOwners": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_classificationError": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_setRoutingFlag": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "isDomainFlipped": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "listFlippedDomains": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_ifNotExistsify": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_tableCreateSql": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "isFtsTable": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "rebuildFtsIndex": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "cloneTableSchema": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "extractableTablesForDomain": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_domainHasNoData": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_reconciledTablesForState": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "computeClassificationDelta": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "reconcileEnrolledDomain": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_tableRowCountInHandle": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_tableExistsInHandle": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_postReclaimAuthoritativeAddition": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "computeUnparkPlan": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "applyUnpark": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "enrollOrFastForwardDomain": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "runBootEnroll": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "runClassificationReconcile": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "readClassificationBlocks": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "preSplitBackupPath": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "ensurePreSplitBackup": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "restorePreSplitBackup": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_copyTableBatch": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "copyDomainStep": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "runCopyToCompletion": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_hashTable": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "verifyDomain": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "flipDomain": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "_pagedRowidReader": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "syncTableDelta": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+    "finalizeConvergingCutover": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+    "rollbackFlip": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+    "reclaimDomain": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+    "reclaimTimerDelayMs": "packages/ctm/lib/domain-split-migration/parts/02-functions.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "setErrorSink",
+      "originalLine": 110
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "ensureSplitStateSchema",
+      "originalLine": 126
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "getDomainSplitState",
+      "originalLine": 167
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "getAllDomainSplitStates",
+      "originalLine": 178
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_upsertSplitState",
+      "originalLine": 184
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "currentClassificationHash",
+      "originalLine": 224
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_persistedTableOwners",
+      "originalLine": 234
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_classificationError",
+      "originalLine": 245
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_setRoutingFlag",
+      "originalLine": 256
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "isDomainFlipped",
+      "originalLine": 264
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "listFlippedDomains",
+      "originalLine": 275
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_ifNotExistsify",
+      "originalLine": 290
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_tableCreateSql",
+      "originalLine": 307
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "isFtsTable",
+      "originalLine": 316
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "rebuildFtsIndex",
+      "originalLine": 319
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "cloneTableSchema",
+      "originalLine": 345
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "extractableTablesForDomain",
+      "originalLine": 357
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_domainHasNoData",
+      "originalLine": 372
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_reconciledTablesForState",
+      "originalLine": 385
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "computeClassificationDelta",
+      "originalLine": 411
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "reconcileEnrolledDomain",
+      "originalLine": 453
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_tableRowCountInHandle",
+      "originalLine": 572
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_tableExistsInHandle",
+      "originalLine": 586
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_postReclaimAuthoritativeAddition",
+      "originalLine": 596
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "computeUnparkPlan",
+      "originalLine": 610
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "applyUnpark",
+      "originalLine": 671
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "enrollOrFastForwardDomain",
+      "originalLine": 685
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "runBootEnroll",
+      "originalLine": 722
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "runClassificationReconcile",
+      "originalLine": 742
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "readClassificationBlocks",
+      "originalLine": 767
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "preSplitBackupPath",
+      "originalLine": 792
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "ensurePreSplitBackup",
+      "originalLine": 800
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "restorePreSplitBackup",
+      "originalLine": 818
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_copyTableBatch",
+      "originalLine": 827
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "copyDomainStep",
+      "originalLine": 874
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "runCopyToCompletion",
+      "originalLine": 925
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_hashTable",
+      "originalLine": 941
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "verifyDomain",
+      "originalLine": 976
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "flipDomain",
+      "originalLine": 1025
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "_pagedRowidReader",
+      "originalLine": 1058
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/01-functions.js",
+      "name": "syncTableDelta",
+      "originalLine": 1096
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+      "name": "finalizeConvergingCutover",
+      "originalLine": 1147
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+      "name": "rollbackFlip",
+      "originalLine": 1266
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+      "name": "reclaimDomain",
+      "originalLine": 1289
+    },
+    {
+      "file": "packages/ctm/lib/domain-split-migration/parts/02-functions.js",
+      "name": "reclaimTimerDelayMs",
+      "originalLine": 1324
+    }
+  ],
+  "oversize": []
+}

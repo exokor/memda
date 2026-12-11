@@ -1,0 +1,32 @@
+{
+  "scripts": [
+    [
+      "node",
+      "../../tools/file-size-lint.js",
+      "--config",
+      "lint/file-size.config.json"
+    ],
+    [
+      "node",
+      "../../tools/rewrite-cross-package-requires.js",
+      "--check",
+      "--package",
+      "."
+    ]
+  ],
+  "entries": {
+    "node ../../tools/file-size-lint.js --config lint/file-size.config.json": {
+      "remedy": "Shrink the file or function below its frozen size -- split it with tools/split-file.js or extract a helper. `--update-baseline`/`--write-freeze` only lower a value and belong in their own isolated commit; a file over config.maxFileLines needs a freeze-ledger entry, never a hand-edited baseline.",
+      "inputs": [
+        "**"
+      ],
+      "editTime": false
+    },
+    "node ../../tools/rewrite-cross-package-requires.js --check --package .": {
+      "remedy": "Require the other package through its workspace name (`@memda/<package>/<subpath>`) instead of a relative path that climbs out of this package (`../shared/...` or `../../agent/...`); requires inside one package stay relative. Run `node tools/rewrite-cross-package-requires.js --write` to rewrite them in place; a require that MUST stay relative needs a reasoned entry in lint/cross-package-requires.allow.json.",
+      "inputs": [
+        "**"
+      ]
+    }
+  }
+}

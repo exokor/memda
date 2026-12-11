@@ -1,0 +1,402 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/subagent-pick.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          41
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          49
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          93,
+          99
+        ],
+        [
+          99,
+          207
+        ],
+        [
+          207,
+          303
+        ],
+        [
+          303,
+          340
+        ],
+        [
+          340,
+          434
+        ],
+        [
+          434,
+          629
+        ],
+        [
+          629,
+          696
+        ],
+        [
+          696,
+          764
+        ],
+        [
+          764,
+          831
+        ],
+        [
+          831,
+          875
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          875,
+          1038
+        ],
+        [
+          1038,
+          1048
+        ],
+        [
+          1048,
+          1056
+        ],
+        [
+          1056,
+          1063
+        ],
+        [
+          1063,
+          1064
+        ],
+        [
+          1064,
+          1074
+        ],
+        [
+          1110,
+          1166
+        ],
+        [
+          1166,
+          1174
+        ],
+        [
+          1174,
+          1332
+        ],
+        [
+          1332,
+          1362
+        ],
+        [
+          1362,
+          1421
+        ],
+        [
+          1421,
+          1488
+        ],
+        [
+          1488,
+          1646
+        ],
+        [
+          1646,
+          1728
+        ],
+        [
+          1728,
+          1745
+        ],
+        [
+          1745,
+          1756
+        ],
+        [
+          1756,
+          1760
+        ],
+        [
+          1780,
+          1782
+        ],
+        [
+          1782,
+          1783
+        ],
+        [
+          1783,
+          1784
+        ],
+        [
+          1784,
+          1845
+        ],
+        [
+          1845,
+          1861
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/subagent-pick.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pclientReturning",
+      "id": "01-client-returning",
+      "names": [
+        "clientReturning",
+        "readinessStub",
+        "readinessForbidden",
+        "timerSpy",
+        "libFiles",
+        "ladderRungValue",
+        "mirrorFixture",
+        "mirrorScopeKeys",
+        "v57Fixture"
+      ],
+      "ranges": [
+        [
+          57,
+          62
+        ],
+        [
+          62,
+          66
+        ],
+        [
+          66,
+          73
+        ],
+        [
+          73,
+          83
+        ],
+        [
+          83,
+          93
+        ],
+        [
+          1074,
+          1081
+        ],
+        [
+          1081,
+          1106
+        ],
+        [
+          1106,
+          1110
+        ],
+        [
+          1760,
+          1780
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "ac70dc7b824dd6a9fe0ad13163bce332a8a9017cd8f76846efdf60e0c43962c3",
+  "state": {
+    "bound": [
+      "describe",
+      "it",
+      "after",
+      "resolveSubagentPick",
+      "reconcileMirrorDefaults",
+      "planSubagentLaunch",
+      "nativeSubagentsDenied",
+      "CODEX_NATIVE_SUBAGENT_DENY_ARGS",
+      "CODEX_NATIVE_SUBAGENT_DENY_MIN_VERSION",
+      "opencodeLaunchProjection",
+      "opencodeMemdaMcpProjection",
+      "opencodeLeadRouteProjection",
+      "opencodeV1CarrierProjection",
+      "opencodeResumeSessionId",
+      "OPENCODE_V1_CARRIER_URL",
+      "opencodeV2PluginProjection",
+      "opencodeV2PluginEnv",
+      "opencodeV2SwitchModel",
+      "opencodeV2SwitchTarget",
+      "opencodeV2SwitchModelOf",
+      "OPENCODE_V2_PLUGIN_DIR",
+      "appliedNativeEffort",
+      "projectSubagentPick",
+      "projectLaunchRow",
+      "SUBAGENT_PICK_READ_TIMEOUT_MS",
+      "CODEX_BUILTIN_ROLE_DESCRIPTIONS",
+      "WORKER_MODEL_ALIAS",
+      "migrateToV48",
+      "ensureDelegatePrefMirrorSchema",
+      "migrateToV50",
+      "migrateToV57",
+      "migrateToV58",
+      "createDelegatePrefMirrorStore",
+      "MEMDA_DELEGATE_VENDOR_DEFAULT",
+      "LIB_ROOT",
+      "FIXTURE",
+      "OPEN_MIRROR_DBS",
+      "MIRROR_SEED_ROWS",
+      "LAUNCH_SEED_ROWS",
+      "tableSql",
+      "tableRows",
+      "columnNames"
+    ],
+    "kinds": {
+      "CODEX_BUILTIN_ROLE_DESCRIPTIONS": "const",
+      "CODEX_NATIVE_SUBAGENT_DENY_ARGS": "const",
+      "CODEX_NATIVE_SUBAGENT_DENY_MIN_VERSION": "const",
+      "DATA_DIR": "const",
+      "Database": "const",
+      "FIXTURE": "const",
+      "LAUNCH_SEED_ROWS": "const",
+      "LIB_ROOT": "const",
+      "LUNA_HIGH_HASH": "const",
+      "LUNA_NO_EFFORT_HASH": "const",
+      "MIRROR_NOW": "const",
+      "MIRROR_SEED_ROWS": "const",
+      "OPENCODE_V1_CARRIER_URL": "const",
+      "OPENCODE_V2_PLUGIN_DIR": "const",
+      "OPEN_MIRROR_DBS": "const",
+      "SUBAGENT_PICK_READ_TIMEOUT_MS": "const",
+      "MEMDA_DELEGATE_VENDOR_DEFAULT": "const",
+      "WORKER_MODEL_ALIAS": "const",
+      "after": "const",
+      "appliedNativeEffort": "const",
+      "assert": "const",
+      "columnNames": "const",
+      "createDelegatePrefMirrorStore": "const",
+      "describe": "const",
+      "ensureDelegatePrefMirrorSchema": "const",
+      "fs": "const",
+      "it": "const",
+      "migrateToV48": "const",
+      "migrateToV50": "const",
+      "migrateToV57": "const",
+      "migrateToV58": "const",
+      "nativeSubagentsDenied": "const",
+      "opencodeLaunchProjection": "const",
+      "opencodeLeadRouteProjection": "const",
+      "opencodeResumeSessionId": "const",
+      "opencodeV1CarrierProjection": "const",
+      "opencodeV2PluginEnv": "const",
+      "opencodeV2PluginProjection": "const",
+      "opencodeV2SwitchModel": "const",
+      "opencodeV2SwitchModelOf": "const",
+      "opencodeV2SwitchTarget": "const",
+      "opencodeMemdaMcpProjection": "const",
+      "path": "const",
+      "planSubagentLaunch": "const",
+      "projectLaunchRow": "const",
+      "projectSubagentPick": "const",
+      "reconcileMirrorDefaults": "const",
+      "resolveSubagentPick": "const",
+      "tableRows": "const",
+      "tableSql": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "assert",
+      "fs",
+      "path",
+      "Database",
+      "DATA_DIR",
+      "LUNA_HIGH_HASH",
+      "LUNA_NO_EFFORT_HASH",
+      "MIRROR_NOW"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

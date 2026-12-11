@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/ollama.js",
+  "planSha256": "d4bb8f8aecd8f50dd6ecde23af734e89c6264820d83e8c5f67c482b76c773012",
+  "files": {
+    "packages/agent/llm/ollama/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:toOpenAI,messagesToOpenAI,responseFromOpenAI,responseFormatToOpenAI,responseFormatToOllama",
+          "lines": 2
+        },
+        {
+          "key": "const:guardProviderFactory",
+          "lines": 1
+        },
+        {
+          "key": "const:recordProviderApiContextWindow",
+          "lines": 1
+        },
+        {
+          "key": "let:_localCallsInFlight",
+          "lines": 8
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 14
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 5
+        }
+      ]
+    },
+    "packages/agent/llm/ollama/parts/01-is-gemma4.js": {
+      "blocks": [
+        {
+          "key": "fn:isGemma4Model",
+          "lines": 4
+        },
+        {
+          "key": "fn:isFastGemma4Model",
+          "lines": 4
+        },
+        {
+          "key": "fn:envPositiveInt",
+          "lines": 6
+        },
+        {
+          "key": "fn:defaultNumCtxForModel",
+          "lines": 5
+        },
+        {
+          "key": "fn:isReasoningCapableOllamaModel",
+          "lines": 4
+        },
+        {
+          "key": "fn:capabilitiesForOllamaModel",
+          "lines": 7
+        },
+        {
+          "key": "fn:resolveThinkValue",
+          "lines": 18
+        },
+        {
+          "key": "fn:buildOllamaOptions",
+          "lines": 10
+        },
+        {
+          "key": "fn:compactError",
+          "lines": 7
+        },
+        {
+          "key": "fn:durationNsToMs",
+          "lines": 5
+        },
+        {
+          "key": "fn:usageFromOpenAICompat",
+          "lines": 24
+        },
+        {
+          "key": "fn:textFromContent",
+          "lines": 18
+        },
+        {
+          "key": "fn:messagesToOllamaNative",
+          "lines": 61
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        }
+      ]
+    },
+    "packages/agent/llm/ollama/parts/02-response-from.js": {
+      "blocks": [
+        {
+          "key": "fn:responseFromOllamaNative",
+          "lines": 33
+        },
+        {
+          "key": "fn:fetchJson",
+          "lines": 19
+        },
+        {
+          "key": "fn:ollamaModelName",
+          "lines": 4
+        },
+        {
+          "key": "fn:extractContextLengthFromModelInfo",
+          "lines": 15
+        },
+        {
+          "key": "fn:fetchOllamaModelContextLength",
+          "lines": 17
+        },
+        {
+          "key": "fn:recordOllamaPulledModelContextFact",
+          "lines": 9
+        },
+        {
+          "key": "fn:isLocalCallInFlight",
+          "lines": 4
+        },
+        {
+          "key": "fn:_inFlightCount",
+          "lines": 4
+        },
+        {
+          "key": "fn:withInFlightTracking",
+          "lines": 9
+        },
+        {
+          "key": "fn:createOllamaProvider",
+          "lines": 364
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        }
+      ]
+    }
+  }
+}

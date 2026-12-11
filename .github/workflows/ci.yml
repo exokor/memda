@@ -1,0 +1,176 @@
+# Public CI: lint, unit tests and scans only.
+# Nightly runs, the test slot broker's host-wide admission, the ratchet-owner commit hooks and
+# `tools/test-gate.sh --full` stay at the maintainer tier; see docs/contributing/ci.md.
+#
+# This repository is the published tree itself and carries no private overlay, so nothing here may
+# read from one. The maintainers' release export and its organisation denylist live outside it.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Mirrors what a fresh contributor machine has: no maintainer daemon, no real CLIs, no keychain.
+  CI: "true"
+  FORCE_COLOR: "0"
+
+# Pins: actions are pinned to full commit SHAs (the trailing comment is the release tag).
+#   actions/checkout    3d3c42e5aac5ba805825da76410c181273ba90b1  v7.0.1
+#   actions/setup-node  949feb2413d6458794dcd2491c4babbbce0c15c1  v7.1.0
+# Runner: ubuntu-24.04 (Linux x64), pinned so runner image migrations are reviewed.
+# Public lint, unit and scan jobs run on Linux; macOS-specific product validation remains
+# at the maintainer tier. Native modules are built against the runner's toolchain.
+# Node: .node-version (the maintainers' pin; `engines.node` is the >= floor).
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: ctm lint
+        run: npm run lint
+        working-directory: packages/ctm
+      - name: agent lint
+        run: npm run lint
+        working-directory: packages/agent
+      - name: root, shared and installer lint (file-size, cross-package requires)
+        run: npm run lint:oss
+      - name: split-file entries are up to date
+        run: node tools/split-section.js check-all --root packages
+      - name: doc status lint
+        run: node tools/doc-status-lint.js --repo-root .
+      - name: doc file lint (design docs, notes and evidence are not kept in this repository)
+        run: npm run lint:doc-files
+
+  unit-ctm:
+    name: unit (ctm)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: ctm unit tier
+        run: node bin/run-test-suite.js --tier unit
+        working-directory: packages/ctm
+        env:
+          CTM_ASSERT_NO_MAIN_WRITES: "1"
+
+  unit-other:
+    name: unit (agent, shared, installer, tooling)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: agent unit tier
+        run: node tests/run-hermetic.js --tier unit
+        working-directory: packages/agent
+      - name: shared tests
+        run: npm test
+        working-directory: packages/shared
+      - name: installer tests
+        run: npm test
+        working-directory: packages/installer
+      - name: split-file and A4 tooling tests
+        run: >-
+          node --test tests/a4-split-section.test.js tests/a4-members.test.js tests/a4-tooling.test.js
+          tests/a4-extract-style.test.js packages/ctm/tests/module-link.test.js
+
+  scans:
+    name: scans (private data, denylist, gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+      # sha256 per release archive, copied from the release's gitleaks_8.30.1_checksums.txt; the install
+      # step picks the archive for the runner's own platform (uname -s / uname -m), so this job runs the
+      # same way on a macOS or an ubuntu runner.
+      GITLEAKS_SHA256_DARWIN_ARM64: b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5
+      GITLEAKS_SHA256_DARWIN_X64: dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709
+      GITLEAKS_SHA256_LINUX_ARM64: e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080
+      GITLEAKS_SHA256_LINUX_X64: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Fail closed: every scan below passes on an empty tree (0 files read is not a leak), so a checkout
+      # that produced no files must fail here instead of reading as clean.
+      - name: checkout is not empty
+        run: |
+          n=$(git ls-files | wc -l)
+          echo "tracked files: $n"
+          test "$n" -gt 0
+      # No `npm ci`: these scans read the checked-out tree and must not scan node_modules.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      # Installed FIRST: the private-data scanner's gitleaks-backed checks read the pinned binary only from
+      # the user cache (${XDG_CACHE_HOME:-$HOME/.cache}/ctm-memda/tools/gitleaks/<version>/gitleaks, no
+      # PATH fallback) and fail closed (verdict unmeasured, exit 2) when it is absent -- a fresh runner
+      # has no such cache, so the binary is placed there before that step runs.
+      - name: install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          case "$(uname -s)" in
+            Darwin) os=darwin ;;
+            Linux) os=linux ;;
+            *) echo "unsupported runner platform: $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+          esac
+          case "$(uname -m)" in
+            x86_64|amd64) arch=x64 ;;
+            arm64|aarch64) arch=arm64 ;;
+            *) echo "unsupported runner platform: $(uname -s)/$(uname -m)" >&2; exit 1 ;;
+          esac
+          case "${os}_${arch}" in
+            darwin_arm64) sha="$GITLEAKS_SHA256_DARWIN_ARM64" ;;
+            darwin_x64) sha="$GITLEAKS_SHA256_DARWIN_X64" ;;
+            linux_arm64) sha="$GITLEAKS_SHA256_LINUX_ARM64" ;;
+            linux_x64) sha="$GITLEAKS_SHA256_LINUX_X64" ;;
+          esac
+          archive="gitleaks_${GITLEAKS_VERSION}_${os}_${arch}.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          if command -v sha256sum >/dev/null 2>&1; then
+            echo "${sha}  $RUNNER_TEMP/$archive" | sha256sum -c -
+          else
+            echo "${sha}  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          fi
+          mkdir "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          "$RUNNER_TEMP/gitleaks/gitleaks" version
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+          cache="${XDG_CACHE_HOME:-$HOME/.cache}/ctm-memda/tools/gitleaks/${GITLEAKS_VERSION}"
+          mkdir -p "$cache"
+          install -m 0755 "$RUNNER_TEMP/gitleaks/gitleaks" "$cache/gitleaks"
+          "$cache/gitleaks" version
+      - name: private-data scanner (generic policy, as this destination carries no tools routing.json)
+        # The engine refuses to guess a policy (PolicyError, exit 2) when the tree has no
+        # export routing registry; a destination says --generic-only out loud, and the verdict
+        # reads `generic-only`, never `clean`. Destination waivers come from tools/privacy/public-policy.json.
+        run: PRIVATE_DATA_SCAN_ROOT="$PWD" node tools/check-private-data.js --generic-only
+      - name: gitleaks (working tree, repo .gitleaks.toml)
+        # The binary is called by its installed path, not looked up on PATH: a runner that does not
+        # apply $GITHUB_PATH between steps (local CI replays) failed here with "gitleaks: command not
+        # found", which is a privacy check that did not run.
+        run: '"$RUNNER_TEMP/gitleaks/gitleaks" detect --no-git --source . --no-banner --redact --config .gitleaks.toml'

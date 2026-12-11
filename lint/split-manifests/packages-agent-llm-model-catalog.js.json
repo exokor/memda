@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/model-catalog.js",
+  "kind": "cjs",
+  "planSha256": "063164c7cd3e8ef60a60d122df8ba6cce9951f5bc35dca0dcf5233749f33f63a",
+  "state": "packages/agent/llm/model-catalog/state.js",
+  "files": [
+    "packages/agent/llm/model-catalog.js",
+    "packages/agent/llm/model-catalog/state.js",
+    "packages/agent/llm/model-catalog/parts/01-build-coding.js",
+    "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "packages/agent/llm/model-catalog/init/01.js"
+  ],
+  "names": {
+    "buildCodingModelCatalog": "packages/agent/llm/model-catalog/parts/01-build-coding.js",
+    "sharedNegativeCacheOpts": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "buildSessionModelCatalog": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "groupSessionRows": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "contextWindowForPreferred": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "compareRoutes": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "regionRankOf": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "sessionModelEntry": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "publicSessionRoute": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "normalizeProviderEntry": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "normalizeSessionProvider": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "inferSessionCapabilities": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "parseCapabilitiesObject": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "displayNameForSessionModel": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "displayNameFromCanonicalModelId": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "titleWords": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "titleToken": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "routeRank": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "catalogRouteRank": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "routeAvailabilityState": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "providerSort": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+    "manifestModelsForProvider": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "normalizeCatalogModel": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "codingCatalogReason": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "mergePurposes": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "isVersionedModel": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+    "wireModelId": "packages/agent/llm/model-catalog/parts/03-manifest-models.js"
+  },
+  "splices": [
+    {
+      "file": "packages/agent/llm/model-catalog/parts/01-build-coding.js",
+      "name": "buildCodingModelCatalog",
+      "originalLine": 49
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "sharedNegativeCacheOpts",
+      "originalLine": 127
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "buildSessionModelCatalog",
+      "originalLine": 146
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "groupSessionRows",
+      "originalLine": 218
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "contextWindowForPreferred",
+      "originalLine": 295
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "compareRoutes",
+      "originalLine": 329
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "regionRankOf",
+      "originalLine": 344
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "sessionModelEntry",
+      "originalLine": 351
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "publicSessionRoute",
+      "originalLine": 400
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "normalizeProviderEntry",
+      "originalLine": 419
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "normalizeSessionProvider",
+      "originalLine": 429
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "inferSessionCapabilities",
+      "originalLine": 464
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "parseCapabilitiesObject",
+      "originalLine": 478
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "displayNameForSessionModel",
+      "originalLine": 490
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "displayNameFromCanonicalModelId",
+      "originalLine": 502
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "titleWords",
+      "originalLine": 517
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "titleToken",
+      "originalLine": 525
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "routeRank",
+      "originalLine": 532
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "catalogRouteRank",
+      "originalLine": 549
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "routeAvailabilityState",
+      "originalLine": 553
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/02-display-name.js",
+      "name": "providerSort",
+      "originalLine": 560
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "manifestModelsForProvider",
+      "originalLine": 565
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "normalizeCatalogModel",
+      "originalLine": 578
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "codingCatalogReason",
+      "originalLine": 610
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "mergePurposes",
+      "originalLine": 629
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "isVersionedModel",
+      "originalLine": 640
+    },
+    {
+      "file": "packages/agent/llm/model-catalog/parts/03-manifest-models.js",
+      "name": "wireModelId",
+      "originalLine": 644
+    }
+  ],
+  "oversize": []
+}

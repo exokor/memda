@@ -1,0 +1,688 @@
+{
+  "cap": 1340,
+  "entry": "packages/shared/plugin-host/index.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          32
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          34,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          40
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          43,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          54
+        ],
+        [
+          60,
+          68
+        ],
+        [
+          98,
+          103
+        ],
+        [
+          103,
+          106
+        ],
+        [
+          133,
+          139
+        ],
+        [
+          139,
+          140
+        ],
+        [
+          140,
+          141
+        ],
+        [
+          141,
+          142
+        ],
+        [
+          142,
+          143
+        ],
+        [
+          177,
+          192
+        ],
+        [
+          219,
+          236
+        ],
+        [
+          1066,
+          1072
+        ],
+        [
+          1415,
+          1493
+        ],
+        [
+          1493,
+          1498
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/shared/plugin-host/index",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "ppluginError",
+      "id": "01-plugin-error",
+      "names": [
+        "pluginError",
+        "supportedHostFeatures",
+        "requireHostAdapter",
+        "validatePluginOrigin",
+        "emptyRegistries",
+        "validateIngressTrust",
+        "requireHttpsOrigin",
+        "validateFsPolicy",
+        "resolveAccessPreviewRoute",
+        "readAccessMethodSnapshot",
+        "normalizePluginRoutePath",
+        "addDiagnostic",
+        "reportSettingDiagnostic",
+        "defaultConfigPath",
+        "splitPluginList",
+        "readConfiguredPlugins",
+        "currentConfigPath",
+        "currentDataRoot",
+        "deepFreeze",
+        "readPluginConfig",
+        "resolvePluginDataDir",
+        "discoverInTreePlugins",
+        "expandHome",
+        "pluginSearchPaths",
+        "requireString",
+        "createApi",
+        "inTreePluginDirs"
+      ],
+      "ranges": [
+        [
+          54,
+          60
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          78,
+          87
+        ],
+        [
+          87,
+          98
+        ],
+        [
+          106,
+          133
+        ],
+        [
+          143,
+          153
+        ],
+        [
+          153,
+          169
+        ],
+        [
+          169,
+          177
+        ],
+        [
+          192,
+          204
+        ],
+        [
+          204,
+          211
+        ],
+        [
+          211,
+          219
+        ],
+        [
+          236,
+          243
+        ],
+        [
+          243,
+          246
+        ],
+        [
+          246,
+          254
+        ],
+        [
+          254,
+          263
+        ],
+        [
+          263,
+          292
+        ],
+        [
+          292,
+          299
+        ],
+        [
+          299,
+          308
+        ],
+        [
+          308,
+          317
+        ],
+        [
+          317,
+          344
+        ],
+        [
+          344,
+          352
+        ],
+        [
+          352,
+          363
+        ],
+        [
+          363,
+          369
+        ],
+        [
+          369,
+          378
+        ],
+        [
+          378,
+          385
+        ],
+        [
+          385,
+          831
+        ],
+        [
+          831,
+          861
+        ]
+      ]
+    },
+    {
+      "alias": "runCredential",
+      "id": "02-run-credential",
+      "names": [
+        "readPluginPackage",
+        "checkApiVersion",
+        "checkRequiredFeatures",
+        "reportFailure",
+        "setRemoteCaller",
+        "setHostAdapters",
+        "clearHostAdapters",
+        "getHostAdapters",
+        "resolvePluginSpec",
+        "activateOne",
+        "loadPlugins",
+        "resetPluginHost",
+        "activateCorePlugin",
+        "registerCorePlugin",
+        "listCorePluginIds",
+        "getStatus",
+        "getDiagnostics",
+        "ensureLoaded",
+        "listCredentialDetectors",
+        "getCredentialDetector",
+        "runCredentialDetector",
+        "runCredentialDetectors",
+        "maskSecret",
+        "describeCredentialDetectors",
+        "serializeHeaders",
+        "applyDetectedCredentialEnv",
+        "listAuthMethods",
+        "getAuthMethod",
+        "getValidAuthMethods",
+        "isValidAuthMethod",
+        "getKeylessPluginAuthMethods",
+        "listManagedMcpServers",
+        "listRestrictedHosts",
+        "listDevAllowlist",
+        "listTools",
+        "getTool",
+        "listToolDefinitions",
+        "listContextFragments",
+        "listSkillDirs",
+        "listMcpSuggestions",
+        "listToolRiskOverrides",
+        "listCliWrapperDenyPatterns",
+        "listHelperProfilePatterns",
+        "listIngressListeners",
+        "getIngressListener",
+        "listManagedTunnelSuffixes",
+        "managedTunnelProviderFor",
+        "defaultManagedTunnelOrigin",
+        "listHttpRoutes",
+        "matchHttpRoute",
+        "listAccessMethods",
+        "listHealthProbes",
+        "getPluginConfig",
+        "pluginDataDir",
+        "listJobs",
+        "listSearchProviders",
+        "listRouteRules",
+        "getRemoteOp",
+        "listMcpTools"
+      ],
+      "ranges": [
+        [
+          861,
+          879
+        ],
+        [
+          879,
+          893
+        ],
+        [
+          893,
+          903
+        ],
+        [
+          903,
+          910
+        ],
+        [
+          910,
+          920
+        ],
+        [
+          920,
+          933
+        ],
+        [
+          933,
+          938
+        ],
+        [
+          938,
+          943
+        ],
+        [
+          943,
+          952
+        ],
+        [
+          952,
+          1011
+        ],
+        [
+          1011,
+          1054
+        ],
+        [
+          1054,
+          1066
+        ],
+        [
+          1072,
+          1085
+        ],
+        [
+          1085,
+          1095
+        ],
+        [
+          1095,
+          1099
+        ],
+        [
+          1099,
+          1113
+        ],
+        [
+          1113,
+          1117
+        ],
+        [
+          1117,
+          1123
+        ],
+        [
+          1123,
+          1130
+        ],
+        [
+          1130,
+          1135
+        ],
+        [
+          1135,
+          1160
+        ],
+        [
+          1160,
+          1170
+        ],
+        [
+          1170,
+          1177
+        ],
+        [
+          1177,
+          1195
+        ],
+        [
+          1195,
+          1199
+        ],
+        [
+          1199,
+          1224
+        ],
+        [
+          1224,
+          1231
+        ],
+        [
+          1231,
+          1236
+        ],
+        [
+          1236,
+          1241
+        ],
+        [
+          1241,
+          1246
+        ],
+        [
+          1246,
+          1253
+        ],
+        [
+          1253,
+          1260
+        ],
+        [
+          1260,
+          1265
+        ],
+        [
+          1265,
+          1270
+        ],
+        [
+          1270,
+          1275
+        ],
+        [
+          1275,
+          1280
+        ],
+        [
+          1280,
+          1285
+        ],
+        [
+          1285,
+          1290
+        ],
+        [
+          1290,
+          1295
+        ],
+        [
+          1295,
+          1300
+        ],
+        [
+          1300,
+          1305
+        ],
+        [
+          1305,
+          1310
+        ],
+        [
+          1310,
+          1315
+        ],
+        [
+          1315,
+          1323
+        ],
+        [
+          1323,
+          1328
+        ],
+        [
+          1328,
+          1332
+        ],
+        [
+          1332,
+          1344
+        ],
+        [
+          1344,
+          1352
+        ],
+        [
+          1352,
+          1356
+        ],
+        [
+          1356,
+          1365
+        ],
+        [
+          1365,
+          1369
+        ],
+        [
+          1369,
+          1373
+        ],
+        [
+          1373,
+          1381
+        ],
+        [
+          1381,
+          1387
+        ],
+        [
+          1387,
+          1392
+        ],
+        [
+          1392,
+          1397
+        ],
+        [
+          1397,
+          1402
+        ],
+        [
+          1402,
+          1407
+        ],
+        [
+          1407,
+          1415
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "fd4cbc39b9a921fd2fda8e14ac8cf0f7530f89ba866de144c95c790d38861492",
+  "state": {
+    "bound": [
+      "resolveRepoRoot",
+      "MANIFEST_CODES",
+      "SUPPORTED_API_VERSIONS",
+      "HOST_API_FEATURES",
+      "checkManifestApiVersion",
+      "checkManifestRequiredFeatures",
+      "checkManifest",
+      "validateSettingsSchema",
+      "readDisabled",
+      "readSecrets",
+      "mergedConfig",
+      "RISK_LEVELS",
+      "NETWORK_CLASSES",
+      "REMOTE_OP_KINDS",
+      "MCP_ANNOTATIONS",
+      "PLUGIN_CODES",
+      "FEATURE_ADAPTER_METHODS",
+      "BUILTIN_AUTH_METHODS",
+      "PLUGIN_ROUTE_METHODS",
+      "PLUGIN_ROUTE_ACCESS",
+      "PLUGIN_ROUTE_HOSTS",
+      "ACCESS_METHOD_STATES",
+      "ACCESS_SNAPSHOT_SCHEMA",
+      "ACCESS_SNAPSHOT_STRING_MAX",
+      "ACCESS_AVAILABILITY",
+      "ACCESS_CONNECTORS",
+      "ACCESS_SERVICES",
+      "ACCESS_REASONS",
+      "readOwnValue",
+      "normalizePublicHttpsOrigin",
+      "normalizeAccessAction",
+      "previewRouteRegistration",
+      "projectSafeAccessSnapshot",
+      "validateActionBody",
+      "validateVisibleIf",
+      "state",
+      "corePlugins"
+    ],
+    "kinds": {
+      "ACCESS_AVAILABILITY": "const",
+      "ACCESS_CONNECTORS": "const",
+      "ACCESS_METHOD_STATES": "const",
+      "ACCESS_REASONS": "const",
+      "ACCESS_SERVICES": "const",
+      "ACCESS_SNAPSHOT_SCHEMA": "const",
+      "ACCESS_SNAPSHOT_STRING_MAX": "const",
+      "API_VERSION": "const",
+      "BUILTIN_AUTH_METHODS": "const",
+      "DEFAULT_REMOTE_DEADLINE_MS": "const",
+      "FEATURE_ADAPTER_METHODS": "const",
+      "HOST_API_FEATURES": "const",
+      "INGRESS_ID_RE": "const",
+      "MANIFEST_CODES": "const",
+      "MAX_DIAGNOSTICS": "const",
+      "MCP_ANNOTATIONS": "const",
+      "NETWORK_CLASSES": "const",
+      "PLUGIN_CODES": "const",
+      "PLUGIN_ID_RE": "const",
+      "PLUGIN_ROUTE_ACCESS": "const",
+      "PLUGIN_ROUTE_HOSTS": "const",
+      "PLUGIN_ROUTE_METHODS": "const",
+      "REMOTE_OP_KINDS": "const",
+      "RISK_LEVELS": "const",
+      "SUPPORTED_API_VERSIONS": "const",
+      "checkManifest": "const",
+      "checkManifestApiVersion": "const",
+      "checkManifestRequiredFeatures": "const",
+      "corePlugins": "const",
+      "fs": "const",
+      "mergedConfig": "const",
+      "normalizeAccessAction": "const",
+      "normalizePublicHttpsOrigin": "const",
+      "os": "const",
+      "path": "const",
+      "previewRouteRegistration": "const",
+      "projectSafeAccessSnapshot": "const",
+      "readDisabled": "const",
+      "readOwnValue": "const",
+      "readSecrets": "const",
+      "resolveRepoRoot": "const",
+      "state": "const",
+      "validateActionBody": "const",
+      "validateSettingsSchema": "const",
+      "validateVisibleIf": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "fs",
+      "os",
+      "path",
+      "API_VERSION",
+      "MAX_DIAGNOSTICS",
+      "PLUGIN_ID_RE",
+      "DEFAULT_REMOTE_DEADLINE_MS",
+      "INGRESS_ID_RE"
+    ]
+  },
+  "target": 900,
+  "version": 1
+}

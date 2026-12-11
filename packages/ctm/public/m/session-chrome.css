@@ -1,0 +1,139 @@
+/* The phone's session chrome.
+   The phone's ONE notice foundation (the box every band renders through) and the
+   60 px session header with a middle-cut path. Linked in public/m/index.html AFTER app.css and BEFORE
+   landscape.css, so compact height (landscape.css) still wins. Every notice selector starts
+   with `#detail-view` (specificity ≥ 1,1,0), so app.css's class-only rules are overridden here, never
+   edited in place (another lane owns app.css). */
+
+/* ── Header ─────────────────────────────────────────────────────────────────────────── */
+
+#detail-view > .detail-topbar { min-height: 60px; padding: 8px 12px; gap: 10px; }
+/* The title and the path share ONE 44 px row, exactly like the landscape header
+   (landscape.css:130-155) — two stacked 44 px targets would need >= 88 px, so one row is what keeps
+   the 61 px bar AND every session-screen target at the 44 px floor the ergonomics spec pins. The h2
+   already ellipsizes (app.css `.detail-title-block h2 { overflow:hidden; text-overflow:ellipsis;
+   white-space:nowrap }`); app.css's global `button { min-height:44px }` matches the toggle's own
+   `min-height:44px` here, so no reset is needed. */
+#detail-view > .detail-topbar .detail-title-block { display: flex; flex-direction: row; align-items: center;
+  gap: 8px; min-width: 0; }
+/* "the title shrinks LAST": the title keeps its natural width and is capped only by what the
+   path floor needs (`--meta-floor`, written by CTMSessionChrome.fitHeaderMeta). The path toggle then
+   takes everything left (`flex: 1 1 0`), so it gives up its own width first and the title only
+   ellipsizes once the path has reached its floor. */
+#detail-view > .detail-topbar .detail-title-block h2 { flex: 0 1 auto; min-width: 0;
+  max-width: calc(100% - var(--meta-floor, 45%));
+  min-height: 44px; line-height: 44px; font-size: 17px; }
+#detail-view > .detail-topbar .detail-meta-toggle { flex: 1 1 0; min-width: 0; min-height: 44px;
+  margin: 0; padding: 0 2px; }
+#detail-view > .detail-topbar #detail-machine { flex: 0 1 auto; min-width: 0; }                   /* Shrink order */
+/* `#detail-meta` fills the toggle (`flex: 1 1 0`) so its clientWidth is exactly the path
+   area the toggle can give it, whatever the form. The BASE rule is form (b): the head ellipsizes and
+   the tail never shrinks — the shape a header that has not been fitted yet (or a hidden row) keeps.
+   The form classes below are the three forms, written by CTMSessionChrome.fitHeaderMeta. */
+#detail-meta { display: flex; flex: 1 1 0; min-width: 0; align-items: center; }
+#detail-meta .meta-head { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#detail-meta .meta-tail { flex: 0 0 auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* (a) the whole "agent · path" fits: neither span ellipsizes. */
+#detail-meta.meta-form-whole .meta-head { flex: 0 1 auto; }
+#detail-meta.meta-form-whole .meta-tail { flex: 0 0 auto; }
+/* (b) the head ellipsizes (never below META_HEAD_MIN_CHARS + "…"), the tail is whole. Same as base. */
+/* (c) the tail alone, whole, prefixed "…/" while the toggle can hold the prefix; the head is HIDDEN so
+   the path never shows a cut head sliver. Only when "…/" + the tail itself does not fit may the tail
+   ellipsize at its end — the prefix is dropped then (fitHeaderMeta's `meta-prefix`), never painted
+   half-drawn. */
+#detail-meta.meta-form-tail .meta-head { display: none; }
+#detail-meta.meta-form-tail .meta-tail { flex: 0 1 auto; }
+#detail-meta.meta-form-tail.meta-prefix::before { content: '…/'; flex: 0 0 auto; }
+#detail-view > .detail-topbar #detail-status { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Notice foundation ──────────────────────────────────────────────────────────────── */
+
+#detail-view .phone-notice { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 0 10px; padding: 8px 12px; }
+#detail-view .phone-notice--banner, #detail-view .phone-notice--stacked { border-bottom: 1px solid var(--line); }
+#detail-view .phone-notice--stacked { grid-template-columns: minmax(0, 1fr); }
+#detail-view .phone-notice--strip { margin: 0 12px 4px; padding: 0 0 0 12px; border: 1px solid var(--line); border-radius: 10px; }
+#detail-view .phone-notice--neutral { background: var(--bg-elev); }
+#detail-view .phone-notice--info    { background: color-mix(in srgb, var(--blue) 8%, var(--bg-elev)); }
+#detail-view .phone-notice--warn    { background: color-mix(in srgb, var(--amber) 8%, var(--bg-elev)); }
+#detail-view .phone-notice--danger  { background: rgba(255, 127, 143, 0.08); }
+/* The shared dismiss × (js/core/notice-dismiss.js) is appended as a THIRD grid item. The foundation's
+   two-column grid would push it to a second row and double the strip's height (≤ 50 px), so a
+   notice that actually carries the × grows a third auto column beside its action and stays one row.
+   `--stacked` is one column by design and keeps it. */
+#detail-view .phone-notice:has(> .ctm-notice-dismiss):not(.phone-notice--stacked) { grid-template-columns: minmax(0, 1fr) auto auto; }
+#detail-view .phone-notice-copy { min-width: 0; display: grid; gap: 2px; overflow-wrap: anywhere; }
+#detail-view .phone-notice-title { color: var(--fg); font-size: 14px; line-height: 18px; font-weight: 700; }
+#detail-view .phone-notice-detail, #detail-view .phone-notice-status, #detail-view .phone-notice-note { color: var(--fg-dim); font-size: 12px; line-height: 16px; }
+#detail-view .phone-notice-status:empty, #detail-view .phone-notice-note:empty { display: none; }
+#detail-view .phone-notice-actions { display: flex; gap: 8px; flex: none; }
+#detail-view .phone-notice-action { min-height: 44px; padding: 0 14px; border-radius: 10px; font-family: inherit;
+  font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
+/* `display` from the notice rule beats the UA `[hidden] { display: none }` (app.css:2671's own
+   gotcha), so an element that keeps its phone-notice* classes while hidden — #detail-alert,
+   #phone-screen-banner, the two presence chips — must be hidden explicitly. (1,2,0) beats the
+   notice rule's (1,1,0). */
+#detail-view .phone-notice[hidden] { display: none; }
+/* The height budget: the banner is ONE row whose height is its 44 px action plus the
+   frame, so the foundation's 8 px vertical padding would make it 61 px (44 + 8 + 8 + 1 px border) and miss the
+   ≤ 56 px budget. 5 px gives 44 + 5 + 5 + 1 = 55 px: the action keeps its 44 px floor, the copy keeps
+   its copy typography, and nothing is clipped. (Only the banner variant is trimmed; --stacked and
+   --strip keep the foundation padding.) */
+#detail-view .phone-notice--banner { padding: 5px 12px; }
+@media (max-width: 319.98px) { #detail-view .phone-notice { grid-template-columns: minmax(0, 1fr); }
+  #detail-view .phone-notice-actions { margin-top: 6px; } }
+
+/* ── The pending-grants failure line ─────── */
+
+/* The phone never loads public/css/app.css, so the desktop's `#program-grant-cards .grant-card-error`
+   rule (the notice contract) does not reach it and the line drew as raw full-width text. On the
+   phone it is the SAME box as every other notice: grant-card.js's
+   phone caller paints it with `phone-notice phone-notice--banner phone-notice--warn|danger`, so the
+   tone, padding, grid and border come from the foundation above — NOT re-declared here (that would be
+   the one-off rule a shared contract forbids). This rule supplies only what a bare class on the foundation
+   still needs: the container inset (#program-grant-cards has no padding of its own) plus the
+   wrapping and a themed colour. Pinned by tests/notice-css-contract.test.js. */
+#detail-view #program-grant-cards .grant-card-error {
+  margin: 6px 12px;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+
+/* ── Strip — screen strip, presence chips ──────────────────────────────────────────────── */
+
+/* The screen strip's one-line the title reads as plain text, not a banner heading. */
+#detail-view .phone-screen-banner .phone-notice-title { font-weight: 400; }
+
+/* The strip's Open action no longer draws its own border flush against the strip's
+   border (which read as clipped at the strip edge). The button keeps its 44 px hit box but draws no
+   chrome of its own; a ::before pseudo-element, painted behind the label inside the button's own
+   stacking context, draws the visible pill inset 6 px from the top, right and bottom of that hit box,
+   so the pill sits at least 4 px inside the strip's border on all three sides, like the Activate
+   button inside the asleep banner. */
+#detail-view .phone-notice--strip .phone-notice-action {
+  position: relative;
+  z-index: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+#detail-view .phone-notice--strip .phone-notice-action::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The presence chips were centred pills with their own margins; as notices they read as the
+   same full-width inset strip, so their app.css `align-self: center` (a content-width pill) is
+   stretched to the notice box. Their 900-weight label no longer leaks because the text is now in
+   `.phone-notice-title` (700). */
+#detail-view .phone-notice--strip.detail-live-paused-chip,
+#detail-view .phone-notice--strip.detail-tunnel-economy-chip { align-self: stretch; }

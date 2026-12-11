@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/kernel/diag-log.js",
+  "kind": "cjs",
+  "sourceSha256": "25fb078b1e9b6d91941c4bbea37a68034277caeca6c37aa19c69598d0e2173da",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/kernel/diag-log",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "scrubLogText",
+        "boundedKv",
+        "createDiagLogChannel",
+        "createReconnectDiagLogger",
+        "createMainloopDiagLogger",
+        "nonNegSafeInt",
+        "negativeAllowedSafeInt",
+        "sanitizeLoafScript",
+        "sanitizeLoafBurstEntries",
+        "routeLoafBurstToMainloopDiag",
+        "routeKeyboardIncidentToMainloopDiag",
+        "createSessionDiagnostics",
+        "sanitizeDetails",
+        "createSessionDiagnosticCoalescer",
+        "createSessionDiagnosticBatcher"
+      ],
+      "ranges": [
+        [
+          33,
+          40
+        ],
+        [
+          40,
+          56
+        ],
+        [
+          56,
+          91
+        ],
+        [
+          157,
+          226
+        ],
+        [
+          243,
+          275
+        ],
+        [
+          275,
+          290
+        ],
+        [
+          290,
+          294
+        ],
+        [
+          294,
+          308
+        ],
+        [
+          308,
+          350
+        ],
+        [
+          350,
+          368
+        ],
+        [
+          368,
+          378
+        ],
+        [
+          378,
+          420
+        ],
+        [
+          420,
+          439
+        ],
+        [
+          464,
+          537
+        ],
+        [
+          537,
+          685
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          91,
+          140
+        ],
+        [
+          140,
+          144
+        ],
+        [
+          144,
+          145
+        ],
+        [
+          145,
+          146
+        ],
+        [
+          146,
+          156
+        ],
+        [
+          156,
+          157
+        ],
+        [
+          226,
+          243
+        ],
+        [
+          439,
+          462
+        ],
+        [
+          462,
+          464
+        ],
+        [
+          685,
+          691
+        ],
+        [
+          691,
+          723
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "makeDedupeLogger",
+      "envFlags",
+      "createEvidenceRing",
+      "EVIDENCE_LANE_NOOP_STATS",
+      "RECONNECT_DIAG_LOG_EVENTS",
+      "MAINLOOP_DIAG_LOG_EVENTS",
+      "DEFAULT_COALESCE_EVENTS",
+      "DIAG_LOG_CHANNELS"
+    ],
+    "pure": [
+      "DEFAULT_WINDOW_MS",
+      "KV_MAX_LEN",
+      "STORM_EVENT",
+      "STORM_WINDOW_MS",
+      "STORM_THRESHOLD",
+      "WS_CLOSE_ATTRIBUTED_EVENT",
+      "GEOMETRY_OWNER_REVOKED_EVENT",
+      "DEFAULT_COALESCE_WINDOW_MS"
+    ],
+    "kinds": {
+      "makeDedupeLogger": "const",
+      "envFlags": "const",
+      "createEvidenceRing": "const",
+      "EVIDENCE_LANE_NOOP_STATS": "const",
+      "DEFAULT_WINDOW_MS": "const",
+      "KV_MAX_LEN": "const",
+      "RECONNECT_DIAG_LOG_EVENTS": "const",
+      "STORM_EVENT": "const",
+      "STORM_WINDOW_MS": "const",
+      "STORM_THRESHOLD": "const",
+      "WS_CLOSE_ATTRIBUTED_EVENT": "const",
+      "GEOMETRY_OWNER_REVOKED_EVENT": "const",
+      "MAINLOOP_DIAG_LOG_EVENTS": "const",
+      "DEFAULT_COALESCE_EVENTS": "const",
+      "DEFAULT_COALESCE_WINDOW_MS": "const",
+      "DIAG_LOG_CHANNELS": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

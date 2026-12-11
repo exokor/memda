@@ -1,0 +1,32 @@
+{
+  "id": "/m/",
+  "name": "CTM Phone",
+  "short_name": "CTM",
+  "description": "Monitor and control CTM coding-agent sessions from your phone.",
+  "start_url": "/m/",
+  "scope": "/m/",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#101419",
+  "theme_color": "#101419",
+  "icons": [
+    { "src": "/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Status",
+      "short_name": "Status",
+      "url": "/m/#status",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Access",
+      "short_name": "Access",
+      "url": "/m/#more",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "entry": "packages/agent/llm/provider-error.js",
+  "planSha256": "dceade76961ec09f5d21142e6aa4b65d4f50b7fc27f1707cb03e44291c8c3133",
+  "files": {
+    "packages/agent/llm/provider-error/init/01.js": {
+      "blocks": [
+        {
+          "key": "const:PROVIDER_ERROR_CHANNELS",
+          "lines": 11
+        },
+        {
+          "key": "const:RETRYABLE_CODES",
+          "lines": 7
+        },
+        {
+          "key": "const:OVERFLOW_CODES",
+          "lines": 3
+        },
+        {
+          "key": "const:PROVIDER_DEADLINE_CODES",
+          "lines": 1
+        },
+        {
+          "key": "const:TRANSIENT_RETRYABLE_TYPES",
+          "lines": 3
+        },
+        {
+          "key": "const:USER_ABORT_CODES",
+          "lines": 4
+        },
+        {
+          "key": "const:PROVIDER_LABELS",
+          "lines": 11
+        },
+        {
+          "key": "const:PROVIDER_ERROR_SIGNATURES",
+          "lines": 58
+        },
+        {
+          "key": "assign:module.exports",
+          "lines": 17
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "drop",
+          "ri": 0,
+          "di": 0,
+          "surplus": 0
+        },
+        {
+          "kind": "drop",
+          "ri": 1,
+          "di": 1,
+          "surplus": 2
+        },
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 10
+        }
+      ]
+    },
+    "packages/agent/llm/provider-error/parts/01-compute-retryable.js": {
+      "blocks": [
+        {
+          "key": "fn:computeRetryable",
+          "lines": 13
+        },
+        {
+          "key": "fn:structuredStatus",
+          "lines": 16
+        },
+        {
+          "key": "fn:classifyProviderErrorChannel",
+          "lines": 59
+        },
+        {
+          "key": "fn:isTypedProviderOrTransportFailure",
+          "lines": 12
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        }
+      ]
+    },
+    "packages/agent/llm/provider-error/parts/02-extract-retry.js": {
+      "blocks": [
+        {
+          "key": "fn:providerLabel",
+          "lines": 5
+        },
+        {
+          "key": "fn:redactSecrets",
+          "lines": 26
+        },
+        {
+          "key": "fn:tryJson",
+          "lines": 5
+        },
+        {
+          "key": "fn:collectStrings",
+          "lines": 24
+        },
+        {
+          "key": "fn:extractStatus",
+          "lines": 18
+        },
+        {
+          "key": "fn:extractRetryAfter",
+          "lines": 20
+        },
+        {
+          "key": "fn:extractRetryAfterMs",
+          "lines": 18
+        },
+        {
+          "key": "fn:_stringProviderField",
+          "lines": 17
+        },
+        {
+          "key": "fn:upstreamProviderFromError",
+          "lines": 16
+        },
+        {
+          "key": "fn:buildRawMessage",
+          "lines": 11
+        },
+        {
+          "key": "fn:matchProviderErrorSignature",
+          "lines": 19
+        },
+        {
+          "key": "fn:extractErrorType",
+          "lines": 31
+        },
+        {
+          "key": "fn:classifyType",
+          "lines": 68
+        },
+        {
+          "key": "fn:messageForType",
+          "lines": 101
+        },
+        {
+          "key": "fn:classifyProviderError",
+          "lines": 128
+        },
+        {
+          "key": "fn:decorateProviderError",
+          "lines": 13
+        },
+        {
+          "key": "fn:unavailableProviderError",
+          "lines": 16
+        },
+        {
+          "key": "fn:toApiPayload",
+          "lines": 10
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        },
+        {
+          "kind": "pair",
+          "si": 2,
+          "ri": 2
+        },
+        {
+          "kind": "pair",
+          "si": 3,
+          "ri": 3
+        },
+        {
+          "kind": "pair",
+          "si": 4,
+          "ri": 4
+        },
+        {
+          "kind": "pair",
+          "si": 5,
+          "ri": 5
+        },
+        {
+          "kind": "pair",
+          "si": 6,
+          "ri": 6
+        },
+        {
+          "kind": "pair",
+          "si": 7,
+          "ri": 7
+        },
+        {
+          "kind": "pair",
+          "si": 8,
+          "ri": 8
+        },
+        {
+          "kind": "pair",
+          "si": 9,
+          "ri": 9
+        },
+        {
+          "kind": "pair",
+          "si": 10,
+          "ri": 10
+        },
+        {
+          "kind": "pair",
+          "si": 11,
+          "ri": 11
+        },
+        {
+          "kind": "pair",
+          "si": 12,
+          "ri": 12
+        },
+        {
+          "kind": "pair",
+          "si": 13,
+          "ri": 13
+        },
+        {
+          "kind": "pair",
+          "si": 14,
+          "ri": 14
+        },
+        {
+          "kind": "pair",
+          "si": 15,
+          "ri": 15
+        },
+        {
+          "kind": "pair",
+          "si": 16,
+          "ri": 16
+        },
+        {
+          "kind": "pair",
+          "si": 17,
+          "ri": 17
+        }
+      ]
+    },
+    "packages/agent/llm/provider-error/parts/03-record-provider.js": {
+      "blocks": [
+        {
+          "key": "fn:recordProviderFailureAlert",
+          "lines": 40
+        },
+        {
+          "key": "fn:fallbackErrorDetail",
+          "lines": 16
+        }
+      ],
+      "decisions": [
+        {
+          "kind": "pair",
+          "si": 0,
+          "ri": 0
+        },
+        {
+          "kind": "pair",
+          "si": 1,
+          "ri": 1
+        }
+      ]
+    }
+  }
+}

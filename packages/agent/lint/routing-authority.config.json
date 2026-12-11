@@ -1,0 +1,133 @@
+{
+  "_doc": "routing-authority-lint config. scope: dirs ('x/'), files, or 'prefix*' siblings (relative to repo root). An anchor {file, function, [case], reason} allows forbidden calls inside the innermost NAMED function (declaration, const f = () =>, object/class method; anonymous callbacks resolve to the enclosing named function). Optional `case` restricts the anchor to hits under that `case '<label>':` of a switch (used for the big runApiReadOperation switch). A missing file/function or an anchor with no remaining hit fails the lint. Baseline is zero; a new site needs an anchor reviewed in the same commit.",
+  "scope": [
+    "packages/agent/llm/",
+    "packages/agent/chat*",
+    "packages/agent/coding*",
+    "packages/agent/routing/",
+    "packages/agent/evaluation/",
+    "packages/agent/lib/api-read-operations.js",
+    "packages/ctm/lib/background-llm.js"
+  ],
+  "forbiddenCalls": [
+    "listModelProviders",
+    "listAllModels",
+    "sortModelProvidersByRoutePolicy",
+    "getPreferredModelProviderForType"
+  ],
+  "readOpName": "chatFallbackRegistry",
+  "readOpCallers": [
+    "readApi",
+    "readBrain",
+    "runApiReadOperation"
+  ],
+  "anchors": [
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "function": "loadProviderRows",
+      "reason": "the primitive: the computed preview/seed enumerates keyed provider rows (the only place rows become a list)"
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/01-functions.js",
+      "function": "dedupeProviderCandidates",
+      "reason": "primitive: seed/preview dedupe asks the per-type preferred credential row with honorPolicy:false while the policy itself is generated"
+    },
+    {
+      "file": "packages/agent/llm/routing-policy/parts/02-functions.js",
+      "function": "_resolvePrimaryIdentity",
+      "reason": "explicit pin: a caller-named provider type resolves to a row identity only after the stored list has no entry for it"
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "function": "_resolvePrimaryDefault",
+      "reason": "credential row within an already-chosen provider type (legacy primary branch); picks no provider"
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "function": "_getProviderKeyFromDb",
+      "reason": "credential row within an already-chosen provider type; picks no provider"
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "function": "getProviderRuntimeRow",
+      "reason": "credential row within an already-chosen provider type; stamps the row id on a by-type rebuild"
+    },
+    {
+      "file": "packages/agent/llm/client/parts/01-functions.js",
+      "function": "_getProviderConfigFromDb",
+      "reason": "credential row within an already-chosen provider type; config for that type only"
+    },
+    {
+      "file": "packages/agent/llm/negative-cache.js",
+      "function": "deriveConfigFingerprint",
+      "reason": "fingerprint of the credential row for an already-chosen provider; never selects a route"
+    },
+    {
+      "file": "packages/agent/llm/portkey-resolve/parts/01-portkey-display.js",
+      "function": "_portkeyGatewayRows",
+      "reason": "setup/admin: lists Portkey gateway credential rows to resolve a gateway, not an automatic route"
+    },
+    {
+      "file": "packages/agent/llm/portkey-sync.js",
+      "function": "enrichPricing",
+      "reason": "admin catalog sync: prices every Portkey card's registry rows"
+    },
+    {
+      "file": "packages/agent/llm/portkey-sync.js",
+      "function": "pruneLegacyCatalogRows",
+      "reason": "admin catalog sync: prunes legacy catalog rows across all cards"
+    },
+    {
+      "file": "packages/agent/llm/portkey-sync.js",
+      "function": "syncPortkeyGateways",
+      "reason": "admin catalog sync: refreshes every Portkey gateway card"
+    },
+    {
+      "file": "packages/agent/llm/route-groups.js",
+      "function": "generateRouteGroups",
+      "reason": "catalog derivation: groups all cards' models into route groups; consulted by explicit pins and the UI, never ranks an automatic pick"
+    },
+    {
+      "file": "packages/agent/llm/route-groups.js",
+      "function": "regenerateAllRouteGroups",
+      "reason": "catalog derivation: regenerates route groups for all cards after a catalog change"
+    },
+    {
+      "file": "packages/agent/chat.js",
+      "function": "_listChatFallbackRows",
+      "reason": "consumes the chatFallbackRegistry read op, which is backed by the stored fallback list; no row enumeration here"
+    },
+    {
+      "file": "packages/agent/lib/api-read-operations.js",
+      "function": "runApiReadOperation",
+      "case": "chatFallbackRegistry",
+      "reason": "defines the chatFallbackRegistry read op; candidates come from the stored list, deleted providers are skipped"
+    },
+    {
+      "file": "packages/agent/lib/api-read-operations.js",
+      "function": "runApiReadOperation",
+      "case": "modelRegistryResolution",
+      "reason": "ranks only rows already filtered to listed identities for a bare-model resolution; empty listed set yields no preference"
+    },
+    {
+      "file": "packages/agent/evaluation/router.js",
+      "function": "buildCandidates",
+      "reason": "listAllModels() is immediately filtered to listed provider ids from getFallbackRoutes"
+    },
+    {
+      "file": "packages/agent/evaluation/learner.js",
+      "function": "updateModelPreferences",
+      "reason": "automatic pick: scorecard candidates are filtered to listed providers via listedRegistryRows(getFallbackRoutes) with enabled cards; an unreadable list fails closed with a REPORTed warning"
+    },
+    {
+      "file": "packages/agent/evaluation/learner.js",
+      "function": "getPerformanceSummary",
+      "reason": "read-only reporting of per-model scorecards; selects no route"
+    },
+    {
+      "file": "packages/agent/routing/workflow-service.js",
+      "function": "registryCandidates",
+      "reason": "rows feed listedRegistryRows(getFallbackRoutes(...)) so only listed identities become workflow candidates; providers map is lookup only"
+    }
+  ]
+}

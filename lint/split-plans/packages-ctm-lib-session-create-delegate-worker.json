@@ -1,0 +1,635 @@
+{
+  "cap": 1340,
+  "entry": "packages/ctm/lib/session-create/delegate-worker.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          35,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          40,
+          42
+        ],
+        [
+          42,
+          50
+        ],
+        [
+          50,
+          54
+        ],
+        [
+          54,
+          55
+        ],
+        [
+          55,
+          59
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          82,
+          84
+        ],
+        [
+          84,
+          89
+        ],
+        [
+          99,
+          101
+        ],
+        [
+          101,
+          102
+        ],
+        [
+          102,
+          103
+        ],
+        [
+          103,
+          104
+        ],
+        [
+          124,
+          130
+        ],
+        [
+          130,
+          153
+        ],
+        [
+          207,
+          210
+        ],
+        [
+          701,
+          727
+        ],
+        [
+          727,
+          729
+        ],
+        [
+          729,
+          730
+        ],
+        [
+          730,
+          731
+        ],
+        [
+          977,
+          983
+        ],
+        [
+          983,
+          985
+        ],
+        [
+          985,
+          986
+        ],
+        [
+          986,
+          987
+        ],
+        [
+          1036,
+          1053
+        ],
+        [
+          1053,
+          1060
+        ],
+        [
+          1293,
+          1298
+        ],
+        [
+          1422,
+          1440
+        ],
+        [
+          1440,
+          1441
+        ],
+        [
+          1441,
+          1484
+        ]
+      ]
+    }
+  ],
+  "kind": "cjs",
+  "layout": {
+    "dir": "packages/ctm/lib/session-create/delegate-worker",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "readWorker",
+      "id": "01-read-worker",
+      "names": [
+        "_readBoundedReportText",
+        "_assertValidSessionId",
+        "configure",
+        "_requireDeps",
+        "_readWorkerRuntime",
+        "_readWorkerLaunchRecipe",
+        "_normalizeWorkerRequest",
+        "_validateBriefInput",
+        "_validateBriefRealpath",
+        "_reportPathForSession",
+        "_lastMessagePathForSession",
+        "resolveParentCtmSessionId",
+        "createWorkerSession",
+        "_checkWorkerIdentity",
+        "_revokeQuietly",
+        "_dshFinalTextFor",
+        "_probeWorkerFiles",
+        "getWorkerStatus"
+      ],
+      "ranges": [
+        [
+          67,
+          76
+        ],
+        [
+          76,
+          82
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          94,
+          99
+        ],
+        [
+          104,
+          114
+        ],
+        [
+          114,
+          124
+        ],
+        [
+          153,
+          158
+        ],
+        [
+          158,
+          163
+        ],
+        [
+          163,
+          168
+        ],
+        [
+          168,
+          193
+        ],
+        [
+          193,
+          207
+        ],
+        [
+          210,
+          244
+        ],
+        [
+          244,
+          670
+        ],
+        [
+          670,
+          692
+        ],
+        [
+          692,
+          701
+        ],
+        [
+          731,
+          744
+        ],
+        [
+          744,
+          757
+        ],
+        [
+          757,
+          939
+        ]
+      ]
+    },
+    {
+      "alias": "retireWorker",
+      "id": "02-retire-worker",
+      "names": [
+        "_resolveRetainMs",
+        "_retainMsForSession",
+        "_computeHideAtMs",
+        "retireWorkerLater",
+        "cancelRetirement",
+        "_hideWorker",
+        "markConsumed",
+        "markAcknowledged",
+        "_invalidateWorkerFailureCache",
+        "markWorkerTerminal",
+        "retireWorkerOnExit",
+        "retireNow",
+        "repairExitedWorkerRow",
+        "reloadRetirementsAtBoot",
+        "listPendingRetirements",
+        "_resetRetentionTimersForTest"
+      ],
+      "ranges": [
+        [
+          939,
+          947
+        ],
+        [
+          947,
+          963
+        ],
+        [
+          963,
+          977
+        ],
+        [
+          987,
+          1018
+        ],
+        [
+          1018,
+          1036
+        ],
+        [
+          1060,
+          1103
+        ],
+        [
+          1103,
+          1132
+        ],
+        [
+          1132,
+          1154
+        ],
+        [
+          1154,
+          1173
+        ],
+        [
+          1173,
+          1293
+        ],
+        [
+          1298,
+          1310
+        ],
+        [
+          1310,
+          1357
+        ],
+        [
+          1357,
+          1376
+        ],
+        [
+          1376,
+          1402
+        ],
+        [
+          1402,
+          1413
+        ],
+        [
+          1413,
+          1422
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "96079a7ccd134634f2acfe6cc2db98258bd716544751280557f3eb12604edd2b",
+  "state": {
+    "bound": [
+      "resolveWorkerLaunchParams",
+      "DEFAULT_CLAUDE_ALLOWED_TOOLS",
+      "claudeCliVersion",
+      "projectConfig",
+      "boolFlag",
+      "resolveNamedMcpServers",
+      "classifyCodexThreadOwner",
+      "classifyFailure",
+      "armAt",
+      "admission",
+      "createWorkerAdmissionExit",
+      "createWorkerContinuation",
+      "validCallerToolUseId",
+      "createWorkerObservability",
+      "safeToolCounts",
+      "progressForGeneration",
+      "baselineChanged",
+      "statusProgress",
+      "currentGenerationReceipts",
+      "currentReceiptState",
+      "computeExitFailure",
+      "boundedWorkerText",
+      "isColdDeferredSession",
+      "workerHideLogLine",
+      "probeCachedFileState",
+      "THROTTLED_WINDOW_MS",
+      "EVENT_RECEIPT_LIMIT",
+      "WORKER_REPORT_TEXT_CAP_BYTES",
+      "killSessionProcess",
+      "loadWorkerBrief",
+      "validateWorkerCwd",
+      "validateBriefPath",
+      "validateBriefRealpathInsideCwd",
+      "renderedBriefPathForSession",
+      "renderedBriefWithBudget",
+      "parseOwnedPaths",
+      "findScopeOverlap",
+      "checkCallerAuthority",
+      "programWorkerTitleFor",
+      "assessCodexSandboxHome",
+      "normalizeWorkerRequest",
+      "workerBudgetSetup",
+      "workerLedger",
+      "workerContextCounters",
+      "createBootRetire",
+      "resolveExecutionProfile",
+      "policyFromValues",
+      "cliMaxTurns",
+      "workerCapabilitySelection",
+      "writeRoutedCodexCatalogIfNeeded",
+      "EFFORT_VALUES",
+      "createProxyRouteReadiness",
+      "DelegateError",
+      "setLeadRouteReadiness",
+      "DEFAULT_ROUTE_ALIAS",
+      "DEFAULT_MODEL",
+      "READINESS_BUDGET_MS",
+      "checkTaskCard",
+      "DEFAULT_TOKEN_TTL_MS",
+      "countReportCitations",
+      "WORKER_TERMINAL_STATUSES",
+      "_readiness",
+      "_resolveRoute",
+      "_waitForProxyHealth",
+      "_pushRoutesIfNeeded",
+      "_probeUpstream",
+      "workerObservability",
+      "workerContinuation",
+      "_resolveWorkerOptions",
+      "DEFAULT_RETAIN_MS",
+      "_computeExitFailure",
+      "workerAdmissionExit",
+      "releaseAdmissionOnExit",
+      "_resetIgnoredConfigWarningsForTest",
+      "_retentionTimers",
+      "_hideFailures",
+      "_retentionReasons",
+      "_TERMINAL_STATUSES",
+      "bootRetire",
+      "retireLostWorker",
+      "retireSurvivingWorker",
+      "releaseWorkerCredential"
+    ],
+    "kinds": {
+      "DEFAULT_CLAUDE_ALLOWED_TOOLS": "const",
+      "DEFAULT_MODEL": "const",
+      "DEFAULT_RETAIN_MS": "const",
+      "DEFAULT_ROUTE_ALIAS": "const",
+      "DEFAULT_TOKEN_TTL_MS": "const",
+      "DelegateError": "const",
+      "EFFORT_VALUES": "const",
+      "EVENT_RECEIPT_LIMIT": "const",
+      "HIDE_LIVE_PROCESS_RETRY_MS": "const",
+      "MAX_HIDE_ATTEMPTS": "const",
+      "READINESS_BUDGET_MS": "const",
+      "SESSION_ID_RE": "const",
+      "TERMINAL_STAMP_RETRY_CAP_MS": "const",
+      "THROTTLED_WINDOW_MS": "const",
+      "WORKER_REPORT_TEXT_CAP_BYTES": "const",
+      "WORKER_TERMINAL_STATUSES": "const",
+      "_TERMINAL_STATUSES": "const",
+      "_computeExitFailure": "const",
+      "_deps": "let",
+      "_hideFailures": "const",
+      "_probeUpstream": "const",
+      "_pushRoutesIfNeeded": "const",
+      "_readiness": "const",
+      "_resetIgnoredConfigWarningsForTest": "const",
+      "_resolveRoute": "const",
+      "_resolveWorkerOptions": "const",
+      "_retentionReasons": "const",
+      "_retentionTimers": "const",
+      "_waitForProxyHealth": "const",
+      "admission": "const",
+      "armAt": "const",
+      "assessCodexSandboxHome": "const",
+      "baselineChanged": "const",
+      "boolFlag": "const",
+      "bootRetire": "const",
+      "boundedWorkerText": "const",
+      "checkCallerAuthority": "const",
+      "checkTaskCard": "const",
+      "classifyCodexThreadOwner": "const",
+      "classifyFailure": "const",
+      "claudeCliVersion": "const",
+      "cliMaxTurns": "const",
+      "computeExitFailure": "const",
+      "countReportCitations": "const",
+      "createBootRetire": "const",
+      "createProxyRouteReadiness": "const",
+      "createWorkerAdmissionExit": "const",
+      "createWorkerContinuation": "const",
+      "createWorkerObservability": "const",
+      "crypto": "const",
+      "currentGenerationReceipts": "const",
+      "currentReceiptState": "const",
+      "findScopeOverlap": "const",
+      "fs": "const",
+      "isColdDeferredSession": "const",
+      "killSessionProcess": "const",
+      "loadWorkerBrief": "const",
+      "normalizeWorkerRequest": "const",
+      "parseOwnedPaths": "const",
+      "path": "const",
+      "policyFromValues": "const",
+      "probeCachedFileState": "const",
+      "programWorkerTitleFor": "const",
+      "progressForGeneration": "const",
+      "projectConfig": "const",
+      "releaseAdmissionOnExit": "const",
+      "releaseWorkerCredential": "const",
+      "renderedBriefPathForSession": "const",
+      "renderedBriefWithBudget": "const",
+      "resolveExecutionProfile": "const",
+      "resolveNamedMcpServers": "const",
+      "resolveWorkerLaunchParams": "const",
+      "retireLostWorker": "const",
+      "retireSurvivingWorker": "const",
+      "safeToolCounts": "const",
+      "setLeadRouteReadiness": "const",
+      "statusProgress": "const",
+      "validCallerToolUseId": "const",
+      "validateBriefPath": "const",
+      "validateBriefRealpathInsideCwd": "const",
+      "validateWorkerCwd": "const",
+      "workerAdmissionExit": "const",
+      "workerBudgetSetup": "const",
+      "workerCapabilitySelection": "const",
+      "workerContextCounters": "const",
+      "workerContinuation": "const",
+      "workerHideLogLine": "const",
+      "workerLedger": "const",
+      "workerObservability": "const",
+      "writeRoutedCodexCatalogIfNeeded": "const"
+    },
+    "mutable": [
+      "_deps"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "crypto",
+      "SESSION_ID_RE",
+      "MAX_HIDE_ATTEMPTS",
+      "HIDE_LIVE_PROCESS_RETRY_MS",
+      "TERMINAL_STAMP_RETRY_CAP_MS"
+    ]
+  },
+  "target": 900,
+  "version": 1
+}

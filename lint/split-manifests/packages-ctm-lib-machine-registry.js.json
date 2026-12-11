@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/machine-registry.js",
+  "kind": "cjs",
+  "planSha256": "5930c7b67282dad50ad29cfadfc865783bd97cf1cc778417d3e34777bd202162",
+  "state": "packages/ctm/lib/machine-registry/state.js",
+  "files": [
+    "packages/ctm/lib/machine-registry.js",
+    "packages/ctm/lib/machine-registry/state.js",
+    "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "packages/ctm/lib/machine-registry/init/01.js"
+  ],
+  "names": {
+    "registryRevision": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "noteRegistryChanged": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_now": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "manifestHostFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_peerHeadersFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_dialUrls": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_isLocalOnlyHost": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "machineAwayReason": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_getJsonBox": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeManifest": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeMachineManifest": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeHostStats": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_machinePool": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_selfInstanceId": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_agentLoginState": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeAgentAuth": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeAgentAvailability": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_dshPresenceFromBody": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_setAgentPresence": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "recordAgentAuthObservation": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeSkillInventory": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_probeModelsAvailability": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_modelsBlockFrom": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_setMachineModels": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "modelsFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_hubItemsForPlatform": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_classifyInventory": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_setSkillInventory": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_rows": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_machineView": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "listMachines": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "notePlannedRestart": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "notePlannedRestartEnded": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "registerMachine": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "probeMachinesOnce": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "seedMachinesFromSyncPeers": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "summarizeMachines": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "agentAuthFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "agentAvailabilityFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_excludePluginsFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_pluginNamesFromItems": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_pluginsFromResult": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_pushTimingsOf": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_skillsView": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_skillsViewFrom": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_skillsChanged": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "agentBundlePushFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "recordAgentBundlePush": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "hostStatsFor": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "invalidateHubItemCache": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "markSkillInventoryStale": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "forgetMachineModelRoutes": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "markMachineModelsStale": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+    "_resetMachineRegistryStateForTests": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js"
+  },
+  "splices": [
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "registryRevision",
+      "originalLine": 178
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "noteRegistryChanged",
+      "originalLine": 183
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_now",
+      "originalLine": 192
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "manifestHostFor",
+      "originalLine": 196
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_peerHeadersFor",
+      "originalLine": 205
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_dialUrls",
+      "originalLine": 230
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_isLocalOnlyHost",
+      "originalLine": 242
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "machineAwayReason",
+      "originalLine": 267
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_getJsonBox",
+      "originalLine": 293
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeManifest",
+      "originalLine": 328
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeMachineManifest",
+      "originalLine": 342
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeHostStats",
+      "originalLine": 373
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_machinePool",
+      "originalLine": 383
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_selfInstanceId",
+      "originalLine": 393
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_agentLoginState",
+      "originalLine": 414
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeAgentAuth",
+      "originalLine": 421
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeAgentAvailability",
+      "originalLine": 441
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_dshPresenceFromBody",
+      "originalLine": 464
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_setAgentPresence",
+      "originalLine": 482
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "recordAgentAuthObservation",
+      "originalLine": 497
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeSkillInventory",
+      "originalLine": 509
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_probeModelsAvailability",
+      "originalLine": 524
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_modelsBlockFrom",
+      "originalLine": 548
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_setMachineModels",
+      "originalLine": 600
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "modelsFor",
+      "originalLine": 615
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_hubItemsForPlatform",
+      "originalLine": 621
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_classifyInventory",
+      "originalLine": 656
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_setSkillInventory",
+      "originalLine": 676
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_rows",
+      "originalLine": 691
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_machineView",
+      "originalLine": 697
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "listMachines",
+      "originalLine": 766
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "notePlannedRestart",
+      "originalLine": 772
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "notePlannedRestartEnded",
+      "originalLine": 787
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "registerMachine",
+      "originalLine": 806
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "probeMachinesOnce",
+      "originalLine": 868
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "seedMachinesFromSyncPeers",
+      "originalLine": 1109
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "summarizeMachines",
+      "originalLine": 1158
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "agentAuthFor",
+      "originalLine": 1164
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "agentAvailabilityFor",
+      "originalLine": 1169
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_excludePluginsFor",
+      "originalLine": 1181
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_pluginNamesFromItems",
+      "originalLine": 1210
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_pluginsFromResult",
+      "originalLine": 1232
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_pushTimingsOf",
+      "originalLine": 1247
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_skillsView",
+      "originalLine": 1267
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_skillsViewFrom",
+      "originalLine": 1272
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_skillsChanged",
+      "originalLine": 1299
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "agentBundlePushFor",
+      "originalLine": 1305
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "recordAgentBundlePush",
+      "originalLine": 1310
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "hostStatsFor",
+      "originalLine": 1367
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "invalidateHubItemCache",
+      "originalLine": 1377
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "markSkillInventoryStale",
+      "originalLine": 1388
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "forgetMachineModelRoutes",
+      "originalLine": 1403
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "markMachineModelsStale",
+      "originalLine": 1421
+    },
+    {
+      "file": "packages/ctm/lib/machine-registry/parts/01-probe-agent.js",
+      "name": "_resetMachineRegistryStateForTests",
+      "originalLine": 1429
+    }
+  ],
+  "oversize": []
+}

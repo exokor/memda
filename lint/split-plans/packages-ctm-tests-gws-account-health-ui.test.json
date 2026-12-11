@@ -1,0 +1,468 @@
+{
+  "cap": 1500,
+  "entry": "packages/ctm/tests/gws-account-health-ui.test.js",
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          58,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          72
+        ],
+        [
+          72,
+          77
+        ],
+        [
+          77,
+          92
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          97,
+          99
+        ],
+        [
+          99,
+          100
+        ],
+        [
+          100,
+          101
+        ],
+        [
+          177,
+          183
+        ],
+        [
+          304,
+          365
+        ],
+        [
+          365,
+          431
+        ],
+        [
+          431,
+          475
+        ],
+        [
+          475,
+          510
+        ],
+        [
+          510,
+          543
+        ],
+        [
+          543,
+          598
+        ],
+        [
+          598,
+          627
+        ],
+        [
+          627,
+          683
+        ],
+        [
+          683,
+          713
+        ],
+        [
+          713,
+          760
+        ],
+        [
+          760,
+          806
+        ],
+        [
+          806,
+          865
+        ],
+        [
+          865,
+          910
+        ],
+        [
+          910,
+          956
+        ],
+        [
+          976,
+          1034
+        ],
+        [
+          1034,
+          1076
+        ],
+        [
+          1076,
+          1111
+        ],
+        [
+          1111,
+          1167
+        ],
+        [
+          1220,
+          1267
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "ranges": [
+        [
+          1267,
+          1302
+        ],
+        [
+          1302,
+          1332
+        ],
+        [
+          1332,
+          1383
+        ],
+        [
+          1383,
+          1431
+        ],
+        [
+          1431,
+          1457
+        ],
+        [
+          1457,
+          1478
+        ],
+        [
+          1478,
+          1531
+        ],
+        [
+          1531,
+          1610
+        ],
+        [
+          1610,
+          1649
+        ],
+        [
+          1649,
+          1671
+        ],
+        [
+          1671,
+          1673
+        ],
+        [
+          1796,
+          1847
+        ],
+        [
+          1847,
+          1875
+        ],
+        [
+          1875,
+          1914
+        ],
+        [
+          1914,
+          1956
+        ],
+        [
+          1956,
+          2010
+        ],
+        [
+          2010,
+          2036
+        ],
+        [
+          2036,
+          2089
+        ],
+        [
+          2089,
+          2147
+        ],
+        [
+          2147,
+          2206
+        ],
+        [
+          2206,
+          2241
+        ],
+        [
+          2241,
+          2273
+        ],
+        [
+          2273,
+          2295
+        ],
+        [
+          2295,
+          2333
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "ranges": [
+        [
+          2333,
+          2397
+        ]
+      ]
+    }
+  ],
+  "kind": "node-test-shared",
+  "layout": {
+    "dir": "packages/ctm/tests/gws-account-health-ui.test",
+    "init": "init",
+    "parts": "parts",
+    "state": "state.js"
+  },
+  "ledgers": {
+    "manual": [],
+    "regenerate": [],
+    "relocate": [],
+    "retarget": []
+  },
+  "notes": [],
+  "parts": [
+    {
+      "alias": "pfunctionSource",
+      "id": "01-function-source",
+      "names": [
+        "functionSource",
+        "createSourceFormDocument",
+        "readSourceFormFixture",
+        "sourceSlicedSaveWrapper",
+        "makeSessionStorage",
+        "ownerAuth",
+        "createOwnerRuntime",
+        "replaceOwner",
+        "createConnectedServicesContext",
+        "trackFixtureControls",
+        "heldResponseJson",
+        "requireHeldBody",
+        "healthyAccount",
+        "saveForm",
+        "accountActionFixture",
+        "mcpFixtureData",
+        "observableMcpNode",
+        "createMcpSourceFixture",
+        "mcpControlSnapshot",
+        "mcpRenderedText"
+      ],
+      "ranges": [
+        [
+          16,
+          20
+        ],
+        [
+          20,
+          39
+        ],
+        [
+          39,
+          52
+        ],
+        [
+          52,
+          58
+        ],
+        [
+          101,
+          121
+        ],
+        [
+          121,
+          132
+        ],
+        [
+          132,
+          177
+        ],
+        [
+          183,
+          194
+        ],
+        [
+          194,
+          261
+        ],
+        [
+          261,
+          269
+        ],
+        [
+          269,
+          284
+        ],
+        [
+          284,
+          292
+        ],
+        [
+          292,
+          304
+        ],
+        [
+          956,
+          976
+        ],
+        [
+          1167,
+          1220
+        ],
+        [
+          1673,
+          1677
+        ],
+        [
+          1677,
+          1697
+        ],
+        [
+          1697,
+          1773
+        ],
+        [
+          1773,
+          1788
+        ],
+        [
+          1788,
+          1796
+        ]
+      ]
+    }
+  ],
+  "refusals": [],
+  "sourceSha256": "fa608a5fe8160809f5848f9a1d1a5f5fe9787accfdcc279c571b73ef2c23761d",
+  "state": {
+    "bound": [
+      "PrivateStateScope",
+      "RootPrivateStateRuntime",
+      "SetupPrivateServicesLifetime",
+      "extractFunctionSource",
+      "waitFor",
+      "setupPath",
+      "source",
+      "context",
+      "SESSION_CACHE_MAX_AGE_MS",
+      "FixtureEventSource"
+    ],
+    "kinds": {
+      "CONNECTED_CACHE_KEY": "const",
+      "FLOW_CACHE_KEY": "const",
+      "FixtureEventSource": "class",
+      "MCP_SESSION_CACHE_KEY": "const",
+      "PrivateStateScope": "const",
+      "RootPrivateStateRuntime": "const",
+      "SESSION_CACHE_MAX_AGE_MS": "const",
+      "SetupPrivateServicesLifetime": "const",
+      "assert": "const",
+      "context": "const",
+      "crypto": "const",
+      "extractFunctionSource": "const",
+      "fs": "const",
+      "path": "const",
+      "setupPath": "const",
+      "source": "const",
+      "test": "const",
+      "vm": "const",
+      "waitFor": "const"
+    },
+    "mutable": [],
+    "pure": [
+      "test",
+      "assert",
+      "fs",
+      "crypto",
+      "path",
+      "vm",
+      "CONNECTED_CACHE_KEY",
+      "FLOW_CACHE_KEY",
+      "MCP_SESSION_CACHE_KEY"
+    ]
+  },
+  "target": 1000,
+  "version": 1
+}

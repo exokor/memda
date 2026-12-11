@@ -1,0 +1,252 @@
+[
+  {
+    "method": "DELETE",
+    "pathname": "/api/pool/config/ctm.staffing_defaults/override",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/pool-config-route.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/phone/admin-health",
+    "op": "all",
+    "sql": "SELECT * FROM ctm_push_subs ORDER BY created_at DESC",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/remote-machine-box-restart-browser.test.js, tests-e2e/session-groups-flow.test.js, tests-e2e/terminal-clean-copy.test.js, tests-e2e/ws-auth-ticket.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/push/settings",
+    "op": "get",
+    "sql": "SELECT * FROM ctm_push_settings WHERE device_token_id = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-slow/phone-egress-budget.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/services/status",
+    "op": "all",
+    "sql": "SELECT instance_id, display_name, url, memda_url, enabled, last_seen_at, health,…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/services/status",
+    "op": "exec",
+    "sql": "exec:",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/session/messages",
+    "op": "get",
+    "sql": "SELECT ? FROM sqlite_master WHERE type=? AND name=?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/remote-machine-box-restart-browser.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "GET",
+    "pathname": "/api/sessions/wp3-ctm-claude/transcripts",
+    "op": "all",
+    "sql": "SELECT jsonl_path, size, mtime_ms, offset, status FROM transcript_files WHERE ag…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/sync-two-instance.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "POST",
+    "pathname": "/api/hub-bridge/relay",
+    "op": "all",
+    "sql": "SELECT s.*, d.label AS device_label, d.scopes AS device_scopes, d.revoked_at, d.…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/owner-asks-three-instance.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "POST",
+    "pathname": "/api/session-groups/grp_:id/members",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/session-groups-flow.test.js, tests-integration/session-groups-api.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "POST",
+    "pathname": "/api/session-groups",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/session-groups-flow.test.js, tests-integration/session-groups-api.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "PUT",
+    "pathname": "/api/pool/config/ctm.staffing_defaults/override",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/pool-config-route.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "PUT",
+    "pathname": "/api/pool/config",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/pool-config-route.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT ? AS src, c.ctm_session_id AS session_id, c.program_id AS program_id, ? A…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT ? AS src, m.ctm_session_id AS session_id, m.program_id AS program_id, m.r…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT * FROM oneoff_attempts WHERE state IN (?) ORDER BY created_at ASC",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT asker_session_id, id, question_text, options_json, asked_at_ms FROM owner…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT id, requested_by, action, target_json, created_at, expires_at FROM progra…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT instance_id, display_name, url, memda_url, enabled, last_seen_at, health,…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT m.ctm_session_id AS session_id, m.program_id AS program_id, m.role AS rol…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect pass (tests-integration/client-diag-under-writer-hold.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "all",
+    "sql": "SELECT s.*, d.label AS device_label, d.scopes AS device_scopes, d.revoked_at, d.…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/approval-codex-connector-e2e.test.js, tests-e2e/approval-e2e.test.js, tests-integration/hub-bridge-put.test.js, tests-integration/hub-bridge-ttl-grants-restart.test.js, tests-integration/owner-asks-three-instance.test.js, tests-integration/owner-asks-uplink-decide.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "exec",
+    "sql": "exec: CREATE TABLE IF NOT EXISTS oneoff_attempts ( id TEXT PRIMARY KEY, family T…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "exec",
+    "sql": "exec: CREATE TABLE IF NOT EXISTS session_groups ( id TEXT PRIMARY KEY, name TEXT…",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "get",
+    "sql": "SELECT * FROM startup_tasks WHERE ctm_session_id = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "get",
+    "sql": "SELECT id FROM ctm_sessions WHERE id = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-integration/client-diag-under-writer-hold.test.js, tests-slow/attachment-teardown-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  },
+  {
+    "method": "WS",
+    "pathname": "/ws/message",
+    "op": "get",
+    "sql": "SELECT value FROM settings WHERE key = ?",
+    "owner": "wp-3",
+    "evidence": "request-zone collect (tests-e2e/approval-codex-connector-e2e.test.js, tests-e2e/approval-e2e.test.js)",
+    "created": "2026-11-25",
+    "expires": "2027-02-23"
+  }
+]

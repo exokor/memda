@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "entry": "packages/ctm/lib/agent-hooks-installer.js",
+  "kind": "cjs",
+  "sourceSha256": "1b799853e22d19194ef1ff939b9e256c5384bab04779fc3a080940269fd4c206",
+  "cap": 1500,
+  "target": 1050,
+  "layout": {
+    "dir": "packages/ctm/lib/agent-hooks-installer",
+    "state": "state.js",
+    "parts": "parts",
+    "init": "init"
+  },
+  "parts": [
+    {
+      "id": "01-functions",
+      "alias": "functions1",
+      "names": [
+        "expandHome",
+        "buildHookCommand",
+        "ctmMarker",
+        "planTerminalManagedAgent",
+        "readFileErrorMessage",
+        "safeReadFile",
+        "safeReadFileAsync",
+        "parseClaudeSettingsPayload",
+        "readClaudeSettings",
+        "readClaudeSettingsAsync",
+        "patchClaudeSettings",
+        "isOwnClaudeHook",
+        "removeOwnClaudeHooks",
+        "unpatchClaudeSettings",
+        "readCursorHooks",
+        "isOwnCursorHook",
+        "patchCursorHooks",
+        "unpatchCursorHooks",
+        "backupCursorHooks",
+        "readCodexConfig",
+        "readOpencodePlugin",
+        "planOpencodePlugin",
+        "planInstall",
+        "planUninstall",
+        "applyPlan",
+        "install",
+        "uninstall",
+        "collectOwnHooks",
+        "hookStatus",
+        "isInstalled"
+      ],
+      "ranges": [
+        [
+          41,
+          49
+        ],
+        [
+          49,
+          58
+        ],
+        [
+          58,
+          64
+        ],
+        [
+          64,
+          78
+        ],
+        [
+          78,
+          88
+        ],
+        [
+          88,
+          92
+        ],
+        [
+          92,
+          95
+        ],
+        [
+          95,
+          103
+        ],
+        [
+          103,
+          107
+        ],
+        [
+          107,
+          110
+        ],
+        [
+          120,
+          144
+        ],
+        [
+          144,
+          154
+        ],
+        [
+          154,
+          167
+        ],
+        [
+          167,
+          180
+        ],
+        [
+          180,
+          194
+        ],
+        [
+          194,
+          200
+        ],
+        [
+          200,
+          219
+        ],
+        [
+          219,
+          230
+        ],
+        [
+          230,
+          239
+        ],
+        [
+          239,
+          250
+        ],
+        [
+          250,
+          259
+        ],
+        [
+          259,
+          285
+        ],
+        [
+          285,
+          348
+        ],
+        [
+          348,
+          383
+        ],
+        [
+          383,
+          408
+        ],
+        [
+          408,
+          416
+        ],
+        [
+          416,
+          421
+        ],
+        [
+          421,
+          438
+        ],
+        [
+          438,
+          506
+        ],
+        [
+          506,
+          512
+        ]
+      ]
+    }
+  ],
+  "init": [
+    {
+      "id": "01",
+      "ranges": [
+        [
+          1,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          41
+        ],
+        [
+          110,
+          120
+        ],
+        [
+          512,
+          520
+        ]
+      ]
+    }
+  ],
+  "state": {
+    "mutable": [],
+    "bound": [
+      "getPreset",
+      "PRESETS",
+      "codexExporterForm",
+      "isCtmNotifyText",
+      "patchCodexConfig",
+      "unpatchCodexConfig",
+      "stripTomlSection",
+      "backupCodexConfig",
+      "CODEX_HOOK_BINS",
+      "hookShimPath",
+      "ensureHookShim",
+      "hookShimState",
+      "removeHookShim",
+      "PLUGIN_SOURCE",
+      "MANAGED_LINE",
+      "createGeminiSettings",
+      "GEMINI_TIMEOUT_MS",
+      "GEMINI_MATCHER",
+      "CTM_ROOT",
+      "HOOK_BIN_DIR",
+      "readGeminiSettings",
+      "isOwnGeminiHook",
+      "patchGeminiSettings",
+      "unpatchGeminiSettings"
+    ],
+    "pure": [
+      "fs",
+      "path",
+      "os",
+      "HOOK_TIMEOUT_S"
+    ],
+    "kinds": {
+      "fs": "const",
+      "path": "const",
+      "os": "const",
+      "getPreset": "const",
+      "PRESETS": "const",
+      "codexExporterForm": "const",
+      "isCtmNotifyText": "const",
+      "patchCodexConfig": "const",
+      "unpatchCodexConfig": "const",
+      "stripTomlSection": "const",
+      "backupCodexConfig": "const",
+      "CODEX_HOOK_BINS": "const",
+      "hookShimPath": "const",
+      "ensureHookShim": "const",
+      "hookShimState": "const",
+      "removeHookShim": "const",
+      "PLUGIN_SOURCE": "const",
+      "MANAGED_LINE": "const",
+      "createGeminiSettings": "const",
+      "GEMINI_TIMEOUT_MS": "const",
+      "GEMINI_MATCHER": "const",
+      "CTM_ROOT": "const",
+      "HOOK_BIN_DIR": "const",
+      "readGeminiSettings": "const",
+      "isOwnGeminiHook": "const",
+      "patchGeminiSettings": "const",
+      "unpatchGeminiSettings": "const",
+      "HOOK_TIMEOUT_S": "const"
+    }
+  },
+  "refusals": [],
+  "ledgers": {
+    "relocate": [],
+    "retarget": [],
+    "regenerate": [],
+    "manual": []
+  },
+  "notes": [
+    "Function dependency SCCs are kept together; dependency-first groups avoid new CommonJS import cycles."
+  ]
+}

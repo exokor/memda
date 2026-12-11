@@ -1,0 +1,61 @@
+{
+  "projectRoot": "../../..",
+  "roots": [
+    "packages/agent",
+    "packages/shared/storage"
+  ],
+  "exclude": [
+    "packages/agent/tests",
+    "packages/agent/docs",
+    "packages/agent/node_modules",
+    "packages/agent/vendor",
+    "packages/agent/lint",
+    "packages/shared/storage/tests",
+    "packages/agent/tests-integration",
+    "packages/agent/tests-e2e",
+    "packages/agent/tests-slow"
+  ],
+  "baselinePath": "silent-catch-baseline.json",
+  "reviewedEvaluationAssets": "packages/agent/runtime/evaluation-assets.json",
+  "recognizedSinks": [
+    "errorSink.",
+    "sink.report",
+    "ClientErrors.",
+    "reportError(",
+    "report("
+  ],
+  "directoryCeilings": {
+    "packages/agent/lib": 45,
+    "packages/agent/skills": 25,
+    "packages/agent/coding": 26,
+    "packages/agent/llm": 16,
+    "packages/agent/tools": 0,
+    "packages/agent/workers": 0,
+    "packages/agent/memory": 0,
+    "packages/agent/utils": 0,
+    "packages/agent/telemetry.js": 0,
+    "packages/agent/loops": 18,
+    "packages/shared/storage": 17,
+    "packages/agent/scripts": 14,
+    "packages/agent/evaluation": 13,
+    "packages/agent/context": 12,
+    "packages/agent/http": 12,
+    "packages/agent/listening": 9,
+    "packages/agent/runtime": 9,
+    "packages/agent/extraction": 0,
+    "packages/agent/conversation": 6,
+    "packages/agent/agent-runners": 5,
+    "packages/agent/routing": 4,
+    "packages/agent/auth": 3,
+    "packages/agent/bin": 3,
+    "packages/agent/channels": 2,
+    "packages/agent/hooks": 2,
+    "packages/agent/slack": 2,
+    "packages/agent/chat": 1,
+    "packages/agent/dispatch": 1,
+    "packages/agent/plugins": 1,
+    "packages/agent/security": 1,
+    "packages/agent/sources": 1,
+    "memda": 14
+  }
+}
