@@ -358,7 +358,7 @@ module.exports = {
     assert.equal(body.hint, 'No API key found. Checked: Claude Code keychain, shell environment. Enter your key manually or get one at console.anthropic.com');
   });
 
-  function configureWizard({ onOwnerWrite, onOwnerTest }) {
+  function configureWizard({ onOwnerWrite, onOwnerTest, ...overrides }) {
     setupWizardHandlers.configure({
       sanitizeSetupProviderType,
       SETUP_PROVIDER_TYPES,
@@ -379,6 +379,7 @@ module.exports = {
       getProviderRuntimeStateFromMemda: async () => ({ authMethod: '' }),
       listMemdaModelsViaOwner: async (args) => { onOwnerTest(args); return [{ id: 'fixture-model', label: 'Fixture' }]; },
       firstModelLabel: (models) => models[0].label,
+      ...overrides,
     });
   }
 
@@ -400,6 +401,32 @@ module.exports = {
     req2.send({ type: 'anthropic', auth_method: 'not-registered' });
     await res2.done;
     assert.equal(written[1].auth_method, null);
+  });
+
+  it('saving auth_method claude_cli strips the conflicting env through the seam and writes .env', async (t) => {
+    loadNoPlugins(t);
+    // Shaped like lib/server-config.js: each name is a non-configurable getter, so `delete` throws.
+    const cleared = [];
+    const serverConfig = { override(name, value) { if (value === undefined) cleared.push(name); } };
+    for (const name of ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'ANTHROPIC_CUSTOM_HEADERS_B64']) {
+      Object.defineProperty(serverConfig, name, { enumerable: true, get: () => 'example-value' });
+    }
+    let envText = null;
+    configureWizard({
+      onOwnerWrite: () => {},
+      onOwnerTest: () => {},
+      serverConfig,
+      atomicWriteFileSync: (_p, text) => { envText = text; },
+    });
+
+    const res = makeRes();
+    const req = makeReq();
+    setupWizardHandlers.apiSetupSaveProvider(req, res, new URL('http://localhost/api/setup/provider'));
+    req.send({ type: 'anthropic', auth_method: 'claude_cli' });
+    const body = await res.done;
+    assert.equal(body.ok, true, JSON.stringify(body));
+    assert.match(envText || '', /^MEMDA_AUTH_METHOD=claude_cli$/m);
+    assert.deepEqual(cleared, ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'ANTHROPIC_CUSTOM_HEADERS_B64']);
   });
 
   it('passes a plugin-registered auth_method through the provider test and rejects it with no plugins', async (t) => {
