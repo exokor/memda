@@ -40,6 +40,7 @@ const {
   rebuildMemdaNativeDeps,
   shouldRebuildNativeDeps,
 } = require('./memda-native-health');
+const { BOOT_NATIVE_CHECK_RETRY_DELAYS_MS, retryNativeCheckTimeouts } = require('./memda-native-boot-retry');
 // classify a dead child as a plain crash vs "dependencies
 // incomplete" and, for the latter, run a one-shot marker-guarded npm-install
 // repair. See lib/memda-deps-repair.js for the full contract.
@@ -295,6 +296,7 @@ function createMemdaSupervisor({
   // seam for the on-disk Memda tree hash bootStart() compares with the adopted daemon's /healthz code.buildHash.
   computeLocalBuildHash = null,
   bootAdoptionSleep = null, // test seam for the 2 s null-buildHash re-probe
+  bootNativeRetryDelaysMs = BOOT_NATIVE_CHECK_RETRY_DELAYS_MS, bootNativeRetrySleep = null, // timed-out preflight retries
   // the CTM↔Memda
   // pair protocol this CTM booted with (server/init/01.js captures it; 0 = unknown/unreadable). Only
   // a KNOWN positive value is compared — an unknown one is not a skew, exactly as the refusal in
@@ -2891,9 +2893,12 @@ function createMemdaSupervisor({
 
   async function bootStart() {
     if (intentionallyStopped || isDisabled()) return Promise.resolve(null);
-    const ready = await ensureNativeDependenciesReady('boot');
+    const ready = await retryNativeCheckTimeouts(() => ensureNativeDependenciesReady('boot'), {
+      delaysMs: bootNativeRetryDelaysMs, sleep: bootNativeRetrySleep || sleep, aborted: () => intentionallyStopped || isDisabled(),
+    });
+    if (!ready) return null;
     if (!ready.ok) {
-      console.error(`[memda] Boot start blocked: ${ready.health.message}`);
+      console.error(`[memda] Boot start blocked (${ready.health.code}): ${ready.health.message}`);
       return null;
     }
     // adopt a daemon left running by the previous CTM when its build equals the disk tree;

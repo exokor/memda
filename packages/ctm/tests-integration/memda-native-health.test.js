@@ -12,6 +12,7 @@ const assert = require('node:assert/strict');
 const {
   _NATIVE_CHECK_SCRIPT,
   MEMDA_NATIVE_DEPENDENCIES,
+  NATIVE_CHECK_TIMEOUT_MS,
   checkMemdaNativeDeps,
   classifyNativeDependencyError,
   inspectMemdaNodeModules,
@@ -21,6 +22,7 @@ const {
   runNpmForNode,
   shouldRebuildNativeDeps,
 } = require('../lib/memda-native-health');
+const { BOOT_NATIVE_CHECK_RETRY_DELAYS_MS, retryNativeCheckTimeouts } = require('../lib/memda-native-boot-retry');
 const liveNativeHealth = require('../lib/memda-native-health');
 const { INSTALLED_METADATA_LIMIT } = require('@memda/shared/managed-runtime.js');
 
@@ -63,6 +65,62 @@ test('checkMemdaNativeDeps parses child-process JSON failure payload', async () 
   assert.equal(health.code, 'native_dependency_abi_mismatch');
   assert.equal(health.node.modules, '141');
   assert.equal(health.rebuild_hint, `npm rebuild ${MEMDA_NATIVE_DEPENDENCIES.join(' ')} --loglevel=warn`);
+});
+
+test('a preflight killed by its timeout is classified native_dependency_check_timeout, never rebuildable', async () => {
+  let seenTimeout = null;
+  const health = await checkMemdaNativeDeps({
+    memdaDir: '/tmp/fake-memda',
+    nodePath: '/usr/bin/node',
+    depsDoctorCheckDeps: null,
+    execFileImpl(file, args, options, cb) {
+      seenTimeout = options.timeout;
+      // The shape execFile really gives a child it killed at `timeout`: no "timed out" text.
+      const err = new Error(`Command failed: ${file} -e <script>`);
+      err.killed = true;
+      err.signal = 'SIGTERM';
+      err.code = null;
+      cb(err, '', '');
+    },
+  });
+  assert.equal(seenTimeout, NATIVE_CHECK_TIMEOUT_MS);
+  assert.ok(NATIVE_CHECK_TIMEOUT_MS >= 30000, 'a cold, loaded machine needs well over 5 s');
+  assert.equal(health.ok, false);
+  assert.equal(health.code, 'native_dependency_check_timeout');
+  assert.match(health.message, /timed out after 30000ms/);
+  assert.equal(shouldRebuildNativeDeps(health), false);
+});
+
+test('retryNativeCheckTimeouts re-runs only a timed-out preflight, with backoff, until it passes', async () => {
+  const timeout = { ok: false, health: { code: 'native_dependency_check_timeout' } };
+  const ok = { ok: true, health: { code: 'ok' } };
+  const results = [timeout, timeout, ok];
+  const slept = [];
+  const ready = await retryNativeCheckTimeouts(async () => results.shift(), {
+    sleep: async (ms) => { slept.push(ms); }, log: () => {},
+  });
+  assert.equal(ready, ok);
+  assert.deepEqual(slept, BOOT_NATIVE_CHECK_RETRY_DELAYS_MS.slice(0, 2));
+
+  // A real failure (an ABI mismatch) is not retried.
+  const abi = { ok: false, health: { code: 'native_dependency_abi_mismatch' } };
+  let calls = 0;
+  assert.equal(await retryNativeCheckTimeouts(async () => { calls += 1; return abi; }, { sleep: async () => {}, log: () => {} }), abi);
+  assert.equal(calls, 1);
+
+  // Every attempt times out: the last result comes back after the bounded retries.
+  calls = 0;
+  const last = await retryNativeCheckTimeouts(async () => { calls += 1; return timeout; }, { sleep: async () => {}, log: () => {} });
+  assert.equal(last, timeout);
+  assert.equal(calls, BOOT_NATIVE_CHECK_RETRY_DELAYS_MS.length + 1);
+
+  // A start cancelled during the wait resolves null without another check.
+  calls = 0;
+  const cancelled = await retryNativeCheckTimeouts(async () => { calls += 1; return timeout; }, {
+    sleep: async () => {}, aborted: () => true, log: () => {},
+  });
+  assert.equal(cancelled, null);
+  assert.equal(calls, 1);
 });
 
 test('shared Memda node_modules symlinks make ABI mismatch non-rebuildable', async () => {
