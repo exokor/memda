@@ -114,9 +114,10 @@ const CURRENT = Object.freeze({
 
 const uniq = (xs) => [...new Set(xs)];
 
-// Ordered home-dir candidates: the current name first, then the legacy one, de-duplicated.
+// Ordered home-dir candidates: the current name first, then the legacy one, de-duplicated. With no
+// legacy brand configured (a public tree) LEGACY.homeDirName is null and is left out.
 function homeDirCandidates(home) {
-  return uniq([CURRENT.homeDirName, LEGACY.homeDirName]).map((name) => path.join(home, name));
+  return uniq([CURRENT.homeDirName, LEGACY.homeDirName].filter(Boolean)).map((name) => path.join(home, name));
 }
 
 module.exports = { CURRENT, LEGACY, homeDirCandidates, renameSpelling };
