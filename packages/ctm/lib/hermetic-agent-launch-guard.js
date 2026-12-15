@@ -37,21 +37,26 @@ const SHARED_PKG_DIR = path.resolve(__dirname, '..', '..', 'shared');
 // where realpath names the ORIGIN's shim dir exactly as the old bare require did, while
 // SHARED_PKG_DIR names the snapshot's own copy. trustedFixtureRoots() trusts both, so the shim that
 // is really on PATH is never misjudged as a real installed CLI. The two `fs` calls are a ONE-TIME
-// module-load cost, never a request path (ledgered in lib/main-thread-lint-exemptions.json); the old
-// bare require threw when the package was absent, and this throws a clear Error in that case too.
-function resolveShimDir(packageName = '@memda/shared') {
+// module-load cost, never a request path (ledgered in lib/main-thread-lint-exemptions.json). With no
+// `fallback` an absent package throws a clear Error, as the old bare require did. The module-top call
+// passes the sibling-walk copy as the fallback: the packed create-memda payload vendors this file under
+// `vendor/packages/ctm/lib/` with the shared package at `vendor/packages/shared/` but no
+// `node_modules/@memda/shared` (its requires are rewritten to relative paths), so Node's lookup list
+// finds nothing there. trustedFixtureRoots() already trusts that copy, so the fallback widens nothing.
+function resolveShimDir(packageName = '@memda/shared', fallback = null) {
   const lookupDirs = require.resolve.paths(packageName) || [];
   const packageJson = lookupDirs
     .map((dir) => path.join(dir, ...packageName.split('/'), 'package.json'))
     .find((candidate) => fs.existsSync(candidate));
   if (!packageJson) {
+    if (fallback) return fallback;
     throw new Error(
       `hermetic-agent-launch-guard: cannot locate ${packageName} on Node's require.resolve.paths lookup list`
     );
   }
   return path.join(fs.realpathSync(path.dirname(packageJson)), 'sandbox-shims');
 }
-const SHIM_DIR = resolveShimDir();
+const SHIM_DIR = resolveShimDir('@memda/shared', path.join(SHARED_PKG_DIR, 'sandbox-shims'));
 
 const AGENT_ALIASES = Object.freeze([
   ['cursor-agent', 'cursor'],

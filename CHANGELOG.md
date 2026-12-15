@@ -7,6 +7,7 @@
 - `create-memda start` runs CTM on a Node whose ABI matches the installed `node_modules`, and refuses by name, pointing at `create-memda update`, when none does.
 - `create-memda service` works for an installer-made install: the service carries the install's port, data directory and Node, and `start`, `stop` and `status` control that service.
 - A slow Memda native-module check at boot is retried with backoff and reported as a timeout, not as a broken native dependency.
+- Every module in the published `create-memda` package loads on its own: CTM's launch guard no longer throws when `@memda/shared` is vendored instead of installed.
 
 ## 0.13.0
 
