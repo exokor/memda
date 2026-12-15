@@ -643,15 +643,14 @@ async function apiSetupSaveProvider(req, res, url) {
           // Mirror the strip into process.env so newly-spawned PTY children
           // don't inherit the conflicting vars. (The.env edit alone only
           // affects FUTURE CTM boots; live process.env still has them.)
-          if (stripAnthropicEnv) {
-            delete _deps.serverConfig.ANTHROPIC_API_KEY;
-            delete _deps.serverConfig.ANTHROPIC_AUTH_TOKEN;
-            delete _deps.serverConfig.ANTHROPIC_BASE_URL;
-            delete _deps.serverConfig.ANTHROPIC_CUSTOM_HEADERS_B64;
-          }
-          if (stripOpenaiEnv) {
-            delete _deps.serverConfig.OPENAI_API_KEY;
-            delete process.env.OPENAI_BASE_URL;
+          // serverConfig exposes each name as a read-only getter, so `delete` on it throws in strict
+          // mode; clear through the seam, which drops the name from its store and from process.env.
+          const stripNames = [
+            ...(stripAnthropicEnv ? ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ANTHROPIC_BASE_URL', 'ANTHROPIC_CUSTOM_HEADERS_B64'] : []),
+            ...(stripOpenaiEnv ? ['OPENAI_API_KEY', 'OPENAI_BASE_URL'] : []),
+          ];
+          for (const name of stripNames) {
+            _deps.serverConfig.override(name, undefined, 'provider-save: strip conflicting env');
           }
           _deps.atomicWriteFileSync(envPath, lines.join('\n') + '\n', { mode: 0o600 });
         }
