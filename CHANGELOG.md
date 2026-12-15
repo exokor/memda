@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.1
+
+- `npx create-memda install` works again on a fresh machine; it no longer fails with `Received null` while looking for an earlier install's home directory.
+- Choosing the Claude CLI provider in the setup wizard saves again instead of failing with `Cannot delete property`.
+- `create-memda start` runs CTM on a Node whose ABI matches the installed `node_modules`, and refuses by name, pointing at `create-memda update`, when none does.
+- `create-memda service` works for an installer-made install: the service carries the install's port, data directory and Node, and `start`, `stop` and `status` control that service.
+- A slow Memda native-module check at boot is retried with backoff and reported as a timeout, not as a broken native dependency.
+
 ## 0.13.0
 
 - Privacy cleanup: placeholder project names in tests replaced with invented generic names, and comments that pointed at private design docs now say what the code does.
