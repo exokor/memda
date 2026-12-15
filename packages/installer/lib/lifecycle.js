@@ -216,7 +216,7 @@ function assertLaunchdJobQuiesced(deps, layout) {
   const svc = `gui/${uid}/${manifest.serviceName}`;
   const printed = deps.run('launchctl', ['print', svc]);
   if (printed && printed.status === 0) {
-    throw new InstallError(`the launchd job ${svc} is still loaded for ${layout.source}; stop it first: \`create-memda service --checkout ${layout.source} --uninstall\` (or \`launchctl bootout ${svc}\`)`);
+    throw new InstallError(`the launchd job ${svc} is still loaded for ${layout.source}; stop it first: \`create-memda stop --dir ${layout.root}\`, \`create-memda service --checkout ${layout.source} --uninstall\` (or \`launchctl bootout ${svc}\`)`);
   }
 }
 
@@ -260,6 +260,11 @@ async function uninstall(deps, { layout, flags }) {
   const marker = readMarker(layout, fs);
   if (!marker) throw new InstallError(`no install found at ${layout.root}; nothing to remove`);
   if ((await getStatus(deps, layout, marker)).running) throw new InstallError('stop the service first (`create-memda stop`), then uninstall');
+  // A launchd job installed for this install runs files uninstall deletes (source/, and logs/ when the root is
+  // the home dir): remove the service first, with the command that restores exactly what it replaced.
+  if (require('./install-service').installedJobFor(deps, layout)) {
+    throw new InstallError(`a service is installed for ${layout.source}; remove it first: \`create-memda service --checkout ${layout.source} --uninstall\``);
+  }
   const dataDir = marker.dataDir || layout.dataDir;
   const purge = Boolean(flags.purgeData);
   const lines = [`This will remove the install at ${layout.root}:`,

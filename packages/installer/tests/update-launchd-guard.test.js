@@ -2,7 +2,7 @@
 
 // The `create-memda update` launchd guard. An update stages its swap by renaming
 // `source/` aside, so a launchd job that is still LOADED for that exact source must stop the update,
-// naming both stop routes. Everything is injected: the layout, the service manifest and the `launchctl`
+// naming the stop routes. Everything is injected: the layout, the service manifest and the `launchctl`
 // answer -- no real install and no real launchctl.
 
 // Point MEMDA_LEGACY_BRAND_FILE at the made-up test brand BEFORE any product module loads (the legacy
@@ -55,13 +55,14 @@ function fixture(t, { platform = 'darwin', manifest = 'default', print = { statu
   return { base, home, layout, manifestFile, deps: f.deps, runCalls };
 }
 
-test('a loaded launchd job for this checkout stops the update, naming both stop routes', async (t) => {
+test('a loaded launchd job for this checkout stops the update, naming the stop routes', async (t) => {
   const w = fixture(t);
   const before = fs.readdirSync(w.layout.root).sort();
   await assert.rejects(
     update(w.deps, { layout: w.layout, flags: {} }),
     (error) => {
       assert.match(error.message, /still loaded/);
+      assert.ok(error.message.includes(`create-memda stop --dir ${w.layout.root}`), error.message);
       assert.match(error.message, new RegExp(`create-memda service --checkout ${w.layout.source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} --uninstall`));
       assert.match(error.message, new RegExp(`launchctl bootout ${SVC.replace(/[/]/g, '\\/')}`));
       return true;

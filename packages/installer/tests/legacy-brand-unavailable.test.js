@@ -108,6 +108,29 @@ test('every consumer still loads with no brand configured', () => {
   assert.equal(r.stdout, 'loaded');
 });
 
+test('with no brand configured the service names fall back to the public ones and a darwin plan renders', () => {
+  const brand = path.join(REPO_ROOT, 'packages', 'installer', 'lib', 'brand.js');
+  const unit = path.join(REPO_ROOT, 'packages', 'installer', 'lib', 'service-unit.js');
+  const script = `
+const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+const { CURRENT } = require(${JSON.stringify(brand)});
+const SU = require(${JSON.stringify(unit)});
+const home = fs.mkdtempSync(path.join(os.tmpdir(), 'memda-no-brand-svc-'));
+const ctm = path.join(home, 'checkout', 'packages', 'ctm');
+fs.mkdirSync(ctm, { recursive: true });
+fs.writeFileSync(path.join(ctm, 'server.js'), '');
+const plan = SU.planServiceInstall({ platform: 'darwin', home, checkout: path.join(home, 'checkout'), nodeBin: '/opt/node/bin/node', port: 3456, uid: 501 });
+fs.rmSync(home, { recursive: true, force: true });
+process.stdout.write(JSON.stringify({ label: CURRENT.serviceLabel, unit: CURRENT.checkoutServiceUnit, bin: CURRENT.binDirName,
+  serviceName: plan.serviceName, launcher: path.relative(home, plan.manifest.launcher) }));`;
+  const r = runNode(script, { envValue: ABSENT });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), {
+    label: 'com.memda.server', unit: 'memda.service', bin: 'bin',
+    serviceName: 'com.memda.server', launcher: path.join('.memda', 'bin', 'ctm-service.sh'),
+  });
+});
+
 test('homeDirCandidates lists only the current home with no brand configured', () => {
   const brand = path.join(REPO_ROOT, 'packages', 'installer', 'lib', 'brand.js');
   const script = `process.stdout.write(JSON.stringify(require(${JSON.stringify(brand)}).homeDirCandidates('/h')));`;

@@ -20,6 +20,7 @@ const { resolveIdentity } = require('../lib/release-identity');
 const { runDoctor, formatDoctor, doctorFailed } = require('../lib/doctor');
 const { install, update, uninstall, requireInstall, readSourceMinNode } = require('../lib/lifecycle');
 const { getStatus, startService, stopService } = require('../lib/service');
+const { installedJobFor, jobLoaded, startInstalledJob, stopInstalledJob } = require('../lib/install-service');
 const { runPluginCommand } = require('../lib/plugins');
 
 // This process's own user id, read ONCE: launchd's `gui/<uid>` domain and the service uninstall both
@@ -441,7 +442,17 @@ async function runServiceCommand(deps, flags) {
     ? (file, args = []) => deps.run(file, args)
     : makeServiceExec({ env: deps.env || {}, realHome: false, run: deps.run, fs });
   const uid = USER_UID === null ? 0 : USER_UID;
-  const port = flags.port || (deps.env && deps.env.CTM_PORT) || DEFAULT_PORT;
+  // An installer-made install's source/ (its marker sits beside it): the service carries that install's
+  // own env and port. Any other checkout keeps today's behaviour (its own .env, CTM_PORT or the default).
+  let install = null;
+  try { install = require('../lib/install-service').installForCheckout(checkout, { home, fs }); } catch (error) { return asInstallError(error); }
+  const port = flags.port || (install && install.marker.port) || (deps.env && deps.env.CTM_PORT) || DEFAULT_PORT;
+  if (install) result.install = { root: install.layout.root, dataDir: install.layout.dataDir, port };
+  // An install still running from `create-memda start` holds the ports the job would bind: refuse rather
+  // than load a second CTM that fails to start.
+  if (install && !flags.uninstall && !flags.dryRun && (await getStatus(deps, install.layout, install.marker)).running) {
+    return done(fail(1, `the install at ${install.layout.root} is running outside a service; stop it first (\`create-memda stop --dir ${install.layout.root}\`), then install the service`));
+  }
 
   // BEFORE the first stop command of a real run (install OR uninstall -- both boot the
   // job out), ask the RUNNING CTM's restart gate and wait for it to allow the switch. Stopping the
@@ -516,11 +527,15 @@ async function runServiceCommand(deps, flags) {
   try {
     // A dry run resolves nothing: it plans against the runtime this process already runs on (switch.js
     // does the same) and writes nothing, runs nothing.
+    // An install runs on a Node whose ABI matches its node_modules, chosen as `create-memda start` chooses
+    // it (resolveServiceNode): the recorded Node, else this one, else a refusal naming both ABIs.
     const nodeBin = result.dryRun
       ? (deps.execPath || 'node')
-      : serviceUnit.resolveNodeBin({ checkout, home, run: deps.run, fs, platform: result.platform });
+      : (install ? require('../lib/service').resolveServiceNode(deps, install.layout, install.marker)
+        : serviceUnit.resolveNodeBin({ checkout, home, run: deps.run, fs, platform: result.platform }));
     plan = serviceUnit.planServiceInstall({
       platform: result.platform, home, checkout, nodeBin, port, uid, fs, memdaApp,
+      install: install ? { root: install.layout.root, env: require('../lib/install-service').installServiceEnv(install.layout, port) } : null,
       // Only `--build-memda-app` may proceed with a missing app (it builds it, or -- under
       // `--dry-run` -- plans that build). A plain `--memda-app --dry-run` still refuses by name.
       willBuild: flags.buildMemdaApp === true,
@@ -1050,12 +1065,26 @@ async function main(argv, deps = realDeps()) {
       }
       case 'start': {
         const marker = requireInstall(layout, fs);
+        const job = installedJobFor(deps, layout);
+        if (job) {
+          // `create-memda service` installed a launchd job for this install: load it, never spawn a second CTM.
+          const r = await startInstalledJob(deps, layout, marker, job, { waitSeconds: flags.waitSeconds, noWait: flags.noWait });
+          deps.log(`${r.alreadyRunning ? 'Already running' : 'Started'}: CTM http://localhost:${r.port} (service ${r.service}), data ${layout.dataDir}`);
+          return 0;
+        }
         const st = await startService(deps, layout, marker, { waitSeconds: flags.waitSeconds, noWait: flags.noWait });
         deps.log(`${st.alreadyRunning ? 'Already running' : 'Started'}: CTM http://localhost:${st.port} (pid ${st.pid}), data ${layout.dataDir}`);
         return 0;
       }
       case 'stop': {
         const marker = requireInstall(layout, fs);
+        const job = installedJobFor(deps, layout);
+        if (job) {
+          // Boot the job out (with the no-respawn sentinel, so nothing brings it back) and return once its ports are free.
+          const r = await stopInstalledJob(deps, layout, marker, job);
+          deps.log(r.stopped ? `Stopped (service ${r.service} unloaded; \`create-memda start\` loads it again).` : 'Not running.');
+          return 0;
+        }
         const r = await stopService(deps, layout, marker);
         deps.log(r.stopped ? 'Stopped.' : 'Not running.');
         return 0;
@@ -1064,7 +1093,10 @@ async function main(argv, deps = realDeps()) {
         const marker = readMarker(layout, fs);
         if (!marker) { deps.log(`No install at ${layout.root}`); return 1; }
         const st = await getStatus(deps, layout, marker);
-        deps.log(flags.json ? JSON.stringify(st) : `${st.running ? 'running' : 'stopped'} pid=${st.pid || '-'} port=${st.port} ctm=${st.ctm} memda=${st.memda} data=${st.dataDir}`);
+        const job = installedJobFor(deps, layout);
+        // A service-managed install has no pid file: the loaded job is what "running" means.
+        if (job) Object.assign(st, { running: jobLoaded(deps, job), service: job.label });
+        deps.log(flags.json ? JSON.stringify(st) : `${st.running ? 'running' : 'stopped'} pid=${st.pid || '-'}${st.service ? ` service=${st.service}` : ''} port=${st.port} ctm=${st.ctm} memda=${st.memda} data=${st.dataDir}`);
         return st.running && st.ctm === 200 && st.memda === 200 ? 0 : 1;
       }
       case 'doctor': {
