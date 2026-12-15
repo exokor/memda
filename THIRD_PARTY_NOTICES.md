@@ -959,10 +959,10 @@ Generated from `package-lock.json` (382 packages). Their LICENSE files ship in
 | p-try | 2.2.0 | MIT |
 | pac-proxy-agent | 9.1.0-memda.1 | MIT |
 | pac-resolver | 9.0.1 | MIT |
-| packages/agent | 0.13.0 | MIT |
-| packages/ctm | 0.13.0 | MIT |
-| packages/installer | 0.13.0 | MIT |
-| packages/shared | 0.13.0 | MIT |
+| packages/agent | 0.13.1 | MIT |
+| packages/ctm | 0.13.1 | MIT |
+| packages/installer | 0.13.1 | MIT |
+| packages/shared | 0.13.1 | MIT |
 | parse5 | 6.0.1 | MIT |
 | parse5 | 7.3.0 | MIT |
 | parseurl | 1.3.3 | MIT |
