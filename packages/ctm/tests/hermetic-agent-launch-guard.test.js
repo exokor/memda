@@ -158,6 +158,14 @@ test("the guard shim-dir derivation throws a clear Error when the package is not
   );
 });
 
+test('the guard shim-dir derivation returns the given fallback when the package is not on the lookup list', () => {
+  // The packed create-memda payload vendors this guard with no node_modules/@memda/shared beside it;
+  // the module-top derivation must still load there, naming the sibling-walk shim dir instead.
+  const fallback = path.join(os.tmpdir(), 'example-shared', 'sandbox-shims');
+  assert.equal(GUARD_RESOLVE_SHIM_DIR('@memda/definitely-not-installed-xyz', fallback), fallback);
+  assert.equal(GUARD_RESOLVE_SHIM_DIR('@memda/shared', fallback), SHIM_DIR, 'a found package ignores the fallback');
+});
+
 // ── the production entrypoints, spelled once and derived from ─────────────────────────
 // This is the ONE place the file names the agent project's directory. Every other spelling the guard
 // has to judge -- another module extension, a case variant, the repository-relative form, a
