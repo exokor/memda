@@ -527,13 +527,12 @@ async function runServiceCommand(deps, flags) {
   try {
     // A dry run resolves nothing: it plans against the runtime this process already runs on (switch.js
     // does the same) and writes nothing, runs nothing.
-    // An install runs on the Node its dependencies were built with: the one the marker records, else the
-    // one running create-memda (the install and update commands build node_modules with it).
-    const installNode = install && typeof install.marker.nodePath === 'string' && fs.existsSync(install.marker.nodePath)
-      ? install.marker.nodePath : (deps.execPath || process.execPath);
+    // An install runs on a Node whose ABI matches its node_modules, chosen as `create-memda start` chooses
+    // it (resolveServiceNode): the recorded Node, else this one, else a refusal naming both ABIs.
     const nodeBin = result.dryRun
       ? (deps.execPath || 'node')
-      : (install ? installNode : serviceUnit.resolveNodeBin({ checkout, home, run: deps.run, fs, platform: result.platform }));
+      : (install ? require('../lib/service').resolveServiceNode(deps, install.layout, install.marker)
+        : serviceUnit.resolveNodeBin({ checkout, home, run: deps.run, fs, platform: result.platform }));
     plan = serviceUnit.planServiceInstall({
       platform: result.platform, home, checkout, nodeBin, port, uid, fs, memdaApp,
       install: install ? { root: install.layout.root, env: require('../lib/install-service').installServiceEnv(install.layout, port) } : null,
@@ -773,7 +772,7 @@ function realDeps(env = process.env) {
     return { status: r.error ? 127 : r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
   };
   return {
-    fs: nodeFs, env, platform: process.platform, nodeVersion: process.version, execPath: process.execPath,
+    fs: nodeFs, env, platform: process.platform, nodeVersion: process.version, execPath: process.execPath, nodeAbi: process.versions.modules,
     log: out,
     warn: (s) => process.stderr.write(`${s}\n`),
     now: () => Date.now(),

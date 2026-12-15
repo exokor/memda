@@ -14,9 +14,17 @@ const { getStatus } = require('./service');
 const { addPlugins, updatePlugins, pluginEnv } = require('./plugins');
 const { findMcpRegistrations, formatMcpNotice } = require('./mcp-registrations');
 
+// The Node that builds node_modules (and so fixes its native-module ABI) is the one running the
+// installer: npm runs with that Node's directory first on PATH, the same PATH `start` gives the service.
+// The marker records it so `start` can launch CTM with a Node the native modules were built for.
+function nodeRecord(deps) {
+  return { nodePath: deps.execPath, nodeAbi: deps.nodeAbi };
+}
+
 function npmCi(deps, dir) {
   // One `npm ci` at the repo root; npm workspaces install every package from the single lockfile.
-  const r = deps.runLive('npm', ['ci', '--no-audit', '--no-fund'], { cwd: dir });
+  const env = { ...deps.env, PATH: `${path.dirname(deps.execPath)}${path.delimiter}${(deps.env && deps.env.PATH) || '/usr/bin:/bin'}` };
+  const r = deps.runLive('npm', ['ci', '--no-audit', '--no-fund'], { cwd: dir, env });
   if (r.status !== 0) throw new InstallError(`npm ci failed in ${dir}`);
 }
 
@@ -51,7 +59,7 @@ async function install(deps, { layout, flags, repoUrl }) {
     writeMarker(layout, base, fs);
     const src = await acquireSource(deps, { flags, env: deps.env, destDir: layout.source, identity });
     npmCi(deps, layout.source);
-    writeMarker(layout, { ...base, ...src, status: 'installed' }, fs);
+    writeMarker(layout, { ...base, ...src, ...nodeRecord(deps), status: 'installed' }, fs);
   } catch (e) {
     // Roll back only what this run created.
     fs.rmSync(layout.source, { recursive: true, force: true });
@@ -162,7 +170,7 @@ function activateUpdate(deps, { layout, marker, identity, staged }) {
     fs.rmSync(staged, { recursive: true, force: true });
     throw e;
   }
-  let next = { ...marker, updatedAt: new Date(deps.now()).toISOString() };
+  let next = { ...marker, ...nodeRecord(deps), updatedAt: new Date(deps.now()).toISOString() };
   if (identity) next = { ...next, ref: identity.tag, commit: identity.commit, tarballSha256: identity.tarballSha256, repoUrl: identity.repoUrl };
   try {
     writeMarker(layout, next, fs); // (3)

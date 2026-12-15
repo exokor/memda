@@ -131,6 +131,14 @@ process.stdout.write(JSON.stringify({ label: CURRENT.serviceLabel, unit: CURRENT
   });
 });
 
+test('homeDirCandidates lists only the current home with no brand configured', () => {
+  const brand = path.join(REPO_ROOT, 'packages', 'installer', 'lib', 'brand.js');
+  const script = `process.stdout.write(JSON.stringify(require(${JSON.stringify(brand)}).homeDirCandidates('/h')));`;
+  const r = runNode(script, { envValue: ABSENT });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(JSON.parse(r.stdout), [path.join('/h', '.memda')]);
+});
+
 test('the protected-label regex does not match an arbitrary label with no brand configured', () => {
   const script = `
     const { PROTECTED_LABEL_RE, LEGACY_LABEL_DOMAIN } = require(${JSON.stringify(LAUNCH_AGENTS)});

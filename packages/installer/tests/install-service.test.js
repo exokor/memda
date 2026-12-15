@@ -178,6 +178,15 @@ test('service --install refuses while the install runs from `create-memda start`
   assert.deepEqual(launchctlCalls(s.calls), []);
 });
 
+test('service --install refuses, naming both ABIs, when no usable Node matches the node_modules ABI', async (t) => {
+  const s = installFixture(t);
+  L.writeMarker(s.layout, { status: 'installed', port: PORT, dataDir: s.layout.dataDir, installedAt: '2026-01-01T00:00:00.000Z',
+    nodePath: path.join(s.base, 'gone', 'node'), nodeAbi: '999' }, fs);
+  assert.equal(await main(['service', '--checkout', s.layout.source, '--home', s.home], s.deps), 1);
+  assert.match(s.calls.logs.join('\n'), /built for Node ABI 999[\s\S]*is ABI 141/);
+  assert.deepEqual(launchctlCalls(s.calls), []);
+});
+
 test('stop waits for the ports and refuses, naming them, when they never free', async (t) => {
   const s = installFixture(t);
   assert.equal(await main(['service', '--checkout', s.layout.source, '--home', s.home], s.deps), 0);

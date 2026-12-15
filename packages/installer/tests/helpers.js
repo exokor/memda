@@ -147,6 +147,7 @@ function fakeDeps(overrides = {}) {
     platform: 'darwin',
     nodeVersion: 'v24.22.0',
     execPath: '/opt/node/bin/node',
+    nodeAbi: '141',
     log: (s) => calls.logs.push(s),
     now: () => clock,
     sleep: async (ms) => { clock += ms; },
