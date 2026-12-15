@@ -120,3 +120,50 @@ test('start refuses a marker port whose n+4 exceeds 65535, naming the limit', as
   const ok = await S.startService(s.deps, s.layout, { ...s.marker, port: 65531 }, { noWait: true });
   assert.equal(ok.port, 65531);
 });
+
+test('start refuses, spawning nothing, when node_modules were built for another Node ABI', async (t) => {
+  const s = setup(t); // the invoking Node is ABI 141 (fakeDeps)
+  const marker = { ...s.marker, nodePath: path.join(s.base, 'gone', 'node'), nodeAbi: '147' };
+  await assert.rejects(S.startService(s.deps, s.layout, marker, { noWait: true }), (e) => {
+    assert.match(e.message, /built for Node ABI 147/);
+    assert.match(e.message, /is ABI 141/);
+    assert.match(e.message, /create-memda update/);
+    return true;
+  });
+  assert.equal(s.calls.spawn.length, 0);
+  assert.equal(fs.existsSync(s.layout.pidFile), false);
+});
+
+test('start runs CTM with the recorded Node when the invoking Node has another ABI', async (t) => {
+  const s = setup(t);
+  const recorded = path.join(s.base, 'node-recorded', 'bin', 'node');
+  fs.mkdirSync(path.dirname(recorded), { recursive: true });
+  fs.writeFileSync(recorded, '');
+  const baseRun = s.deps.run;
+  s.deps.run = (cmd, args) => (cmd === recorded ? { status: 0, stdout: '147\n' } : baseRun(cmd, args));
+  await S.startService(s.deps, s.layout, { ...s.marker, nodePath: recorded, nodeAbi: '147' }, { noWait: true });
+  assert.equal(s.calls.spawn.length, 1);
+  assert.ok(s.calls.spawn[0].env.PATH.startsWith(`${path.dirname(recorded)}:`), s.calls.spawn[0].env.PATH);
+});
+
+test('start refuses when the recorded Node was replaced in place by one with another ABI', async (t) => {
+  const s = setup(t);
+  const recorded = path.join(s.base, 'node-recorded', 'bin', 'node');
+  fs.mkdirSync(path.dirname(recorded), { recursive: true });
+  fs.writeFileSync(recorded, '');
+  const baseRun = s.deps.run;
+  s.deps.run = (cmd, args) => (cmd === recorded ? { status: 0, stdout: '150\n' } : baseRun(cmd, args));
+  await assert.rejects(S.startService(s.deps, s.layout, { ...s.marker, nodePath: recorded, nodeAbi: '147' }, { noWait: true }),
+    /built for Node ABI 147 \(recorded Node: .*now ABI 150\).*is ABI 141/);
+  assert.equal(s.calls.spawn.length, 0);
+});
+
+test('start uses the invoking Node when it matches the recorded ABI, and when the marker predates the record', async (t) => {
+  const s = setup(t);
+  await S.startService(s.deps, s.layout, { ...s.marker, nodePath: path.join(s.base, 'gone', 'node'), nodeAbi: '141' }, { noWait: true });
+  assert.ok(s.calls.spawn[0].env.PATH.startsWith('/opt/node/bin:'));
+  fs.rmSync(s.layout.pidFile);
+  const legacy = setup(t);
+  await S.startService(legacy.deps, legacy.layout, legacy.marker, { noWait: true });
+  assert.ok(legacy.calls.spawn[0].env.PATH.startsWith('/opt/node/bin:'));
+});

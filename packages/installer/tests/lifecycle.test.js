@@ -95,6 +95,9 @@ test('install clones, runs npm ci once at the source root, and writes the marker
   assert.equal(marker.commit, TEST_COMMIT);
   assert.equal(marker.port, 3456);
   assert.equal(marker.dataDir, path.join(s.layout.root, 'data'));
+  // The Node that ran npm ci (and so built the native modules) is recorded, and npm ran with it first on PATH.
+  assert.equal(marker.nodePath, s.deps.execPath);
+  assert.equal(marker.nodeAbi, s.deps.nodeAbi);
 });
 
 test('install refuses an unbaked installer with no explicit identity, before anything is created', async (t) => {
@@ -260,6 +263,13 @@ test('update on a git install stages a fresh clone of the tag, then swaps it in'
   assert.equal(fs.existsSync(`${s.layout.source}.new`), false);
   assert.equal(L.readMarker(s.layout).ref, TEST_TAG);
   assert.equal(L.readMarker(s.layout).commit, TEST_COMMIT);
+
+  // An update under another Node rebuilds node_modules with it, so the marker records that Node.
+  s.deps.execPath = '/opt/node-next/bin/node';
+  s.deps.nodeAbi = '147';
+  await update(s.deps, { layout: s.layout, flags: { ...withRepo } });
+  assert.equal(L.readMarker(s.layout).nodePath, '/opt/node-next/bin/node');
+  assert.equal(L.readMarker(s.layout).nodeAbi, '147');
 
   // A tree with local changes is still refused, before anything is staged.
   const base = s.deps.run;

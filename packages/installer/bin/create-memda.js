@@ -757,7 +757,7 @@ function realDeps(env = process.env) {
     return { status: r.error ? 127 : r.status, stdout: r.stdout || '', stderr: r.stderr || '' };
   };
   return {
-    fs: nodeFs, env, platform: process.platform, nodeVersion: process.version, execPath: process.execPath,
+    fs: nodeFs, env, platform: process.platform, nodeVersion: process.version, execPath: process.execPath, nodeAbi: process.versions.modules,
     log: out,
     warn: (s) => process.stderr.write(`${s}\n`),
     now: () => Date.now(),
