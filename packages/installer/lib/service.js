@@ -106,6 +106,34 @@ async function waitFor(deps, check, timeoutMs, stepMs = 1000) {
   }
 }
 
+// The Node to run CTM with. node_modules holds native modules built for the ABI recorded in the marker
+// (install/update record the Node that ran `npm ci`); a Node with another ABI makes CTM die at boot.
+// Prefer the recorded Node while it still has that ABI, else the invoking Node if it matches; otherwise
+// refuse before spawning anything. A marker written before these fields existed keeps the old behaviour.
+function resolveServiceNode(deps, layout, marker) {
+  const fs = deps.fs || nodeFs;
+  const want = marker.nodeAbi ? String(marker.nodeAbi) : '';
+  if (!want) return deps.execPath;
+  const recorded = typeof marker.nodePath === 'string' ? marker.nodePath : '';
+  let recordedAbi = '';
+  if (recorded && fs.existsSync(recorded)) {
+    if (recorded === deps.execPath) recordedAbi = String(deps.nodeAbi || '');
+    else {
+      const r = deps.run(recorded, ['-p', 'process.versions.modules']);
+      if (r.status === 0) recordedAbi = String(r.stdout).trim();
+    }
+    if (recordedAbi === want) return recorded;
+  }
+  if (String(deps.nodeAbi || '') === want) return deps.execPath;
+  const recordedState = !recorded ? 'not recorded'
+    : (recordedAbi ? `${recorded}, now ABI ${recordedAbi}` : `${recorded}, missing or not runnable`);
+  throw new InstallError(
+    `the dependencies in ${layout.source} were built for Node ABI ${want} (recorded Node: ${recordedState}), `
+    + `but this Node (${deps.execPath}) is ABI ${deps.nodeAbi || 'unknown'}; `
+    + `run \`create-memda update\` with this Node to rebuild them, or run create-memda with a Node of ABI ${want}`,
+  );
+}
+
 async function startService(deps, layout, marker, { waitSeconds = 120, noWait = false } = {}) {
   const fs = deps.fs || nodeFs;
   const port = marker.port;
@@ -121,10 +149,11 @@ async function startService(deps, layout, marker, { waitSeconds = 120, noWait = 
     throw new InstallError(`port(s) ${busy.join(', ')} already in use (not by this install); re-install with --port <n> or stop whatever holds them`);
   }
   if (!fs.existsSync(path.join(layout.source, 'node_modules'))) throw new InstallError('dependencies are missing; run `create-memda update` (or reinstall)');
+  const nodePath = resolveServiceNode(deps, layout, marker);
   fs.mkdirSync(layout.dataDir, { recursive: true });
   fs.mkdirSync(layout.logsDir, { recursive: true });
   fs.mkdirSync(layout.runDir, { recursive: true });
-  const env = buildServiceEnv(deps.env, layout, port, path.dirname(deps.execPath));
+  const env = buildServiceEnv(deps.env, layout, port, path.dirname(nodePath));
   const pid = deps.spawnDetached('npm', ['start', '--silent'], { cwd: layout.source, env, logFile: layout.logFile });
   fs.writeFileSync(layout.pidFile, `${JSON.stringify({ pid, port, startedAt: new Date(deps.now()).toISOString() })}\n`);
   if (noWait) return { running: true, pid, port, ctm: 0, memda: 0 };
@@ -149,6 +178,7 @@ function realServiceDeps(env = process.env) {
     env,
     platform: process.platform,
     execPath: process.execPath,
+    nodeAbi: process.versions.modules,
     now: () => Date.now(),
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     isAlive: (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } },
@@ -200,4 +230,4 @@ async function stopService(deps, layout, marker, { timeoutSeconds = 30 } = {}) {
   return { stopped: true, pid: rec.pid };
 }
 
-module.exports = { SCRUB, buildServiceEnv, readPidFile, ownedPid, probe, waitFor, getStatus, startService, stopService, realServiceDeps };
+module.exports = { SCRUB, buildServiceEnv, readPidFile, ownedPid, probe, waitFor, getStatus, resolveServiceNode, startService, stopService, realServiceDeps };
