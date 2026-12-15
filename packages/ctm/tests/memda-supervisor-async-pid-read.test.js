@@ -720,3 +720,90 @@ test('a daemon that exits before binding is still reported as failed', async () 
     assert.equal(h.bySource.boot_recovery, 0, 'no follow-up probe for a daemon that already exited');
   } finally { h.supervisor.stopMcpReadinessMonitor(); }
 });
+
+// bootStart() and a native-dependency preflight that TIMES OUT. On a loaded machine the preflight child
+// can miss its deadline while the modules are fine; boot must retry it (with backoff) and start Memda,
+// not leave CTM running with no daemon until someone calls POST /api/start/memda. A real failure (an
+// ABI mismatch) still blocks the boot without retries. Fake processOps, a fake spawn, a stubbed native
+// check and a recording sleep: no real Memda starts, and the port is never 3456/3457.
+const NATIVE_TIMEOUT = { ok: false, code: 'native_dependency_check_timeout', message: 'Native dependency check timed out after 30000ms.' };
+const NATIVE_ABI = { ok: false, code: 'native_dependency_abi_mismatch', message: 'compiled against a different Node.js version' };
+const NATIVE_OK = { ok: true, code: 'ok', message: 'ok' };
+
+function nativeRetryHarness(t, checks, { delaysMs = [10, 20, 30], disableAfterSleep = false } = {}) {
+  const os = require('node:os');
+  const path = require('node:path');
+  const configDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ctm-memda-boot-native-retry-'));
+  const spawns = [];
+  const sleeps = [];
+  let checkCalls = 0;
+  let disabled = false;
+  const supervisor = createMemdaSupervisor({
+    ctmDir: path.join(__dirname, '..'),
+    configDir,
+    memdaPort: 49994,
+    mcpMonitorIntervalMs: 0,
+    mcpReadyTimeoutMs: 0,
+    isDisabled: () => disabled,
+    lifecycleJournalPath: path.join(configDir, 'lifecycle.jsonl'),
+    nativeDeps: {
+      async check() { checkCalls += 1; return checks.length > 1 ? checks.shift() : checks[0]; },
+      async rebuild() { throw new Error('a timed-out or ABI preflight in this file is never rebuilt'); },
+      shouldRebuild() { return false; },
+    },
+    bootNativeRetryDelaysMs: delaysMs,
+    bootNativeRetrySleep: async (ms) => { sleeps.push(ms); if (disableAfterSleep) disabled = true; },
+    mcpReadyProbe: async () => ({ ok: true }),
+    processOps: {
+      pid: 1000,
+      kill(pid, signal) { if (signal === 0 || signal === undefined) throw new Error('ESRCH'); },
+      async findPidsByExactCommand() { return []; },
+      async findListeningPidsByExactCommand() { return []; },
+      async listPidsWithPpid() { return []; },
+    },
+    spawnProcess() {
+      const child = new (require('node:events').EventEmitter)();
+      child.pid = 52000 + spawns.length;
+      child.unref = () => {};
+      spawns.push(child.pid);
+      return child;
+    },
+  });
+  t.after(() => { supervisor.stopMcpReadinessMonitor(); fs.rmSync(configDir, { recursive: true, force: true }); });
+  return { supervisor, spawns, sleeps, checks: () => checkCalls };
+}
+
+test('a timed-out boot preflight is retried with backoff and Memda then starts', async (t) => {
+  const h = nativeRetryHarness(t, [NATIVE_TIMEOUT, NATIVE_TIMEOUT, NATIVE_OK]);
+  const pid = await h.supervisor.bootStart();
+  assert.equal(h.spawns.length, 1, 'the daemon was spawned without manual action');
+  assert.equal(pid, h.spawns[0]);
+  assert.deepEqual(h.sleeps, [10, 20], 'one backoff wait per timed-out attempt');
+  assert.equal(h.checks(), 3);
+});
+
+test('a preflight that keeps timing out blocks the boot after the bounded retries, naming the code', async (t) => {
+  const h = nativeRetryHarness(t, [NATIVE_TIMEOUT]);
+  const errors = [];
+  t.mock.method(console, 'error', (line) => errors.push(String(line)));
+  assert.equal(await h.supervisor.bootStart(), null);
+  assert.equal(h.spawns.length, 0);
+  assert.deepEqual(h.sleeps, [10, 20, 30]);
+  assert.ok(errors.some((line) => line.includes('native_dependency_check_timeout')), errors.join('\n'));
+});
+
+test('an ABI mismatch is not retried', async (t) => {
+  const h = nativeRetryHarness(t, [NATIVE_ABI]);
+  t.mock.method(console, 'error', () => {});
+  assert.equal(await h.supervisor.bootStart(), null);
+  assert.equal(h.spawns.length, 0);
+  assert.deepEqual(h.sleeps, []);
+  assert.equal(h.checks(), 1);
+});
+
+test('a boot disabled during the backoff wait does not spawn', async (t) => {
+  const h = nativeRetryHarness(t, [NATIVE_TIMEOUT, NATIVE_OK], { disableAfterSleep: true });
+  assert.equal(await h.supervisor.bootStart(), null);
+  assert.equal(h.spawns.length, 0);
+  assert.equal(h.checks(), 1);
+});

@@ -120,6 +120,9 @@ function execFileJson(file, args, options = {}) {
         stderr: String(stderr || ''),
         code: err && typeof err.code !== 'undefined' ? err.code : 0,
         signal: err && err.signal || null,
+        // execFile reports its own timeout only as a killed child ("Command failed: ..."), with no
+        // "timed out" text, so name it here; an output-limit kill carries its own code.
+        timedOut: Boolean(err && err.killed && err.code !== 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'),
       });
     });
   });
@@ -230,11 +233,15 @@ function runDepsDoctorDimension(cwd, depsDoctorCheckDeps) {
 // deps-doctor dimension (pass a fake `checkDeps(cwd) -> verdict` fn, or
 // `null` to force the "not available" skip path) — defaults to resolving
 // the real tools/deps-doctor.js. Leave undefined in production callers.
+// The preflight loads better-sqlite3, sqlite-vec and tree-sitter in a fresh Node. On a cold cache under
+// heavy load that has been measured at about 7 s, so 5 s timed out on a healthy install.
+const NATIVE_CHECK_TIMEOUT_MS = 30000;
+
 async function checkMemdaNativeDeps({
   memdaDir,
   nodePath = process.execPath,
   execFileImpl = execFile,
-  timeoutMs = 5000,
+  timeoutMs = NATIVE_CHECK_TIMEOUT_MS,
   depsDoctorCheckDeps = undefined,
 } = {}) {
   const cwd = memdaDir || path.resolve(__dirname, '..', '..', 'agent');
@@ -247,7 +254,8 @@ async function checkMemdaNativeDeps({
   const payload = parseJsonOutput(result.stdout);
   const base = payload
     ? normalizeNativeHealth(payload, result.stderr || result.err?.message)
-    : normalizeNativeHealth(null, result.stderr || result.err?.message || 'Native dependency check produced no JSON output.');
+    : normalizeNativeHealth(null, (result.timedOut && `Native dependency check timed out after ${timeoutMs}ms.`)
+      || result.stderr || result.err?.message || 'Native dependency check produced no JSON output.');
 
   const deps = runDepsDoctorDimension(cwd, depsDoctorCheckDeps);
   const doctorRan = !('note' in deps);
@@ -896,6 +904,7 @@ function measuredRuntimeOf(payload, rawNode) {
 module.exports = {
   PUBLIC_STRICT_SCRIPT_COMMANDS,
   MEMDA_NATIVE_DEPENDENCIES,
+  NATIVE_CHECK_TIMEOUT_MS,
   checkMemdaNativeDeps,
   classifyNativeDependencyError,
   inspectMemdaNodeModules,
