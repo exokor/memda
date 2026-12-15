@@ -45,6 +45,11 @@ function isAlreadyGone(result) {
 }
 
 /** `gui/<uid>`, the launchd domain a per-user job lives in. */
+/** True when launchd has the job `svc` loaded right now (`launchctl print svc` succeeds). */
+function isLoaded({ exec, svc }) {
+  return !isNotLoaded(exec(LAUNCHCTL, ['print', svc]));
+}
+
 function launchdDomain(uid) {
   return `gui/${uid}`;
 }
@@ -132,6 +137,7 @@ module.exports = {
   DEFAULT_INTERVAL_MS,
   isNotLoaded,
   isAlreadyGone,
+  isLoaded,
   launchdDomain,
   holdServiceRespawn,
   waitLaunchdJobGone,

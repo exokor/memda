@@ -69,6 +69,17 @@ const { legacy: LEGACY } = require('./legacy-names');
 // The current brand, renamed by the export. The two MCP fields are DERIVED from LEGACY by the export's
 // own substitution: in tools the pair is equal (the map is the identity), and in the export this is
 // the new brand's server name and tool names, with no second literal list to drift.
+// The service names of THIS build when no legacy brand is configured (a public tree). Each CURRENT
+// service name below is the renamed twin of a LEGACY value, and lib/legacy-names.js leaves every
+// legacy value null without a brand file, so without these `create-memda service` could not name its
+// launchd job, its systemd unit or its launcher directory. They equal what the rename produces from a
+// configured legacy brand, so a tree with one renders the same names.
+const PUBLIC_SERVICE_NAMES = Object.freeze({
+  serviceLabel: 'com.memda.server', // also packages/ctm/bin/storage-migration-supervisor.js's default label
+  checkoutServiceUnit: 'memda.service',
+  binDirName: 'bin',
+});
+
 const CURRENT = Object.freeze({
   homeDirName: '.memda', // the default install root and the guard's own home: packages/installer/lib/layout.js:49, :78
   spellings: CURRENT_SPELLINGS,
@@ -86,17 +97,17 @@ const CURRENT = Object.freeze({
   brainDataDirEnv: renameSpelling(LEGACY.brainDataDirEnv, LEGACY.spellings, CURRENT_SPELLINGS),
   // Each derives from its LEGACY twin by the export's own substitution, never a second literal.
   routingMarkers: Object.freeze(LEGACY.routingMarkers.map((m) => renameSpelling(m, LEGACY.spellings, CURRENT_SPELLINGS))),
-  serviceLabel: renameSpelling(LEGACY.serviceLabel, LEGACY.spellings, CURRENT_SPELLINGS),
+  serviceLabel: renameSpelling(LEGACY.serviceLabel, LEGACY.spellings, CURRENT_SPELLINGS) || PUBLIC_SERVICE_NAMES.serviceLabel,
   hotkeyLabel: renameSpelling(LEGACY.hotkeyLabel, LEGACY.spellings, CURRENT_SPELLINGS),
   hotkeyBundleId: renameSpelling(LEGACY.hotkeyBundleId, LEGACY.spellings, CURRENT_SPELLINGS),
   relayClientLabel: renameSpelling(LEGACY.relayClientLabel, LEGACY.spellings, CURRENT_SPELLINGS),
   serviceUnit: renameSpelling(LEGACY.serviceUnit, LEGACY.spellings, CURRENT_SPELLINGS),
-  checkoutServiceUnit: renameSpelling(LEGACY.checkoutServiceUnit, LEGACY.spellings, CURRENT_SPELLINGS),
+  checkoutServiceUnit: renameSpelling(LEGACY.checkoutServiceUnit, LEGACY.spellings, CURRENT_SPELLINGS) || PUBLIC_SERVICE_NAMES.checkoutServiceUnit,
   dataDirEnvKeys: Object.freeze(LEGACY.dataDirEnvKeys.map((name) => renameSpelling(name, LEGACY.spellings, CURRENT_SPELLINGS))),
   // The process-owned env names, brand-mapped by the export's own substitution: `CTM_PORT`,
   // `CTM_INSTANCE_ID` and `CTM_INSTANCE_TAG` carry no brand spelling and come back unchanged.
   ownsProcessEnvKeys: Object.freeze(LEGACY.ownsProcessEnvKeys.map((name) => renameSpelling(name, LEGACY.spellings, CURRENT_SPELLINGS))),
-  binDirName: renameSpelling(LEGACY.binDirName, LEGACY.spellings, CURRENT_SPELLINGS),
+  binDirName: renameSpelling(LEGACY.binDirName, LEGACY.spellings, CURRENT_SPELLINGS) || PUBLIC_SERVICE_NAMES.binDirName,
   slackTokenFileName: renameSpelling(LEGACY.slackTokenFileName, LEGACY.spellings, CURRENT_SPELLINGS),
   mcpTokensDirName: renameSpelling(LEGACY.mcpTokensDirName, LEGACY.spellings, CURRENT_SPELLINGS),
   mcpServerName: renameSpelling(LEGACY.mcpServerName, LEGACY.spellings, CURRENT_SPELLINGS),
@@ -119,4 +130,4 @@ function homeDirCandidates(home) {
   return uniq([CURRENT.homeDirName, LEGACY.homeDirName]).map((name) => path.join(home, name));
 }
 
-module.exports = { CURRENT, LEGACY, homeDirCandidates, renameSpelling };
+module.exports = { CURRENT, LEGACY, PUBLIC_SERVICE_NAMES, homeDirCandidates, renameSpelling };

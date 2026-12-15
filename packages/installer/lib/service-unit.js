@@ -286,7 +286,7 @@ function resolveNodeBin({ checkout, home = '', run, fs = nodeFs, platform = proc
   throw new InstallError('could not resolve a node runtime for the service; pass one explicit');
 }
 
-function systemdUnitContent({ checkout, nodeBin, entry, port, unitName, description = 'CTM + Memda (create-memda checkout)', egressEntries = null }) {
+function systemdUnitContent({ checkout, nodeBin, entry, port, unitName, description = 'CTM + Memda (create-memda checkout)', egressEntries = null, installEnv = null }) {
   return [
     '[Unit]',
     `Description=${description}`,
@@ -303,6 +303,9 @@ function systemdUnitContent({ checkout, nodeBin, entry, port, unitName, descript
     // seven keys is rendered as its own explicit `Environment=` line. EMPTY when no proxy is
     // configured, i.e. byte-identical to the earlier unit.
     ...systemdEgressLines(egressEntries),
+    // An installer-made install's own settings (lib/install-service.js installServiceEnv): its data dir,
+    // ports, plugin list and install root. EMPTY for a plain checkout, so that unit is unchanged.
+    ...systemdEgressLines(installEnv),
     'Restart=on-failure',
     'RestartSec=5',
     'TimeoutStartSec=180',
@@ -431,7 +434,7 @@ function systemdEgressLines(entries) {
   return Object.entries(entries).map(([key, value]) => systemdEnvironmentLine(key, value));
 }
 
-function plistContent({ label, launcher, checkout, home, nodeBin, port, out, err, egressEntries = null, memdaApp = null }) {
+function plistContent({ label, launcher, checkout, home, nodeBin, port, out, err, egressEntries = null, memdaApp = null, installEnv = null }) {
   const nodeDir = path.dirname(nodeBin);
   // With `memdaApp` the job runs the signed bundle executable and hands it the config path;
   // without it, today's `ctm-service.sh` launcher is the single program argument, byte for byte.
@@ -477,6 +480,9 @@ function plistContent({ label, launcher, checkout, home, nodeBin, port, out, err
     // EMPTY when nothing is configured, so the rendered plist is byte-identical to the earlier
     // output (byte-identical output is required).
     ...plistEgressLines(egressEntries),
+    // An installer-made install's own settings (lib/install-service.js installServiceEnv): paths, ports
+    // and the plugin list, never a secret. EMPTY for a plain checkout, so that plist is byte-identical.
+    ...plistEgressLines(installEnv),
     '  </dict>',
     '  <key>RunAtLoad</key>',
     '  <true/>',
@@ -511,7 +517,7 @@ function plistContent({ label, launcher, checkout, home, nodeBin, port, out, err
  */
 function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = { legacy: LEGACY, current: CURRENT }, unitName, uid, fs = nodeFs,
   launcherForm = 'A', userSid = '', systemRoot = '', endpoint = null, randomBytes, runtimePolicy = null,
-  memdaApp = null, willBuild = false }) {
+  memdaApp = null, willBuild = false, install = null }) {
   if (platform !== 'linux' && platform !== 'darwin' && platform !== 'win32') {
     throw new InstallError(`no service renderer for platform ${platform}; only linux, darwin and win32 are supported`);
   }
@@ -528,6 +534,10 @@ function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = {
   const egressEntries = egressEntriesFor(checkout, fs);
   const files = [];
   const manifest = { schema: MANIFEST_SCHEMA, platform, home, checkout, nodeBin, entry, port, files: [], backedUp: [] };
+  // `install` ({ root, env }): the checkout is an installer-made install's source/. Its env rides in the
+  // service definition, and the manifest names the root so `create-memda start/stop` find the job.
+  const installEnv = install ? install.env : null;
+  if (install) manifest.install = { root: install.root };
 
   if (platform === 'win32') {
     // Files are the task XML and launch.json; commands are schtasks lines. The node
@@ -559,7 +569,7 @@ function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = {
         // The already-computed egress block rides in `launch.json` `env`, which the
         // supervisor spreads over its own environment when it spawns the server. An empty block is
         // today's `{CTM_PORT, CTM_HOST}` record exactly.
-        env: egressEntries,
+        env: { ...egressEntries, ...(installEnv || {}) },
       }),
     });
     const commands = windowsPlanCommands(label, xmlPath);
@@ -597,7 +607,7 @@ function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = {
   if (platform === 'linux') {
     const name = unitName || brand.current.checkoutServiceUnit;
     const unit = path.join(home, '.config', 'systemd', 'user', name);
-    files.push({ path: unit, mode: 0o600, content: systemdUnitContent({ checkout, nodeBin, entry, port, unitName: name, egressEntries }) });
+    files.push({ path: unit, mode: 0o600, content: systemdUnitContent({ checkout, nodeBin, entry, port, unitName: name, egressEntries, installEnv }) });
     manifest.serviceName = name;
     manifest.unit = unit;
     manifest.commands = [{ file: 'systemctl', args: ['--user', 'daemon-reload'] }];
@@ -629,7 +639,7 @@ function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = {
         path: plist,
         mode: 0o600,
         content: plistContent({
-          label, launcher, checkout, home, nodeBin, port, egressEntries, ...plistLogs,
+          label, launcher, checkout, home, nodeBin, port, egressEntries, installEnv, ...plistLogs,
           memdaApp: { exec, configPath: launchConfig },
         }),
       });
@@ -638,7 +648,7 @@ function planServiceInstall({ platform, home, checkout, nodeBin, port, brand = {
       files.push({
         path: plist,
         mode: 0o600,
-        content: plistContent({ label, launcher, checkout, home, nodeBin, port, egressEntries, ...plistLogs }),
+        content: plistContent({ label, launcher, checkout, home, nodeBin, port, egressEntries, installEnv, ...plistLogs }),
       });
     }
     manifest.serviceName = label;
