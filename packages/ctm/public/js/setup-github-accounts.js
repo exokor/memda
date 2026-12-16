@@ -158,7 +158,7 @@
       frag.appendChild(btnRow);
 
       if (!payload.nativeGh) {
-        const hint = el(document, 'div', 'setup-github-cli-hint');
+        const hint = el(document, 'div', 'integration-desc setup-github-cli-hint');
         hint.appendChild(el(document, 'span', null,
           'GitHub CLI setup on this computer is not verified yet. This list read does not run the CLI, '
           + 'so it is not proof the CLI is missing: adopt an existing login below, or Connect to verify it. '));
